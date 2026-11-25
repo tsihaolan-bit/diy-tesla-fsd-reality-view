@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DIY Tesla FSD Reality View (fan project, not affiliated with Tesla)</title>
+<meta name="description" content="Real drives rebuilt in 3D from car cameras, Tesla-style. Runs in your browser.">
+<link rel="icon" href="data:,">
+<!-- Landing page of the static site (tools/build_site.py fills in the scene list). Everything runs in the visitor's
+     browser: viewer3d.html draws the Gaussian-splat map with WebGL2, no GPU server. -->
+<style>
+  :root { --bg:#0b0e13; --card:#121722; --line:rgba(255,255,255,.10); --fg:#e8edf4; --dim:#93a0b4; --acc:#2f86ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:inherit; }
+  main { max-width:1080px; margin:0 auto; padding:40px max(16px,env(safe-area-inset-left)) 48px; }
+  header h1 { font-size:clamp(28px,5vw,40px); line-height:1.15; margin:0 0 10px; letter-spacing:-.01em; }
+  header p { color:var(--dim); margin:0; max-width:680px; }
+  .hero { margin:28px 0 36px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#000; }
+  .hero video { display:block; width:100%; aspect-ratio:16/9; background:#000; }
+  h2 { font-size:18px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .thumb { position:relative; display:block; aspect-ratio:16/9; background:linear-gradient(135deg,#1b2433,#0e131b); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb span { position:absolute; right:10px; bottom:10px; background:rgba(11,14,19,.78); border:1px solid var(--line);
+                border-radius:999px; padding:3px 10px; font-size:12px; color:var(--dim); }
+  .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .body h3 { margin:0; font-size:17px; }
+  .meta { color:var(--dim); font-size:13px; margin:0; }
+  .actions { margin-top:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:10px;
+         text-decoration:none; font-weight:600; background:var(--acc); color:#fff; border:1px solid transparent; }
+  .btn:hover { filter:brightness(1.1); }
+  .btn.ghost { background:transparent; color:var(--fg); border-color:var(--line); font-weight:500; }
+  .size { color:var(--dim); font-size:12px; margin-left:auto; }
+  .notes { margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; color:var(--dim); font-size:14px; }
+  .notes b { color:var(--fg); display:block; margin-bottom:4px; }
+  kbd { font:12px ui-monospace,monospace; border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--fg); }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--dim); font-size:12px; }
+  @media (max-width:520px) { main { padding-top:24px; } .size { margin-left:0; flex-basis:100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>DIY Tesla FSD Reality View</h1>
+    <p>Real drives rebuilt in 3D from the car's own cameras, drawn the way a Tesla shows the road. I saw the Reality View in Tesla FSD v15 and wanted to try building something similar myself. Not affiliated with or endorsed by Tesla. Open a scene and it
+      runs right here in your browser: no install, no server GPU. Drag to look around, scrub the timeline, switch views.</p>
+  </header>
+
+  <div class="hero" id="hero"></div>
+
+  <h2>Scenes</h2>
+  <div class="grid" id="grid"></div>
+
+  <div class="notes">
+    <div><b>What you need</b>A browser with WebGL2 (any recent Chrome, Edge, Safari or Firefox). A desktop or laptop
+      runs the full map; phones load a lighter map automatically.</div>
+    <div><b>Controls</b>Drag to orbit, scroll or pinch to zoom. <kbd>space</kbd> play / pause, <kbd>1</kbd> Tesla view,
+      <kbd>2</kbd> top view, <kbd>F</kbd> follow the car, <kbd>I</kbd> front photo, <kbd>P</kbd> path.</div>
+    <div><b>How it is made</b>Monocular depth (Depth Pro) on every camera, fused and trained into a Gaussian-splat map;
+      other vehicles are tracked and drawn as models, people and small things stay as points.</div>
+  </div>
+
+  <footer id="credits"></footer>
+</main>
+<script>
+const SITE = /*SITE*/{"scenes": [], "video": null, "credits": ""}/*END*/;
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.assign(e, attrs); if (text != null) e.textContent = text; return e; };
+const mb = (b) => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : Math.round(b / 1e6) + " MB";
+const lite = matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) <= 4;
+if (SITE.video) {
+  const v = el("video", { controls: true, preload: "none", playsInline: true, muted: true, src: SITE.video.src });
+  if (SITE.video.poster) v.poster = SITE.video.poster;
+  document.getElementById("hero").append(v);
+} else document.getElementById("hero").remove();
+const grid = document.getElementById("grid");
+for (const s of SITE.scenes) {
+  const url = `viewer3d.html?d=${encodeURIComponent(s.dir)}&home=index.html${s.t ? "&t=" + s.t : ""}`;
+  const card = el("article", { className: "card" });
+  const th = el("a", { className: "thumb", href: url, ariaLabel: "Open " + s.title });
+  if (s.thumb) th.append(el("img", { src: s.thumb, alt: "", loading: "lazy" }));
+  th.append(el("span", {}, s.duration.toFixed(0) + " s"));
+  const body = el("div", { className: "body" });
+  body.append(el("h3", {}, s.title), el("p", { className: "meta" }, s.meta));
+  const act = el("div", { className: "actions" });
+  act.append(el("a", { className: "btn", href: url }, "Open in 3D"));
+  if (s.bytes_lite) act.append(el("a", { className: "btn ghost", href: url + "&lite=" + (lite ? 0 : 1) }, lite ? "Full map" : "Lite map"));
+  act.append(el("span", { className: "size" }, "~" + mb(lite && s.bytes_lite ? s.bytes_lite : s.bytes) + " download"));
+  body.append(act);
+  card.append(th, body);
+  grid.append(card);
+}
+document.getElementById("credits").textContent = SITE.credits;
+</script>
+</body>
+</html>

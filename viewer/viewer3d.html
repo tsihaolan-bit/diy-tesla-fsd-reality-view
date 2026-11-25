@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Reality View 3D</title>
+<link rel="icon" href="data:,">
+<!-- Gaussian-splat reality view: static map + moving objects as real Gaussian splats (Spark 2.4.0 on three r180).
+     Scene folder from tools/export_web3d.py:  viewer3d.html?d=<folder>[&t=seconds][&view=tesla|top|free][&play=0][&dpr=1.5]
+     [&lite=1|0: the ~1M-splat map (timeline "static_lite"), default on phones / <= 4 GB devices][&home=index.html]
+     Keys: space play/pause, 1 Tesla view, 2 top view, F follow, I front photo, P path -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.min.js"
+} }
+</script>
+<style>
+  :root { --bg:#0b0e13; --panel:rgba(14,18,25,.78); --line:rgba(255,255,255,.12); --fg:#e8edf4; --dim:#93a0b4; --acc:#2f86ff; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+              overflow:hidden; overscroll-behavior:none; }
+  canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #hud { position:fixed; left:max(12px,env(safe-area-inset-left)); top:max(12px,env(safe-area-inset-top)); padding:7px 11px; pointer-events:none; max-width:55vw; }
+  #hud b { font-weight:600; } #hud small { color:var(--dim); display:block; font-variant-numeric:tabular-nums; }
+  #front { position:fixed; right:max(12px,env(safe-area-inset-right)); top:max(12px,env(safe-area-inset-top)); width:min(280px,38vw); aspect-ratio:16/9;
+           overflow:hidden; padding:0; }
+  #front img { width:100%; height:100%; object-fit:cover; display:block; }
+  #front.off { display:none; }
+  #bar { position:fixed; left:50%; transform:translateX(-50%); bottom:max(12px,env(safe-area-inset-bottom)); width:min(900px,calc(100vw - 24px));
+         padding:9px 11px; display:flex; flex-direction:column; gap:8px; }
+  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  #tl { flex:1 1 160px; min-width:0; accent-color:var(--acc); height:28px; margin:0; touch-action:none; }
+  button, select { font:inherit; color:var(--fg); background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:9px; padding:7px 11px;
+                   min-height:36px; cursor:pointer; }
+  button:hover, select:hover { background:rgba(255,255,255,.13); }
+  button.on { background:rgba(47,134,255,.28); border-color:rgba(47,134,255,.7); }
+  #play { width:44px; padding:0; font-size:15px; }
+  #time { font-variant-numeric:tabular-nums; color:var(--dim); min-width:112px; text-align:right; }
+  .sp { flex:1 1 0; }
+  #msg { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; background:rgba(11,14,19,.72); z-index:5;
+         padding:24px; white-space:pre-line; transition:opacity .4s; }
+  #msg.done { opacity:0; pointer-events:none; }
+  #msg.err { color:#ff9c9c; }
+  #prog { width:min(320px,70vw); height:4px; background:rgba(255,255,255,.14); border-radius:2px; margin:12px auto 0; overflow:hidden; }
+  #prog i { display:block; height:100%; width:0; background:var(--acc); }
+  @media (max-width:560px) {
+    #hud { max-width:44vw; } #front { width:36vw; }
+    button, select { padding:6px 9px; } #time { min-width:0; flex:1 1 100%; text-align:left; order:3; }
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0"></canvas>
+<div id="hud" class="panel"><b id="title">Reality View</b><small id="stat">loading...</small></div>
+<div id="front" class="panel"><img id="frontImg" alt="front camera" decoding="async"></div>
+<div id="bar" class="panel">
+  <div class="row">
+    <button id="play" title="play / pause (space)">&#9654;</button>
+    <input id="tl" type="range" min="0" max="1" step="any" value="0" aria-label="timeline">
+    <select id="speed" aria-label="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select>
+    <span id="time">0.0 / 0.0 s</span>
+  </div>
+  <div class="row">
+    <button id="bHome" hidden title="back to the scene list">&larr; Scenes</button>
+    <button id="bTesla" title="chase camera 12 m behind, 8 m up (1)">Tesla view</button>
+    <button id="bTop" title="top-down (2)">Top</button>
+    <button id="bFollow" class="on" title="orbit target follows the car (F)">Follow car</button>
+    <span class="sp"></span>
+    <button id="bQual" hidden title="map detail: Lite (~1M splats, for phones) or Full">Full map</button>
+    <button id="bFront" class="on" title="real front camera photo (I)">Front photo</button>
+    <button id="bPath" class="on" title="planned path ribbon (P)">Path</button>
+  </div>
+</div>
+<div id="msg"><div><div id="msgText">Loading viewer...</div><div id="prog"><i></i></div></div></div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { SparkRenderer, SplatMesh, ExtSplats, dyno } from "@sparkjsdev/spark";
+
+const $ = (id) => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const dir = (qs.get("d") || "").replace(/\/+$/, "");
+const dbg = (window.__fsd = { ready: false, frames: 0, objSwaps: 0, errors: [], t: 0 });
+const showMsg = (text, err) => { $("msgText").textContent = text; $("msg").classList.toggle("err", !!err); $("msg").classList.remove("done"); if (err) $("prog").style.display = "none"; };
+const fail = (e) => { dbg.errors.push(String(e && e.stack || e)); console.error(e); showMsg("Error: " + (e && e.message || e), true); };
+addEventListener("error", (e) => fail(e.error || e.message));
+addEventListener("unhandledrejection", (e) => fail(e.reason));
+
+// ---------------------------------------------------------------- renderer / scene
+const coarse = matchMedia("(pointer:coarse)").matches;
+const renderer = new THREE.WebGLRenderer({ canvas: $("gl"), antialias: false, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, +(qs.get("dpr") || (coarse ? 1.5 : 2))));
+renderer.setSize(innerWidth, innerHeight, false);
+const scene = new THREE.Scene();
+{   // sky gradient (screen-space background texture)
+  const c = document.createElement("canvas"); c.width = 4; c.height = 256;
+  const g = c.getContext("2d"), grd = g.createLinearGradient(0, 0, 0, 256);
+  grd.addColorStop(0, "#1c3c6e"); grd.addColorStop(0.45, "#5f8fc4"); grd.addColorStop(0.72, "#b9d2e8"); grd.addColorStop(1, "#dfe6ea");
+  g.fillStyle = grd; g.fillRect(0, 0, 4, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex;
+}
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 3000);
+const spark = new SparkRenderer({ renderer });
+scene.add(spark);
+dbg.spark = spark;
+scene.add(new THREE.HemisphereLight(0xdfeaff, 0x556070, 1.5));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-30, 60, 40); scene.add(sun);
+{ const pm = new THREE.PMREMGenerator(renderer);               // reflections for the car paint and glass (cheap, built once)
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.8; pm.dispose(); }
+
+const world = new THREE.Group();                 // world is z-up, three.js is y-up: (x,y,z) -> (x,z,-y)
+world.rotation.x = -Math.PI / 2;
+scene.add(world);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 1.5; controls.maxDistance = 500;
+controls.maxPolarAngle = 1.52; controls.zoomSpeed = 1.2; controls.rotateSpeed = coarse ? 0.7 : 1.0;
+
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+
+// ---------------------------------------------------------------- the car (ego frame: x forward, y left, z up, z=0 on the road)
+function buildCar(dim) {
+  const L = dim.length ?? 4.65, W = dim.width ?? 1.9, H = dim.height ?? 1.47, rear = dim.rear_overhang ?? 1.0;
+  const g = new THREE.Group();
+  const paint = new THREE.MeshStandardMaterial({ color: 0xf4f6fa, roughness: 0.32, metalness: 0.15 });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x1b2a3c, roughness: 0.08, metalness: 0.6 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: 0.8 });
+  const tail = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
+  const head = new THREE.MeshBasicMaterial({ color: 0xfff1c9 });
+  const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); g.add(m); return m; };
+  const bodyH = H * 0.42, cabH = H - 0.3 - bodyH;
+  add(new RoundedBoxGeometry(L, W, bodyH, 3, 0.12), paint, L / 2 - rear, 0, 0.3 + bodyH / 2);
+  const cabL = L * 0.52;
+  add(new RoundedBoxGeometry(cabL, W * 0.88, cabH, 3, 0.1), glass, L * 0.5 - rear - L * 0.05, 0, 0.3 + bodyH + cabH / 2 - 0.02);
+  add(new RoundedBoxGeometry(cabL * 0.82, W * 0.84, 0.07, 2, 0.03), paint, L * 0.5 - rear - L * 0.05, 0, H - 0.02);
+  const R = 0.34, wb = L - rear - 0.9 - 0.2;      // front axle roughly 0.9 m behind the nose
+  const wheel = new THREE.CylinderGeometry(R, R, 0.26, 20);
+  for (const x of [0, wb]) for (const s of [-1, 1]) add(wheel, dark, x, s * (W / 2 - 0.14), R);
+  for (const s of [-1, 1]) {
+    add(new THREE.BoxGeometry(0.06, 0.42, 0.1), tail, -rear + 0.01, s * (W / 2 - 0.34), 0.3 + bodyH * 0.62);
+    add(new THREE.BoxGeometry(0.06, 0.36, 0.08), head, L - rear - 0.01, s * (W / 2 - 0.32), 0.3 + bodyH * 0.55);
+  }
+  return g;
+}
+
+// GLB car (?car=<url>, default assets/car.glb next to the viewer; ?car=0 keeps the simple one): scaled to the log's car
+// length, wheels on z=0, rear at -rear_overhang. Its forward / up axes come from assets/car.json ({"forward":"+x","up":"+y"}).
+// A soft contact shadow sits under either car.
+function carShadow(dim) {
+  const L = dim.length ?? 4.65, W = dim.width ?? 1.9, rear = dim.rear_overhang ?? 1.0;
+  const c = document.createElement("canvas"); c.width = c.height = 128;
+  const g = c.getContext("2d"), grd = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+  grd.addColorStop(0, "rgba(0,0,0,0.55)"); grd.addColorStop(0.6, "rgba(0,0,0,0.35)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(L * 1.25, W * 1.45),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+  m.position.set(L / 2 - rear, 0, 0.02); m.renderOrder = 1;
+  return m;
+}
+let _gltf = null;
+function gltfLoader() {                         // one loader (meshopt geometry + KTX2 textures) for the car and traffic
+  if (!_gltf) {
+    const ktx2 = new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/basis/")
+      .detectSupport(renderer);
+    _gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
+  }
+  return _gltf;
+}
+const AX = { "+x": [1, 0, 0], "-x": [-1, 0, 0], "+y": [0, 1, 0], "-y": [0, -1, 0], "+z": [0, 0, 1], "-z": [0, 0, -1] };
+async function loadCarGlb(dim) {
+  const url = qs.get("car") || "assets/car.glb";
+  if (url === "0") return null;
+  let meta = { forward: "+z", up: "+y" };
+  try { meta = { ...meta, ...(await (await fetch(url.replace(/\.glb$/, ".json"))).json()) }; } catch {}
+  const gltf = await gltfLoader().loadAsync(url);
+  const model = gltf.scene;
+  // model axes -> ego axes (x forward, z up): basis rows = where model forward / left / up go
+  const f = new THREE.Vector3(...AX[meta.forward]), u = new THREE.Vector3(...AX[meta.up]);
+  const l = new THREE.Vector3().crossVectors(u, f);                        // left = up x forward
+  const M = new THREE.Matrix4().makeBasis(f, l, u).transpose();            // model -> ego rotation
+  const holder = new THREE.Group(); model.applyMatrix4(M); holder.add(model);
+  const box = new THREE.Box3().setFromObject(holder), size = box.getSize(new THREE.Vector3());
+  const L = dim.length ?? 4.65, rear = dim.rear_overhang ?? 1.0, k = L / size.x;
+  holder.scale.setScalar(k);
+  holder.position.set(-rear - box.min.x * k, -(box.min.y + box.max.y) / 2 * k, -box.min.z * k);
+  holder.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    const ms = Array.isArray(o.material) ? o.material : [o.material];
+    for (const m of ms) {
+      if (!m) continue;
+      if (m.envMapIntensity !== undefined) m.envMapIntensity = 1.0;
+      if (meta.paint && meta.paint.includes(m.name)) {
+        m.color = new THREE.Color(meta.paint_color || "#eef1f5"); m.map = null;          // Tesla-style white paint
+        m.roughness = meta.paint_rough ?? 0.28; m.metalness = meta.paint_metal ?? 0.2; m.needsUpdate = true;
+      }
+      if (meta.glass && meta.glass.includes(m.name)) {        // tinted glass roof / windows: dark, glossy, no see-through
+        m.color = new THREE.Color(meta.glass_color || "#0a0d11"); m.map = null; m.transparent = false; m.opacity = 1;
+        m.depthWrite = true; m.roughness = 0.04; m.metalness = 0.0; m.userData.glass = true; m.needsUpdate = true;
+      }
+    }
+  });
+  dbg.carModel = holder;
+  return holder;
+}
+
+// ---------------------------------------------------------------- traffic: tracked vehicles as template models
+// tracks.json (tools/track_objects.py): per track a type (assets/traffic/<type>.opt.glb, front +z, up +y), size, paint
+// colour measured from the camera points; per frame [id, x, y, z, yaw]. Poses are interpolated between frames.
+const traffic = { data: null, tpl: {}, inst: new Map(), group: new THREE.Group() };
+const TRAFFIC_PAINT = { boxtruck: ["cargo-hauler-van_body1"], pickup: ["paint_body", "paint_body.001"],
+  motorcycle: ["sport-motorcycle_body1"], bicycle: ["city-bicycle_body1"] };
+async function setupTraffic() {
+  if (!tl.tracks || qs.get("traffic") === "0") return;
+  const data = await (await fetch(dir + "/" + tl.tracks)).json();
+  const M = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)).transpose();
+  const byType = {};
+  for (const tr of data.tracks) (byType[tr.type] ||= []).push(tr);
+  // one InstancedMesh per template part: ~20 draw calls per vehicle type however many vehicles; paint = instance colour
+  await Promise.all(Object.entries(byType).map(async ([ty, trs]) => {
+    try {
+      const g = await gltfLoader().loadAsync(`assets/traffic/${ty}.opt.glb`);
+      const h = new THREE.Group(); g.scene.applyMatrix4(M); h.add(g.scene);
+      const box = new THREE.Box3().setFromObject(h), c = box.getCenter(new THREE.Vector3());
+      g.scene.position.set(-c.x, -c.y, -box.min.z); h.updateMatrixWorld(true);
+      const names = TRAFFIC_PAINT[ty] || ["paint_body"], parts = [];
+      h.traverse((m) => {
+        if (!m.isMesh) return;
+        const isPaint = names.includes(m.material.name);
+        const mat = isPaint ? Object.assign(m.material.clone(), { map: null }) : m.material;
+        if (isPaint) mat.color.set(0xffffff);
+        const im = new THREE.InstancedMesh(m.geometry, mat, trs.length);
+        im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        if (isPaint) trs.forEach((tr, k) => im.setColorAt(k, new THREE.Color().setRGB(tr.color[0] / 255, tr.color[1] / 255, tr.color[2] / 255, THREE.SRGBColorSpace)));
+        parts.push({ im, local: m.matrixWorld.clone() });
+        traffic.group.add(im);
+      });
+      const slot = new Map(trs.map((tr, k) => [tr.id, k]));
+      const scale = trs.map((tr) => new THREE.Matrix4().makeScale(tr.scale * tr.stretch, tr.scale, tr.scale));
+      traffic.tpl[ty] = { parts, slot, scale, n: trs.length };
+      for (const tr of trs) traffic.inst.set(tr.id, ty);
+    } catch (e) { dbg.errors.push("traffic " + ty + ": " + e); }
+  }));
+  traffic.data = data; dbg.traffic = traffic.inst.size; dbg.trafficTpl = traffic.tpl; dbg.trafficPaint = TRAFFIC_PAINT;
+}
+const _zero = new THREE.Matrix4().makeScale(0, 0, 0), _b = new THREE.Matrix4(), _m = new THREE.Matrix4();
+function applyTraffic(ta) {
+  if (!traffic.data) return;
+  const [i, a] = segment(ta), j = Math.min(i + 1, N - 1);
+  const A = traffic.data.frames[i] || [], B = new Map((traffic.data.frames[j] || []).map((e) => [e[0], e]));
+  const seen = new Set();
+  for (const e of A) {
+    const ty = traffic.inst.get(e[0]); if (!ty) continue;
+    const T = traffic.tpl[ty], k = T.slot.get(e[0]), f = B.get(e[0]) || e;
+    let dy = f[4] - e[4]; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    _b.makeRotationZ(e[4] + dy * a).setPosition(e[1] + (f[1] - e[1]) * a, e[2] + (f[2] - e[2]) * a, e[3] + (f[3] - e[3]) * a);
+    _b.multiply(T.scale[k]);
+    for (const p of T.parts) p.im.setMatrixAt(k, _m.multiplyMatrices(_b, p.local));
+    seen.add(e[0]);
+  }
+  for (const T of Object.values(traffic.tpl)) {
+    for (const [id, k] of T.slot) if (!seen.has(id)) for (const p of T.parts) p.im.setMatrixAt(k, _zero);
+    for (const p of T.parts) p.im.instanceMatrix.needsUpdate = true;
+  }
+}
+
+// ---------------------------------------------------------------- timeline data
+let tl, N, ts, T0, DUR, posA, quatA, grdA;
+const tmpM = new THREE.Matrix4(), tmpS = new THREE.Vector3();
+const car = new THREE.Group(); car.matrixAutoUpdate = false; world.add(car);
+const carPos = new THREE.Vector3(), carQuat = new THREE.Quaternion();     // world (z-up) pose
+const P3 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);          // car position in three coords
+let yaw = 0, kmh = 0;
+
+function prepTimeline() {
+  N = tl.frames.length; ts = tl.frames.map((f) => f.t); T0 = ts[0]; DUR = Math.max(ts[N - 1] - T0, 1e-3);
+  posA = []; quatA = []; grdA = tl.frames.map((f) => f.ground ?? 0);
+  for (const f of tl.frames) {
+    tmpM.set(...f.T_we);                           // row-major ego->world
+    const p = new THREE.Vector3(), q = new THREE.Quaternion(); tmpM.decompose(p, q, tmpS);
+    posA.push(p); quatA.push(q);
+  }
+}
+function segment(t) {                               // t in absolute timeline seconds -> [i, alpha]
+  if (t <= ts[0]) return [0, 0];
+  if (t >= ts[N - 1]) return [N - 2 < 0 ? 0 : N - 2, N < 2 ? 0 : 1];
+  let lo = 0, hi = N - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= t) lo = m; else hi = m; }
+  return [lo, (t - ts[lo]) / (ts[hi] - ts[lo])];
+}
+function poseAt(t, p, q) {                          // interpolated ego pose (position uses the road height)
+  const [i, a] = segment(t), j = Math.min(i + 1, N - 1);
+  p.lerpVectors(posA[i], posA[j], a); p.z = grdA[i] + (grdA[j] - grdA[i]) * a;
+  if (q) q.slerpQuaternions(quatA[i], quatA[j], a);
+}
+
+// ---------------------------------------------------------------- ground strip (fills holes in the road under the splats)
+function buildGround() {
+  const W = +(qs.get("groundw") || 16), cols = 9, pts = [];
+  const fwd = new THREE.Vector3(), q = new THREE.Quaternion();
+  let last = null;
+  for (let i = 0; i < N; i++) {
+    const p = posA[i].clone(); p.z = grdA[i];
+    if (last && p.distanceTo(last) < 0.8 && i < N - 1) continue;
+    fwd.set(1, 0, 0).applyQuaternion(quatA[i]).setZ(0).normalize();
+    pts.push({ p, f: fwd.clone() }); last = p;
+  }
+  if (pts.length < 2) return;
+  const ext = (a, d) => ({ p: a.p.clone().addScaledVector(a.f, d), f: a.f });   // run 40 m past both ends
+  pts.unshift(ext(pts[0], -40)); pts.push(ext(pts[pts.length - 1], 40));
+  const pos = [], idx = [];
+  for (const { p, f } of pts) for (let c = 0; c < cols; c++) {
+    const o = (c / (cols - 1) * 2 - 1) * W;
+    pos.push(p.x - f.y * o, p.y + f.x * o, p.z - 0.06);
+  }
+  for (let r = 0; r < pts.length - 1; r++) for (let c = 0; c < cols - 1; c++) {
+    const a = r * cols + c, b = a + cols; idx.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(qs.get("groundc") || "#3e4146"), side: THREE.DoubleSide }));
+  m.renderOrder = -1; world.add(m);
+}
+
+// ---------------------------------------------------------------- cutaway: fade splats between the camera and the car
+// (opacity *= smoothstep(cutA, cutB, view depth); cutA/cutB follow the camera-to-car distance every frame)
+const cutOn = qs.get("cut") !== "0";
+const cutA = dyno.dynoFloat(4), cutB = dyno.dynoFloat(8), cutK = +(qs.get("cutk") || 0.6);
+dbg.cut = { cutA, cutB };
+function addCutaway(mesh) {
+  if (!cutOn) return;
+  mesh.enableWorldToView = true;
+  mesh.worldModifier = dyno.dynoBlock({ gsplat: dyno.Gsplat }, { gsplat: dyno.Gsplat }, ({ gsplat }) => {
+    const { center, opacity } = dyno.splitGsplat(gsplat).outputs;
+    const { z } = dyno.split(mesh.context.worldToView.apply(center)).outputs;
+    return { gsplat: dyno.combineGsplat({ gsplat, opacity: dyno.mul(opacity, dyno.smoothstep(cutA, cutB, dyno.neg(z))) }) };
+  });
+  mesh.updateGenerator();
+}
+function updateCutaway() {
+  const D = camera.position.distanceTo(P3);                 // camera -> car
+  cutB.value = Math.max(0.5, Math.min(cutK * D, D - 4)); cutA.value = 0.4 * cutB.value;
+}
+
+// ---------------------------------------------------------------- path ribbon (next ~4 s of ego positions)
+const RIB_N = 24;
+const ribGeo = new THREE.BufferGeometry();
+ribGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(RIB_N * 2 * 3), 3));
+const ribIdx = []; for (let i = 0; i < RIB_N - 1; i++) { const a = 2 * i; ribIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+ribGeo.setIndex(ribIdx);
+const ribbon = new THREE.Mesh(ribGeo, new THREE.MeshBasicMaterial({ color: 0x2f86ff, side: THREE.DoubleSide, fog: false }));
+ribbon.frustumCulled = false; world.add(ribbon);
+const rp = new THREE.Vector3(), rd = new THREE.Vector3();
+function updateRibbon(t) {
+  const pos = ribGeo.attributes.position.array, fwd = rd.set(1, 0, 0).applyQuaternion(carQuat).setZ(0).normalize();
+  const pts = [new THREE.Vector3().copy(carPos).addScaledVector(fwd, 3.7)];
+  for (let k = 0; k < 40 && pts.length < RIB_N; k++) {
+    poseAt(t + k * 0.1, rp, null);
+    const d = rp.clone().sub(carPos);
+    if (d.x * fwd.x + d.y * fwd.y > 3.7 && rp.distanceTo(pts[pts.length - 1]) > 0.3) pts.push(rp.clone());
+  }
+  ribbon.visible = pathOn && pts.length >= 3;
+  if (!ribbon.visible) return;
+  for (let i = 0; i < RIB_N; i++) {
+    const ix = Math.min(i, pts.length - 1), p = pts[ix], pn = pts[Math.min(ix + 1, pts.length - 1)], pp = pts[Math.max(ix - 1, 0)];
+    const dx = pn.x - pp.x, dy = pn.y - pp.y, l = Math.hypot(dx, dy) || 1, hw = 0.5 * Math.max(0.25, 1 - i / (RIB_N * 1.6));
+    const z = (p.z ?? 0) + 0.2, o = i * 6;
+    pos[o] = p.x - dy / l * hw; pos[o + 1] = p.y + dx / l * hw; pos[o + 2] = z;
+    pos[o + 3] = p.x + dy / l * hw; pos[o + 4] = p.y - dx / l * hw; pos[o + 5] = z;
+  }
+  ribGeo.attributes.position.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------- moving-object splats
+// One fixed-capacity splat mesh whose contents are overwritten in place at each object step (no mesh/mapping
+// changes -> Spark reuses the sort order and the previous objects stay visible until the next ones are ready).
+let objEs, objMesh, objCap = 0, objShown;           // objShown: undefined (nothing yet) | null (empty) | file name
+const objCache = new Map();                          // file -> {es, state}
+let objFiles = [], objOrd = new Map(), nextOrd = [];
+let objInflight = 0, objWant = [];
+function setupObjects() {
+  objCap = tl.obj_cap | 0;
+  const seen = new Set();
+  for (const f of tl.frames) if (f.objects && !seen.has(f.objects)) { seen.add(f.objects); objOrd.set(f.objects, objFiles.length); objFiles.push(f.objects); }
+  let o = objFiles.length; nextOrd = new Array(N);
+  for (let i = N - 1; i >= 0; i--) { const f = tl.frames[i].objects; if (f) o = objOrd.get(f); nextOrd[i] = o; }
+  if (!objCap) return;
+  const arrays = new ExtSplats().ensureSplats(objCap);
+  objEs = new ExtSplats({ extArrays: arrays, numSplats: arrays[0].length / 4 });
+  objMesh = new SplatMesh({ extSplats: objEs, raycastable: false });
+  addCutaway(objMesh);
+  world.add(objMesh);
+}
+function objPump() {
+  while (objInflight < 3 && objWant.length) {
+    const file = objWant.shift();
+    if (objCache.has(file)) continue;
+    const e = { es: null, state: "loading" }; objCache.set(file, e); objInflight++;
+    (async () => {
+      const r = await fetch(dir + "/" + file);
+      if (!r.ok) throw new Error(file + ": HTTP " + r.status);
+      const es = new ExtSplats({ fileBytes: new Uint8Array(await r.arrayBuffer()), fileName: file });
+      await es.initialized; e.es = es; e.state = "ready";
+    })().catch((err) => { e.state = "fail"; dbg.errors.push("obj " + file + ": " + err); }).finally(() => { objInflight--; objPump(); });
+  }
+}
+function objRequest(fi) {                            // prefetch a few steps ahead, evict what is far away
+  if (!objCap) return;
+  const c = nextOrd[fi], AHEAD = 8;
+  objWant = [];
+  for (let k = 0; k < AHEAD && c + k < objFiles.length; k++) { const f = objFiles[c + k]; if (!objCache.has(f)) objWant.push(f); }
+  for (const [f, e] of objCache) {
+    const ord = objOrd.get(f);
+    if (ord < c - 3 || ord > c + AHEAD + 4) { if (e.state !== "loading") { e.es && e.es.dispose && e.es.dispose(); objCache.delete(f); } }
+  }
+  objPump();
+}
+function applyObjects(fi) {
+  if (!objCap) return;
+  const file = tl.frames[fi].objects || null;
+  if (file === objShown) return;
+  const [a0, a1] = objEs.extArrays;
+  if (file === null) { a0.fill(0); a1.fill(0); }
+  else {
+    const e = objCache.get(file);
+    if (!e || e.state === "fail") { if (e && e.state === "fail") objShown = file; return; }   // not ready yet: keep the previous objects
+    if (e.state !== "ready") return;
+    const n = Math.min(e.es.numSplats, objCap);
+    a0.set(e.es.extArrays[0].subarray(0, n * 4)); a0.fill(0, n * 4);
+    a1.set(e.es.extArrays[1].subarray(0, n * 4)); a1.fill(0, n * 4);
+  }
+  objEs.textures[0].needsUpdate = true; objEs.textures[1].needsUpdate = true;
+  objMesh.updateVersion();
+  objShown = file; dbg.objSwaps++;
+}
+
+// ---------------------------------------------------------------- UI state
+let t = 0, playing = (qs.get("play") ?? "1") !== "0", speed = 1, follow = qs.get("follow") !== "0", frontOn = true, pathOn = true, fi = -1;
+const frontImg = $("frontImg"), tlIn = $("tl");
+function fmt(s) { return s.toFixed(1); }
+function setPlaying(p) { playing = p; $("play").innerHTML = p ? "&#10073;&#10073;" : "&#9654;"; }
+function toggle(btn, on) { btn.classList.toggle("on", on); }
+$("play").onclick = () => setPlaying(!playing);
+$("speed").onchange = (e) => { speed = +e.target.value; };
+let dragging = false;
+tlIn.addEventListener("input", () => { t = +tlIn.value; });
+tlIn.addEventListener("pointerdown", () => { dragging = true; });
+addEventListener("pointerup", () => { dragging = false; });
+addEventListener("pointercancel", () => { dragging = false; });
+$("bFollow").onclick = () => { follow = !follow; toggle($("bFollow"), follow); prevP.copy(P3); prevYaw = yaw; };
+$("bFront").onclick = () => { frontOn = !frontOn; toggle($("bFront"), frontOn); $("front").classList.toggle("off", !frontOn); };
+$("bPath").onclick = () => { pathOn = !pathOn; toggle($("bPath"), pathOn); };
+// lighter map for phones and small-memory devices (export_web3d.py --max-static 1000000 -> timeline "static_lite")
+const lite = qs.has("lite") ? qs.get("lite") !== "0" : (matchMedia("(pointer: coarse)").matches || (navigator.deviceMemory || 8) <= 4);
+const home = qs.get("home") || "";
+if (/^[\w./-]+$/.test(home) && !home.startsWith("//")) { $("bHome").hidden = false; $("bHome").onclick = () => { location.href = home; }; }   // relative links only
+$("bQual").onclick = () => {
+  const q = new URLSearchParams(location.search); q.set("lite", useLite ? "0" : "1"); q.set("t", t.toFixed(1)); location.search = q.toString();
+};
+let useLite = false;
+$("bTesla").onclick = () => preset("tesla", 0.7);
+$("bTop").onclick = () => preset("top", 0.7);
+addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.code === "Space") { setPlaying(!playing); e.preventDefault(); }
+  else if (e.key === "1") preset("tesla", 0.7); else if (e.key === "2") preset("top", 0.7);
+  else if (e.key === "f" || e.key === "F") $("bFollow").click(); else if (e.key === "i" || e.key === "I") $("bFront").click(); else if (e.key === "p" || e.key === "P") $("bPath").click();
+});
+
+// ---------------------------------------------------------------- camera: presets are offsets in the car's yaw frame (x ahead, y up, z right)
+const PRESETS = { tesla: { cam: [-12, 8, 0], tgt: [8, 0, 0] }, top: { cam: [7.99, 46, 0], tgt: [8, 0, 0] },
+  side: { cam: [-3, 4.5, 10], tgt: [3, 0.5, 0] } };          // side: ?view=side (orbit start right of the car)
+const prevP = new THREE.Vector3(); let prevYaw = 0;
+let tween = null;
+const toLocal = (v, out) => out.copy(v).sub(P3).applyAxisAngle(UP, -yaw);
+const toWorld = (v, out) => out.copy(v).applyAxisAngle(UP, yaw).add(P3);
+function preset(name, dur = 0) {
+  const p = PRESETS[name]; if (!p) return;
+  follow = true; toggle($("bFollow"), true);
+  const tw = { t0: performance.now(), dur: dur * 1000, c0: toLocal(camera.position, new THREE.Vector3()), g0: toLocal(controls.target, new THREE.Vector3()),
+               c1: new THREE.Vector3(...p.cam), g1: new THREE.Vector3(...p.tgt) };
+  if (dur <= 0) { tween = null; toWorld(tw.c1, camera.position); toWorld(tw.g1, controls.target); camera.lookAt(controls.target); controls.update(); prevP.copy(P3); prevYaw = yaw; }
+  else tween = tw;
+}
+function stepCamera(now) {
+  if (tween) {
+    let a = Math.min(1, (now - tween.t0) / tween.dur); a = a * a * (3 - 2 * a);
+    toWorld(tmpV.lerpVectors(tween.c0, tween.c1, a), camera.position); toWorld(tmpV2.lerpVectors(tween.g0, tween.g1, a), controls.target);
+    if (a >= 1) tween = null;
+  } else if (follow) {
+    let dy = yaw - prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    for (const v of [camera.position, controls.target]) v.sub(prevP).applyAxisAngle(UP, dy).add(P3);
+  }
+  prevP.copy(P3); prevYaw = yaw;
+}
+const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
+
+// ---------------------------------------------------------------- per-frame update
+const fwdV = new THREE.Vector3();
+function setTime(tt) {
+  const ta = T0 + tt;
+  poseAt(ta, carPos, carQuat);
+  car.matrix.compose(carPos, carQuat, new THREE.Vector3(1, 1, 1)); car.updateMatrixWorld(true);
+  P3.set(carPos.x, carPos.z, -carPos.y);
+  fwdV.set(1, 0, 0).applyQuaternion(carQuat);
+  yaw = Math.atan2(fwdV.y, fwdV.x);                // heading about world z == heading about three y
+  updateRibbon(ta);
+  const [i, a] = segment(ta), nf = a < 0.5 ? i : Math.min(i + 1, N - 1);
+  const j = Math.min(i + 1, N - 1); kmh = j > i ? posA[i].distanceTo(posA[j]) / (ts[j] - ts[i]) * 3.6 : 0;
+  if (nf !== fi) {
+    fi = nf;
+    const fr = tl.frames[fi];
+    if (fr.front) { frontImg.src = dir + "/" + fr.front; for (let k = 1; k < 4 && fi + k < N; k++) if (tl.frames[fi + k].front) (new Image()).src = dir + "/" + tl.frames[fi + k].front; }
+    objRequest(fi);
+  }
+  applyObjects(fi);
+  applyTraffic(ta);
+}
+
+let last = performance.now(), fpsAcc = 0, fpsN = 0, fpsShow = 0, statT = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing && !dragging) { t += dt * speed; if (t > DUR) t = 0; }
+  dbg.t = t;
+  setTime(t);
+  if (!dragging) tlIn.value = t;
+  stepCamera(now);
+  controls.update();
+  updateCutaway();
+  renderer.render(scene, camera);
+  dbg.frames++;
+  fpsAcc += dt; fpsN++;
+  if (fpsAcc > 0.5) { fpsShow = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
+  if (now - statT > 250) {
+    statT = now;
+    $("time").textContent = `${fmt(t)} / ${fmt(DUR)} s`;
+    $("stat").textContent = `${(spark.activeSplats / 1e6).toFixed(2)}M splats  ${fpsShow.toFixed(0)} fps  ${kmh.toFixed(0)} km/h`;
+  }
+}
+
+// debug: mean ms per rendered frame in a tight loop with gl.finish() (GPU-bound cost; bump=true also regenerates the splats each frame)
+dbg.bench = (n = 60, bump = false) => {
+  const gl = renderer.getContext(); renderer.render(scene, camera); gl.finish(); const t0 = performance.now();
+  for (let k = 0; k < n; k++) { if (bump && objMesh) objMesh.updateVersion(); renderer.render(scene, camera); gl.finish(); }
+  return (performance.now() - t0) / n;
+};
+
+// ---------------------------------------------------------------- boot
+async function boot() {
+  if (!dir) { showMsg("Open with ?d=<exported scene folder>\n(made by tools/export_web3d.py)", true); return; }
+  showMsg("Loading timeline...");
+  tl = await (await fetch(dir + "/timeline.json")).json();
+  $("title").textContent = tl.title || "Reality View";
+  prepTimeline();
+  if (qs.get("ground") !== "0") buildGround();
+  car.add(carShadow(tl.car || {}));
+  const simple = buildCar(tl.car || {}); car.add(simple);
+  loadCarGlb(tl.car || {}).then((m) => { if (m) { car.remove(simple); car.add(m); dbg.carGlb = true; } })
+    .catch((e) => { dbg.errors.push("car glb: " + e); });
+  tlIn.max = DUR;
+  t = Math.min(Math.max(+(qs.get("t") || 0), 0), DUR);
+  $("front").classList.toggle("off", !tl.frames.some((f) => f.front));
+  setupObjects();
+  world.add(traffic.group);
+  setupTraffic().catch((e) => dbg.errors.push("traffic: " + e));
+  setPlaying(playing);
+  setTime(t);                                            // car pose, so the camera preset can aim at it
+  const v = qs.get("view") || "tesla";
+  if (v === "free") { follow = false; toggle($("bFollow"), false); camera.position.set(P3.x - 14, P3.y + 9, P3.z + 12); controls.target.copy(P3); controls.update(); }
+  else preset(PRESETS[v] ? v : "tesla", 0);
+  useLite = lite && !!tl.static_lite;
+  if (tl.static_lite) { $("bQual").hidden = false; $("bQual").textContent = useLite ? "Lite map" : "Full map"; toggle($("bQual"), !useLite); }
+  const stat = new SplatMesh({
+    url: dir + "/" + (useLite ? tl.static_lite : (tl.static || "static.spz")), extSplats: true, raycastable: false,
+    onProgress: (e) => { if (e.lengthComputable) { $("prog").firstElementChild.style.width = (100 * e.loaded / e.total) + "%"; $("msgText").textContent = `Loading map ${(e.loaded / 1e6).toFixed(1)} / ${(e.total / 1e6).toFixed(1)} MB`; } },
+  });
+  addCutaway(stat);
+  world.add(stat);
+  renderer.setAnimationLoop(frame);                      // car + UI are live while the map decodes
+  showMsg(`Decoding ${((useLite ? tl.n_static_lite : tl.n_static) / 1e6 || 0).toFixed(2)}M splats...`);
+  await stat.initialized;
+  $("msg").classList.add("done");
+  dbg.ready = true; dbg.nStatic = stat.numSplats; dbg.lite = useLite;
+}
+boot().catch(fail);
+</script>
+</body>
+</html>

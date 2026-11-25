@@ -1,0 +1,174 @@
+[
+  {
+    "type": "sedan",
+    "file": "sedan.glb",
+    "opt_file": "sedan.opt.glb",
+    "source_url": "https://tevy.dev/models/yellow-taxi/v1/lod0.glb",
+    "licence": "CC0-1.0",
+    "triangles": 26433,
+    "bbox_m": [
+      2.096,
+      1.467,
+      5.05
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "paint_body"
+    ],
+    "notes": "ex yellow-taxi body; taxi roof light + door checker meshes removed, generic 4-door sedan. paint_body has no baseColorTexture: set baseColorFactor/color."
+  },
+  {
+    "type": "hatchback",
+    "file": "hatchback.glb",
+    "opt_file": "hatchback.opt.glb",
+    "source_url": "https://tevy.dev/models/hatchback/v1/lod0.glb",
+    "licence": "CC0-1.0",
+    "triangles": 31393,
+    "bbox_m": [
+      2.03,
+      1.464,
+      4.099
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "paint_body"
+    ],
+    "notes": "5-door hatchback, red paint; paint_body texture-free."
+  },
+  {
+    "type": "suv",
+    "file": "suv.glb",
+    "opt_file": "suv.opt.glb",
+    "source_url": "https://tevy.dev/models/suv/v1/lod0.glb",
+    "licence": "CC0-1.0",
+    "triangles": 30456,
+    "bbox_m": [
+      2.14,
+      1.7,
+      4.65
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "paint_body"
+    ],
+    "notes": "5-seat crossover, dark red metallic; paint_body texture-free."
+  },
+  {
+    "type": "pickup",
+    "file": "pickup.glb",
+    "opt_file": "pickup.opt.glb",
+    "source_url": "https://tevy.dev/models/pickup-truck/v1/lod0.glb",
+    "licence": "CC0-1.0",
+    "triangles": 30263,
+    "bbox_m": [
+      2.21,
+      1.819,
+      5.3
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "paint_body",
+      "paint_body.001"
+    ],
+    "notes": "crew-cab pickup; paint_body.001 is a secondary paint layer (mirror caps etc.), recolour both. Bedliner material separate."
+  },
+  {
+    "type": "van",
+    "file": "van.glb",
+    "opt_file": "van.opt.glb",
+    "source_url": "https://tevy.dev/models/delivery-van/v1/lod0.glb",
+    "licence": "CC0-1.0",
+    "triangles": 27895,
+    "bbox_m": [
+      2.455,
+      2.55,
+      5.948
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "paint_body"
+    ],
+    "notes": "high-roof panel delivery van, white; paint_body texture-free."
+  },
+  {
+    "type": "bus",
+    "file": "bus.glb",
+    "opt_file": "bus.opt.glb",
+    "source_url": "https://tevy.dev/models/city-bus/v1/lod0.glb",
+    "licence": "CC0-1.0",
+    "triangles": 23937,
+    "bbox_m": [
+      2.892,
+      3.104,
+      12.4
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "paint_body"
+    ],
+    "notes": "12 m two-axle low-floor city bus; roof uses separate roof_paint_body (light grey) so not tinted with body colour."
+  },
+  {
+    "type": "boxtruck",
+    "file": "boxtruck.glb",
+    "opt_file": "boxtruck.opt.glb",
+    "source_url": "https://tevy.dev/models/cargo-hauler-van/v1/lod1.glb",
+    "licence": "CC0-1.0",
+    "triangles": 18855,
+    "bbox_m": [
+      2.583,
+      3.082,
+      5.801
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "cargo-hauler-van_body1"
+    ],
+    "notes": "tevy has no plain box lorry; closest is cargo-hauler-van (battered cab-over box van, LOD1 source 41k->19k tris). Body material covers cab+box as one colour; baseColorTexture cleared, decals/neon kept separate."
+  },
+  {
+    "type": "motorcycle",
+    "file": "motorcycle.glb",
+    "opt_file": "motorcycle.opt.glb",
+    "source_url": "https://tevy.dev/models/sport-motorcycle/v1/lod1.glb",
+    "licence": "CC0-1.0",
+    "triangles": 20412,
+    "bbox_m": [
+      0.702,
+      1.091,
+      2.046
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "sport-motorcycle_body1"
+    ],
+    "notes": "1000cc sport bike, LOD1 source (54k->20k tris). Body material made solid pearl-white (baseColorTexture cleared); normal/roughness map kept."
+  },
+  {
+    "type": "bicycle",
+    "file": "bicycle.glb",
+    "opt_file": "bicycle.opt.glb",
+    "source_url": "https://tevy.dev/models/city-bicycle/v1/lod1.glb",
+    "licence": "CC0-1.0",
+    "triangles": 12728,
+    "bbox_m": [
+      0.626,
+      1.146,
+      1.869
+    ],
+    "forward_axis": "+Z",
+    "up_axis": "+Y",
+    "paint_materials": [
+      "city-bicycle_body1"
+    ],
+    "notes": "step-through city bike with basket, LOD1 source (46k->13k tris). Frame material made solid bottle-green (baseColorTexture cleared)."
+  }
+]

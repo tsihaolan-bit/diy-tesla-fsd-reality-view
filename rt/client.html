@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reality View Live</title>
+<style>
+  :root { --bg:#0e1013; --panel:rgba(16,18,22,.84); --fg:#e9ecef; --muted:#9aa3ad; --accent:#2f86ff; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:14px system-ui,sans-serif; overflow:hidden;
+              touch-action:none; user-select:none; }
+  #c { position:fixed; inset:0; width:100%; height:100%; object-fit:contain; cursor:grab; }
+  #c:active { cursor:grabbing; }
+  .panel { position:fixed; background:var(--panel); border-radius:10px; backdrop-filter:blur(6px); }
+  #top { left:12px; top:12px; padding:8px 10px; max-width:calc(100% - 24px); }
+  #top b { font-weight:600; } .m { color:var(--muted); font-size:12px; }
+  #ui { left:12px; right:12px; bottom:12px; padding:10px 12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button, select { background:#22262c; color:var(--fg); border:1px solid #3a3f47; border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; }
+  button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #t { flex:1; min-width:140px; }
+  #front { position:fixed; right:12px; top:12px; width:240px; border-radius:8px; border:1px solid #444; display:block; }
+  @media (max-width:640px) { #front { width:140px; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<video id="v" muted playsinline autoplay style="display:none"></video>
+<div id="top" class="panel"><b id="title">connecting…</b><div class="m" id="stat"></div>
+  <div class="m">drag = orbit · wheel / pinch = zoom</div></div>
+<img id="front" alt="front camera">
+<div id="ui" class="panel">
+  <select id="scene"></select>
+  <button id="play" class="on">Pause</button>
+  <input id="t" type="range" min="0" max="1000" value="0">
+  <button id="tesla">Tesla view</button><button id="topv">Top</button><button id="side">Side</button>
+  <button id="fix" class="on">Fix</button>
+  <select id="mode" title="how the picture is cleaned up">
+    <option value="blend">Diffusion keyframes</option><option value="hybrid">Diffusion keyframes + neural fill</option>
+    <option value="nf">Neural, every frame</option>
+    <option value="exact">Diffusion, every frame (slow)</option></select>
+  <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+  <button id="cam" class="on">Camera</button>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $("c"), ctx = cv.getContext("2d");
+const st = { az: Math.PI, el: 28 * Math.PI / 180, dist: 14 };
+let frontBusy = false, frontT = 0;
+$("front").onload = $("front").onerror = () => { frontBusy = false; };
+let ws, scenes = [], cur = null, lastSend = 0, pending = {}, frames = 0, fpsT = performance.now(), fps = 0, lastI = -1;
+function send(m) { Object.assign(pending, m); const now = performance.now();
+  if (now - lastSend > 30 && ws && ws.readyState === 1) { ws.send(JSON.stringify(pending)); pending = {}; lastSend = now; }
+  else setTimeout(() => { if (Object.keys(pending).length && ws.readyState === 1) { ws.send(JSON.stringify(pending)); pending = {}; lastSend = performance.now(); } }, 35); }
+// ---- H.264 (fMP4 fragments from NVENC): WebCodecs on secure pages, Media Source Extensions otherwise; ?codec=jpeg forces JPEG
+let codec = "jpeg", expectInit = false, dec = null, gotKey = false, ms = null, sb = null, sbq = [];
+const want = new URLSearchParams(location.search).get("codec");
+function pickCodec() {
+  if (want === "jpeg") return "jpeg";
+  if (window.VideoDecoder && window.isSecureContext && want !== "mse") return "webcodecs";
+  // MSE drops frames when kept at the live edge (measured: 18.6 fps, 175 dropped): only on request (?codec=mse)
+  if (want === "mse" && window.MediaSource && MediaSource.isTypeSupported('video/mp4; codecs="avc1.640028"')) return "mse";
+  return "jpeg";
+}
+function findBox(u8, fourcc) {                      // first box of that type anywhere (fine for our tiny boxes)
+  const a = fourcc.split("").map((c) => c.charCodeAt(0));
+  for (let i = 4; i + 4 <= u8.length; i++)
+    if (u8[i] === a[0] && u8[i + 1] === a[1] && u8[i + 2] === a[2] && u8[i + 3] === a[3]) {
+      const size = (u8[i - 4] << 24 | u8[i - 3] << 16 | u8[i - 2] << 8 | u8[i - 1]) >>> 0;
+      return u8.subarray(i + 4, i - 4 + size);
+    }
+  return null;
+}
+function codecString(avcC) { return "avc1." + [avcC[1], avcC[2], avcC[3]].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+function drawFrame(src, w, h) {
+  if (cv.width !== w) { cv.width = w; cv.height = h; }
+  ctx.drawImage(src, 0, 0); frames++;
+}
+function setupH264(init) {
+  const avcC = findBox(init, "avcC"), cs = codecString(avcC); gotKey = false;
+  if (codec === "webcodecs") {
+    dec = new VideoDecoder({ output: (f) => { drawFrame(f, f.displayWidth, f.displayHeight); f.close(); },
+                             error: (e) => { console.error(e); gotKey = false; } });
+    dec.configure({ codec: cs, description: avcC.slice(), optimizeForLatency: true });
+    gotKey = false;
+  } else {
+    const v = $("v");
+    ms = new MediaSource(); v.src = URL.createObjectURL(ms);
+    ms.addEventListener("sourceopen", () => {
+      sb = ms.addSourceBuffer(`video/mp4; codecs="${cs}"`); sb.mode = "segments";
+      sb.addEventListener("updateend", pumpSB); sbq.unshift(init); pumpSB();
+    }, { once: true });
+    const onVF = () => { drawFrame(v, v.videoWidth, v.videoHeight); v.requestVideoFrameCallback(onVF); };
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(onVF);
+    v.play().catch(() => {});
+    setInterval(() => {                               // stay at the live edge, drop old media
+      if (!sb || !v.buffered.length) return;
+      const end = v.buffered.end(v.buffered.length - 1);
+      if (end - v.currentTime > 0.15) v.currentTime = end - 0.03;
+      if (!sb.updating && v.currentTime - v.buffered.start(0) > 20) sb.remove(0, v.currentTime - 5);
+      if (v.paused) v.play().catch(() => {});
+    }, 100);
+  }
+}
+function pumpSB() { if (sb && !sb.updating && sbq.length) sb.appendBuffer(sbq.shift()); }
+function feedH264(frag) {
+  const md = findBox(frag, "mdat"); if (!md) return;
+  let key = false;
+  for (let i = 0; i + 4 < md.length;) { const n = (md[i] << 24 | md[i + 1] << 16 | md[i + 2] << 8 | md[i + 3]) >>> 0; if ((md[i + 4] & 0x1f) === 5) key = true; i += 4 + n; }
+  if (!gotKey && !key) return;                        // start at a key frame (both decoders need one)
+  gotKey = true;
+  if (codec === "webcodecs") {
+    if (!dec) return;
+    if (dec.decodeQueueSize > 4) return;              // behind: skip until the decoder catches up
+    dec.decode(new EncodedVideoChunk({ type: key ? "key" : "delta", timestamp: Math.round(performance.now() * 1000), data: md }));
+  } else { sbq.push(frag); if (sbq.length > 30) sbq.splice(0, sbq.length - 30); pumpSB(); }
+}
+function connect() {
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + location.pathname.replace(/\/[^/]*$/, "/") + "ws");
+  ws.binaryType = "arraybuffer";
+  let meta = null;
+  ws.onmessage = async ev => {
+    if (typeof ev.data === "string") {
+      const m = JSON.parse(ev.data);
+      if (m.type === "hello") {
+        scenes = m.scenes; $("scene").innerHTML = scenes.map(s => `<option value="${s.name}">${s.title}</option>`).join("");
+        cur = scenes[0]; $("title").textContent = cur.title;
+        if (!m.difix && !m.nf) { $("fix").classList.remove("on"); $("fix").disabled = true; }
+        if (!m.nf) { for (const v of ["nf", "hybrid"]) $("mode").querySelector(`[value="${v}"]`).remove(); }
+        send({ nf: false, sync: false, nffill: false });
+        codec = m.h264 ? pickCodec() : "jpeg";
+        if (codec !== "jpeg") ws.send(JSON.stringify({ codec: "h264" }));
+      } else if (m.type === "init") expectInit = true;
+      else { meta = m; if (codec !== "jpeg") showStat(); }
+      return;
+    }
+    const u8 = new Uint8Array(ev.data);
+    if (expectInit) { expectInit = false; setupH264(u8); return; }
+    if (codec !== "jpeg") { feedH264(u8); return; }
+    const bmp = await createImageBitmap(new Blob([u8]));
+    drawFrame(bmp, bmp.width, bmp.height); bmp.close();
+    showStat();
+  };
+  function showStat() {
+    const now = performance.now();
+    if (now - fpsT > 1000) { fps = frames * 1000 / (now - fpsT); frames = 0; fpsT = now; }
+    if (meta) {
+      if (cur && meta.scene !== cur.name) { cur = scenes.find(s => s.name === meta.scene); $("title").textContent = cur.title; }
+      if (!dragT) $("t").value = Math.round(1000 * meta.t / Math.max(cur.duration, 1e-3));
+      $("stat").textContent = `${fps.toFixed(1)} fps · server ${meta.ms.toFixed(0)} ms` + (meta.nf_ms ? ` · neural fix ${meta.nf_ms.toFixed(1)} ms` : "") + (meta.fix_ms ? ` · diffusion ${meta.fix_ms.toFixed(0)} ms, keyframe cover ${(100 * meta.cover).toFixed(0)}%` : "") + ` · ${codec === "jpeg" ? "JPEG" : codec === "webcodecs" ? "H.264 (WebCodecs)" : "H.264 (MSE)"} · t ${meta.t.toFixed(1)} s`;
+      // camera inset: ask for the next photo only when the last one has arrived (otherwise, on a slow link, every
+      // request is cancelled by the next one and the inset never updates)
+      if (meta.i !== lastI && !frontBusy && $("cam").classList.contains("on")) {
+        lastI = meta.i; frontBusy = true; frontT = performance.now(); $("front").src = `front/${meta.scene}/${meta.i}.jpg`; }
+      else if (frontBusy && performance.now() - frontT > 3000) frontBusy = false;
+    }
+  }
+  ws.onclose = () => { $("title").textContent = "disconnected - retrying…"; setTimeout(connect, 1500); };
+}
+connect();
+// orbit
+let drag = null, pinch = null, dragT = false;
+cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, az: st.az, el: st.el }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => { if (!drag || pinch) return;
+  st.az = drag.az - (e.clientX - drag.x) * 0.006; st.el = Math.min(1.45, Math.max(0.03, drag.el + (e.clientY - drag.y) * 0.005));
+  send({ az: st.az, el: st.el }); });
+cv.addEventListener("pointerup", () => drag = null);
+cv.addEventListener("wheel", e => { e.preventDefault(); st.dist = Math.min(80, Math.max(4, st.dist * Math.exp(e.deltaY * 0.001))); send({ dist: st.dist }); }, { passive: false });
+cv.addEventListener("touchstart", e => { if (e.touches.length === 2) pinch = { d: Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY), dist: st.dist }; });
+cv.addEventListener("touchmove", e => { if (pinch && e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  st.dist = Math.min(80, Math.max(4, pinch.dist * pinch.d / d)); send({ dist: st.dist }); } });
+cv.addEventListener("touchend", () => { pinch = null; });
+// controls
+$("scene").onchange = e => send({ scene: e.target.value });
+$("play").onclick = e => { const on = !e.target.classList.contains("on"); e.target.classList.toggle("on", on); e.target.textContent = on ? "Pause" : "Play"; send({ playing: on }); };
+$("t").oninput = e => { dragT = true; send({ t: cur ? cur.duration * e.target.value / 1000 : 0 }); };
+$("t").onchange = () => { dragT = false; };
+const preset = (az, el, dist) => { Object.assign(st, { az, el, dist }); send({ az, el, dist }); };
+$("tesla").onclick = () => preset(Math.PI, 28 * Math.PI / 180, 14);
+$("topv").onclick = () => preset(Math.PI, 80 * Math.PI / 180, 30);
+$("side").onclick = () => preset(Math.PI / 2, 12 * Math.PI / 180, 11);
+$("fix").onclick = e => { const on = !e.target.classList.contains("on"); e.target.classList.toggle("on", on); send({ fix: on }); };
+$("mode").onchange = e => { const v = e.target.value; send({ nf: v === "nf", sync: v === "exact", nffill: v === "hybrid" }); };
+$("speed").onchange = e => send({ speed: +e.target.value });
+$("cam").onclick = e => { const on = !e.target.classList.contains("on"); e.target.classList.toggle("on", on); $("front").style.display = on ? "block" : "none"; };
+</script>
+</body>
+</html>

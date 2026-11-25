@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIY Tesla FSD Reality View: 3D viewer</title>
+<style>
+  :root { --bg:#101215; --panel:rgba(16,18,21,.82); --fg:#e9ecef; --muted:#9aa3ad; --accent:#2f86ff; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:14px system-ui,sans-serif; overflow:hidden; }
+  #c { position:fixed; inset:0; }
+  #ui { position:fixed; left:12px; right:12px; bottom:12px; background:var(--panel); border-radius:10px; padding:10px 12px;
+        display:flex; flex-wrap:wrap; gap:10px; align-items:center; backdrop-filter:blur(6px); }
+  #ui button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }
+  #ui button.ghost { background:transparent; border:1px solid #444; color:var(--fg); }
+  #ui input[type=range] { flex:1; min-width:140px; }
+  #info { position:fixed; left:12px; top:12px; background:var(--panel); border-radius:8px; padding:8px 10px; max-width:calc(100% - 48px); }
+  #info b { font-weight:600; } #info .m { color:var(--muted); font-size:12px; }
+  label { color:var(--muted); font-size:12px; display:flex; align-items:center; gap:6px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="info"><b id="title">loading…</b><div class="m" id="stat"></div>
+  <div class="m">drag = orbit · right-drag / two fingers = pan · wheel / pinch = zoom</div></div>
+<div id="ui">
+  <button id="play">Pause</button>
+  <input id="t" type="range" min="0" max="0" value="0">
+  <span id="tl" class="m">0.0 s</span>
+  <label><input id="follow" type="checkbox" checked> follow car</label>
+  <label>point <input id="ps" type="range" min="2" max="30" value="10" style="width:80px"></label>
+  <button class="ghost" id="reset">Reset view</button>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const dir = new URLSearchParams(location.search).get("d") || ".";
+const idx = await (await fetch(`${dir}/index.json`)).json();
+const frames = idx.frames;
+document.getElementById("title").textContent = idx.title.replace("DIY Reality View | ", "") + " · 3D";
+const O = frames[0].origin;                                    // scene origin keeps float32 coordinates small
+const w2t = (x, y, z) => [x - O[0], z - O[2], -(y - O[1])];   // world z-up -> three.js y-up
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;   // vertex colours are already sRGB
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fb0c2);
+scene.fog = new THREE.Fog(0x9fb0c2, 90, 220);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 2.2));
+
+const mat = new THREE.PointsMaterial({ size: 0.10, vertexColors: true, sizeAttenuation: true });
+const geom = new THREE.BufferGeometry();
+const points = new THREE.Points(geom, mat);
+points.frustumCulled = false;
+scene.add(points);
+
+// stylised car: body + cabin + tail lights (rear axle at origin, x forward)
+const car = new THREE.Group();
+const paint = new THREE.MeshStandardMaterial({ color: 0xeeeeee, roughness: .4 });
+const glass = new THREE.MeshStandardMaterial({ color: 0x223040, roughness: .2 });
+const body = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.6, 1.9), paint); body.position.set(1.3, 0.55, 0);
+const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.55, 1.6), glass); cabin.position.set(1.1, 1.12, 0);
+const tl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 1.5), new THREE.MeshBasicMaterial({ color: 0xff2a33 }));
+tl.position.set(-1.0, 0.75, 0);
+car.add(body, cabin, tl);
+scene.add(car);
+
+const cache = new Map();
+async function load(k) {
+  if (cache.has(k)) return cache.get(k);
+  const p = fetch(`${dir}/${frames[k].file}`).then(r => r.arrayBuffer()).then(buf => {
+    const n = new Uint32Array(buf, 0, 1)[0];
+    const rel = new Int16Array(buf, 4, n * 3), col = new Uint8Array(buf, 4 + n * 6, n * 3);
+    const o = frames[k].origin, pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const x = rel[3*i] / 100 + o[0], y = rel[3*i+1] / 100 + o[1], z = rel[3*i+2] / 100 + o[2];
+      pos[3*i] = x - O[0]; pos[3*i+1] = z - O[2]; pos[3*i+2] = -(y - O[1]);
+    }
+    return { pos, col: new Float32Array(col).map(v => v / 255), n };
+  });
+  cache.set(k, p);
+  return p;
+}
+
+let cur = -1, playing = true, lastT = 0, firstView = true;
+const slider = document.getElementById("t");
+slider.max = frames.length - 1;
+async function show(k) {
+  const d = await load(k);
+  geom.setAttribute("position", new THREE.BufferAttribute(d.pos, 3));
+  geom.setAttribute("color", new THREE.BufferAttribute(d.col, 3));
+  geom.computeBoundingSphere();
+  const f = frames[k], T = f.T_we;
+  const [cx, cy, cz] = w2t(T[0][3], T[1][3], f.ground);
+  const yaw = Math.atan2(T[1][0], T[0][0]);
+  const prev = car.position.clone();
+  car.position.set(cx, cy, cz);
+  car.rotation.set(0, yaw, 0);
+  if (firstView) { camera.position.set(cx - 12 * Math.cos(yaw), cy + 7, cz + 12 * Math.sin(yaw)); controls.target.set(cx, cy + 1, cz); firstView = false; }
+  else if (document.getElementById("follow").checked) {
+    const dlt = car.position.clone().sub(prev); camera.position.add(dlt); controls.target.add(dlt);
+  }
+  cur = k; slider.value = k;
+  document.getElementById("tl").textContent = `${f.t.toFixed(1)} s`;
+  document.getElementById("stat").textContent = `${(d.n / 1e6).toFixed(2)} M points · frame ${k + 1}/${frames.length}`;
+  for (let j = 1; j <= 3; j++) if (k + j < frames.length) load(k + j);   // prefetch
+}
+slider.oninput = () => { playing = false; document.getElementById("play").textContent = "Play"; show(+slider.value); };
+document.getElementById("play").onclick = e => { playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; };
+document.getElementById("ps").oninput = e => { mat.size = e.target.value / 100; };
+document.getElementById("reset").onclick = () => { firstView = true; show(cur); };
+
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+await show(0);
+const step = 1000 / Math.max(1, idx.fps || 2);
+let busy = false;
+renderer.setAnimationLoop(async t => {
+  controls.update();
+  renderer.render(scene, camera);
+  if (playing && !busy && t - lastT > step) {
+    lastT = t; busy = true;
+    await show((cur + 1) % frames.length);
+    busy = false;
+  }
+});
+</script>
+</body>
+</html>
