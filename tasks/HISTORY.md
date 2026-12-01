@@ -17,3 +17,7 @@
 ## 第三轮 · Isaac 个人测试
 
 本轮复核的成果 SHA 为 `0b9196556cab374ee6a65f90cf6ac5b3db30b6c7`。轻量档交互和传感器回放已有证据，全量 CPU 连续交互超时。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/64af33483bb2912f2b495eb9f9f651901aabab22/tasks/TASK.md)。 已发布 v3.0，待领取。
+
+## 第四轮 · 云端公开数据与增量重建
+
+正式 v4.0，DIY-P0-A-004，唯一执行者 Agent A。本轮开发与审核基线 `7972ca8fa0aad517ff7b207c0ae0670fc2fb4d46`。 [此前任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/190dfe913cfa5fee08eb9eed08fba2434f7e9597/tasks/TASK.md)。本轮说明位于 tasks/TASK.md。发布与实际领取分别记录。
