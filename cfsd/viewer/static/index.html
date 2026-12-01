@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DIY Reality View · 异步观察台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/observer.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true">◇</span><h1>DIY Reality View</h1></div>
+    <div class="header-controls">
+      <label for="scene">场景</label><select id="scene"></select>
+      <span id="link-badge" class="badge" role="status">模拟在线</span>
+    </div>
+  </header>
+  <main>
+    <section class="workbench" aria-label="三维观察">
+      <div class="viewport">
+        <div id="renderers"></div>
+        <div id="media-view" hidden></div>
+        <div id="empty"><strong>等待快照</strong><small id="empty-detail"></small></div>
+        <div class="scene-hud">
+          <div class="badge" id="provenance">等待画面</div>
+          <div id="current">尚无已确认快照</div>
+          <div id="scope"></div>
+        </div>
+        <div class="age-hud"><span>数据年龄</span><strong id="age">—</strong></div>
+      </div>
+      <div class="toolbar">
+        <fieldset aria-label="视角">
+          <legend>视角</legend>
+          <button type="button" data-camera="tesla" aria-pressed="true">第三人称</button>
+          <button type="button" data-camera="side" aria-pressed="false">侧视</button>
+          <button type="button" data-camera="top" aria-pressed="false">鸟瞰</button>
+          <button type="button" data-camera="free" aria-pressed="false">自由</button>
+        </fieldset>
+        <fieldset aria-label="画面">
+          <legend>画面</legend>
+          <button type="button" data-mode="geometry" aria-pressed="true">3D 几何</button>
+          <button type="button" data-mode="original" aria-pressed="false">原始前视</button>
+          <button type="button" data-mode="ai_repair" aria-pressed="false" disabled>AI 修复</button>
+          <button type="button" data-mode="ai_completion" aria-pressed="false" disabled>AI 补全</button>
+        </fieldset>
+      </div>
+      <div class="timeline">
+        <button type="button" id="play" aria-pressed="false">播放</button>
+        <button type="button" id="previous" aria-label="上一帧">‹</button>
+        <input id="timeline" aria-label="历史时间轴" type="range" min="0" max="0" step="1" value="0">
+        <button type="button" id="next" aria-label="下一帧">›</button>
+        <output id="t">—</output>
+      </div>
+      <div class="readout">
+        <div><span>采集截止</span><output id="observed">—</output></div>
+        <div><span>图层生成</span><output id="completed">—</output></div>
+        <div><span>采集链路接收</span><output id="received">—</output></div>
+      </div>
+    </section>
+    <aside>
+      <section class="panel">
+        <div class="panel-heading"><h2>链路模拟</h2><button type="button" id="online">模拟断连</button></div>
+        <label for="profile">实验条件</label>
+        <select id="profile">
+          <option value="normal">正常</option><option value="weak">弱网</option>
+          <option value="reorder">强制乱序</option><option value="timeout">超时</option>
+        </select>
+        <p id="network-status" role="status">等待快照</p>
+        <dl>
+          <div><dt>最后确认快照</dt><dd id="confirmed">—</dd></div>
+          <div><dt>请求往返</dt><dd id="roundtrip">—</dd></div>
+          <div><dt>过期丢弃</dt><dd id="discarded">0</dd></div>
+        </dl>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><h2>来源与掩码</h2><label class="toggle"><input type="checkbox" id="ai">显示 AI</label></div>
+        <p id="mask-status" role="status">未知 · 等待图层</p>
+        <div id="mask-sample" hidden></div>
+        <p class="note">掩码对应原固定投影。自由观察中的画面不能确认覆盖或现场状态。</p>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><h2>观察草稿</h2><button type="button" id="draft" disabled>创建</button></div>
+        <p id="draft-help">将当前视角绑定到快照，仅在本页检查。</p>
+        <pre id="draft-json" hidden></pre>
+      </section>
+      <section class="panel log">
+        <div class="panel-heading"><h2>快照事件</h2></div>
+        <ol id="events"></ol>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

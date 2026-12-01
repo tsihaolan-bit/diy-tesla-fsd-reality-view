@@ -1,0 +1,26 @@
+DIY Reality View observer (Agent E)
+
+The runtime extension uses viewer/viewer3d.html, tests/web3d_synth.py and
+tools/export_web3d.py from DIY Tesla FSD Reality View, baseline
+f85a15bfb09632c1699358f60fde584cc8795bbe. Those files and the built-in geometric
+car are from FaceNinja under Apache License 2.0. See the repository LICENSE,
+NOTICE and LICENSES.md. The extension adds an external snapshot controller
+and a sidecar without storing a modified copy of the upstream viewer.
+
+The seeded simulated link, snapshot cache and stale-response rules are adapted
+from the same project's prior Agent E work (Challenger_localVLM
+81ef396808d1e64e6da3e4cce1fd95c9b4fa211f, nvs/demo/static/state.mjs).
+
+Dependencies fetched separately:
+  Three.js 0.180.0, MIT, https://github.com/mrdoob/three.js/blob/r180/LICENSE
+  Spark 2.4.0, MIT, https://github.com/sparkjsdev/spark/blob/main/LICENSE
+  NumPy 2.3.5, BSD-3-Clause, https://numpy.org/doc/stable/license.html
+  Pillow 13.0.0, HPND, https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE
+  OpenCV 4.13.0.92 (Python headless package), Apache-2.0 plus bundled third-party
+  notices, https://github.com/opencv/opencv-python
+  Playwright (browser tests), Apache-2.0, https://github.com/microsoft/playwright
+  System Chromium and FFmpeg use the licenses in their installed distributions.
+
+The street, masks and enhancement placeholders are procedurally generated for
+this task. The task does not redistribute Argoverse scenes, model weights,
+the upstream third-party ego GLB, traffic models or the dependency packages.
