@@ -17,3 +17,7 @@
 ## 第三轮 · Isaac 个人测试
 
 本轮复核的成果 SHA 为 `8a61201396becbf151a2fed089e5a15d12f7ec25`。第二轮当前只有阶段成果，缺正式 RESULT.md。请先在原成果分支完成 v2.0 交付。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/7eee4cecbcf96727674ec23999d74b7123ee470c/tasks/TASK.md)。 维持 v2.0 为当前任务，第三轮暂列 tasks/NEXT.md。
+
+## 第四轮 · 云端公开数据与增量重建
+
+正式 v4.0，DIY-P0-F-004，唯一执行者 Agent F。本轮开发与审核基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。 [此前任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/1032788d4b6ed8b41866e41e4e89a5cba517c827/tasks/TASK.md)。本轮说明位于 tasks/TASK.md。发布与实际领取分别记录。
