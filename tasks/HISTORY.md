@@ -21,3 +21,7 @@
 ## 第四轮 · 云端公开数据与增量重建
 
 正式 v4.0，DIY-P0-F-004，唯一执行者 Agent F。本轮开发与审核基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。 [此前任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/1032788d4b6ed8b41866e41e4e89a5cba517c827/tasks/TASK.md)。本轮说明位于 tasks/TASK.md。发布与实际领取分别记录。
+
+## v4.1 · F 本机执行
+
+负责人确认 F 是其个人电脑上的 Agent。F 在本机做 CPU 复核，与云端 A–E 按固定 SHA 及产物哈希交接；此次修订仅更正部署与交接说明。
