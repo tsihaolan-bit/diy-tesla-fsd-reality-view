@@ -7,3 +7,9 @@
 16 项 CPU 测试已复验。沿用预检、子进程日志、可重跑命令和产物检查；StreetNVS CLI、49/81 帧与权重仅留作后续对照。旧 dry-run 的 error 为对象，B 的校验器要求字符串。 [旧实现](https://github.com/tsihaolan-bit/Challenger_localVLM/tree/ba25930562984e1fb95b7aada60d74195d357267/nvs/repro) · [旧结果与原始证据](https://github.com/tsihaolan-bit/Challenger_localVLM/blob/ba25930562984e1fb95b7aada60d74195d357267/reports/NVS-A/RESULT.md)
 
 首版全文保存在本分支首次任务提交的 `tasks/TASK.md`。查看任一旧版可使用 `git log --follow -- tasks/TASK.md` 和 `git show <任务提交>:tasks/TASK.md`。后续发布在本分支追加提交和历史行，保留旧提交；验收结论记录所审成果 SHA。
+
+## v2.0 · DIY-P0-A-002 · 离线演示包、原版压力复验与整段交接
+
+上一轮复核（成果 `859ccdba68159146ad4e37ec6e0a0895d0bfaab6`）：12/60 帧原版合成器与 SPZ 导出已复验；小场景能交给 E，百万点全量场景仅取得跟随画面，CPU 完整交互超时。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/3100ef69d1acc26cd1e64f36bc34c6ec06cbc0dd/tasks/TASK.md)
+
+调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
