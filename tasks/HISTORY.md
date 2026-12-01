@@ -13,3 +13,7 @@
 上一轮复核（成果 `53a8dea4ff63d9538ea22c1a03e803792a5731b9`）：双相机正常样例有两个同步帧组；33 ms 错时仍可校验成功，实际原版 master 帧组为零。已有标定、米制转换与精确时钟可复用。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/3e24e629914138e29f1384194f7ffb939293d668/tasks/TASK.md)
 
 调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
+
+## 第三轮 · Isaac 个人测试
+
+本轮复核的成果 SHA 为 `22defd75b53ae9251b6a07d4a6e7f05f394b2a16`。30 秒记录有 593 次曝光，293 个同步组，缺前相机 7 次。ROS 离线回环仅覆盖测试包。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/83dd56f44c75ed7c136952912a00be474972b8b3/tasks/TASK.md)。 已发布 v3.0，待领取。
