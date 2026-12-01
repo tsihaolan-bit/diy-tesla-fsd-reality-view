@@ -9,9 +9,11 @@ const urls = {
   joined: process.env.DIY_R3_JOINED,
   clean: process.env.DIY_R3_CLEAN,
   stream: process.env.DIY_R3_STREAM,
+  bFirst: process.env.DIY_R3_B_FIRST,
 };
 const out = process.env.DIY_R3_OUT;
 const inputHash = "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad";
+const bPrefixHash = "3848891c011f604f9f99dc63e0d3e4d5634dddfef9e63c540456551bcc40ec7a";
 
 const inspect = (page) => page.evaluate(() => window.diySyncReplay.inspect());
 const events = (page) => page.evaluate(() => window.diySyncReplay.events());
@@ -30,7 +32,7 @@ const screenshot = async (page, name) => {
   if (out) await page.screenshot({ path: join(out, name) });
 };
 
-async function open(browser, url, fn) {
+async function open(browser, url, fn, expectedHash) {
   const context = await browser.newContext({ viewport: { width: 1120, height: 785 } });
   const external = [], errors = [], blocked = [];
   await context.route("**/*", async (route) => {
@@ -54,7 +56,7 @@ async function open(browser, url, fn) {
     const catalog = await context.request.get(`${url}/library.json`);
     assert.match(catalog.headers()["content-security-policy"], /connect-src 'self'/);
     const { scenes: [scene] } = await catalog.json();
-    assert.equal(scene.sensor_replay.input_sha256, inputHash);
+    assert.equal(scene.sensor_replay.input_sha256, expectedHash);
     assert.equal(scene.sensor_replay.source.nature, "synthetic");
     validateJoin(scene);
     const details = await fn(page, context, scene, blocked);
@@ -64,6 +66,7 @@ async function open(browser, url, fn) {
   } catch (error) {
     console.error("failed route", url, await inspect(page).catch(() => null), errors);
     const trace = await events(page).catch(() => []);
+    if (out) await writeFile(join(out, "failed-events.json"), JSON.stringify(trace, null, 2) + "\n");
     console.error("unproven geometry or asset errors", trace.filter(({ type }) =>
       ["geometry_unproven", "asset_error", "replay_error"].includes(type)));
     console.error("recent events", trace.slice(-3));
@@ -216,13 +219,13 @@ async function joined(page, _context, { sensor_replay: replay }) {
   return { ticks: replay.ticks.length, first: replay.ticks[0], grouped: replay.ticks[1] };
 }
 
-async function verifyAll(page, replay, geometries, ticks) {
+async function verifyAll(page, replay, geometries, ticks, originals = 593) {
   assert.equal(replay.ticks.length, ticks);
-  assert.equal(Object.keys(replay.originals).length, 593);
+  assert.equal(Object.keys(replay.originals).length, originals);
   await at(page, { index: 0, frame_id: "front-0000", geometry_age_ns: "0" });
   const begin = await page.evaluate(() => performance.now());
   const result = await page.evaluate(() => window.diySyncReplay.verifySequence());
-  assert.deepEqual(result, { ready: true, originals_decoded: 593, geometries_drawn: geometries, failures: [] });
+  assert.deepEqual(result, { ready: true, originals_decoded: originals, geometries_drawn: geometries, failures: [] });
   return { ...result, verification_started_ms: begin };
 }
 
@@ -235,6 +238,12 @@ async function stream(page, _context, { sensor_replay: replay }) {
   return result;
 }
 
+async function bFirst(page, _context, { sensor_replay: replay }) {
+  assert.deepEqual(replay.cameras.map(({ camera_id }) => camera_id), ["front"]);
+  assert.equal(replay.ticks.at(-1).originals.front, "front-0049");
+  return verifyAll(page, replay, 1, 50, 50);
+}
+
 async function main() {
   assert(Object.values(urls).some(Boolean), "set a DIY_R3_* replay URL");
   if (out) await mkdir(out, { recursive: true });
@@ -244,9 +253,9 @@ async function main() {
       "--disable-accelerated-video-decode"],
   });
   try {
-    for (const [mode, test] of Object.entries({ full, first, joined, clean, stream })) {
+    for (const [mode, test] of Object.entries({ full, first, joined, clean, stream, bFirst })) {
       if (!urls[mode]) continue;
-      const result = await open(browser, urls[mode], test);
+      const result = await open(browser, urls[mode], test, mode === "bFirst" ? bPrefixHash : inputHash);
       if (out) await writeFile(join(out, `${mode}.json`), JSON.stringify(result, null, 2) + "\n");
       const timings = result.events.filter(({ type }) =>
         ["geometry_first_paint", "view_switch_drawn", "sequence_interaction_ready"].includes(type));

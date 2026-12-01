@@ -98,7 +98,7 @@ function updateReadiness() {
 }
 
 async function recordGeometry(slot, selection, previous, isCurrent) {
-  const deadline = performance.now() + 3500;
+  const deadline = performance.now() + 12000;
   await afterPaint();
   while (isCurrent() && slot === active && performance.now() < deadline) {
     const pixels = slot.bridge.probeGeometry();
@@ -121,7 +121,8 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
       updateReadiness();
       return;
     }
-    await wait(55);
+    // Let the software renderer's asynchronous sort finish between readbacks.
+    await wait(180);
   }
   if (isCurrent() && slot === active) {
     emit("geometry_unproven", selection);
