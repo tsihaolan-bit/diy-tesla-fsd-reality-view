@@ -157,6 +157,7 @@ def stream(
     forward = pose(rig["cams"][camera]["T_ego_cam"])[:3, 2]
     check(
         camera_info.get("orientation", "front") == "front"
+        and camera_info.get("usage", "mapping") == "mapping"
         and forward[0] > 0
         and np.argmax(abs(forward)) == 0,
         "selected camera is not front-facing",
@@ -220,8 +221,10 @@ def stream(
             == (doc["scene_id"], doc["snapshot_id"], doc["clock_domain"]),
             "mixed snapshot identity or clock",
         )
+    max_skew = min(50_000_000, ns(bmeta.get("max_skew_ns", 50_000_000)))
+    check(max_skew >= 0, "negative sensor skew tolerance")
     source_poses = {
-        r["frame_id"]: r["T_source_world_ego"]
+        r["frame_id"]: r.get("T_source_world_ego")
         for r in bmeta.get("frames", [])
         if r["camera_id"] == camera
     }
@@ -324,7 +327,7 @@ def stream(
             ds = ns(row.get("depth_timestamp_ns", stamp))
             check(row.get("depth_path"), "missing registered depth")
             check(
-                ds <= limit and abs(ds - stamp) <= 50_000_000,
+                ds <= limit and abs(ds - stamp) <= max_skew,
                 "depth outside cutoff or sync tolerance",
             )
             cut = max(stamp, ds)
@@ -346,9 +349,7 @@ def stream(
             )
             if row.get("valid_path"):
                 vs = ns(row.get("valid_timestamp_ns", stamp))
-                check(
-                    vs <= limit and abs(vs - stamp) <= 50_000_000, "invalid mask time"
-                )
+                check(vs <= limit and abs(vs - stamp) <= max_skew, "invalid mask time")
                 f["valid_path"] = row["valid_path"]
                 cut = max(cut, vs)
                 first_time = min(first_time, vs)

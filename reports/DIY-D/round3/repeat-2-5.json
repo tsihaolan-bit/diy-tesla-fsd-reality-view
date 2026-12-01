@@ -1,0 +1,86 @@
+{
+  "b_sha": "bc5b21b94b1dcf8b485353845413906d14172e02",
+  "cost": {
+    "duration_s": 5,
+    "process_wall_ms": 1475.300265,
+    "tree_peak_rss_kib_sampled": 59812,
+    "polling_interval_s": 0.01,
+    "logical_bytes": {
+      "build": 528832,
+      "web": 248007
+    }
+  },
+  "build_and_web_byte_identical": true,
+  "events": [
+    {
+      "event": "first_chunk_ready",
+      "reason": [
+        "first_valid_rgbd"
+      ],
+      "frame_id": "front-0000",
+      "valid_frames": 1,
+      "load_backproject_ms": 15.152759,
+      "fusion_ms": 2.866721,
+      "path": "s00000",
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "observation_cutoff_ns": "1799999999000000123",
+      "static_points": 1690,
+      "dynamic_points": 0,
+      "coverage": {
+        "follow": 0.201953125,
+        "side": 0.078125,
+        "bev": 0.128125
+      },
+      "bundle_ms": 36.235427,
+      "export_verify_publish_ms": 190.372753,
+      "elapsed_ms": 276.563579,
+      "ready_at_unix_ns": "1796137229063484206",
+      "clock": "host_monotonic_elapsed_and_unix_utc",
+      "process_peak_rss_kib": 31480,
+      "exporter_peak_rss_kib": 31224
+    },
+    {
+      "event": "snapshot_ready",
+      "reason": [
+        "end_5s",
+        "last"
+      ],
+      "frame_id": "front-0049",
+      "valid_frames": 50,
+      "load_backproject_ms": 135.98791299999996,
+      "fusion_ms": 470.91029,
+      "path": "s00049",
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000003900000123",
+      "observation_cutoff_ns": "1800000003900000123",
+      "static_points": 9676,
+      "dynamic_points": 0,
+      "coverage": {
+        "follow": 0.218359375,
+        "side": 0.1921875,
+        "bev": 0.328515625
+      },
+      "bundle_ms": 33.128151,
+      "export_verify_publish_ms": 247.18379,
+      "elapsed_ms": 1218.22275,
+      "ready_at_unix_ns": "1796137230005145186",
+      "clock": "host_monotonic_elapsed_and_unix_utc",
+      "process_peak_rss_kib": 34352,
+      "exporter_peak_rss_kib": 33968
+    },
+    {
+      "event": "complete",
+      "eligible_front_exposures": 50,
+      "attempted": 50,
+      "valid_frames": 50,
+      "rejected": 0,
+      "snapshots": 2,
+      "load_backproject_ms": 135.98791299999996,
+      "fusion_ms": 470.91029,
+      "elapsed_ms": 1218.565913,
+      "ready_at_unix_ns": "1796137230005486098",
+      "clock": "host_monotonic_elapsed_and_unix_utc",
+      "process_peak_rss_kib": 34352,
+      "exporter_peak_rss_kib": 33968
+    }
+  ]
+}

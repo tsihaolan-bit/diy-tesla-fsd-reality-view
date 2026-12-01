@@ -25,3 +25,15 @@ python -m cfsd.geometry replay "$run/scene/web" --at-ns 1800000028900000123
 ```
 
 E 的 --d-export 可指向解压得到的 scene/。将 --b-capture 指向同一份规范化 B 录制目录，可取 593 张双相机原片；D 自身的重建只使用前向 293 帧。F 的 verify_scene.py 消费 scene/build 与 scene/web。[E 读回](e-readback.json) · [F 解码](f-readback.json)
+
+## B 第三轮转换器交付后的单前视包
+
+推荐接入 [solo30.zip](solo30.zip)，同路线的 [solo5.zip](solo5.zip) 供快速验证。二者只含 front。包内 build/ 与 web/ 是同一组截止的 D/F 与 E 入口。B 35ec2f605d2ca24ec50f1bf135a9f81bd6f6386a 在建图前分离了 left。A 可取 [单路 5 秒事件](solo5-events.jsonl) 与 [单路 30 秒事件](solo30-events.jsonl)。协议回归 [ros-d.zip](ros-d.zip) 使用程序写入的四帧 ROS 2 SQLite bag，传感器时间跨 0.3 秒。
+
+```bash
+r=$(realpath reports/DIY-D/round3)
+run=$(mktemp -d)
+unzip -q "$r/solo30.zip" -d "$run/scene"
+(cd "$run/scene" && sha256sum -c "$r/solo30.sha256" --status)
+python -m cfsd.geometry replay "$run/scene/web" --at-ns 1800000028900000123
+```

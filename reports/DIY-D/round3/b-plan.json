@@ -1,0 +1,12 @@
+{
+  "topics": {
+    "/clock": "rosgraph_msgs/msg/Clock",
+    "/tf": "tf2_msgs/msg/TFMessage",
+    "/tf_static": "tf2_msgs/msg/TFMessage",
+    "/front/rgb/image_rect": "sensor_msgs/msg/Image",
+    "/front/rgb/camera_info": "sensor_msgs/msg/CameraInfo",
+    "/front/depth/image_rect": "sensor_msgs/msg/Image"
+  },
+  "source_clock": "isaac_sim_ns",
+  "command_preview": "ros2 bag record --storage sqlite3 -o NEW_DIRECTORY/bag /clock /tf /tf_static /front/rgb/image_rect /front/rgb/camera_info /front/depth/image_rect"
+}
