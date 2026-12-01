@@ -370,6 +370,8 @@ async function checkAExport(browser) {
     assert.equal(await text("observed"), "250000000 ns · synthetic_scene_elapsed");
     assert.equal(await text("age"), "未知");
     await page.locator('[data-mode="geometry"]').click();
+    const [viewportWidth, contentWidth] = await page.evaluate(() => [innerWidth, document.documentElement.scrollWidth]);
+    assert.equal(contentWidth, viewportWidth, "A snapshot IDs fit in the visible layout");
     await snap(page, "12-a-export.png");
     console.log("A published producer → E PASS", JSON.stringify({ parent, renderedFrames: scene.snapshots.length,
       staticSplats: renderer.staticSplats, rawFrameNs: "250000000", nearestDynamicFrame: "f00004",
