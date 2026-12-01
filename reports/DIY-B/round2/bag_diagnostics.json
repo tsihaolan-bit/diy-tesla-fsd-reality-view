@@ -1,0 +1,55 @@
+{
+  "received": {
+    "/diy_capture/ego/pose": 8,
+    "/diy_capture/front/camera_info": 4,
+    "/diy_capture/front/depth_registered": 4,
+    "/diy_capture/front/image_rect": 4,
+    "/diy_capture/left/camera_info": 4,
+    "/diy_capture/left/depth_registered": 4,
+    "/diy_capture/left/image_rect": 4,
+    "/diy_capture/front/points": 3
+  },
+  "unmapped_topics": {},
+  "out_of_order": [],
+  "duplicates": [],
+  "transport_before_capture": [],
+  "receipt_minus_header_ns_histogram": {
+    "2345": 35
+  },
+  "missing_topics": [],
+  "clock_domain": "diy_b_synthetic_sensor_ns",
+  "topic_mapping": {
+    "front": {
+      "optical_frame_id": "front_optical",
+      "rgb": "/diy_capture/front/image_rect",
+      "info": "/diy_capture/front/camera_info",
+      "depth": "/diy_capture/front/depth_registered",
+      "lidar": {
+        "topic": "/diy_capture/front/points",
+        "frame_id": "synthetic_lidar_front",
+        "sensor_id": "synthetic_lidar_front"
+      }
+    },
+    "left": {
+      "optical_frame_id": "left_optical",
+      "rgb": "/diy_capture/left/image_rect",
+      "info": "/diy_capture/left/camera_info",
+      "depth": "/diy_capture/left/depth_registered"
+    }
+  },
+  "pose_topic": "/diy_capture/ego/pose",
+  "transport_clock_relationship": "unspecified; receipt offsets are not synchronization evidence",
+  "dropped_exposures": [],
+  "missing_optional": [
+    {
+      "camera_id": "front",
+      "timestamp_ns": "1800000010500000123",
+      "sensor": "lidar"
+    }
+  ],
+  "retained_by_camera": {
+    "front": 4,
+    "left": 4
+  },
+  "observation_cutoff_ns": "1800000010807000123"
+}

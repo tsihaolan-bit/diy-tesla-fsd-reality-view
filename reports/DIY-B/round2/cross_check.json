@@ -1,0 +1,55 @@
+{
+  "capture_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "source_profile": {
+    "legacy_source": "synthetic",
+    "nature": "synthetic",
+    "acquisition": "procedural",
+    "container": "directory_sequence"
+  },
+  "known_frame": "left-0118",
+  "known_capture_ns": "1800000010807000123",
+  "known_pixel_col_row": [
+    32,
+    30
+  ],
+  "known_depth_m": 5.553,
+  "d_local_point_m": [
+    5.037118587894646,
+    5.9799830320947525,
+    7.142857142872217e-05
+  ],
+  "e_recovered_source_m": [
+    1017.5371185878946,
+    -69.02001696790525,
+    21.000071428571427
+  ],
+  "max_axis_error_m": 4.263256414560601e-13,
+  "d_published_snapshot_count": 6,
+  "d_matching_original_digests": 11,
+  "d_final_matching_source_frames": 593,
+  "e_switch_cases": [
+    {
+      "case": "front_left",
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "cameras": {
+        "front": "front-0000",
+        "left": "left-0000"
+      }
+    },
+    {
+      "case": "front_gap",
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "cameras": {
+        "left": "left-0125"
+      }
+    },
+    {
+      "case": "front_returned",
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "cameras": {
+        "front": "front-0132",
+        "left": "left-0132"
+      }
+    }
+  ]
+}

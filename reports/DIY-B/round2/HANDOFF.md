@@ -31,3 +31,5 @@ PYTHONPATH="$DIY_D_CHECKOUT:$PWD" python -m cfsd.geometry build "$work/$variant-
 第二轮正式使用 `build-recording`，参数与上面的 `build` 一致。它默认拒收没有同步组的 `skew33`，退出码为 2。用 `--mode diagnostic` 可保留两路可读记录及错时统计。使用 `validate-recording --data "$work/$variant-rig"` 复验同步索引、实际 native loader 计数及原世界往返。
 
 E 的真实交接经过离线目录入口验证。整段在首个截止点提供 front/left，在槽 125 只提供 left-0125，在槽 132 恢复 front/left。可直接用 [切换与来源标签用例](cross_check.json) 核对。[入口说明](../../../cfsd/sensors/ROUND2.md)
+
+[下载 3 秒原始录制 ZIP](short-recording.zip)。解包后从 `short/` 执行 `sha256sum -c SHA256SUMS --status`。ZIP 的 SHA-256 为 `eb30874e86ee0b655fdddad48ab7f1894b360fa8665eed3a3b4fa36ac927e42d`。

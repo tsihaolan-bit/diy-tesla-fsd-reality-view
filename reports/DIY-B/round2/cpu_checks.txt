@@ -1,0 +1,147 @@
+2026-12-01T19:44:31+08:00
+CPU(s):                                  5
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Python 3.12.14
+NumPy 2.3.5 Pillow 13.0.0
+{'rosbags': '0.11.3', 'apsw': '3.54.1.0', 'lz4': '4.4.5', 'ruamel.yaml': '0.19.1'}
+v24.22.3
+042d50156d5b685d25966286765bb8a2873ae8ba
+{"variant": "full", "seed": 42002, "frames": 593, "sha256_manifest": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad", "nominal_duration_s": 30.0, "primary_camera_id": "front", "left_offset_ns": "7000000"}
+
+real	0m2.755s
+user	0m2.589s
+sys	0m0.164s
+1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad  SHA256SUMS
+{"variant": "short", "seed": 42002, "frames": 53, "sha256_manifest": "f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9", "nominal_duration_s": 3.0, "primary_camera_id": "front", "left_offset_ns": "7000000"}
+
+real	0m0.369s
+user	0m0.330s
+sys	0m0.038s
+f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9  SHA256SUMS
+{"variant": "skew33", "seed": 42002, "frames": 53, "sha256_manifest": "736932b09ed3f5fa60e1f3a061571a57e4ed74011145edd51a437e29a588e3ad", "nominal_duration_s": 3.0, "primary_camera_id": "front", "left_offset_ns": "33000000"}
+
+real	0m0.334s
+user	0m0.313s
+sys	0m0.020s
+736932b09ed3f5fa60e1f3a061571a57e4ed74011145edd51a437e29a588e3ad  SHA256SUMS
+{"short_matching_full_exposures": 53, "matching_resource_files": 111, "final_yaw_degrees": 55.00000000000244, "evaluated_exposures": 151, "max_occluded_background_pixels": 1140, "max_left_reveal_pixels": 2358}
+{"schema_version": "2.0", "mode": "multi-required", "published": true, "capture_provenance": {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": true, "geometry_available": true, "exact_groups": 293, "tolerance_ns": "20000000", "native_loader": {"master_groups": 293, "comparable_multicamera_groups": 293, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 293, "min_ns": "7000000", "p50_nearest_rank_ns": "7000000", "p95_nearest_rank_ns": "7000000", "max_ns": "7000000", "histogram": {"7000000": 293}}}, "rejection_reasons": {}}
+
+real	0m1.793s
+user	0m1.461s
+sys	0m0.332s
+{"scene_id": "diy-b-turn-occlusion", "snapshot_id": "diy-b-turn-occlusion-full", "frames": 593, "camera_order": ["front", "left"], "observed_until_ns": "1800000028907000123", "native_master_frames": 293, "native_scene_size": [64, 40], "exact_groups": 293, "input_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad", "contains_known_point": true}
+{"schema_version": "2.0", "mode": "multi-required", "published": true, "capture_provenance": {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": true, "geometry_available": true, "exact_groups": 23, "tolerance_ns": "20000000", "native_loader": {"master_groups": 23, "comparable_multicamera_groups": 23, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 23, "min_ns": "7000000", "p50_nearest_rank_ns": "7000000", "p95_nearest_rank_ns": "7000000", "max_ns": "7000000", "histogram": {"7000000": 23}}}, "rejection_reasons": {}}
+
+real	0m0.257s
+user	0m0.229s
+sys	0m0.029s
+{"scene_id": "diy-b-turn-occlusion", "snapshot_id": "diy-b-turn-occlusion-short", "frames": 53, "camera_order": ["front", "left"], "observed_until_ns": "1800000013407000123", "native_master_frames": 23, "native_scene_size": [64, 40], "exact_groups": 23, "input_sha256": "f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9", "contains_known_point": true}
+{"schema_version": "2.0", "mode": "multi-required", "published": false, "capture_provenance": {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "736932b09ed3f5fa60e1f3a061571a57e4ed74011145edd51a437e29a588e3ad", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": false, "geometry_available": true, "exact_groups": 0, "tolerance_ns": "20000000", "native_loader": {"master_groups": 0, "comparable_multicamera_groups": 0, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 23, "min_ns": "33000000", "p50_nearest_rank_ns": "33000000", "p95_nearest_rank_ns": "33000000", "max_ns": "33000000", "histogram": {"33000000": 23}}}, "rejection_reasons": {"outside_strict_tolerance": 23}}
+skew33 strict exit=2, output absent
+{"schema_version": "2.0", "mode": "diagnostic", "published": true, "capture_provenance": {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "736932b09ed3f5fa60e1f3a061571a57e4ed74011145edd51a437e29a588e3ad", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": false, "geometry_available": true, "exact_groups": 0, "tolerance_ns": "20000000", "native_loader": {"master_groups": 0, "comparable_multicamera_groups": 0, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 23, "min_ns": "33000000", "p50_nearest_rank_ns": "33000000", "p95_nearest_rank_ns": "33000000", "max_ns": "33000000", "histogram": {"33000000": 23}}}, "rejection_reasons": {"outside_strict_tolerance": 23}}
+{"scene_id": "diy-b-turn-occlusion", "snapshot_id": "diy-b-turn-occlusion-skew33", "frames": 53, "camera_order": ["front", "left"], "observed_until_ns": "1800000013433000123", "native_master_frames": 0, "native_scene_size": [64, 40], "exact_groups": 0, "input_sha256": "736932b09ed3f5fa60e1f3a061571a57e4ed74011145edd51a437e29a588e3ad", "contains_known_point": true}
+{"storage": "rosbag2_sqlite3", "nature": "synthetic", "exposures": 8, "written_messages": 35, "clock_domain": "diy_b_synthetic_sensor_ns"}
+{"capture_provenance": {"acquisition": "procedural", "container": "rosbag2_sqlite3", "nature": "synthetic"}, "retained": 8, "dropped": 0, "missing_topics": [], "duplicate_messages": 0, "out_of_order_messages": 0, "input_sha256": "52ad5d4f7b63ceb886a1c50608ff9ba0520f43e05c1770ea1f48016a9f678963"}
+6dad4873f2973b7edfedaf99633b8e20a56821fefbbc4905c5fe2dfc0ae7cf0d  /workspace/scratch/diy-b-round2/final-check.HjcFp9/bag/recording/recording.db3
+{"schema_version": "2.0", "mode": "multi-required", "published": true, "capture_provenance": {"acquisition": "procedural", "container": "rosbag2_sqlite3", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "52ad5d4f7b63ceb886a1c50608ff9ba0520f43e05c1770ea1f48016a9f678963", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": true, "geometry_available": true, "exact_groups": 4, "tolerance_ns": "20000000", "native_loader": {"master_groups": 4, "comparable_multicamera_groups": 4, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 4, "min_ns": "7000000", "p50_nearest_rank_ns": "7000000", "p95_nearest_rank_ns": "7000000", "max_ns": "7000000", "histogram": {"7000000": 4}}}, "rejection_reasons": {}}
+{"scene_id": "diy-b-turn-occlusion", "snapshot_id": "diy-b-turn-occlusion-short-bag", "frames": 8, "camera_order": ["front", "left"], "observed_until_ns": "1800000010807000123", "native_master_frames": 4, "native_scene_size": [64, 40], "exact_groups": 4, "input_sha256": "52ad5d4f7b63ceb886a1c50608ff9ba0520f43e05c1770ea1f48016a9f678963", "contains_known_point": true}
+{"python_js_exact_exposures":601,"common_exposure_ns":"1800000010807000123","tail_ns":"123"}
+
+real	0m6.784s
+user	0m6.476s
+sys	0m0.297s
+static.spz: 3,612 of 3,612 splats (highest w), sigma=0.0600 (x1.00) -> 0.01 MB (3.7 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.02 MB (0.0 s) -> /workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/tmplo79hku2/result/s00000
+static.spz: 23,274 of 23,274 splats (highest w), sigma=0.0600 (x1.00) -> 0.09 MB (4.0 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.10 MB (0.0 s) -> /workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/tmplo79hku2/result/s00100
+static.spz: 24,861 of 24,861 splats (highest w), sigma=0.0600 (x1.00) -> 0.10 MB (4.1 B/splat)
+front: 0 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.10 MB (0.0 s) -> /workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/tmplo79hku2/result/s00125
+static.spz: 25,081 of 25,081 splats (highest w), sigma=0.0600 (x1.00) -> 0.10 MB (4.1 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.11 MB (0.0 s) -> /workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/tmplo79hku2/result/s00132
+static.spz: 29,414 of 29,414 splats (highest w), sigma=0.0600 (x1.00) -> 0.13 MB (4.3 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.13 MB (0.0 s) -> /workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/tmplo79hku2/result/s00200
+static.spz: 31,595 of 31,595 splats (highest w), sigma=0.0600 (x1.00) -> 0.13 MB (4.2 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.13 MB (0.0 s) -> /workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/tmplo79hku2/result/s00299
+
+real	0m0.808s
+user	0m0.696s
+sys	0m0.111s
+{"snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123", "observation_cutoff_ns": "1800000011507000123", "path": "s00125", "source": "/workspace/scratch/diy-b-round2/final-check.HjcFp9/d-rebuilt/web/s00125/source.json"}
+
+real	0m0.094s
+user	0m0.086s
+sys	0m0.008s
+
+real	0m0.122s
+user	0m0.109s
+sys	0m0.012s
+{
+  "capture_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "source_profile": {
+    "legacy_source": "synthetic",
+    "nature": "synthetic",
+    "acquisition": "procedural",
+    "container": "directory_sequence"
+  },
+  "known_frame": "left-0118",
+  "known_capture_ns": "1800000010807000123",
+  "known_pixel_col_row": [
+    32,
+    30
+  ],
+  "known_depth_m": 5.553,
+  "d_local_point_m": [
+    5.037118587894646,
+    5.9799830320947525,
+    7.142857142872217e-05
+  ],
+  "e_recovered_source_m": [
+    1017.5371185878946,
+    -69.02001696790525,
+    21.000071428571427
+  ],
+  "max_axis_error_m": 4.263256414560601e-13,
+  "d_published_snapshot_count": 6,
+  "d_matching_original_digests": 11,
+  "d_final_matching_source_frames": 593,
+  "e_switch_cases": [
+    {
+      "case": "front_left",
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "cameras": {
+        "front": "front-0000",
+        "left": "left-0000"
+      }
+    },
+    {
+      "case": "front_gap",
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "cameras": {
+        "left": "left-0125"
+      }
+    },
+    {
+      "case": "front_returned",
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "cameras": {
+        "front": "front-0132",
+        "left": "left-0132"
+      }
+    }
+  ]
+}
+OK: 251 listed files checked, 0 problems
+Reproduction root: /workspace/scratch/diy-b-round2/final-check.HjcFp9
