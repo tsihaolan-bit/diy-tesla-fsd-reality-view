@@ -13,3 +13,7 @@
 上一轮复核（成果 `859ccdba68159146ad4e37ec6e0a0895d0bfaab6`）：12/60 帧原版合成器与 SPZ 导出已复验；小场景能交给 E，百万点全量场景仅取得跟随画面，CPU 完整交互超时。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/3100ef69d1acc26cd1e64f36bc34c6ec06cbc0dd/tasks/TASK.md)
 
 调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
+
+## 第三轮 · Isaac 个人测试
+
+本轮复核的成果 SHA 为 `0b9196556cab374ee6a65f90cf6ac5b3db30b6c7`。轻量档交互和传感器回放已有证据，全量 CPU 连续交互超时。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/64af33483bb2912f2b495eb9f9f651901aabab22/tasks/TASK.md)。 已发布 v3.0，待领取。
