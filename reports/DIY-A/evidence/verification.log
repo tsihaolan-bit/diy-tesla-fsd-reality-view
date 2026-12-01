@@ -1,0 +1,36 @@
+2026-12-01 17:57:00 +0800
+Python 3.12.14
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+greenlet==3.5.6
+numpy==2.3.5
+opencv-python-headless==4.13.0.92
+pillow==13.0.0
+pip==25.0.1
+playwright==1.62.0
+pyee==13.0.1
+typing_extensions==4.16.0
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+test_clock_is_separate_and_lossless_in_javascript (test_repro.ReproTests.test_clock_is_separate_and_lossless_in_javascript) ... ok
+test_gpu_preflight_reports_missing_device_model_and_data (test_repro.ReproTests.test_gpu_preflight_reports_missing_device_model_and_data) ... ok
+test_rejects_empty_and_truncated_spz (test_repro.ReproTests.test_rejects_empty_and_truncated_spz) ... ok
+test_rejects_external_asset_path (test_repro.ReproTests.test_rejects_external_asset_path) ... ok
+test_rejects_pose_that_does_not_match_source (test_repro.ReproTests.test_rejects_pose_that_does_not_match_source) ... ok
+test_small_build_and_original_viewer (test_repro.ReproTests.test_small_build_and_original_viewer) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.810s
+
+OK
+OK: 251 listed files checked, 0 problems
+## work
+51e79aa6a22c41a235eb5aaa765491e65f0dc685
+## work
+fd002eafa62589bd84d44f87e4fc8461fcec3354
+## work
+0e1fd0fff12f9fff7d55b174efd88a19e0cb7487
+## exec/nvs-a-repro
+ba25930562984e1fb95b7aada60d74195d357267
+b104cb468ba03c43f84198bccd08ed73796d68791352d127a86b392bb73dbe50  viewer/viewer3d.html
+b104cb468ba03c43f84198bccd08ed73796d68791352d127a86b392bb73dbe50  /workspace/scratch/diy-a-runtime/final-original/web/viewer3d.html

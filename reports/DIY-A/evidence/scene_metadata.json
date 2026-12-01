@@ -1,0 +1,528 @@
+{
+  "schema_version": "0.1",
+  "scene_id": "diy-procedural-street",
+  "snapshot_id": "b1bb2bc8c9e37d366b2ed24bd71043643a9ac3effe9beebd8ed93c5563518d70",
+  "source": "synthetic",
+  "source_version": "f85a15bfb09632c1699358f60fde584cc8795bbe",
+  "parameters": {
+    "profile": "original",
+    "scale": 1.0,
+    "frames": 60,
+    "rng_seed": 1,
+    "baseline": "f85a15bfb09632c1699358f60fde584cc8795bbe"
+  },
+  "capture_clock_domain": "synthetic_scene_elapsed",
+  "observed_until_ns": "4916666667",
+  "clock_mapping": {
+    "timeline_t_unit": "seconds",
+    "timeline_origin_ns": "0",
+    "source_tick_hz": 12,
+    "conversion": "timestamp_ns = floor((timeline_index * 1000000000 + 6) / 12)",
+    "utc_anchor_ns": null
+  },
+  "completed_at_ns": "1796118751483255720",
+  "completion_clock_domain": "unix_utc",
+  "observation_status": {
+    "mode": "historical_replay",
+    "current_confirmed": false
+  },
+  "provenance": {
+    "raw_sensor_observations": [],
+    "procedural_geometry": [
+      "static.spz",
+      "objects/"
+    ],
+    "synthetic_front": "front/",
+    "reconstructed_from_sensor_geometry": [],
+    "ai_restoration": [],
+    "ai_completion": [],
+    "ego_visualization": "placeholder"
+  },
+  "assets": {
+    "timeline_url": "timeline.json",
+    "static_url": "static.spz",
+    "source_bundle_path_from_run_root": "bundle"
+  },
+  "source_frames": [
+    {
+      "source_frame_id": "f00000",
+      "timeline_index": 0,
+      "timestamp_ns": "0",
+      "front_url": "front/f00000.jpg",
+      "objects_url": "objects/f00000.spz",
+      "object_source_frame_id": "f00000"
+    },
+    {
+      "source_frame_id": "f00001",
+      "timeline_index": 1,
+      "timestamp_ns": "83333333",
+      "front_url": "front/f00001.jpg",
+      "objects_url": "objects/f00000.spz",
+      "object_source_frame_id": "f00000"
+    },
+    {
+      "source_frame_id": "f00002",
+      "timeline_index": 2,
+      "timestamp_ns": "166666667",
+      "front_url": "front/f00002.jpg",
+      "objects_url": "objects/f00002.spz",
+      "object_source_frame_id": "f00002"
+    },
+    {
+      "source_frame_id": "f00003",
+      "timeline_index": 3,
+      "timestamp_ns": "250000000",
+      "front_url": "front/f00003.jpg",
+      "objects_url": "objects/f00004.spz",
+      "object_source_frame_id": "f00004"
+    },
+    {
+      "source_frame_id": "f00004",
+      "timeline_index": 4,
+      "timestamp_ns": "333333333",
+      "front_url": "front/f00004.jpg",
+      "objects_url": "objects/f00004.spz",
+      "object_source_frame_id": "f00004"
+    },
+    {
+      "source_frame_id": "f00005",
+      "timeline_index": 5,
+      "timestamp_ns": "416666667",
+      "front_url": "front/f00005.jpg",
+      "objects_url": "objects/f00006.spz",
+      "object_source_frame_id": "f00006"
+    },
+    {
+      "source_frame_id": "f00006",
+      "timeline_index": 6,
+      "timestamp_ns": "500000000",
+      "front_url": "front/f00006.jpg",
+      "objects_url": "objects/f00006.spz",
+      "object_source_frame_id": "f00006"
+    },
+    {
+      "source_frame_id": "f00007",
+      "timeline_index": 7,
+      "timestamp_ns": "583333333",
+      "front_url": "front/f00007.jpg",
+      "objects_url": "objects/f00008.spz",
+      "object_source_frame_id": "f00008"
+    },
+    {
+      "source_frame_id": "f00008",
+      "timeline_index": 8,
+      "timestamp_ns": "666666667",
+      "front_url": "front/f00008.jpg",
+      "objects_url": "objects/f00008.spz",
+      "object_source_frame_id": "f00008"
+    },
+    {
+      "source_frame_id": "f00009",
+      "timeline_index": 9,
+      "timestamp_ns": "750000000",
+      "front_url": "front/f00009.jpg",
+      "objects_url": "objects/f00008.spz",
+      "object_source_frame_id": "f00008"
+    },
+    {
+      "source_frame_id": "f00010",
+      "timeline_index": 10,
+      "timestamp_ns": "833333333",
+      "front_url": "front/f00010.jpg",
+      "objects_url": "objects/f00010.spz",
+      "object_source_frame_id": "f00010"
+    },
+    {
+      "source_frame_id": "f00011",
+      "timeline_index": 11,
+      "timestamp_ns": "916666667",
+      "front_url": "front/f00011.jpg",
+      "objects_url": "objects/f00010.spz",
+      "object_source_frame_id": "f00010"
+    },
+    {
+      "source_frame_id": "f00012",
+      "timeline_index": 12,
+      "timestamp_ns": "1000000000",
+      "front_url": "front/f00012.jpg",
+      "objects_url": "objects/f00012.spz",
+      "object_source_frame_id": "f00012"
+    },
+    {
+      "source_frame_id": "f00013",
+      "timeline_index": 13,
+      "timestamp_ns": "1083333333",
+      "front_url": "front/f00013.jpg",
+      "objects_url": "objects/f00012.spz",
+      "object_source_frame_id": "f00012"
+    },
+    {
+      "source_frame_id": "f00014",
+      "timeline_index": 14,
+      "timestamp_ns": "1166666667",
+      "front_url": "front/f00014.jpg",
+      "objects_url": "objects/f00014.spz",
+      "object_source_frame_id": "f00014"
+    },
+    {
+      "source_frame_id": "f00015",
+      "timeline_index": 15,
+      "timestamp_ns": "1250000000",
+      "front_url": "front/f00015.jpg",
+      "objects_url": "objects/f00014.spz",
+      "object_source_frame_id": "f00014"
+    },
+    {
+      "source_frame_id": "f00016",
+      "timeline_index": 16,
+      "timestamp_ns": "1333333333",
+      "front_url": "front/f00016.jpg",
+      "objects_url": "objects/f00016.spz",
+      "object_source_frame_id": "f00016"
+    },
+    {
+      "source_frame_id": "f00017",
+      "timeline_index": 17,
+      "timestamp_ns": "1416666667",
+      "front_url": "front/f00017.jpg",
+      "objects_url": "objects/f00018.spz",
+      "object_source_frame_id": "f00018"
+    },
+    {
+      "source_frame_id": "f00018",
+      "timeline_index": 18,
+      "timestamp_ns": "1500000000",
+      "front_url": "front/f00018.jpg",
+      "objects_url": "objects/f00018.spz",
+      "object_source_frame_id": "f00018"
+    },
+    {
+      "source_frame_id": "f00019",
+      "timeline_index": 19,
+      "timestamp_ns": "1583333333",
+      "front_url": "front/f00019.jpg",
+      "objects_url": "objects/f00018.spz",
+      "object_source_frame_id": "f00018"
+    },
+    {
+      "source_frame_id": "f00020",
+      "timeline_index": 20,
+      "timestamp_ns": "1666666667",
+      "front_url": "front/f00020.jpg",
+      "objects_url": "objects/f00020.spz",
+      "object_source_frame_id": "f00020"
+    },
+    {
+      "source_frame_id": "f00021",
+      "timeline_index": 21,
+      "timestamp_ns": "1750000000",
+      "front_url": "front/f00021.jpg",
+      "objects_url": "objects/f00020.spz",
+      "object_source_frame_id": "f00020"
+    },
+    {
+      "source_frame_id": "f00022",
+      "timeline_index": 22,
+      "timestamp_ns": "1833333333",
+      "front_url": "front/f00022.jpg",
+      "objects_url": "objects/f00022.spz",
+      "object_source_frame_id": "f00022"
+    },
+    {
+      "source_frame_id": "f00023",
+      "timeline_index": 23,
+      "timestamp_ns": "1916666667",
+      "front_url": "front/f00023.jpg",
+      "objects_url": "objects/f00024.spz",
+      "object_source_frame_id": "f00024"
+    },
+    {
+      "source_frame_id": "f00024",
+      "timeline_index": 24,
+      "timestamp_ns": "2000000000",
+      "front_url": "front/f00024.jpg",
+      "objects_url": "objects/f00024.spz",
+      "object_source_frame_id": "f00024"
+    },
+    {
+      "source_frame_id": "f00025",
+      "timeline_index": 25,
+      "timestamp_ns": "2083333333",
+      "front_url": "front/f00025.jpg",
+      "objects_url": "objects/f00026.spz",
+      "object_source_frame_id": "f00026"
+    },
+    {
+      "source_frame_id": "f00026",
+      "timeline_index": 26,
+      "timestamp_ns": "2166666667",
+      "front_url": "front/f00026.jpg",
+      "objects_url": "objects/f00026.spz",
+      "object_source_frame_id": "f00026"
+    },
+    {
+      "source_frame_id": "f00027",
+      "timeline_index": 27,
+      "timestamp_ns": "2250000000",
+      "front_url": "front/f00027.jpg",
+      "objects_url": "objects/f00026.spz",
+      "object_source_frame_id": "f00026"
+    },
+    {
+      "source_frame_id": "f00028",
+      "timeline_index": 28,
+      "timestamp_ns": "2333333333",
+      "front_url": "front/f00028.jpg",
+      "objects_url": "objects/f00028.spz",
+      "object_source_frame_id": "f00028"
+    },
+    {
+      "source_frame_id": "f00029",
+      "timeline_index": 29,
+      "timestamp_ns": "2416666667",
+      "front_url": "front/f00029.jpg",
+      "objects_url": "objects/f00028.spz",
+      "object_source_frame_id": "f00028"
+    },
+    {
+      "source_frame_id": "f00030",
+      "timeline_index": 30,
+      "timestamp_ns": "2500000000",
+      "front_url": "front/f00030.jpg",
+      "objects_url": "objects/f00030.spz",
+      "object_source_frame_id": "f00030"
+    },
+    {
+      "source_frame_id": "f00031",
+      "timeline_index": 31,
+      "timestamp_ns": "2583333333",
+      "front_url": "front/f00031.jpg",
+      "objects_url": "objects/f00032.spz",
+      "object_source_frame_id": "f00032"
+    },
+    {
+      "source_frame_id": "f00032",
+      "timeline_index": 32,
+      "timestamp_ns": "2666666667",
+      "front_url": "front/f00032.jpg",
+      "objects_url": "objects/f00032.spz",
+      "object_source_frame_id": "f00032"
+    },
+    {
+      "source_frame_id": "f00033",
+      "timeline_index": 33,
+      "timestamp_ns": "2750000000",
+      "front_url": "front/f00033.jpg",
+      "objects_url": "objects/f00032.spz",
+      "object_source_frame_id": "f00032"
+    },
+    {
+      "source_frame_id": "f00034",
+      "timeline_index": 34,
+      "timestamp_ns": "2833333333",
+      "front_url": "front/f00034.jpg",
+      "objects_url": "objects/f00034.spz",
+      "object_source_frame_id": "f00034"
+    },
+    {
+      "source_frame_id": "f00035",
+      "timeline_index": 35,
+      "timestamp_ns": "2916666667",
+      "front_url": "front/f00035.jpg",
+      "objects_url": "objects/f00034.spz",
+      "object_source_frame_id": "f00034"
+    },
+    {
+      "source_frame_id": "f00036",
+      "timeline_index": 36,
+      "timestamp_ns": "3000000000",
+      "front_url": "front/f00036.jpg",
+      "objects_url": "objects/f00036.spz",
+      "object_source_frame_id": "f00036"
+    },
+    {
+      "source_frame_id": "f00037",
+      "timeline_index": 37,
+      "timestamp_ns": "3083333333",
+      "front_url": "front/f00037.jpg",
+      "objects_url": "objects/f00038.spz",
+      "object_source_frame_id": "f00038"
+    },
+    {
+      "source_frame_id": "f00038",
+      "timeline_index": 38,
+      "timestamp_ns": "3166666667",
+      "front_url": "front/f00038.jpg",
+      "objects_url": "objects/f00038.spz",
+      "object_source_frame_id": "f00038"
+    },
+    {
+      "source_frame_id": "f00039",
+      "timeline_index": 39,
+      "timestamp_ns": "3250000000",
+      "front_url": "front/f00039.jpg",
+      "objects_url": "objects/f00038.spz",
+      "object_source_frame_id": "f00038"
+    },
+    {
+      "source_frame_id": "f00040",
+      "timeline_index": 40,
+      "timestamp_ns": "3333333333",
+      "front_url": "front/f00040.jpg",
+      "objects_url": "objects/f00040.spz",
+      "object_source_frame_id": "f00040"
+    },
+    {
+      "source_frame_id": "f00041",
+      "timeline_index": 41,
+      "timestamp_ns": "3416666667",
+      "front_url": "front/f00041.jpg",
+      "objects_url": "objects/f00040.spz",
+      "object_source_frame_id": "f00040"
+    },
+    {
+      "source_frame_id": "f00042",
+      "timeline_index": 42,
+      "timestamp_ns": "3500000000",
+      "front_url": "front/f00042.jpg",
+      "objects_url": "objects/f00042.spz",
+      "object_source_frame_id": "f00042"
+    },
+    {
+      "source_frame_id": "f00043",
+      "timeline_index": 43,
+      "timestamp_ns": "3583333333",
+      "front_url": "front/f00043.jpg",
+      "objects_url": "objects/f00044.spz",
+      "object_source_frame_id": "f00044"
+    },
+    {
+      "source_frame_id": "f00044",
+      "timeline_index": 44,
+      "timestamp_ns": "3666666667",
+      "front_url": "front/f00044.jpg",
+      "objects_url": "objects/f00044.spz",
+      "object_source_frame_id": "f00044"
+    },
+    {
+      "source_frame_id": "f00045",
+      "timeline_index": 45,
+      "timestamp_ns": "3750000000",
+      "front_url": "front/f00045.jpg",
+      "objects_url": "objects/f00044.spz",
+      "object_source_frame_id": "f00044"
+    },
+    {
+      "source_frame_id": "f00046",
+      "timeline_index": 46,
+      "timestamp_ns": "3833333333",
+      "front_url": "front/f00046.jpg",
+      "objects_url": "objects/f00046.spz",
+      "object_source_frame_id": "f00046"
+    },
+    {
+      "source_frame_id": "f00047",
+      "timeline_index": 47,
+      "timestamp_ns": "3916666667",
+      "front_url": "front/f00047.jpg",
+      "objects_url": "objects/f00046.spz",
+      "object_source_frame_id": "f00046"
+    },
+    {
+      "source_frame_id": "f00048",
+      "timeline_index": 48,
+      "timestamp_ns": "4000000000",
+      "front_url": "front/f00048.jpg",
+      "objects_url": "objects/f00048.spz",
+      "object_source_frame_id": "f00048"
+    },
+    {
+      "source_frame_id": "f00049",
+      "timeline_index": 49,
+      "timestamp_ns": "4083333333",
+      "front_url": "front/f00049.jpg",
+      "objects_url": "objects/f00048.spz",
+      "object_source_frame_id": "f00048"
+    },
+    {
+      "source_frame_id": "f00050",
+      "timeline_index": 50,
+      "timestamp_ns": "4166666667",
+      "front_url": "front/f00050.jpg",
+      "objects_url": "objects/f00050.spz",
+      "object_source_frame_id": "f00050"
+    },
+    {
+      "source_frame_id": "f00051",
+      "timeline_index": 51,
+      "timestamp_ns": "4250000000",
+      "front_url": "front/f00051.jpg",
+      "objects_url": "objects/f00050.spz",
+      "object_source_frame_id": "f00050"
+    },
+    {
+      "source_frame_id": "f00052",
+      "timeline_index": 52,
+      "timestamp_ns": "4333333333",
+      "front_url": "front/f00052.jpg",
+      "objects_url": "objects/f00052.spz",
+      "object_source_frame_id": "f00052"
+    },
+    {
+      "source_frame_id": "f00053",
+      "timeline_index": 53,
+      "timestamp_ns": "4416666667",
+      "front_url": "front/f00053.jpg",
+      "objects_url": "objects/f00054.spz",
+      "object_source_frame_id": "f00054"
+    },
+    {
+      "source_frame_id": "f00054",
+      "timeline_index": 54,
+      "timestamp_ns": "4500000000",
+      "front_url": "front/f00054.jpg",
+      "objects_url": "objects/f00054.spz",
+      "object_source_frame_id": "f00054"
+    },
+    {
+      "source_frame_id": "f00055",
+      "timeline_index": 55,
+      "timestamp_ns": "4583333333",
+      "front_url": "front/f00055.jpg",
+      "objects_url": "objects/f00054.spz",
+      "object_source_frame_id": "f00054"
+    },
+    {
+      "source_frame_id": "f00056",
+      "timeline_index": 56,
+      "timestamp_ns": "4666666667",
+      "front_url": "front/f00056.jpg",
+      "objects_url": "objects/f00056.spz",
+      "object_source_frame_id": "f00056"
+    },
+    {
+      "source_frame_id": "f00057",
+      "timeline_index": 57,
+      "timestamp_ns": "4750000000",
+      "front_url": "front/f00057.jpg",
+      "objects_url": "objects/f00056.spz",
+      "object_source_frame_id": "f00056"
+    },
+    {
+      "source_frame_id": "f00058",
+      "timeline_index": 58,
+      "timestamp_ns": "4833333333",
+      "front_url": "front/f00058.jpg",
+      "objects_url": "objects/f00058.spz",
+      "object_source_frame_id": "f00058"
+    },
+    {
+      "source_frame_id": "f00059",
+      "timeline_index": 59,
+      "timestamp_ns": "4916666667",
+      "front_url": "front/f00059.jpg",
+      "objects_url": "objects/f00058.spz",
+      "object_source_frame_id": "f00058"
+    }
+  ]
+}

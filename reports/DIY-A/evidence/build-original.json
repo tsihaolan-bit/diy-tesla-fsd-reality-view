@@ -1,0 +1,69 @@
+{
+  "status": "ready",
+  "error": null,
+  "parameters": {
+    "profile": "original",
+    "scale": 1.0,
+    "frames": 60,
+    "rng_seed": 1,
+    "baseline": "f85a15bfb09632c1699358f60fde584cc8795bbe"
+  },
+  "asset_mode": "placeholder",
+  "paths": {
+    "bundle": "bundle",
+    "web_root": "web",
+    "scene": "web/synth",
+    "viewer_url": "viewer3d.html?d=synth&play=0&dpr=1&car=0"
+  },
+  "python": "3.12.14",
+  "stages": {
+    "generate": {
+      "command": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "tests/web3d_synth.py",
+        "/workspace/scratch/diy-a-runtime/final-original/bundle",
+        "--scale",
+        "1.0",
+        "--frames",
+        "60"
+      ],
+      "log": "generate.log",
+      "returncode": 0,
+      "elapsed_ms": 3875.493
+    },
+    "export": {
+      "command": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "tools/export_web3d.py",
+        "/workspace/scratch/diy-a-runtime/final-original/bundle",
+        "/workspace/scratch/diy-a-runtime/final-original/web/synth"
+      ],
+      "log": "export.log",
+      "returncode": 0,
+      "elapsed_ms": 15015.274
+    },
+    "validation": {
+      "elapsed_ms": 406.576
+    }
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "opencv-python-headless": "4.13.0.92",
+    "pillow": "13.0.0"
+  },
+  "bundle": {
+    "frames": 60,
+    "fps": 12,
+    "static_points": 1407714,
+    "static_bytes": 7176866,
+    "dynamic_files": 30,
+    "max_dynamic_points": 43032,
+    "front_images": 60,
+    "export_bytes": 14012854,
+    "first_last_x_m": [
+      2.0,
+      46.25
+    ]
+  },
+  "viewer_sha256": "b104cb468ba03c43f84198bccd08ed73796d68791352d127a86b392bb73dbe50"
+}
