@@ -237,14 +237,20 @@ async function verifySequence() {
         if (result.status === "rejected") failures.push(batch[offset].frame_id);
       });
     }
-    view = "follow";
     for (const snapshot of geometryById.values()) {
       if (drawn.has(snapshot.snapshot_id)) continue;
       const i = replay.ticks.findIndex((tick) => tick.geometry_id === snapshot.snapshot_id);
-      if (i >= 0) await select(i, { forceProbe: true });
+      if (i < 0) continue;
+      // Sparse forward-only observations can fall outside one camera preset.
+      for (const orientation of ["follow", "side"]) {
+        view = orientation;
+        await select(i, { forceProbe: true });
+        if (drawn.has(snapshot.snapshot_id)) break;
+      }
     }
     const first = replay.ticks.findIndex((tick) => tick.geometry_id);
     if (first >= 0) {
+      view = "follow";
       await select(first, { forceProbe: true });
       view = "side";
       await select(first, { forceProbe: true });

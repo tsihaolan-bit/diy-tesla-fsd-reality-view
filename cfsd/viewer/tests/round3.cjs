@@ -63,7 +63,10 @@ async function open(browser, url, fn) {
     return { ...details, external_requests: external.length, page_errors: errors, events: await events(page) };
   } catch (error) {
     console.error("failed route", url, await inspect(page).catch(() => null), errors);
-    console.error("recent events", (await events(page).catch(() => [])).slice(-6));
+    const trace = await events(page).catch(() => []);
+    console.error("unproven geometry or asset errors", trace.filter(({ type }) =>
+      ["geometry_unproven", "asset_error", "replay_error"].includes(type)));
+    console.error("recent events", trace.slice(-3));
     throw error;
   } finally {
     await context.close();
