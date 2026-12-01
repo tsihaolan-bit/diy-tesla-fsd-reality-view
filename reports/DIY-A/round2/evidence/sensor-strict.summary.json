@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "mode": "sensors",
+  "status": "ready",
+  "error": null,
+  "steps": {
+    "capture": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors.capture_sequence",
+        "--variant",
+        "full",
+        "--seed",
+        "42002",
+        "--output",
+        "/workspace/scratch/diy-a-round2/sensor-strict/tmpzmtt91ky/output"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-strict/peers/B",
+      "log": "capture.log",
+      "returncode": 0,
+      "elapsed_ms": 3498.013
+    },
+    "rig": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "build-recording",
+        "--manifest",
+        "/workspace/scratch/diy-a-round2/sensor-strict/capture/capture.json",
+        "--calibration",
+        "/workspace/scratch/diy-a-round2/sensor-strict/capture/calibration.json",
+        "--output",
+        "/workspace/scratch/diy-a-round2/sensor-strict/tmpofkixhvz/output"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-strict/peers/B",
+      "log": "rig.log",
+      "returncode": 0,
+      "elapsed_ms": 3023.758
+    },
+    "b_validate": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "validate-recording",
+        "--data",
+        "/workspace/scratch/diy-a-round2/sensor-strict/rig"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-strict/peers/B",
+      "log": "b-validate.log",
+      "returncode": 0,
+      "elapsed_ms": 1371.137
+    },
+    "build": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.geometry",
+        "build",
+        "/workspace/scratch/diy-a-round2/sensor-strict/rig/observations.json",
+        "/workspace/scratch/diy-a-round2/sensor-strict/d/tmps9gzl44g/output",
+        "--front-camera",
+        "front",
+        "--require-sync",
+        "--key-every",
+        "100",
+        "--voxel",
+        ".12",
+        "--conservative"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-strict/peers/D",
+      "log": "build.log",
+      "returncode": 0,
+      "elapsed_ms": 9300.691
+    },
+    "web": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.geometry",
+        "export",
+        "/workspace/scratch/diy-a-round2/sensor-strict/d/build",
+        "/workspace/scratch/diy-a-round2/sensor-strict/d/tmp0b08pb2u/output"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-strict/peers/D",
+      "log": "web.log",
+      "returncode": 0,
+      "elapsed_ms": 1418.625
+    },
+    "e_inspect": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round2/sensor-strict/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round2/sensor-strict/rig",
+        "--deps",
+        "/workspace/scratch/diy-a-round2/sensor-strict/vendor",
+        "--offline",
+        "--inspect"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-strict/peers/E",
+      "log": "catalog.json",
+      "returncode": 0,
+      "elapsed_ms": 214.848
+    }
+  },
+  "peers": {
+    "B": "042d50156d5b685d25966286765bb8a2873ae8ba",
+    "D": "dd92ce677cd34edb308c7ed59e9aa8e134f2f8a2",
+    "E": "1002e349ba8542d72f91c9d871a3137b6720bd84"
+  },
+  "seed": 42002,
+  "variant": "full",
+  "recording_name": "diy-b-turn-occlusion",
+  "recording_version": "2.0",
+  "actual_input_sha256sums": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "sensor_lock_sha256": "cfaab2856f40c1c9eb310958695dcf894e018096cbc9d561cf9eeefebc00b645",
+  "a_sha": "b770961cb2740a3dd098151f73222b5587edb008",
+  "a_repro_clean": true,
+  "input_files": 1195,
+  "scene_id": "diy-b-turn-occlusion",
+  "b_snapshot_id": "diy-b-turn-occlusion-full",
+  "source": "synthetic",
+  "camera_counts": {
+    "front": 293,
+    "left": 300
+  },
+  "snapshot_count": 6,
+  "snapshots": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "cutoff_ns": "1799999999007000123",
+      "observed_ns": "1799999999007000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "photos": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0000",
+          "timestamp_ns": "1799999999000000123",
+          "sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995",
+          "e_url": "/layers/3",
+          "b_rgb": "rgb/000000.png"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0000",
+          "timestamp_ns": "1799999999007000123",
+          "sha256": "fd8d01531281c921c6f526496b7c48ecca6bd492c21b07a6aa9f4bbbe28ebd93",
+          "e_url": "/layers/4",
+          "b_rgb": "rgb/000001.png"
+        }
+      ],
+      "path": "s00000"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "cutoff_ns": "1800000009007000123",
+      "observed_ns": "1800000009007000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "photos": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0100",
+          "timestamp_ns": "1800000009000000123",
+          "sha256": "d09eeacc9455f6dfe19f69af7c40c5dc25a897409d2cb9fb4e7afa4bba9d0acc",
+          "e_url": "/layers/8",
+          "b_rgb": "rgb/000200.png"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0100",
+          "timestamp_ns": "1800000009007000123",
+          "sha256": "eebd19544c9cbb2fbbe2beb9ad6a03c4e5c51b2e337121e1f74593d93523ea35",
+          "e_url": "/layers/9",
+          "b_rgb": "rgb/000201.png"
+        }
+      ],
+      "path": "s00100"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "cutoff_ns": "1800000011507000123",
+      "observed_ns": "1800000011507000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "photos": [
+        {
+          "camera_id": "left",
+          "frame_id": "left-0125",
+          "timestamp_ns": "1800000011507000123",
+          "sha256": "597e309b3a1cb95bae38253285461f83fcb08d08fe5ed4e071fbd142c1a54538",
+          "e_url": "/layers/13",
+          "b_rgb": "rgb/000250.png"
+        }
+      ],
+      "path": "s00125"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "cutoff_ns": "1800000012207000123",
+      "observed_ns": "1800000012207000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "photos": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0132",
+          "timestamp_ns": "1800000012200000123",
+          "sha256": "0f648486a4dab7675540c8130597eb6bf7ec298c8ce631dd4d1280835ffbbc3b",
+          "e_url": "/layers/17",
+          "b_rgb": "rgb/000257.png"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0132",
+          "timestamp_ns": "1800000012207000123",
+          "sha256": "4ef9b749862148d0457d9e3800df760d03cf7492d4522d820ec18e78dca773e1",
+          "e_url": "/layers/18",
+          "b_rgb": "rgb/000258.png"
+        }
+      ],
+      "path": "s00132"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "cutoff_ns": "1800000019007000123",
+      "observed_ns": "1800000019007000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "photos": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0200",
+          "timestamp_ns": "1800000019000000123",
+          "sha256": "2db59d0a76029b45c3b3c1e17b18d7088390c69adddeee76f0a7a7d5285f5dd4",
+          "e_url": "/layers/22",
+          "b_rgb": "rgb/000393.png"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0200",
+          "timestamp_ns": "1800000019007000123",
+          "sha256": "ecc9d7e67336ee4a9846f2ffd312aa1e923da5438453e64f7d93e4fc3050834b",
+          "e_url": "/layers/23",
+          "b_rgb": "rgb/000394.png"
+        }
+      ],
+      "path": "s00200"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "cutoff_ns": "1800000028907000123",
+      "observed_ns": "1800000028907000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "photos": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0299",
+          "timestamp_ns": "1800000028900000123",
+          "sha256": "85f53238f54c58a17d7c687f1c4e7eba6b959977830375d709a8a020f0cf939f",
+          "e_url": "/layers/27",
+          "b_rgb": "rgb/000591.png"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0299",
+          "timestamp_ns": "1800000028907000123",
+          "sha256": "adc6c217fa71e5f48cf3bd229e972a8328b2ff2b247acc7f9d5d8d9185db3fc8",
+          "e_url": "/layers/28",
+          "b_rgb": "rgb/000592.png"
+        }
+      ],
+      "path": "s00299"
+    }
+  ],
+  "browser_selection": [
+    0,
+    3,
+    5
+  ],
+  "input_rig_sha256": "3ff455b5bb3363294f5929ae3d14667fc0562f5643d2cc1e65a2d41fb262d53c",
+  "d_index_sha256": "fe544283f27ee38e4f091393d1de2777edf60649100242cf240872b75d97f6fc",
+  "catalog_sha256": "1220e963b299f64f1311bde6295b7f30b81da74f3821f628de9b2dc58ff881db"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "error": "Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evaluate (:311:30), <anonymous>:4:60)\n    at next (eval at evaluate (:311:30), <anonymous>:29:33)\n    at <anonymous>:8:14",
+  "tier": "lite",
+  "viewport": [
+    768,
+    512
+  ],
+  "dpr": 0.55,
+  "external_requests": [],
+  "request_failures": [],
+  "errors": [],
+  "screenshots": {},
+  "stages": {
+    "cold": {
+      "step": "static_decode",
+      "document_ms": 2327.576
+    }
+  },
+  "chromium": "156.0.8078.79"
+}

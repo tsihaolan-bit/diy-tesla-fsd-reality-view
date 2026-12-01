@@ -1,0 +1,202 @@
+{
+  "status": "passed",
+  "error": null,
+  "external_requests": [],
+  "request_failures": [],
+  "errors": [],
+  "screenshots": {
+    "000-geometry.png": "be1b2ffa69a9efd5b20228aff8c5092607c11012aaa639c94457e08ed59babf1",
+    "000-original.png": "d09898ca9eeca2f1f742eecc6c79730611a0d4b31b960d68787a9f90a65335ae",
+    "002-geometry.png": "cf22d8f6e490531022ba19b4282cdfd51c7790b029f6a735a7619b29caf3fedd",
+    "002-original.png": "730075ab20278d29e6b9358413651023193339a455ffe9b127f5d915af9e72b5",
+    "003-geometry.png": "49609950a8bea3e647d55e1095afbd52015bd41acc5ab65c29aa282baab81df6",
+    "003-original.png": "3119f23ecaf6459d89c905fc7512f82dcfc1fc444065d557ab7d413206a17aa4",
+    "005-geometry.png": "2b671b7f757aa5c24fceed38463a2362339cb5debc98f2c070bbf99ba4cf514a",
+    "005-original.png": "76ffce1bb618ad71b6d516b86e6b3052d8b4371e7d78961747c2eaa96d7fa497"
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "cutoff_ns": "1799999999007000123",
+      "index": 0,
+      "step": "verified",
+      "cameras": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0000",
+          "timestamp_ns": "1799999999000000123",
+          "sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995",
+          "e_url": "/layers/3",
+          "b_rgb": "rgb/000000.png",
+          "browser_rgba_sha256": "1c98ac129d3c9acc141eddca4b0951ae8a098c5524c3fd6f4a1c5caddb412862"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0000",
+          "timestamp_ns": "1799999999007000123",
+          "sha256": "fd8d01531281c921c6f526496b7c48ecca6bd492c21b07a6aa9f4bbbe28ebd93",
+          "e_url": "/layers/4",
+          "b_rgb": "rgb/000001.png",
+          "browser_rgba_sha256": "80dde0f0f5ef2ed6352b48160e6424a702c0cfad83496b2c390942d9aef15470"
+        }
+      ],
+      "geometry_ms": 1271.98,
+      "observed_label": "1799999999007000123 ns · diy_b_synthetic_sensor_ns",
+      "renderer": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 3612,
+        "activeSplats": 3612,
+        "frames": 8,
+        "object": null,
+        "camera": "tesla",
+        "eye": [
+          -12,
+          8,
+          1.2246467991473533e-15
+        ],
+        "t": 0,
+        "errors": [],
+        "carGlb": false
+      },
+      "camera_notice": "front-0000 · 1799999999000000123 ns"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "cutoff_ns": "1800000011507000123",
+      "index": 2,
+      "step": "verified",
+      "cameras": [
+        {
+          "camera_id": "left",
+          "frame_id": "left-0125",
+          "timestamp_ns": "1800000011507000123",
+          "sha256": "597e309b3a1cb95bae38253285461f83fcb08d08fe5ed4e071fbd142c1a54538",
+          "e_url": "/layers/13",
+          "b_rgb": "rgb/000250.png",
+          "browser_rgba_sha256": "380dabf9e9d1b7cb159e1c9a34c4c0840db2fb062028b31d248cc46256f244a9"
+        }
+      ],
+      "geometry_ms": 7221.983,
+      "observed_label": "1800000011507000123 ns · diy_b_synthetic_sensor_ns",
+      "renderer": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 24861,
+        "activeSplats": 24861,
+        "frames": 7,
+        "object": null,
+        "camera": "tesla",
+        "eye": [
+          -6.906309357125657,
+          8,
+          3.784266275382993
+        ],
+        "t": 0,
+        "errors": [],
+        "carGlb": false
+      },
+      "camera_notice": "无已确认前相机原片 · left-0125 · 1800000011507000123 ns"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "cutoff_ns": "1800000012207000123",
+      "index": 3,
+      "step": "verified",
+      "cameras": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0132",
+          "timestamp_ns": "1800000012200000123",
+          "sha256": "0f648486a4dab7675540c8130597eb6bf7ec298c8ce631dd4d1280835ffbbc3b",
+          "e_url": "/layers/17",
+          "b_rgb": "rgb/000257.png",
+          "browser_rgba_sha256": "f705130b8bdb3ab79ea341cfb8ec35bb5ac3d0ba11e0bb92adb54b92c5333f8e"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0132",
+          "timestamp_ns": "1800000012207000123",
+          "sha256": "4ef9b749862148d0457d9e3800df760d03cf7492d4522d820ec18e78dca773e1",
+          "e_url": "/layers/18",
+          "b_rgb": "rgb/000258.png",
+          "browser_rgba_sha256": "5ad0f9bd0177b386155cc21d28325c4580b18d88cd520ecf3ff308be6788ef3b"
+        }
+      ],
+      "geometry_ms": 5253.2,
+      "observed_label": "1800000012207000123 ns · diy_b_synthetic_sensor_ns",
+      "renderer": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 25081,
+        "activeSplats": 25081,
+        "frames": 6,
+        "object": null,
+        "camera": "tesla",
+        "eye": [
+          -6.40403271530964,
+          8,
+          4.450541158188109
+        ],
+        "t": 0,
+        "errors": [],
+        "carGlb": false
+      },
+      "camera_notice": "left-0132 · 1800000012207000123 ns"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "cutoff_ns": "1800000028907000123",
+      "index": 5,
+      "step": "verified",
+      "cameras": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0299",
+          "timestamp_ns": "1800000028900000123",
+          "sha256": "85f53238f54c58a17d7c687f1c4e7eba6b959977830375d709a8a020f0cf939f",
+          "e_url": "/layers/27",
+          "b_rgb": "rgb/000591.png",
+          "browser_rgba_sha256": "d586825bf497afa2b75a2c4318a6e3d95dddcbed6419bc5a651984a2e1b62f1e"
+        },
+        {
+          "camera_id": "left",
+          "frame_id": "left-0299",
+          "timestamp_ns": "1800000028907000123",
+          "sha256": "adc6c217fa71e5f48cf3bd229e972a8328b2ff2b247acc7f9d5d8d9185db3fc8",
+          "e_url": "/layers/28",
+          "b_rgb": "rgb/000592.png",
+          "browser_rgba_sha256": "b1002638689e829ea781f71286cdc5d9e6b8a692514695468bf7a2fcf0470c61"
+        }
+      ],
+      "geometry_ms": 5558.851,
+      "observed_label": "1800000028907000123 ns · diy_b_synthetic_sensor_ns",
+      "renderer": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 31595,
+        "activeSplats": 31595,
+        "frames": 6,
+        "object": null,
+        "camera": "tesla",
+        "eye": [
+          1.6850425429081657,
+          7.999999999999998,
+          4.990796368382409
+        ],
+        "t": 0,
+        "errors": [],
+        "carGlb": false
+      },
+      "camera_notice": "left-0299 · 1800000028907000123 ns"
+    }
+  ],
+  "peers": {
+    "B": "23bee7a80ff6e35a035eb8e0d43dc34d2b79660e",
+    "D": "dd92ce677cd34edb308c7ed59e9aa8e134f2f8a2",
+    "E": "1002e349ba8542d72f91c9d871a3137b6720bd84"
+  },
+  "a_sha": "ba2b2f79e7376aad09c480594f27ee8204e74590",
+  "actual_input_sha256sums": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "chromium": "156.0.8078.79"
+}

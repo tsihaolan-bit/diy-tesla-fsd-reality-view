@@ -1,0 +1,129 @@
+{
+  "status": "failed",
+  "error": "Build and Web source differ for s00000",
+  "steps": {
+    "capture": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors.capture_sequence",
+        "--variant",
+        "short",
+        "--seed",
+        "42002",
+        "--output",
+        "/workspace/scratch/diy-a-round2/sensor-short/tmpnuefjtp_/output"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-short/peers/B",
+      "log": "capture.log",
+      "returncode": 0,
+      "elapsed_ms": 767.181
+    },
+    "rig": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "build",
+        "--manifest",
+        "/workspace/scratch/diy-a-round2/sensor-short/capture/capture.json",
+        "--calibration",
+        "/workspace/scratch/diy-a-round2/sensor-short/capture/calibration.json",
+        "--output",
+        "/workspace/scratch/diy-a-round2/sensor-short/tmp3ps7d8bi/output"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-short/peers/B",
+      "log": "rig.log",
+      "returncode": 0,
+      "elapsed_ms": 466.895
+    },
+    "b_validate": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "validate-capture",
+        "--data",
+        "/workspace/scratch/diy-a-round2/sensor-short/rig",
+        "--load-rig"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-short/peers/B",
+      "log": "b-validate.log",
+      "returncode": 0,
+      "elapsed_ms": 371.608
+    },
+    "build": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.geometry",
+        "build",
+        "/workspace/scratch/diy-a-round2/sensor-short/rig/observations.json",
+        "/workspace/scratch/diy-a-round2/sensor-short/d/tmp6lvjtwwp/output",
+        "--front-camera",
+        "front",
+        "--require-sync",
+        "--key-every",
+        "15",
+        "--voxel",
+        ".12",
+        "--conservative"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-short/d/peers/D",
+      "log": "build.log",
+      "returncode": 0,
+      "elapsed_ms": 1117.415
+    },
+    "web": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.geometry",
+        "export",
+        "/workspace/scratch/diy-a-round2/sensor-short/d/build",
+        "/workspace/scratch/diy-a-round2/sensor-short/d/tmpummtpa46/output"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-short/d/peers/D",
+      "log": "web.log",
+      "returncode": 0,
+      "elapsed_ms": 1279.073
+    },
+    "e_inspect": {
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round2/sensor-short/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round2/sensor-short/rig",
+        "--deps",
+        "/workspace/scratch/diy-a-round2/sensor-short/vendor",
+        "--offline",
+        "--inspect"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round2/sensor-short/peers/E",
+      "log": "catalog.json",
+      "returncode": 0,
+      "elapsed_ms": 124.277
+    }
+  },
+  "peers": {
+    "B": "23bee7a80ff6e35a035eb8e0d43dc34d2b79660e",
+    "D": "6b7d954234abb9f7271a5cf849aeb941e4451775",
+    "E": "1002e349ba8542d72f91c9d871a3137b6720bd84"
+  },
+  "seed": 42002,
+  "variant": "short",
+  "actual_input_sha256sums": "f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9",
+  "sensor_lock_sha256": "cedcd70a375a36590387ca3fba0d92aac6c6859109f8b6b060eaafcf180ac107",
+  "a_sha": "a89dbb8a4675a2e67865d19be232d70e0986a976",
+  "a_repro_clean": false,
+  "input_files": 115
+}
