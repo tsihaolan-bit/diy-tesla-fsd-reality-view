@@ -1,0 +1,150 @@
+{
+  "solo30": {
+    "source": "synthetic",
+    "source_format": "directory",
+    "input": {
+      "sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+      "basis": "verified SHA256SUMS file",
+      "files": null
+    },
+    "window": {
+      "requested_seconds": 30,
+      "start_ns": "1799999999000000123",
+      "cutoff_ns": "1800000028907000123",
+      "last_primary_ns": "1800000028900000123",
+      "available_span_ns": "29900000000"
+    },
+    "pose_input": "procedurally generated source ego pose",
+    "depth_input": {
+      "front": "optical_z",
+      "left": "optical_z"
+    },
+    "recording": {
+      "format_version": "2.0",
+      "recording": "diy-b-turn-occlusion",
+      "variant": "full",
+      "seed": 42002,
+      "capture": "capture.json",
+      "calibration": "calibration.json",
+      "integrity": "SHA256SUMS",
+      "capture_provenance": {
+        "acquisition": "procedural",
+        "container": "directory_sequence",
+        "nature": "synthetic"
+      },
+      "image_size": [
+        64,
+        40
+      ],
+      "nominal_hz_per_camera": 10,
+      "slot_interval": [
+        0,
+        300
+      ],
+      "nominal_duration_ns": "30000000000",
+      "camera_order": [
+        "front",
+        "left"
+      ],
+      "primary_camera_id": "front",
+      "source_clock_domain": "diy_b_synthetic_sensor_ns",
+      "source_clock_origin_ns": "1799999999000000123",
+      "left_offset_ns": "7000000",
+      "observation_cutoff_ns": "1800000028907000123",
+      "retained": {
+        "front": 293,
+        "left": 300
+      },
+      "dropped_front_slots": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "lidar_capture_ids": [
+        "front-0116",
+        "front-0117",
+        "front-0118",
+        "front-0119",
+        "front-0120"
+      ],
+      "asset_sampling": "all retained first-hit RGB/depth frames; five source-local sparse LiDAR captures",
+      "truth_location": "separate evaluation directory generated only with --truth",
+      "generator": "python -m cfsd.sensors.capture_sequence --variant full --seed 42002 --output NEW_DIR",
+      "started_wall_ns": null,
+      "finished_wall_ns": null,
+      "wall_clock_domain": null
+    },
+    "mapping_cameras": [
+      "front"
+    ],
+    "evaluation_cameras": [
+      "left"
+    ],
+    "mapping_batches": 293,
+    "output_sha256sums": {
+      "observed": "cb4940f63968847b8e288ca7b72d0495a089e13841a61618f81767dd70b90767",
+      "evaluation": "10a8b3c0f9b4ce5772c95e74248128adf8cacccf0ea2ba18e40d32454477041d",
+      "rig": "e87117f0a9bafcbb32cd1025458457d8c825df93ccb837dfc3cb6b24418d84fe",
+      "evidence": "38d8eb5c5c37dc7abfed7a9e98c48d19c62f362ec1cea5c4c5a5d0b57b6c0264"
+    },
+    "package_sha256": "278d316fa471ba81474a24cf36255043f07d271331b9cff872ac55f0aad324ab",
+    "all_ply_spz_side_depth_support_equal_r2": true
+  },
+  "ros-d": {
+    "source": "synthetic",
+    "source_format": "bag",
+    "input": {
+      "sha256": "cd699994150a1e3d000dad555bf407091d0260ef571fc8a69d48136647873520",
+      "files": {
+        "bag/bag.db3": "23b7e1aff89960fa5abacd8b30940f1f594b5f05511c33163c92f809645d9f74",
+        "bag/metadata.yaml": "4964aa160a600ad27d29a121bb5d47a758bfde6c02eb978ca061c28ddb2e995a",
+        "config.json": "cd677ce831d0afba20cc5414e9eda20464abaadc6c166fb1ae5fc33c6ffee410",
+        "recording.json": "5f9af602d0646454ace375a4211d93fbf3790d40731602bbb453c072e26778d6"
+      }
+    },
+    "window": {
+      "requested_seconds": 5,
+      "start_ns": "1000000123",
+      "cutoff_ns": "1307000123",
+      "last_primary_ns": "1300000123",
+      "available_span_ns": "300000000"
+    },
+    "pose_input": "synthetic_reference_pose",
+    "depth_input": {
+      "front": "ray_range",
+      "left": "optical_z"
+    },
+    "recording": {
+      "schema_version": "3.0",
+      "source": "synthetic",
+      "recording_complete": true,
+      "started_wall_ns": "1799999999000000123",
+      "finished_wall_ns": "1800000002000000123",
+      "wall_clock_domain": "unix_epoch_ns",
+      "wall_clock_basis": "injected fixture timestamps, not actual capture time",
+      "source_notes": "Round 2 synthetic pixels, ROS 2 protocol only",
+      "configuration_sha256": "cd677ce831d0afba20cc5414e9eda20464abaadc6c166fb1ae5fc33c6ffee410"
+    },
+    "mapping_cameras": [
+      "front"
+    ],
+    "evaluation_cameras": [
+      "left"
+    ],
+    "mapping_batches": 4,
+    "output_sha256sums": {
+      "observed": "e757290a2722215cce16959e764102db91a479fd598822b56298ce8cab9657ae",
+      "evaluation": "9aeb9a5fb2853acf13c7a4721ea7dfde86c23e0906f92dfa1e5360085d951cbc",
+      "rig": "4c7e8be80adb54bf5f83f2e8cb39ff0197310b24a529dc33e6649499b3b3843c",
+      "evidence": "2e7b081325b1e0e621d41aacfbc65914304d7466a87fa4155b3a767e08393ea8"
+    },
+    "package_sha256": "e8c2d7edc6dc4516aa915432afb688463249deeac6b1e474146cd44b39cdfb6b"
+  },
+  "solo5": {
+    "all_ply_spz_side_depth_support_equal_r2": true
+  }
+}
