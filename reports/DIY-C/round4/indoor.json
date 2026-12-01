@@ -1,0 +1,154 @@
+{
+  "dataset": "Open3D SampleRedwoodRGBDImages",
+  "source": "indoor_public_rgbd",
+  "archive_sha256": "4f161ba04d81cbe628fc69dac20552749f1b255b0090fe51c766e5d02355937b",
+  "mapping": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "heldout": 4,
+  "voxel_m": 0.025,
+  "points": 16609,
+  "T_world_camera": [
+    [
+      0.999853,
+      -0.00039972,
+      0.0171503,
+      2.00124
+    ],
+    [
+      -0.000434556,
+      0.998818,
+      0.0486137,
+      1.90487
+    ],
+    [
+      -0.0171495,
+      -0.048614,
+      0.998671,
+      -0.305411
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "integer_center_K": [
+    [
+      525.0,
+      0.0,
+      319.5
+    ],
+    [
+      0.0,
+      525.0,
+      239.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "axial_unit": "m",
+  "pose_translation_3_to_4_m": 0.025121557356183124,
+  "read_members_sha256": {
+    "odometry.log": "06c527e3715ce1c3b8b30839e15d866dda067a392e8d91fbf5c4450c54cb0b12",
+    "rgbd.match": "6da5acb7945e539950ae800ef5d3c416a3bad958ee5450b9480834394b746bcb",
+    "camera_primesense.json": "69ec0cb6a0beeead2551e332e1f728df6d1fe37f4b056410580733d2dbc54259",
+    "depth/00000.png": "3eff7854dd5f056fe6f67ce68999a632fbc1fe6f3555cc00f83528312d6cb186",
+    "color/00000.jpg": "29468161241d7ef92312991cf0019d7ccf199db1fafbf783d27288ef279d270a",
+    "depth/00001.png": "9c2a4fc35748ecc883e0142e5353a4d6da22afde9702db3a580ed767aa2b17f2",
+    "color/00001.jpg": "99afaf2e053d57f63b0ef730e6c32d2ae313ad2ef9e83218e253f020188a61df",
+    "depth/00002.png": "98041b11392817c2781b8853953aa483f707cc19b1c1a9ab2eab6fccac8ee240",
+    "color/00002.jpg": "2c540e0a3c76973b32bcff184ca5dfdec074f262615c4bb5b4d40370429905bd",
+    "depth/00003.png": "1861e3fc0fc69c60c98d38730f0c8b5e57eba3311b6499356122e73fb3745849",
+    "color/00003.jpg": "0ceb63f92fa3c37fe594d480593ff85422c32bcefbfbe468b628af33eeb5f6b3",
+    "depth/00004.png": "b1dbfb18965ff45e6a927bef653181a4f3a7a99e6638d1190064c3f0dbc60f29",
+    "color/00004.jpg": "f32bc60e53da906355e57f879ffabc1195203de19964f3b6e1bd17d1ab14b4ec"
+  },
+  "pixels": 307200,
+  "counts": {
+    "support": 15997,
+    "unknown": 291203,
+    "valid_reference": 269051,
+    "intersection": 15458,
+    "agreement": 14815,
+    "occluded": 383,
+    "foreground_conflict": 260,
+    "edge": 3215
+  },
+  "fractions": {
+    "support": 0.05207356770833333,
+    "unknown": 0.9479264322916666,
+    "valid_reference": 0.8758170572916667,
+    "intersection": 0.050319010416666664,
+    "agreement": 0.04822591145833333,
+    "occluded": 0.0012467447916666666,
+    "foreground_conflict": 0.0008463541666666667,
+    "edge": 0.010465494791666667
+  },
+  "intersection_over_valid_ref": 0.05745379128864044,
+  "axial_tolerance_m": 0.05,
+  "groups": {
+    "intersection": {
+      "pixels": 15458,
+      "median_m": 0.00741601562500005,
+      "p95_m": 0.03535129766464246,
+      "witness": {
+        "x": 61,
+        "y": 121,
+        "predicted_m": 2.6251094341278076,
+        "observed_m": 1.37
+      }
+    },
+    "surface_agreement": {
+      "pixels": 14815,
+      "median_m": 0.0070320358276367845,
+      "p95_m": 0.02491023159027089,
+      "witness": {
+        "x": 535,
+        "y": 377,
+        "predicted_m": 1.555276870727539,
+        "observed_m": 1.605
+      }
+    },
+    "edge": {
+      "pixels": 421,
+      "median_m": 0.015849212646484645,
+      "p95_m": 1.1924116325378418,
+      "witness": {
+        "x": 57,
+        "y": 16,
+        "predicted_m": 1.3538037538528442,
+        "observed_m": 2.602
+      }
+    },
+    "occluded": {
+      "pixels": 383,
+      "median_m": 0.6093932895660401,
+      "p95_m": 1.1888584327697753,
+      "witness": {
+        "x": 61,
+        "y": 121,
+        "predicted_m": 2.6251094341278076,
+        "observed_m": 1.37
+      }
+    },
+    "foreground_conflict": {
+      "pixels": 260,
+      "median_m": 0.11516284751892103,
+      "p95_m": 1.1568368372917177,
+      "witness": {
+        "x": 57,
+        "y": 16,
+        "predicted_m": 1.3538037538528442,
+        "observed_m": 2.602
+      }
+    }
+  }
+}
