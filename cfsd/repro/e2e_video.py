@@ -3,6 +3,7 @@
 import argparse
 import base64
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -12,6 +13,7 @@ from playwright.sync_api import sync_playwright
 from .__main__ import read_json, write_json
 from .e2e import viewer_service
 from .e2e_browser import first_geometry, snapshot, switch_side, verify_original
+from .e2e_sync import rig_frames, select_sync_side, sync_event, sync_state, verify_sync_original
 from .offline import digest
 from .offline_browser import CHROMIUM_ARGS, attach, wait_until
 
@@ -64,7 +66,7 @@ class Screencast:
 
 def labels(receipt):
     data = receipt["input"]
-    if data["source"] == "synthetic":
+    if data["source"] == "synthetic" and data["recording"] == "diy-b-turn-occlusion":
         return ("Procedural synthetic capture · 64×40 source",
                 "Depth: simulated registered optical Z · Pose: procedural ego trajectory")
     provenance = data.get("capture_provenance") or {}
@@ -130,6 +132,68 @@ def verify_pair(page, case, scenes, rows, index, stage, receipt, result):
     })
 
 
+def record_sync(page, args, case, receipt, scene, result):
+    first = sync_event(page, "geometry_first_paint")
+    b_frames, rig = rig_frames(case)
+
+    def note(stage):
+        current = sync_state(page)["current"]
+        checked = verify_sync_original(page, case, current, scene, b_frames, rig)
+        source, provenance = labels(receipt)
+        page.evaluate("""lines => {
+            document.getElementById('agent-a-caption')?.remove();
+            const p = document.createElement('aside');
+            p.id = 'agent-a-caption';
+            Object.assign(p.style, {position:'fixed', bottom:'10px', left:'16px', right:'16px',
+              background:'#0a1219', color:'#eff8ff', border:'1px solid #456778', padding:'9px',
+              borderRadius:'8px', font:'12px/1.4 system-ui', zIndex:'9999', pointerEvents:'none'});
+            p.textContent = lines.join(' | ');
+            document.body.append(p);
+        }""", [
+            stage, source, provenance,
+            "Exposure and geometry cutoffs use the capture clock above. Video uses browser wall time.",
+        ])
+        result["events"].append({"stage": stage, "clock_ns": str(time.monotonic_ns()),
+                                 "current": current, "original": checked})
+
+    camera = Screencast(page, args.out / "frames")
+    camera.start()
+    try:
+        note("1. Follow, synchronized original and 3D")
+        page.wait_for_timeout(1900)
+        start, end, side = select_sync_side(page)
+        if side["geometry_id"] != first["geometry_id"] or side["eye"] == first["eye"]:
+            raise ValueError("Side view did not draw the first geometry from a different eye")
+        result["side_switch_wall_ms"] = (end - start) / 1e6
+        note("2. Side, render from a new eye")
+        page.wait_for_timeout(2000)
+        page.locator("#play").evaluate("(button) => button.click()")
+        wait_until(page, """() => {
+            const replay = window.diySyncReplay.inspect();
+            return replay.playing && replay.current.index >= 3 && replay.current.original_decoded;
+        }""", timeout=25)
+        page.locator("#play").evaluate("(button) => button.click()")
+        wait_until(page, "() => !window.diySyncReplay.inspect().playing", timeout=10)
+        selected = sync_state(page)["current"]["index"]
+        note("3. Paused after advancing original exposures")
+        page.wait_for_timeout(1900)
+        if sync_state(page)["current"]["index"] != selected:
+            raise ValueError("The paused replay advanced without input")
+        page.locator("#timeline").evaluate("""slider => {
+            slider.value = 0; slider.dispatchEvent(new Event('input'));
+        }""")
+        wait_until(page, """() => {
+            const replay = window.diySyncReplay.inspect();
+            return !replay.playing && replay.current.index === 0 && replay.current.original_decoded;
+        }""", timeout=25)
+        note("4. Historical jump, first exposure while paused")
+        page.wait_for_timeout(2300)
+        ended = time.monotonic_ns()
+    finally:
+        camera.stop()
+    return camera, ended
+
+
 def record(args, result):
     case = args.matrix / args.case
     receipt = read_json(case / "result.json")
@@ -144,41 +208,12 @@ def record(args, result):
             browser = api.chromium.launch(executable_path=args.chromium, args=CHROMIUM_ARGS)
             page = browser.new_page(viewport=VIEWPORT, device_scale_factor=1)
             attach(page, result, origin)
-            page.goto(origin + "?dpr=0.55", wait_until="domcontentloaded", timeout=25000)
-            first_geometry(page, rows[0]["snapshot_id"], scene["snapshots"][0]["observed"]["ns"])
-            camera = Screencast(page, args.out / "frames")
-            camera.start()
-            try:
-                verify_pair(page, case, scene, rows, 0, "1. Follow · verified original and reconstruction", receipt, result)
-                page.wait_for_timeout(1800)
-                previous = snapshot(page)
-                switch_side(page, previous)
-                verify_pair(page, case, scene, rows, 0, "2. Side · new view of the same observed snapshot", receipt, result)
-                page.wait_for_timeout(1700)
-                overlay(page, None)
-                page.locator("#play").evaluate("(button) => button.click()")
-                wait_until(page, """() => document.querySelector('#play').getAttribute('aria-pressed') === 'true'""", timeout=10)
-                wait_until(page, """id => {
-                    const state = window.diyObserver.inspect();
-                    return state.status === 'ready' && state.current && state.current !== id;
-                }""", arg=rows[0]["snapshot_id"], timeout=35)
-                page.locator("#play").evaluate("(button) => button.click()")
-                wait_until(page, """() => document.querySelector('#play').getAttribute('aria-pressed') === 'false'""", timeout=10)
-                active = snapshot(page)["current"]
-                selected = next(i for i, item in enumerate(rows) if item["snapshot_id"] == active)
-                verify_pair(page, case, scene, rows, selected, "3. Pause after replay advances", receipt, result)
-                page.wait_for_timeout(1750)
-                if snapshot(page)["current"] != active:
-                    raise ValueError("E paused playhead moved")
-                overlay(page, None)
-                page.locator("#timeline").evaluate("""slider => {
-                    slider.value = 0; slider.dispatchEvent(new Event('input'));
-                }""")
-                verify_pair(page, case, scene, rows, 0, "4. Paused history · back to the first source exposure", receipt, result)
-                page.wait_for_timeout(2200)
-                ended = time.monotonic_ns()
-            finally:
-                camera.stop()
+            if args.mode == "sync":
+                page.goto(origin + "sync?dpr=0.55", wait_until="domcontentloaded", timeout=25000)
+                camera, ended = record_sync(page, args, case, receipt, scene, result)
+            else:
+                page.goto(origin + "?dpr=0.55", wait_until="domcontentloaded", timeout=25000)
+                camera, ended = record_observer(page, args, case, receipt, scene, rows, result)
     if result["external_requests"] or result["request_failures"] or result["errors"]:
         raise ValueError("Browser recorded page, resource or external errors during screencast")
     target = args.out / "operation.mp4"
@@ -194,15 +229,56 @@ def record(args, result):
                   codec=stream["codec_name"], size=[stream["width"], stream["height"]], fps=stream["avg_frame_rate"])
 
 
+def record_observer(page, args, case, receipt, scene, rows, result):
+    first_geometry(page, rows[0]["snapshot_id"], scene["snapshots"][0]["observed"]["ns"])
+    camera = Screencast(page, args.out / "frames")
+    camera.start()
+    try:
+        verify_pair(page, case, scene, rows, 0, "1. Follow · verified original and reconstruction", receipt, result)
+        page.wait_for_timeout(1800)
+        previous = snapshot(page)
+        switch_side(page, previous)
+        verify_pair(page, case, scene, rows, 0, "2. Side · new view of the same observed snapshot", receipt, result)
+        page.wait_for_timeout(1700)
+        overlay(page, None)
+        page.locator("#play").evaluate("(button) => button.click()")
+        wait_until(page, """() => document.querySelector('#play').getAttribute('aria-pressed') === 'true'""", timeout=10)
+        wait_until(page, """id => {
+            const state = window.diyObserver.inspect();
+            return state.status === 'ready' && state.current && state.current !== id;
+        }""", arg=rows[0]["snapshot_id"], timeout=35)
+        page.locator("#play").evaluate("(button) => button.click()")
+        wait_until(page, """() => document.querySelector('#play').getAttribute('aria-pressed') === 'false'""", timeout=10)
+        active = snapshot(page)["current"]
+        selected = next(i for i, item in enumerate(rows) if item["snapshot_id"] == active)
+        verify_pair(page, case, scene, rows, selected, "3. Pause after replay advances", receipt, result)
+        page.wait_for_timeout(1750)
+        if snapshot(page)["current"] != active:
+            raise ValueError("E paused playhead moved")
+        overlay(page, None)
+        page.locator("#timeline").evaluate("""slider => {
+            slider.value = 0; slider.dispatchEvent(new Event('input'));
+        }""")
+        verify_pair(page, case, scene, rows, 0, "4. Paused history · back to the first source exposure", receipt, result)
+        page.wait_for_timeout(2200)
+        ended = time.monotonic_ns()
+    finally:
+        camera.stop()
+    return camera, ended
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matrix", type=Path, required=True)
     parser.add_argument("--case", default="30s-01")
+    parser.add_argument("--mode", choices=("observer", "sync"), default="observer")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--chromium", default="/usr/bin/chromium")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
     args = parser.parse_args()
+    if not re.fullmatch(r"[0-9]+s-[0-9]+", args.case):
+        parser.error("--case must be a benchmark case name like 30s-01")
     args.matrix = args.matrix.resolve()
     args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=False)

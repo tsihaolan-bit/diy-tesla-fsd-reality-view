@@ -157,6 +157,7 @@ def main():
     parser.add_argument("--chromium", default="/usr/bin/chromium")
     parser.add_argument("--viewport", type=int, nargs=2, default=[800, 560])
     parser.add_argument("--dpr", type=float, default=.55)
+    parser.add_argument("--mode", choices=("observer", "sync"), default="observer")
     args = parser.parse_args()
     report = {"status": "incomplete", "error": None, "clock": CLOCK, "viewport_px": args.viewport, "dpr": args.dpr,
               "external_requests": [], "request_failures": [], "errors": []}
@@ -165,7 +166,12 @@ def main():
         write_json(args.out, report)
 
     try:
-        run(args, report, save)
+        if args.mode == "sync":
+            from .e2e_sync import run_sync
+
+            run_sync(args, report, save)
+        else:
+            run(args, report, save)
     except Exception as exc:
         report.update(status="failed", error=str(exc))
     save()

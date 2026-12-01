@@ -26,3 +26,21 @@ OPENBLAS_NUM_THREADS=1 "$DIY_PY" -B -m cfsd.repro.offline prepare --profile smal
 `benchmark.json` 与 `timings.csv` 每次运行完成即更新。每次的 `result.json`、CLI 日志和 `d/web/index.json` 另存。跑完整矩阵时改用新根目录，并传 `--durations 5 30 --repeats 3`。每档以同一源起点截取真实曝光，保留两档各自的输入规模和哈希。不会把前缀媒体重采样成同一个数量。
 
 工具读取 B 已规范化前的只读观测目录或其 ZIP。正式 Isaac 必须使用负责人授权的原录包并经 B 转成 `capture.json`、`calibration.json` 及引用的观测资源，再由 A 按同一命令计时。原生 ROS 2 bag 转换归 B。只有一条相机流时通过 `--front-camera <id> --admission diagnostic` 选择单相机诊断兼容路径。此处没有正式 Isaac 运行结果。
+
+## 第三轮 D/E 接口
+
+D 的 `first_chunk_ready` 在首次 SPZ 可读、校验和发布之后发出。E 的同步页以实际帧缓冲差分证明几何首帧和切侧视。使用 `--pipeline stream` 可按同一组参数测两档。前向 RGB-D 用于 D 建图，已录其他相机仍留在 B 和 E 的原片索引。录屏单独运行。
+
+```bash
+"$DIY_PY" -B -m cfsd.repro.e2e --pipeline stream \
+  --recording "$DIY_RUN/recording" --root "$DIY_RUN/stream" \
+  --a-package "$DIY_RUN/a-package" --git-store "$DIY_RUN/peers.git" --fetch \
+  --b-sha bc5b21b94b1dcf8b485353845413906d14172e02 \
+  --d-sha 4ad0eb2d528f57125785a9fcdfec70d8d25d2090 \
+  --e-sha c76d57e33e624d48c411c906418f6a7aa7287a59 \
+  --durations 5 30 --repeats 3
+"$DIY_PY" -B -m cfsd.repro.e2e_video --mode sync --matrix "$DIY_RUN/stream" \
+  --case 30s-01 --out "$DIY_RUN/video"
+```
+
+浏览器为系统 Chromium，录制需要系统 FFmpeg（libx264）和 ffprobe。每次测时使用新的浏览器上下文和输出目录，重用已验证的同一套本机 JS，未清空 OS 页缓存。D 分段融合与原版 export 校验的内部用时另列，端到端结果直接取同机单调时钟起止。视频独立使用本地 E 同步页；相机原片时刻与历史几何截止分别通过页面标签和相同像素验证。

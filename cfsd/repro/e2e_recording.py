@@ -74,10 +74,10 @@ def read_entry(access, name, *, optional=False):
 def prefix(access, output, seconds, *, authorized_isaac=False):
     output.mkdir()
     raw_capture = read_entry(access, "capture.json")
-    raw_calibration = read_entry(access, "calibration.json")
     capture = json.loads(raw_capture)
     if capture["source"] == "isaac" and not authorized_isaac:
         raise ValueError("Isaac capture needs the user-authorized recording input")
+    raw_calibration = read_entry(access, "calibration.json")
     recording_raw = read_entry(access, "recording.json", optional=True)
     recording = json.loads(recording_raw) if recording_raw else {}
     sums = read_entry(access, "SHA256SUMS", optional=True)

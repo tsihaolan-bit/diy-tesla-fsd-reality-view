@@ -22,7 +22,8 @@ from .sensor_replay import ENV, SENSOR_LOCK, local_dependencies, materialize_pee
 REPO_URL = "https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view.git"
 MEASURES = [
     "unpack_stage_ms", "b_sync_ms", "first_geometry_from_fusion_ms", "fusion_ms",
-    "export_ms", "viewer_start_ms", "first_viewer_frame_ms", "camera_switch_ms",
+    "export_ms", "d_stream_wall_ms", "d_read_backproject_ms",
+    "viewer_start_ms", "first_viewer_frame_ms", "camera_switch_ms",
     "offline_to_first_viewer_frame_ms", "offline_to_switch_complete_ms",
 ]
 
@@ -89,6 +90,28 @@ def detect_geometry(case, report):
     """D writes source.json last. Observe its staging output before atomic publish."""
     if "first_geometry" in report:
         return
+
+
+def detect_chunk(case, report):
+    if "first_geometry" in report:
+        return
+    path = case / "d/events.jsonl"
+    if not path.is_file():
+        return
+    line = path.read_text().splitlines()[0:1]
+    if not line:
+        return
+    try:
+        event = json.loads(line[0])
+    except ValueError:
+        return
+    if event["event"] == "first_chunk_ready" and event["static_points"] > 0:
+        report["first_geometry"] = {
+            "monotonic_ns": str(time.monotonic_ns()), "snapshot_id": event["snapshot_id"],
+            "observed_until_ns": event["observation_cutoff_ns"], "static_points": event["static_points"],
+            "publication_state": "published and SPZ round-trip verified by D",
+            "producer_elapsed_ms": event["elapsed_ms"], "poll_interval_ms": 50,
+        }
     output = case / "d"
     candidates = [*output.glob("tmp*/result/s*/source.json"), *output.glob("build/s*/source.json")]
     for file in sorted(candidates):
@@ -153,7 +176,9 @@ def run_case(args, case, seconds, repeat):
         with phase(out, "unpack_stage"):
             with open_recording(args.recording) as access:
                 out["input"] = prefix(access, case / "capture", seconds, authorized_isaac=args.authorized_isaac)
-        if out["input"]["source"] == "synthetic":
+        provenance = out["input"]["capture_provenance"] or {}
+        if (out["input"]["source"] == "synthetic" or provenance.get("nature") == "synthetic"
+                or provenance.get("acquisition") == "procedural"):
             out["data_class"] = "synthetic regression"
         else:
             out["data_class"] = out["input"]["source"]
@@ -169,15 +194,31 @@ def run_case(args, case, seconds, repeat):
         out["admission"] = read_json(rig / "admission.json")
         out["rig_observations_sha256"] = digest(rig / "observations.json")
         geometry = case / "d"
-        geometry.mkdir()
-        sync_flag = "--sync-rig" if args.admission == "diagnostic" else "--require-sync"
-        process(out, "d_fusion", [*py, "cfsd.geometry", "build", rig / "observations.json",
-                geometry / "build", "--front-camera", args.front_camera, sync_flag,
-                "--key-every", str(args.key_every), "--voxel", str(args.voxel), "--conservative"],
-                d, case, watch=lambda: detect_geometry(case, out))
+        if args.pipeline == "stream":
+            process(out, "d_fusion", [*py, "cfsd.geometry.stream", rig / "observations.json", geometry,
+                    "--camera", args.front_camera, "--voxel", str(args.voxel)],
+                    d, case, watch=lambda: detect_chunk(case, out))
+            events = [json.loads(line) for line in (geometry / "events.jsonl").read_text().splitlines()]
+            complete = events[-1]
+            if complete["event"] != "complete":
+                raise ValueError("D stream did not complete")
+            out["d_events"] = events
+            out["metrics_ms"].update(
+                d_stream_wall_ms=out["stages"]["d_fusion"]["elapsed_ms"],
+                d_read_backproject_ms=round(complete["load_backproject_ms"], 3),
+                fusion_ms=round(complete["fusion_ms"], 3),
+                export_ms=round(sum(event.get("export_verify_publish_ms", 0) for event in events), 3),
+            )
+        else:
+            geometry.mkdir()
+            sync_flag = "--sync-rig" if args.admission == "diagnostic" else "--require-sync"
+            process(out, "d_fusion", [*py, "cfsd.geometry", "build", rig / "observations.json",
+                    geometry / "build", "--front-camera", args.front_camera, sync_flag,
+                    "--key-every", str(args.key_every), "--voxel", str(args.voxel), "--conservative"],
+                    d, case, watch=lambda: detect_geometry(case, out))
+            process(out, "d_export", [*py, "cfsd.geometry", "export", geometry / "build", geometry / "web"], d, case)
         if "first_geometry" not in out:
             raise ValueError("D did not publish a usable first geometry bundle")
-        process(out, "d_export", [*py, "cfsd.geometry", "export", geometry / "build", geometry / "web"], d, case)
         index = geometry / "web/index.json"
         out["index"] = index.relative_to(case).as_posix()
         out["index_sha256"] = digest(index)
@@ -197,6 +238,7 @@ def run_case(args, case, seconds, repeat):
             process(out, "e_browser", [
                 *py, "cfsd.repro.e2e_browser", "--origin", origin, "--case", case, "--out", observer,
                 "--chromium", args.chromium, "--viewport", *args.viewport, "--dpr", args.dpr,
+                "--mode", "sync" if args.pipeline == "stream" else "observer",
             ], REPO, case, timeout=150)
         out["status"] = "passed"
     except (KeyError, ValueError, TypeError, OSError, TimeoutError, subprocess.SubprocessError) as exc:
@@ -209,7 +251,7 @@ def run_case(args, case, seconds, repeat):
             out["browser"] = read_json(observer)
         for name, key in (("unpack_stage", "unpack_stage_ms"), ("b_sync", "b_sync_ms"),
                           ("d_fusion", "fusion_ms"), ("d_export", "export_ms"), ("e_start", "viewer_start_ms")):
-            if name in out["stages"]:
+            if name in out["stages"] and key not in out["metrics_ms"]:
                 out["metrics_ms"][key] = out["stages"][name]["elapsed_ms"]
         if "first_geometry" in out:
             out["metrics_ms"]["first_geometry_from_fusion_ms"] = delta(
@@ -269,6 +311,8 @@ def main():
     parser.add_argument("--durations", nargs="+", type=int, default=[5, 30])
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--front-camera", default="front")
+    parser.add_argument("--pipeline", choices=("batch", "stream"), default="batch",
+                        help="select Round 2 batch or Round 3 D stream and E synchronized replay")
     parser.add_argument("--admission", choices=("multi-required", "diagnostic"), default="multi-required")
     parser.add_argument("--tolerance-ns", type=int, default=20_000_000)
     parser.add_argument("--voxel", type=float, default=.12)
@@ -298,7 +342,7 @@ def main():
         "a_repro_clean": not subprocess.check_output(["git", "status", "--porcelain", "--", "cfsd/repro"], cwd=REPO, text=True),
         "source_input": str(args.recording), "sources_only": True,
         "a_package_sha256": digest(args.root / "a-package/package_manifest.json"),
-        "settings": {k: getattr(args, k) for k in ("durations", "repeats", "front_camera", "admission",
+        "settings": {k: getattr(args, k) for k in ("durations", "repeats", "front_camera", "pipeline", "admission",
                                                     "tolerance_ns", "voxel", "key_every", "viewport", "dpr")},
         "cache": "fresh per-case output and Chromium profile; verified local JS reused; OS page cache not cleared",
         "capture_clock_separate": True,
