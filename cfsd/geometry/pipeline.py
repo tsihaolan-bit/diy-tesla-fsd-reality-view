@@ -11,6 +11,8 @@ import numpy as np
 from PIL import Image
 
 from .handoff import calibration_context, originals, c_frame
+from .sync import align, lidar_samples
+from .visibility import apply_guard
 from .cloud import empty_cloud, fused, observation, raster
 from .inputs import check, load, ns, read, resource, write
 
@@ -101,6 +103,9 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
         image, z, mask, dynamic, confirmed = raster(
             static, latest, colors, dyn, cam, voxel
         )
+        if conservative:
+            reason=apply_guard(image,z,mask,dynamic,confirmed)
+            Image.fromarray(reason).save(dest/"rejection.png")
         undetermined = mask & ~dynamic if any(not f["dynamic_mask_supplied"] for f in history) else np.zeros_like(mask)
         Image.fromarray(image).save(dest / "rgb.png")
         for filename, data in [
@@ -117,6 +122,7 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
             T_world_camera=cam["T_world_camera"].tolist(),
             size=[cam["image_width"], cam["image_height"]],
             coverage=float(mask.mean()),
+            rejection=f"views/{name}/rejection.png" if conservative else None,
             dynamic_pixels=int(dynamic.sum()),
             rgb=f"views/{name}/rgb.png",
             depth=f"views/{name}/depth.npy",
@@ -167,13 +173,16 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
     return meta
 
 
-def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_camera=None, key_every=1, conservative=False):
+def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_camera=None, key_every=1, conservative=False, sync_rig=False, require_sync=False):
     check(voxel > 0 and np.isfinite(voxel) and max_skew >= 0, "invalid voxel/skew")
     scene = load(path, cutoff)
     limit = ns(scene["observation_cutoff_ns"])
     if cutoff is not None:
         limit = min(limit, ns(cutoff))
     context = calibration_context(scene,path.parent,front_camera)
+    if (path.parent/"snapshot.json").is_file() and (path.parent/"lidar.json").is_file():
+        lidar_samples(scene,path.parent)
+    sync = align(scene,path.parent,context["front_camera_id"],require_sync) if sync_rig or require_sync else None
     check(type(key_every) is int and key_every>=1,"invalid keyframe interval")
     eligible = groups(scene, limit, max_skew)
     check(eligible, "no eligible measured observations at cutoff")
@@ -240,7 +249,7 @@ def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_cam
                 path=name,
             )
         )
-    write(output/"trajectory.json",dict(**context,groups=trajectory))
+    write(output/"trajectory.json",dict(**context,sync=sync,groups=trajectory))
     write(
         output / "index.json",
         dict(

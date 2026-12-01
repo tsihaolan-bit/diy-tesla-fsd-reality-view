@@ -12,3 +12,13 @@ python -m cfsd.geometry export "$p/build" "$p/web"
 ```
 12f28c9716b6325eb216a2098dd0392e5dafe674bebcf61c732d0d62c71ca92f  b1.zip
 3824f8df6c0edc996e5e739c779f7606882cab6494a7bac6270d6f0bed1c5ca3  multi-rig/observations.json
+
+## 第二轮 B 共同记录
+
+真实 B 发布提交 `23bee7a80ff6e35a035eb8e0d43dc34d2b79660e`，seed 42002。short 的 SHA256SUMS 哈希为 `f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9`。直接读取 common-short/build/index.json 与 common-short/web/index.json；截止时间和原片清单在逐快照 source.json。输入 30 个采样槽，23 个双相机同步组，另外 7 个只有左相机。下列命令从 B 已发布的 Rig 重建。
+
+```bash
+python -m cfsd.geometry build "$work/short-rig/observations.json" "$work/short-build" --front-camera front --require-sync --key-every 15 --voxel .12 --conservative
+python -m cfsd.geometry export "$work/short-build" "$work/short-web"
+python -m cfsd.geometry replay "$work/short-web" --at-ns 1800000012007000123
+```

@@ -1,0 +1,1333 @@
+{
+  "scene_id": "diy-b-turn-occlusion",
+  "input_snapshot_id": "diy-b-turn-occlusion-short",
+  "snapshot_id": "diy-b-turn-occlusion-short@1800000013407000123",
+  "clock_domain": "diy_b_synthetic_sensor_ns",
+  "origin_ns": "1800000010500000123",
+  "observation_cutoff_ns": "1800000013407000123",
+  "observed_until_ns": "1800000013407000123",
+  "epoch_ns": "1800000013407000123",
+  "world_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "front-0115",
+      "camera_id": "front",
+      "rgb_ns": "1800000010500000123",
+      "first_ns": "1800000010500000123",
+      "last_ns": "1800000010500000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000000.png",
+          "capture_ns": "1800000010500000123"
+        },
+        "depth": {
+          "path": "depth/000000.npy",
+          "capture_ns": "1800000010500000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2262
+    },
+    {
+      "frame_id": "left-0115",
+      "camera_id": "left",
+      "rgb_ns": "1800000010507000123",
+      "first_ns": "1800000010507000123",
+      "last_ns": "1800000010507000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000001.png",
+          "capture_ns": "1800000010507000123"
+        },
+        "depth": {
+          "path": "depth/000001.npy",
+          "capture_ns": "1800000010507000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2172
+    },
+    {
+      "frame_id": "front-0116",
+      "camera_id": "front",
+      "rgb_ns": "1800000010600000123",
+      "first_ns": "1800000010600000123",
+      "last_ns": "1800000010600000123",
+      "lidar_frame": "synthetic_lidar_front",
+      "resources": {
+        "rgb": {
+          "path": "rgb/000002.png",
+          "capture_ns": "1800000010600000123"
+        },
+        "depth": {
+          "path": "depth/000002.npy",
+          "capture_ns": "1800000010600000123"
+        },
+        "lidar": {
+          "path": "lidar/000002.npy",
+          "capture_ns": "1800000010600000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2362
+    },
+    {
+      "frame_id": "left-0116",
+      "camera_id": "left",
+      "rgb_ns": "1800000010607000123",
+      "first_ns": "1800000010607000123",
+      "last_ns": "1800000010607000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000003.png",
+          "capture_ns": "1800000010607000123"
+        },
+        "depth": {
+          "path": "depth/000003.npy",
+          "capture_ns": "1800000010607000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2176
+    },
+    {
+      "frame_id": "front-0117",
+      "camera_id": "front",
+      "rgb_ns": "1800000010700000123",
+      "first_ns": "1800000010700000123",
+      "last_ns": "1800000010700000123",
+      "lidar_frame": "synthetic_lidar_front",
+      "resources": {
+        "rgb": {
+          "path": "rgb/000004.png",
+          "capture_ns": "1800000010700000123"
+        },
+        "depth": {
+          "path": "depth/000004.npy",
+          "capture_ns": "1800000010700000123"
+        },
+        "lidar": {
+          "path": "lidar/000004.npy",
+          "capture_ns": "1800000010700000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2365
+    },
+    {
+      "frame_id": "left-0117",
+      "camera_id": "left",
+      "rgb_ns": "1800000010707000123",
+      "first_ns": "1800000010707000123",
+      "last_ns": "1800000010707000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000005.png",
+          "capture_ns": "1800000010707000123"
+        },
+        "depth": {
+          "path": "depth/000005.npy",
+          "capture_ns": "1800000010707000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2178
+    },
+    {
+      "frame_id": "front-0118",
+      "camera_id": "front",
+      "rgb_ns": "1800000010800000123",
+      "first_ns": "1800000010800000123",
+      "last_ns": "1800000010800000123",
+      "lidar_frame": "synthetic_lidar_front",
+      "resources": {
+        "rgb": {
+          "path": "rgb/000006.png",
+          "capture_ns": "1800000010800000123"
+        },
+        "depth": {
+          "path": "depth/000006.npy",
+          "capture_ns": "1800000010800000123"
+        },
+        "lidar": {
+          "path": "lidar/000006.npy",
+          "capture_ns": "1800000010800000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2376
+    },
+    {
+      "frame_id": "left-0118",
+      "camera_id": "left",
+      "rgb_ns": "1800000010807000123",
+      "first_ns": "1800000010807000123",
+      "last_ns": "1800000010807000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000007.png",
+          "capture_ns": "1800000010807000123"
+        },
+        "depth": {
+          "path": "depth/000007.npy",
+          "capture_ns": "1800000010807000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2179
+    },
+    {
+      "frame_id": "front-0119",
+      "camera_id": "front",
+      "rgb_ns": "1800000010900000123",
+      "first_ns": "1800000010900000123",
+      "last_ns": "1800000010900000123",
+      "lidar_frame": "synthetic_lidar_front",
+      "resources": {
+        "rgb": {
+          "path": "rgb/000008.png",
+          "capture_ns": "1800000010900000123"
+        },
+        "depth": {
+          "path": "depth/000008.npy",
+          "capture_ns": "1800000010900000123"
+        },
+        "lidar": {
+          "path": "lidar/000008.npy",
+          "capture_ns": "1800000010900000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2378
+    },
+    {
+      "frame_id": "left-0119",
+      "camera_id": "left",
+      "rgb_ns": "1800000010907000123",
+      "first_ns": "1800000010907000123",
+      "last_ns": "1800000010907000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000009.png",
+          "capture_ns": "1800000010907000123"
+        },
+        "depth": {
+          "path": "depth/000009.npy",
+          "capture_ns": "1800000010907000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2181
+    },
+    {
+      "frame_id": "front-0120",
+      "camera_id": "front",
+      "rgb_ns": "1800000011000000123",
+      "first_ns": "1800000011000000123",
+      "last_ns": "1800000011000000123",
+      "lidar_frame": "synthetic_lidar_front",
+      "resources": {
+        "rgb": {
+          "path": "rgb/000010.png",
+          "capture_ns": "1800000011000000123"
+        },
+        "depth": {
+          "path": "depth/000010.npy",
+          "capture_ns": "1800000011000000123"
+        },
+        "lidar": {
+          "path": "lidar/000010.npy",
+          "capture_ns": "1800000011000000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2387
+    },
+    {
+      "frame_id": "left-0120",
+      "camera_id": "left",
+      "rgb_ns": "1800000011007000123",
+      "first_ns": "1800000011007000123",
+      "last_ns": "1800000011007000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000011.png",
+          "capture_ns": "1800000011007000123"
+        },
+        "depth": {
+          "path": "depth/000011.npy",
+          "capture_ns": "1800000011007000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2183
+    },
+    {
+      "frame_id": "front-0121",
+      "camera_id": "front",
+      "rgb_ns": "1800000011100000123",
+      "first_ns": "1800000011100000123",
+      "last_ns": "1800000011100000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000012.png",
+          "capture_ns": "1800000011100000123"
+        },
+        "depth": {
+          "path": "depth/000012.npy",
+          "capture_ns": "1800000011100000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2297
+    },
+    {
+      "frame_id": "left-0121",
+      "camera_id": "left",
+      "rgb_ns": "1800000011107000123",
+      "first_ns": "1800000011107000123",
+      "last_ns": "1800000011107000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000013.png",
+          "capture_ns": "1800000011107000123"
+        },
+        "depth": {
+          "path": "depth/000013.npy",
+          "capture_ns": "1800000011107000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2185
+    },
+    {
+      "frame_id": "front-0122",
+      "camera_id": "front",
+      "rgb_ns": "1800000011200000123",
+      "first_ns": "1800000011200000123",
+      "last_ns": "1800000011200000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000014.png",
+          "capture_ns": "1800000011200000123"
+        },
+        "depth": {
+          "path": "depth/000014.npy",
+          "capture_ns": "1800000011200000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2306
+    },
+    {
+      "frame_id": "left-0122",
+      "camera_id": "left",
+      "rgb_ns": "1800000011207000123",
+      "first_ns": "1800000011207000123",
+      "last_ns": "1800000011207000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000015.png",
+          "capture_ns": "1800000011207000123"
+        },
+        "depth": {
+          "path": "depth/000015.npy",
+          "capture_ns": "1800000011207000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2187
+    },
+    {
+      "frame_id": "front-0123",
+      "camera_id": "front",
+      "rgb_ns": "1800000011300000123",
+      "first_ns": "1800000011300000123",
+      "last_ns": "1800000011300000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000016.png",
+          "capture_ns": "1800000011300000123"
+        },
+        "depth": {
+          "path": "depth/000016.npy",
+          "capture_ns": "1800000011300000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2317
+    },
+    {
+      "frame_id": "left-0123",
+      "camera_id": "left",
+      "rgb_ns": "1800000011307000123",
+      "first_ns": "1800000011307000123",
+      "last_ns": "1800000011307000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000017.png",
+          "capture_ns": "1800000011307000123"
+        },
+        "depth": {
+          "path": "depth/000017.npy",
+          "capture_ns": "1800000011307000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2191
+    },
+    {
+      "frame_id": "front-0124",
+      "camera_id": "front",
+      "rgb_ns": "1800000011400000123",
+      "first_ns": "1800000011400000123",
+      "last_ns": "1800000011400000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000018.png",
+          "capture_ns": "1800000011400000123"
+        },
+        "depth": {
+          "path": "depth/000018.npy",
+          "capture_ns": "1800000011400000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2318
+    },
+    {
+      "frame_id": "left-0124",
+      "camera_id": "left",
+      "rgb_ns": "1800000011407000123",
+      "first_ns": "1800000011407000123",
+      "last_ns": "1800000011407000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000019.png",
+          "capture_ns": "1800000011407000123"
+        },
+        "depth": {
+          "path": "depth/000019.npy",
+          "capture_ns": "1800000011407000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2195
+    },
+    {
+      "frame_id": "left-0125",
+      "camera_id": "left",
+      "rgb_ns": "1800000011507000123",
+      "first_ns": "1800000011507000123",
+      "last_ns": "1800000011507000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000020.png",
+          "capture_ns": "1800000011507000123"
+        },
+        "depth": {
+          "path": "depth/000020.npy",
+          "capture_ns": "1800000011507000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "left-0126",
+      "camera_id": "left",
+      "rgb_ns": "1800000011607000123",
+      "first_ns": "1800000011607000123",
+      "last_ns": "1800000011607000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000021.png",
+          "capture_ns": "1800000011607000123"
+        },
+        "depth": {
+          "path": "depth/000021.npy",
+          "capture_ns": "1800000011607000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "left-0127",
+      "camera_id": "left",
+      "rgb_ns": "1800000011707000123",
+      "first_ns": "1800000011707000123",
+      "last_ns": "1800000011707000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000022.png",
+          "capture_ns": "1800000011707000123"
+        },
+        "depth": {
+          "path": "depth/000022.npy",
+          "capture_ns": "1800000011707000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "left-0128",
+      "camera_id": "left",
+      "rgb_ns": "1800000011807000123",
+      "first_ns": "1800000011807000123",
+      "last_ns": "1800000011807000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000023.png",
+          "capture_ns": "1800000011807000123"
+        },
+        "depth": {
+          "path": "depth/000023.npy",
+          "capture_ns": "1800000011807000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "left-0129",
+      "camera_id": "left",
+      "rgb_ns": "1800000011907000123",
+      "first_ns": "1800000011907000123",
+      "last_ns": "1800000011907000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000024.png",
+          "capture_ns": "1800000011907000123"
+        },
+        "depth": {
+          "path": "depth/000024.npy",
+          "capture_ns": "1800000011907000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "left-0130",
+      "camera_id": "left",
+      "rgb_ns": "1800000012007000123",
+      "first_ns": "1800000012007000123",
+      "last_ns": "1800000012007000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000025.png",
+          "capture_ns": "1800000012007000123"
+        },
+        "depth": {
+          "path": "depth/000025.npy",
+          "capture_ns": "1800000012007000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "left-0131",
+      "camera_id": "left",
+      "rgb_ns": "1800000012107000123",
+      "first_ns": "1800000012107000123",
+      "last_ns": "1800000012107000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000026.png",
+          "capture_ns": "1800000012107000123"
+        },
+        "depth": {
+          "path": "depth/000026.npy",
+          "capture_ns": "1800000012107000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2199
+    },
+    {
+      "frame_id": "front-0132",
+      "camera_id": "front",
+      "rgb_ns": "1800000012200000123",
+      "first_ns": "1800000012200000123",
+      "last_ns": "1800000012200000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000027.png",
+          "capture_ns": "1800000012200000123"
+        },
+        "depth": {
+          "path": "depth/000027.npy",
+          "capture_ns": "1800000012200000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2361
+    },
+    {
+      "frame_id": "left-0132",
+      "camera_id": "left",
+      "rgb_ns": "1800000012207000123",
+      "first_ns": "1800000012207000123",
+      "last_ns": "1800000012207000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000028.png",
+          "capture_ns": "1800000012207000123"
+        },
+        "depth": {
+          "path": "depth/000028.npy",
+          "capture_ns": "1800000012207000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2198
+    },
+    {
+      "frame_id": "front-0133",
+      "camera_id": "front",
+      "rgb_ns": "1800000012300000123",
+      "first_ns": "1800000012300000123",
+      "last_ns": "1800000012300000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000029.png",
+          "capture_ns": "1800000012300000123"
+        },
+        "depth": {
+          "path": "depth/000029.npy",
+          "capture_ns": "1800000012300000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2372
+    },
+    {
+      "frame_id": "left-0133",
+      "camera_id": "left",
+      "rgb_ns": "1800000012307000123",
+      "first_ns": "1800000012307000123",
+      "last_ns": "1800000012307000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000030.png",
+          "capture_ns": "1800000012307000123"
+        },
+        "depth": {
+          "path": "depth/000030.npy",
+          "capture_ns": "1800000012307000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2194
+    },
+    {
+      "frame_id": "front-0134",
+      "camera_id": "front",
+      "rgb_ns": "1800000012400000123",
+      "first_ns": "1800000012400000123",
+      "last_ns": "1800000012400000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000031.png",
+          "capture_ns": "1800000012400000123"
+        },
+        "depth": {
+          "path": "depth/000031.npy",
+          "capture_ns": "1800000012400000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2375
+    },
+    {
+      "frame_id": "left-0134",
+      "camera_id": "left",
+      "rgb_ns": "1800000012407000123",
+      "first_ns": "1800000012407000123",
+      "last_ns": "1800000012407000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000032.png",
+          "capture_ns": "1800000012407000123"
+        },
+        "depth": {
+          "path": "depth/000032.npy",
+          "capture_ns": "1800000012407000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2206
+    },
+    {
+      "frame_id": "front-0135",
+      "camera_id": "front",
+      "rgb_ns": "1800000012500000123",
+      "first_ns": "1800000012500000123",
+      "last_ns": "1800000012500000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000033.png",
+          "capture_ns": "1800000012500000123"
+        },
+        "depth": {
+          "path": "depth/000033.npy",
+          "capture_ns": "1800000012500000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2377
+    },
+    {
+      "frame_id": "left-0135",
+      "camera_id": "left",
+      "rgb_ns": "1800000012507000123",
+      "first_ns": "1800000012507000123",
+      "last_ns": "1800000012507000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000034.png",
+          "capture_ns": "1800000012507000123"
+        },
+        "depth": {
+          "path": "depth/000034.npy",
+          "capture_ns": "1800000012507000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2212
+    },
+    {
+      "frame_id": "front-0136",
+      "camera_id": "front",
+      "rgb_ns": "1800000012600000123",
+      "first_ns": "1800000012600000123",
+      "last_ns": "1800000012600000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000035.png",
+          "capture_ns": "1800000012600000123"
+        },
+        "depth": {
+          "path": "depth/000035.npy",
+          "capture_ns": "1800000012600000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2389
+    },
+    {
+      "frame_id": "left-0136",
+      "camera_id": "left",
+      "rgb_ns": "1800000012607000123",
+      "first_ns": "1800000012607000123",
+      "last_ns": "1800000012607000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000036.png",
+          "capture_ns": "1800000012607000123"
+        },
+        "depth": {
+          "path": "depth/000036.npy",
+          "capture_ns": "1800000012607000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2213
+    },
+    {
+      "frame_id": "front-0137",
+      "camera_id": "front",
+      "rgb_ns": "1800000012700000123",
+      "first_ns": "1800000012700000123",
+      "last_ns": "1800000012700000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000037.png",
+          "capture_ns": "1800000012700000123"
+        },
+        "depth": {
+          "path": "depth/000037.npy",
+          "capture_ns": "1800000012700000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2389
+    },
+    {
+      "frame_id": "left-0137",
+      "camera_id": "left",
+      "rgb_ns": "1800000012707000123",
+      "first_ns": "1800000012707000123",
+      "last_ns": "1800000012707000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000038.png",
+          "capture_ns": "1800000012707000123"
+        },
+        "depth": {
+          "path": "depth/000038.npy",
+          "capture_ns": "1800000012707000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2214
+    },
+    {
+      "frame_id": "front-0138",
+      "camera_id": "front",
+      "rgb_ns": "1800000012800000123",
+      "first_ns": "1800000012800000123",
+      "last_ns": "1800000012800000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000039.png",
+          "capture_ns": "1800000012800000123"
+        },
+        "depth": {
+          "path": "depth/000039.npy",
+          "capture_ns": "1800000012800000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2400
+    },
+    {
+      "frame_id": "left-0138",
+      "camera_id": "left",
+      "rgb_ns": "1800000012807000123",
+      "first_ns": "1800000012807000123",
+      "last_ns": "1800000012807000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000040.png",
+          "capture_ns": "1800000012807000123"
+        },
+        "depth": {
+          "path": "depth/000040.npy",
+          "capture_ns": "1800000012807000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2214
+    },
+    {
+      "frame_id": "front-0139",
+      "camera_id": "front",
+      "rgb_ns": "1800000012900000123",
+      "first_ns": "1800000012900000123",
+      "last_ns": "1800000012900000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000041.png",
+          "capture_ns": "1800000012900000123"
+        },
+        "depth": {
+          "path": "depth/000041.npy",
+          "capture_ns": "1800000012900000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2394
+    },
+    {
+      "frame_id": "left-0139",
+      "camera_id": "left",
+      "rgb_ns": "1800000012907000123",
+      "first_ns": "1800000012907000123",
+      "last_ns": "1800000012907000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000042.png",
+          "capture_ns": "1800000012907000123"
+        },
+        "depth": {
+          "path": "depth/000042.npy",
+          "capture_ns": "1800000012907000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2214
+    },
+    {
+      "frame_id": "front-0140",
+      "camera_id": "front",
+      "rgb_ns": "1800000013000000123",
+      "first_ns": "1800000013000000123",
+      "last_ns": "1800000013000000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000043.png",
+          "capture_ns": "1800000013000000123"
+        },
+        "depth": {
+          "path": "depth/000043.npy",
+          "capture_ns": "1800000013000000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2405
+    },
+    {
+      "frame_id": "left-0140",
+      "camera_id": "left",
+      "rgb_ns": "1800000013007000123",
+      "first_ns": "1800000013007000123",
+      "last_ns": "1800000013007000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000044.png",
+          "capture_ns": "1800000013007000123"
+        },
+        "depth": {
+          "path": "depth/000044.npy",
+          "capture_ns": "1800000013007000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2214
+    },
+    {
+      "frame_id": "front-0141",
+      "camera_id": "front",
+      "rgb_ns": "1800000013100000123",
+      "first_ns": "1800000013100000123",
+      "last_ns": "1800000013100000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000045.png",
+          "capture_ns": "1800000013100000123"
+        },
+        "depth": {
+          "path": "depth/000045.npy",
+          "capture_ns": "1800000013100000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2405
+    },
+    {
+      "frame_id": "left-0141",
+      "camera_id": "left",
+      "rgb_ns": "1800000013107000123",
+      "first_ns": "1800000013107000123",
+      "last_ns": "1800000013107000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000046.png",
+          "capture_ns": "1800000013107000123"
+        },
+        "depth": {
+          "path": "depth/000046.npy",
+          "capture_ns": "1800000013107000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2214
+    },
+    {
+      "frame_id": "front-0142",
+      "camera_id": "front",
+      "rgb_ns": "1800000013200000123",
+      "first_ns": "1800000013200000123",
+      "last_ns": "1800000013200000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000047.png",
+          "capture_ns": "1800000013200000123"
+        },
+        "depth": {
+          "path": "depth/000047.npy",
+          "capture_ns": "1800000013200000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2407
+    },
+    {
+      "frame_id": "left-0142",
+      "camera_id": "left",
+      "rgb_ns": "1800000013207000123",
+      "first_ns": "1800000013207000123",
+      "last_ns": "1800000013207000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000048.png",
+          "capture_ns": "1800000013207000123"
+        },
+        "depth": {
+          "path": "depth/000048.npy",
+          "capture_ns": "1800000013207000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2214
+    },
+    {
+      "frame_id": "front-0143",
+      "camera_id": "front",
+      "rgb_ns": "1800000013300000123",
+      "first_ns": "1800000013300000123",
+      "last_ns": "1800000013300000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000049.png",
+          "capture_ns": "1800000013300000123"
+        },
+        "depth": {
+          "path": "depth/000049.npy",
+          "capture_ns": "1800000013300000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2408
+    },
+    {
+      "frame_id": "left-0143",
+      "camera_id": "left",
+      "rgb_ns": "1800000013307000123",
+      "first_ns": "1800000013307000123",
+      "last_ns": "1800000013307000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000050.png",
+          "capture_ns": "1800000013307000123"
+        },
+        "depth": {
+          "path": "depth/000050.npy",
+          "capture_ns": "1800000013307000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2215
+    },
+    {
+      "frame_id": "front-0144",
+      "camera_id": "front",
+      "rgb_ns": "1800000013400000123",
+      "first_ns": "1800000013400000123",
+      "last_ns": "1800000013400000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000051.png",
+          "capture_ns": "1800000013400000123"
+        },
+        "depth": {
+          "path": "depth/000051.npy",
+          "capture_ns": "1800000013400000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2409
+    },
+    {
+      "frame_id": "left-0144",
+      "camera_id": "left",
+      "rgb_ns": "1800000013407000123",
+      "first_ns": "1800000013407000123",
+      "last_ns": "1800000013407000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000052.png",
+          "capture_ns": "1800000013407000123"
+        },
+        "depth": {
+          "path": "depth/000052.npy",
+          "capture_ns": "1800000013407000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 2217
+    }
+  ],
+  "current_frames": [
+    "front-0144",
+    "left-0144"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 11183,
+  "dynamic_points": 0,
+  "originals": [
+    {
+      "camera_id": "front",
+      "direction": "front",
+      "available": true,
+      "path": "originals/c00.png",
+      "frame_id": "front-0144",
+      "timestamp_ns": "1800000013400000123",
+      "sha256": "dccbf813b28994bd25844db8fd98e729125666093274fcaba628715b949f9385",
+      "T_world_camera": [
+        [
+          0.495458668432,
+          0.0,
+          0.868631514438,
+          1.368250332940867
+        ],
+        [
+          -0.868631514438,
+          0.0,
+          0.495458668432,
+          0.6069882676375983
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_we": [
+        [
+          0.868631514438,
+          -0.495458668432,
+          0.0,
+          0.890502999999967
+        ],
+        [
+          0.495458668432,
+          0.868631514438,
+          0.0,
+          0.3344859999999983
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "camera_id": "left",
+      "direction": "left",
+      "available": true,
+      "path": "originals/c01.png",
+      "frame_id": "left-0144",
+      "timestamp_ns": "1800000013407000123",
+      "sha256": "ff0180bbc0bf8426745c4a551bb5cdb7b58a361cef99de190963eb333b971862",
+      "T_world_camera": [
+        [
+          0.99498860724259,
+          0.0,
+          -0.09998835661489602,
+          0.7561180063379647
+        ],
+        [
+          0.09998835661489601,
+          0.0,
+          0.99498860724259,
+          0.6953063988343435
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.19
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_we": [
+        [
+          0.868298394036,
+          -0.496042235011,
+          0.0,
+          0.8925161519999847
+        ],
+        [
+          0.496042235011,
+          0.868298394036,
+          0.0,
+          0.3355904750000036
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "front_camera_id": "front",
+  "camera_directions": {
+    "front": "front",
+    "left": "left"
+  },
+  "rig_translation_subtracted_m": [
+    0,
+    0,
+    0
+  ],
+  "T_source_world_local": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      1016.598125
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -74.90875
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      21.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

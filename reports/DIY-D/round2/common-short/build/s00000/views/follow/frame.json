@@ -1,0 +1,73 @@
+{
+  "scene_id": "diy-b-turn-occlusion",
+  "snapshot_id": "diy-b-turn-occlusion-short@1800000010507000123",
+  "clock_domain": "diy_b_synthetic_sensor_ns",
+  "frame_id": "follow@diy-b-turn-occlusion-short@1800000010507000123",
+  "sequence": 0,
+  "t": 0.0,
+  "observed_until_ns": "1800000010507000123",
+  "observation_cutoff_ns": "1800000010507000123",
+  "source_frame_ids": [
+    "front-0115",
+    "left-0115"
+  ],
+  "confirmation": "historical",
+  "rgb_kind": "geometry_reconstruction",
+  "depth_units": "m",
+  "f_enhancer": "off",
+  "rgb_path": "rgb.png",
+  "depth_path": "depth.npy",
+  "support_path": "support.png",
+  "dynamic_path": "dynamic.png",
+  "dynamic_undetermined_path": "undetermined.png",
+  "K": [
+    [
+      49.0,
+      0.0,
+      31.5
+    ],
+    [
+      0.0,
+      49.0,
+      19.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_cw": [
+    [
+      0.221621103589,
+      -0.975132855791,
+      0.0,
+      0.7749258913372358
+    ],
+    [
+      -0.219012314116,
+      -0.049775525935,
+      -0.974451642352,
+      1.8506961720339035
+    ],
+    [
+      0.950219812838,
+      0.215959048372,
+      -0.224597410307,
+      6.663416437525758
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "pixel_center": "integer",
+  "time_mapping": {
+    "clock_domain": "diy_b_synthetic_sensor_ns",
+    "at_origin_ns": "1800000010500000123",
+    "t_origin_s": 0,
+    "ns_per_second": "1000000000"
+  }
+}
