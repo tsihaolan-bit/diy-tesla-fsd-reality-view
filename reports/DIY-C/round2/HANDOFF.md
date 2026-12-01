@@ -15,3 +15,5 @@ python -m cfsd.viewer.serve --library "$work/e/library.json" --deps "$E_NODE_MOD
 ```
 
 E 观察台中勾选「显示 AI」后选择修复或补全，各自只显示对应类别的改动。相机支持掩码白色为有观测，修复/补全白色仅表示该类像素发生改变。关闭、延迟路径分别用 --mode off 和 --mode timeout，输出到新的目录。当前首包固定 D 上轮的合成发布物，整段共同记录单独记账。
+
+第二批为 common-full/index.json，直接消费 D 发布提交 82a03ae22b8dcaff94b27e5fd80be695339f0a5c 的 reports/DIY-D/round2/common-full。B full 的 SHA256SUMS 哈希为 1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad。D 保留 6 个关键快照，C 为每个快照导出 3 个视角，几何及可用确认掩码原字节保留。共同记录的运动状态未判定，C 只对当次确认且有几何支持的像素做无邻域、无历史的 mock 色调修复；补全掩码为空。完整记录中的原片缺失时刻见 D 的 trajectory.json。E 可将 D_ROOT 改指上述 common-full，C 包改为本报告旁的 common-full，E_ROOT 取 1002e349ba8542d72f91c9d871a3137b6720bd84，沿用 e_library 命令；serve 增加 --offline。

@@ -52,6 +52,14 @@ def make_library(d_root, package, output, view_type="follow"):
             record["bundle"] = (target/"web").relative_to(root).as_posix()
             shutil.copyfile(asset(gp.parent, geometry["support_path"]), target/"support.png")
             prefix = target.relative_to(root).as_posix()
+            for i, photo in enumerate(record.get("camera_photos", [])):
+                original_path = Path(photo["file"]).resolve()
+                if not original_path.is_relative_to(d_root.resolve()):
+                    raise ValueError("E original is outside D export")
+                photo_path = target / f"original-{i}.png"
+                with Image.open(original_path) as im:
+                    im.convert("RGB").save(photo_path)
+                photo["file"] = photo_path.relative_to(root).as_posix()
             mask = dict(path=prefix+"/support.png", polarity="white_observed")
             record["layers"] = {"geometry": {"masks": {view_type: mask}}}
             if cv["enhanced_rgb"]:

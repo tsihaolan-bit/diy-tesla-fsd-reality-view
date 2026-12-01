@@ -40,6 +40,7 @@ class View:
     completion: np.ndarray
     reason: str
     key: Key | None = None
+    reproject_ms: float = 0.0
 
 
 def raw(frame, reason):
@@ -140,23 +141,28 @@ class Enhancer:
             return raw(frame, "future_key")
         if frame.t - source.t > self.max_age or monotonic_ns() - key.submitted > self.residency_ns:
             return raw(frame, "expired")
+        reproject_ms = 0.0
         if frame is source:
             eligible = frame.dynamic == 0
             rgb = np.where(eligible[..., None], key.rgb, frame.rgb)
         elif frame.seq == source.seq:
             return raw(frame, "ambiguous_frame")
         else:
+            start = monotonic_ns()
             iy, ix, eligible = correspond(frame, source)
+            reproject_ms = (monotonic_ns() - start) / 1e6
             # Blend one independently repaired key with current geometry, never a displayed frame.
             mixed = (frame.rgb.astype(np.uint16) + key.rgb[iy, ix] + 1) // 2
             rgb = np.where(eligible[..., None], mixed.astype(np.uint8), frame.rgb)
         changed = eligible & np.any(rgb != frame.rgb, axis=-1)
         if not changed.any():
-            return raw(frame, "no_applicable_correction")
+            empty = raw(frame, "no_applicable_correction")
+            empty.reproject_ms = reproject_ms
+            return empty
         with self.cv:
             if self.closed or epoch != self.epoch or frame.seq < self.last_view_seq or self.key is not key:
                 return raw(frame, "invalidated")
-        return View(rgb, changed & (frame.support != 0), changed & (frame.support == 0), "enhanced", key)
+        return View(rgb, changed & (frame.support != 0), changed & (frame.support == 0), "enhanced", key, reproject_ms)
 
     def close(self):
         with self.cv:

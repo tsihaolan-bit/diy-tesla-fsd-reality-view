@@ -11,10 +11,11 @@ from time import perf_counter_ns
 import numpy as np
 from PIL import Image
 
+from .demand import Demand
 from .exchange import export
 from .frames import asset, load_frame, mask_image, read_json, write_json
 from .imaging import mock
-from .worker import Enhancer, raw
+from .worker import raw
 
 
 def ns(value):
@@ -59,10 +60,17 @@ def adapt(folder, source, kind, sequence, temp):
     if view.get("dynamic"):
         paths["dynamic"] = asset(folder, view["dynamic"])
     reliable = "dynamic" in paths and all(f.get("dynamic_mask_supplied") is True for f in source["source_frames"])
+    if view.get("dynamic_undetermined"):
+        paths["undetermined"] = asset(folder, view["dynamic_undetermined"])
     support = mask_image(paths["support"])
     confirmed = mask_image(paths["confirmed_at_snapshot"])
     if list(support.shape[::-1]) != view["size"] or confirmed.shape != support.shape or np.any(confirmed > support):
         raise ValueError("invalid dimensions or confirmation outside support")
+    if "undetermined" in paths:
+        undetermined = mask_image(paths["undetermined"])
+        if undetermined.shape != support.shape or np.any(undetermined > support):
+            raise ValueError("invalid undetermined-motion mask")
+        shutil.copyfile(paths["undetermined"], temp/"undetermined.png")
     depth = np.load(paths["depth"], allow_pickle=False)
     if depth.shape != support.shape or not np.isfinite(depth).all() or not np.array_equal(depth > 0, support > 0) or (depth < 0).any():
         raise ValueError("D axial depth and support disagree")
@@ -88,22 +96,28 @@ def adapt(folder, source, kind, sequence, temp):
                 dynamic_information="provided" if reliable else "incomplete_raw_only",
                 time_mapping=dict(clock_domain=source["clock_domain"], t_origin_s=0,
                                   at_origin_ns=source["origin_ns"], ns_per_second="1000000000"))
+    if "undetermined" in paths:
+        data["dynamic_undetermined_path"] = "undetermined.png"
+    if not reliable and "dynamic" in paths and "undetermined" in paths:
+        data["dynamic_information"] = "current_confirmed_pointwise_only"
     write_json(temp/"frame.json", data)
     return load_frame(temp/"frame.json"), paths, reliable
 
 
-def regions(frame, result):
+def regions(frame, result, undetermined):
     moving = frame.dynamic != 0
     padded = np.pad(moving, 1, mode="edge")
+    z = np.pad(frame.depth, 1, mode="edge")
     boundary = np.zeros_like(moving)
     h, w = moving.shape
     for dy, dx in ((1, 0), (1, 2), (0, 1), (2, 1)):
         boundary |= padded[dy:dy+h, dx:dx+w] != moving
+        boundary |= np.abs(z[dy:dy+h, dx:dx+w] - frame.depth) > (0.02 + 0.025*frame.depth)
     support = frame.support != 0
     return {name: {"pixels": int(region.sum()), "repair": int((region & result.repair).sum()),
                    "completion": int((region & result.completion).sum())}
-            for name, region in (("occlusion_edge", boundary), ("static", support & ~moving & ~boundary),
-                                 ("unknown", ~support))}
+            for name, region in (("occlusion_edge", boundary), ("static", support & ~moving & ~boundary & ~undetermined),
+                                 ("unknown", ~support), ("motion_undetermined", undetermined))}
 
 
 def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limit=None):
@@ -125,58 +139,88 @@ def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limi
         stage.mkdir()
         entries = []
         files = {"index.json": digest(build/"index.json")}
-        for i, row in enumerate(rows[:limit]):
-            folder = asset(build, row["path"])
-            src = read_json(folder/"source.json")
-            validate_source(index, row, src)
-            for path in (folder/"source.json", folder/"bundle/timeline.json"):
-                files[path.relative_to(build).as_posix()] = digest(path)
-            for kind in views:
-                rel = f"s{i:05}/{kind}"
-                dest = stage / rel
-                with TemporaryDirectory(dir=temp) as work:
-                    work = Path(work)
-                    frame, paths, reliable = adapt(folder, src, kind, i, work)
-                    gate = Event()
-                    def backend(f):
+        gate = Event()
+        eligible_current = None
+
+        def backend(f):
+            gate.wait()
+            if eligible_current is None:
+                return mock(f)
+            tone = ((f.rgb.astype(np.uint16)*15 + 128 + 8)//16).astype(np.uint8)
+            return np.where(eligible_current[..., None], tone, f.rgb)
+
+        session = Demand(backend)
+        try:
+            for i, row in enumerate(rows[:limit]):
+                folder = asset(build, row["path"])
+                src = read_json(folder/"source.json")
+                validate_source(index, row, src)
+                for path in (folder/"source.json", folder/"bundle/timeline.json"):
+                    files[path.relative_to(build).as_posix()] = digest(path)
+                for kind in views:
+                    rel = f"s{i:05}/{kind}"
+                    dest = stage / rel
+                    with TemporaryDirectory(dir=temp) as work:
+                        work = Path(work)
+                        frame, paths, reliable = adapt(folder, src, kind, i, work)
+                        eligible_current = None
+                        if not reliable and "undetermined" in paths and "dynamic" in paths:
+                            # Motion is unknown. Only a pointwise tone adjustment at current confirmed samples.
+                            eligible_current = (mask_image(paths["confirmed_at_snapshot"]) != 0) & (frame.dynamic == 0)
+                        request = reliable or eligible_current is not None
+                        token = session.select(frame, kind)
                         if mode == "timeout":
-                            gate.wait()
-                        return mock(f)
-                    with Enhancer(frame.scope, backend, enabled=mode != "off") as worker:
+                            gate.clear()
+                        else:
+                            gate.set()
                         job = None
-                        if reliable:
-                            job = worker.submit(frame)
+                        if request and mode != "off":
+                            job = session.request(token, frame)
                             if mode != "timeout":
                                 job.wait()
                         start = perf_counter_ns()
-                        if not reliable:
-                            result = raw(frame, "dynamic_unavailable")
+                        if mode == "off" or not request:
+                            result = raw(frame, "disabled" if mode == "off" else "dynamic_unavailable")
                         elif mode == "timeout":
-                            # First display has a zero wait budget. Disconnect invalidates the running generation.
-                            result = worker.view(frame)
-                            result.reason = "deadline_expired"
-                            worker.reset(frame.scope, enabled=False)
+                            try:
+                                job.wait(timeout=0)
+                            except TimeoutError:
+                                result = session.display(token, frame)
+                                result.reason = "deadline_expired"
+                                session.disconnect()
+                            else:
+                                raise AssertionError("test gate did not enforce request deadline")
                         else:
-                            result = worker.view(frame)
+                            result = session.display(token, frame)
                         display = (perf_counter_ns()-start)/1e6
                         gate.set()
                         timing = job.wait() if job else {"status": "not_requested"}
-                    export(dest, work/"frame.json", frame, result, "off" if mode == "off" else "mock")
-                    shutil.copyfile(work/"confirmed.png", dest/"confirmed.png")
-                difference = np.abs(result.rgb.astype(np.int16) - frame.rgb).astype(np.uint8)
-                Image.fromarray(difference).save(dest/"difference.png")
-                for name, target in (("rgb", "geometry.png"), ("depth", "depth.npy"), ("support", "support.png"),
-                                     ("dynamic", "dynamic.png"), ("confirmed_at_snapshot", "confirmed.png")):
-                    if name in paths:
-                        path = paths[name]
-                        value = digest(path)
-                        files[path.relative_to(build).as_posix()] = value
-                        if digest(dest/target) != value:
-                            raise ValueError(f"modified D asset: {name}")
-                entries.append(dict(scene_id=frame.scene, snapshot_id=frame.snapshot, view_type=kind,
-                                    source_path=row["path"], view=f"{rel}/view.json", difference=f"{rel}/difference.png",
-                                    confirmed_at_snapshot=f"{rel}/confirmed.png", reason=result.reason,
-                                    job=timing, display_ms=display, reproject_ms=None, regions=regions(frame, result)))
+                        export(dest, work/"frame.json", frame, result, "off" if mode == "off" else "mock")
+                        shutil.copyfile(work/"confirmed.png", dest/"confirmed.png")
+                    unknown_motion = np.zeros(frame.depth.shape, dtype=bool)
+                    if "undetermined" in paths:
+                        unknown_motion = mask_image(paths["undetermined"]) != 0
+                        shutil.copyfile(paths["undetermined"], dest/"undetermined.png")
+                        files[paths["undetermined"].relative_to(build).as_posix()] = digest(paths["undetermined"])
+                    elif not reliable:
+                        unknown_motion = frame.support != 0
+                    difference = np.abs(result.rgb.astype(np.int16) - frame.rgb).astype(np.uint8)
+                    Image.fromarray(difference).save(dest/"difference.png")
+                    for name, target in (("rgb", "geometry.png"), ("depth", "depth.npy"), ("support", "support.png"),
+                                         ("dynamic", "dynamic.png"), ("confirmed_at_snapshot", "confirmed.png")):
+                        if name in paths:
+                            path = paths[name]
+                            value = digest(path)
+                            files[path.relative_to(build).as_posix()] = value
+                            if digest(dest/target) != value:
+                                raise ValueError(f"modified D asset: {name}")
+                    entries.append(dict(scene_id=frame.scene, snapshot_id=frame.snapshot, view_type=kind,
+                                        source_path=row["path"], view=f"{rel}/view.json", difference=f"{rel}/difference.png",
+                                        confirmed_at_snapshot=f"{rel}/confirmed.png", reason=result.reason,
+                                        job=timing, display_ms=display, reproject_ms=result.reproject_ms, regions=regions(frame, result, unknown_motion)))
+        finally:
+            gate.set()
+            session.worker.close()
         manifest = dict(schema_version="diy-c-index/2", mode=mode, scene_id=index["scene_id"], views=entries,
                         input_files_sha256=files, build_sha256=hashlib.sha256(
                             "".join(f"{k}\t{v}\n" for k,v in sorted(files.items())).encode()).hexdigest())
