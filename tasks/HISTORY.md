@@ -13,3 +13,7 @@
 上一轮复核（成果 `e3e72fd1588686847143d99f2f678becc3eddbb4`）：浏览器弱网、B→D→E 合成回放已复验。左相机帧有两次标成前视；rosbag/isaac/waymo 来源在入口被拒绝；两种入口的地图原点不一致。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/2ad207249aecc1189b1880ecd098b1598db38548/tasks/TASK.md)
 
 调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
+
+## 第三轮 · Isaac 个人测试
+
+本轮复核的成果 SHA 为 `b797bfd8e08373e26faa070785b87334623347b7`。合成记录的原片和历史几何可读，Isaac 来源字段的协议测试还需真实录包。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/59cee583c39460ca79cb0ae8ce848b682fb5195e/tasks/TASK.md)。 已发布 v3.0，待领取。
