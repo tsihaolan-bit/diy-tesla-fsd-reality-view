@@ -63,6 +63,10 @@ class GeometryTests(unittest.TestCase):
                 (m / snap / "static.ply").read_bytes(),
                 (mm / snap / "static.ply").read_bytes(),
             )
+            obj = Path(snap) / "bundle/objects/current.npz"
+            with np.load(m / obj) as metres, np.load(mm / obj) as millimetres:
+                for field in ("xyz", "rgb"):
+                    np.testing.assert_array_equal(metres[field], millimetres[field])
             np.testing.assert_array_equal(
                 np.load(m / snap / "views/side/depth.npy"),
                 np.load(mm / snap / "views/side/depth.npy"),
