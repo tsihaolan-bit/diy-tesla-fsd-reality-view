@@ -20,7 +20,7 @@ OPENBLAS_NUM_THREADS=1 "$DIY_PY" -B -m cfsd.repro.offline prepare --profile smal
 
 ## B→D→E 传感器回放
 
-先准备原版包以取得经过核验的 JavaScript 依赖，然后运行 B、D、E 的固定版本 CLI。使用 `--variant short` 获得同源 3 秒回归输入，`--variant full` 为 30 秒正式输入。支持断网验证和离线启动。首次 prepare 会按锁下载三个提交的 Git 对象（已有时复用）及 E 所需的两个包元数据文件。`--local-only` 可检查已缓存的前提。真值目录不会生成或传入重建。
+先准备原版包以取得经过核验的 JavaScript 依赖，然后运行 B、D、E 的固定版本 CLI。使用 `--variant short` 获得同源 3 秒回归输入，`--variant full` 为 30 秒正式输入。支持断网验证和离线启动。首次 prepare 会按锁下载三个提交的 Git 对象（已有时复用）。E 的 `--a-package` 会重新核对 A 的固定依赖锁和文件哈希。`--local-only` 可检查已缓存的前提。真值目录不会生成或传入重建。
 
 ```bash
 "$DIY_PY" -B -m cfsd.repro.sensor_replay prepare --variant full \

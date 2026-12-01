@@ -75,6 +75,14 @@ def materialize_peers(root, store, spec, local_only):
 def local_dependencies(demo, root, spec, local_only):
     if verify(demo)["error"]:
         raise ValueError("Original package dependencies failed verification")
+    if spec.get("e_protocol") == "a-package":
+        package = root / "a-package"
+        manifest = read_json(demo / "package_manifest.json")
+        for rel, expected in manifest["files"].items():
+            target = safe_path(package / "web", rel)
+            copy_verified(safe_path(demo / "web", rel), target, expected)
+        copy_verified(demo / "package_manifest.json", package / "package_manifest.json")
+        return
     vendor = root / "vendor"
     lock = read_json(LOCK_PATH)
     for url, info in lock["files"].items():
@@ -197,8 +205,10 @@ def check_pipeline(root, receipt, e_catalog):
 
 
 def e_command(root, *arguments):
+    protocol = read_json(root / "settings.json").get("e_protocol", "deps")
+    deps = ("--a-package", root / "a-package") if protocol == "a-package" else ("--deps", root / "vendor")
     return [sys.executable, "-B", "-m", "cfsd.viewer.serve", "--d-export", root / "d",
-            "--b-capture", root / "rig", "--deps", root / "vendor", "--offline", *arguments]
+            "--b-capture", root / "rig", *deps, "--offline", *arguments]
 
 
 def prepare(args, receipt):
@@ -210,6 +220,7 @@ def prepare(args, receipt):
         raise ValueError("Unsupported sensor lock version")
     settings = {"peers": spec["peers"], "seed": spec["recording"]["seed"], "variant": args.variant,
                 "recording_name": spec["recording"]["name"], "recording_version": spec["recording"]["version"],
+                "e_protocol": spec.get("e_protocol", "deps"),
                 "actual_input_sha256sums": expected, "sensor_lock_sha256": digest(args.lock)}
     settings_file = root / "settings.json"
     if settings_file.exists() and read_json(settings_file) != settings:
