@@ -1,6 +1,6 @@
 # DIY-P0-A-004 首份 CPU 交接
 
-Open3D 室内短片已通过 B 规范化、D 首块与完整几何导出、E 离线目录读取。四对 RGB-D 均为 640×480，演示按 10 Hz 排序，未提供原始曝光时钟和采集墙钟。D 以 0.025 m 体素发布 13,071 个首块静态点、16,609 个最终静态点。MAINLINE 的参考数为 16,608，当前差 1 点。该次是接口与数据来源检查，浏览器像素和整段计时另有验收。
+Open3D 公开合成室内短片已通过 B 规范化、D 首块与完整几何导出、E 离线目录读取。四对 RGB-D 均为 640×480，演示按 10 Hz 排序，未提供原始曝光时钟和采集墙钟。D 以 0.025 m 体素发布 13,071 个首块静态点、16,609 个最终静态点。MAINLINE 的参考数为 16,608，当前差 1 点。该次是接口与数据来源检查，浏览器像素和整段计时另有验收。
 
 | 对象 | SHA-256 |
 | --- | --- |
@@ -9,7 +9,7 @@ Open3D 室内短片已通过 B 规范化、D 首块与完整几何导出、E 离
 | B `observations.json` | `a50d8e383aa3654390e73ecff5f93aaf6d45d8510228eeb1a86f902661f19f37` |
 | D `web/index.json` | `59b53507da3b5634a8d4ad61903c7dc3a0669409e98b844d3db76c1add92767a` |
 
-从 A 成果提交根目录运行，要求本机 Chromium 和 FFmpeg 用于后续浏览器验证，以下交接只需 Python、Git 和 curl。
+从首发提交 `a76186ec7860c16de841eff51c913baefe1cc967` 根目录运行，要求本机 Chromium 和 FFmpeg 用于后续浏览器验证，以下交接只需 Python、Git 和 curl。
 
 ```bash
 set -eu
@@ -46,3 +46,5 @@ sha256sum "$R4_RUN/capture/SHA256SUMS" "$R4_RUN/rig/observations.json" "$R4_RUN/
 ```
 
 B 或 E 可以直接复跑到所需阶段。D 只收到 `00000–00003`，评测帧、测试轨迹及随包点云均未提取。标定为发布包的 PrimeSense 内参，深度为毫米光轴 Z，位姿为发布包 `odometry.log` 的相机到世界，转换到项目 FLU 轴。Open3D 代码为 MIT，数据单独登记，原始和衍生媒体仅在私有目录生成。 [Open3D 数据定义及官方校验](https://github.com/isl-org/Open3D/blob/main/cpp/open3d/data/dataset/SampleRedwoodRGBDImages.cpp)
+
+第四轮 B 正式输入已经明确 Redwood 来源是 Augmented ICL-NUIM 的合成室内序列，优先使用正式复跑入口。上表保留首发的历史哈希。 [正式复跑](RUN.md)

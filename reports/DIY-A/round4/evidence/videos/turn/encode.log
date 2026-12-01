@@ -1,0 +1,39 @@
+Input #0, concat, from '/workspace/scratch/diy-a-round4/video-turn/synthetic-01/video/frames/frames.ffconcat':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 800x560 [SAR 1:1 DAR 10:7], 25 fps, 25 tbr, 25 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (mjpeg (native) -> h264 (libx264))
+[swscaler @ 0x7f63c8013080] deprecated pixel format used, make sure you did set range correctly
+[libx264 @ 0x55a8d4387740] using SAR=1/1
+[libx264 @ 0x55a8d4387740] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
+[libx264 @ 0x55a8d4387740] profile High, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x55a8d4387740] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=1 ref=2 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=6 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=2 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=1 keyint=250 keyint_min=24 scenecut=40 intra_refresh=0 rc_lookahead=30 rc=crf mbtree=1 crf=22.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to '/workspace/scratch/diy-a-round4/video-turn/synthetic-01/video/operation.mp4':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, bt470bg/unknown/unknown, progressive), 800x560 [SAR 1:1 DAR 10:7], q=2-31, 24 fps, 12288 tbn
+      Metadata:
+        encoder         : Lavc61.19.101 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=   24 fps=0.0 q=27.0 size=       0KiB time=00:00:00.91 bitrate=   0.4kbits/s speed=1.83x    frame=  132 fps=132 q=27.0 size=       0KiB time=00:00:05.41 bitrate=   0.1kbits/s speed=5.41x    frame=  239 fps=156 q=27.0 size=       0KiB time=00:00:09.87 bitrate=   0.0kbits/s speed=6.45x    frame=  373 fps=184 q=27.0 size=       0KiB time=00:00:15.45 bitrate=   0.0kbits/s speed=7.61x    frame=  498 fps=197 q=27.0 size=       0KiB time=00:00:20.66 bitrate=   0.0kbits/s speed=8.16x    frame=  614 fps=202 q=27.0 size=       0KiB time=00:00:25.50 bitrate=   0.0kbits/s speed=8.41x    frame=  764 fps=216 q=27.0 size=     256KiB time=00:00:31.75 bitrate=  66.1kbits/s speed=8.99x    frame=  920 fps=228 q=27.0 size=     256KiB time=00:00:38.25 bitrate=  54.8kbits/s speed=9.48x    frame= 1077 fps=238 q=27.0 size=     256KiB time=00:00:44.79 bitrate=  46.8kbits/s speed=9.88x    frame= 1269 fps=252 q=27.0 size=     256KiB time=00:00:52.79 bitrate=  39.7kbits/s speed=10.5x    [mp4 @ 0x55a8d4388880] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 0x55a8d4388780] video:411KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.866092%
+frame= 1287 fps=254 q=-1.0 Lsize=     427KiB time=00:00:53.54 bitrate=  65.4kbits/s speed=10.6x
+[libx264 @ 0x55a8d4387740] frame I:6     Avg QP:15.29  size: 38607
+[libx264 @ 0x55a8d4387740] frame P:324   Avg QP:12.60  size:   486
+[libx264 @ 0x55a8d4387740] frame B:957   Avg QP:12.07  size:    33
+[libx264 @ 0x55a8d4387740] consecutive B-frames:  0.8%  0.0%  0.7% 98.5%
+[libx264 @ 0x55a8d4387740] mb I  I16..4: 39.7% 34.3% 25.9%
+[libx264 @ 0x55a8d4387740] mb P  I16..4:  0.5%  0.7%  0.2%  P16..4:  0.8%  0.2%  0.1%  0.0%  0.0%    skip:97.4%
+[libx264 @ 0x55a8d4387740] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  0.3%  0.0%  0.0%  direct: 0.0%  skip:99.6%  L0:42.9% L1:57.0% BI: 0.2%
+[libx264 @ 0x55a8d4387740] 8x8 transform intra:41.5% inter:64.8%
+[libx264 @ 0x55a8d4387740] coded y,uvDC,uvAC intra: 29.4% 25.7% 13.8% inter: 0.1% 0.1% 0.0%
+[libx264 @ 0x55a8d4387740] i16 v,h,dc,p: 26% 68%  4%  2%
+[libx264 @ 0x55a8d4387740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 28% 47% 12%  2%  2%  1%  3%  1%  3%
+[libx264 @ 0x55a8d4387740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 29% 38% 12%  3%  4%  3%  4%  3%  4%
+[libx264 @ 0x55a8d4387740] i8c dc,h,v,p: 41% 42% 14%  2%
+[libx264 @ 0x55a8d4387740] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 0x55a8d4387740] ref P L0: 80.4% 19.6%
+[libx264 @ 0x55a8d4387740] ref B L0: 91.7%  8.3%
+[libx264 @ 0x55a8d4387740] ref B L1: 95.2%  4.8%
+[libx264 @ 0x55a8d4387740] kb/s:62.75

@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "error": null,
+  "events": [
+    {
+      "stage": "1. Follow, synchronized original and 3D",
+      "clock_ns": "26055861785272",
+      "current": {
+        "index": 0,
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "cutoff_ns": "1000000123",
+        "geometry_id": "valid-tf-5s@1000000123",
+        "geometry_cutoff_ns": "1000000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-1000000123",
+        "captured_at_ns": "1000000123",
+        "view": "follow",
+        "selected_elapsed_ms": 169,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "front",
+        "frame_id": "front-1000000123",
+        "exposure_ns": "1000000123",
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "rgb_sha256": "41a5200aad40918603a179c8b825638390377890149e555d3952d39b28ab76c9",
+        "display_rgba_sha256": "abbfe682de902ab0f0e3287fc9628f8a5341ab73d134d08166ecc36240ac7030",
+        "geometry_cutoff_ns": "1000000123",
+        "replay_cutoff_ns": "1000000123"
+      }
+    },
+    {
+      "stage": "2. Side, render from a new eye",
+      "clock_ns": "26058554424792",
+      "current": {
+        "index": 0,
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "cutoff_ns": "1000000123",
+        "geometry_id": "valid-tf-5s@1000000123",
+        "geometry_cutoff_ns": "1000000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-1000000123",
+        "captured_at_ns": "1000000123",
+        "view": "side",
+        "selected_elapsed_ms": 6497.699999999255,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "front",
+        "frame_id": "front-1000000123",
+        "exposure_ns": "1000000123",
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "rgb_sha256": "41a5200aad40918603a179c8b825638390377890149e555d3952d39b28ab76c9",
+        "display_rgba_sha256": "abbfe682de902ab0f0e3287fc9628f8a5341ab73d134d08166ecc36240ac7030",
+        "geometry_cutoff_ns": "1000000123",
+        "replay_cutoff_ns": "1000000123"
+      }
+    },
+    {
+      "stage": "3. Paused after advancing original exposures",
+      "clock_ns": "26060871884258",
+      "current": {
+        "index": 2,
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "cutoff_ns": "1200000123",
+        "geometry_id": "valid-tf-5s@1000000123",
+        "geometry_cutoff_ns": "1000000123",
+        "geometry_age_ns": "200000000",
+        "sensor_id": "front",
+        "frame_id": "front-1200000123",
+        "captured_at_ns": "1200000123",
+        "view": "side",
+        "selected_elapsed_ms": 9491.300000000745,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "front",
+        "frame_id": "front-1200000123",
+        "exposure_ns": "1200000123",
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "rgb_sha256": "2fda25f495fe732dc69e3f5407b0df52b3f36831f1d9e7b9b3bfc2a805f9e0f9",
+        "display_rgba_sha256": "8077c274da36bedcf2de1b3a91eeb86f5f793471708fb47002ea64de4f9309ad",
+        "geometry_cutoff_ns": "1000000123",
+        "replay_cutoff_ns": "1200000123"
+      }
+    },
+    {
+      "stage": "4. Historical jump, first exposure while paused",
+      "clock_ns": "26062839685524",
+      "current": {
+        "index": 0,
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "cutoff_ns": "1000000123",
+        "geometry_id": "valid-tf-5s@1000000123",
+        "geometry_cutoff_ns": "1000000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-1000000123",
+        "captured_at_ns": "1000000123",
+        "view": "side",
+        "selected_elapsed_ms": 11503,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "front",
+        "frame_id": "front-1000000123",
+        "exposure_ns": "1000000123",
+        "clock_domain": "synthetic_protocol_sim_ns",
+        "rgb_sha256": "41a5200aad40918603a179c8b825638390377890149e555d3952d39b28ab76c9",
+        "display_rgba_sha256": "abbfe682de902ab0f0e3287fc9628f8a5341ab73d134d08166ecc36240ac7030",
+        "geometry_cutoff_ns": "1000000123",
+        "replay_cutoff_ns": "1000000123"
+      }
+    }
+  ],
+  "stages": {
+    "e_start": {
+      "start_ns": "26049366424638",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round4/formal-ros/ros-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round4/formal-ros/ros-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-a-round4/formal-ros/a-package",
+        "--offline",
+        "--port",
+        "0"
+      ],
+      "log": "server.log",
+      "end_ns": "26049519478986",
+      "elapsed_ms": 153.054
+    }
+  },
+  "external_requests": [],
+  "request_failures": [],
+  "errors": [],
+  "separate_from_benchmark": true,
+  "side_switch_wall_ms": 710.737343,
+  "service_shutdown_code": -15,
+  "video_sha256": "d70bff61660e5ffbffc1c71d43db34c450e7b9d3b24a67eafb3464ea1acaba21",
+  "source_status": "synthetic",
+  "frames_captured": 22,
+  "duration_s": "11.708333",
+  "codec": "h264",
+  "size": [
+    1000,
+    700
+  ],
+  "fps": "24/1",
+  "frames_encoded": 281
+}

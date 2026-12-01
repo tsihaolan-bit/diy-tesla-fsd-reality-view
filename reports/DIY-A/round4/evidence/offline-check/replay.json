@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "error": null,
+  "stages": {
+    "e_start": {
+      "start_ns": "26021519415511",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round4/formal-main/synthetic-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round4/formal-main/synthetic-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-a-round4/formal-main/a-package",
+        "--offline",
+        "--port",
+        "0"
+      ],
+      "log": "server.log",
+      "end_ns": "26021698727066",
+      "elapsed_ms": 179.312
+    },
+    "pixel_check": {
+      "start_ns": "26021698834292",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.repro.e2e_browser",
+        "--origin",
+        "http://127.0.0.1:38011/",
+        "--case",
+        "/workspace/scratch/diy-a-round4/formal-main/synthetic-01",
+        "--out",
+        "/workspace/scratch/diy-a-round4/offline-check/browser.json",
+        "--mode",
+        "sync",
+        "--chromium",
+        "/usr/bin/chromium"
+      ],
+      "cwd": "/workspace/scratch/diy-a-repro",
+      "log": "pixel_check.log",
+      "end_ns": "26028988471330",
+      "elapsed_ms": 7289.637
+    }
+  },
+  "checked_cache_members": 3478,
+  "service_shutdown_code": -15
+}

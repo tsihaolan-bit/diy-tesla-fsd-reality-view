@@ -1,0 +1,10 @@
+Read-only HEAD probes; no full datasets downloaded.
++ curl -sS --connect-timeout 5 --max-time 10 -I -o /dev/null https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0005/2011_09_26_drive_0005_sync.zip
+curl: (56) CONNECT tunnel failed, response 403
+curl exit 56
++ curl -sS --connect-timeout 5 --max-time 10 -I -o /dev/null https://www.cvlibs.net/datasets/kitti/raw_data.php
+curl: (56) CONNECT tunnel failed, response 403
+curl exit 56
++ curl -sS --connect-timeout 5 --max-time 10 -I -o /dev/null https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download
+curl: (56) CONNECT tunnel failed, response 403
+curl exit 56
