@@ -9,7 +9,7 @@ export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
 export PYTHONPATH="$E_ROOT:$B_ROOT"
 work=$(mktemp -d)
 python -m cfsd.enhance.d_export "$D_ROOT/build" "$work/pkg" --mode mock
-python -m cfsd.sensors validate-c-view "$work/pkg/s00000/follow/view.json"
+python -m cfsd.sensors validate-c-view --view "$work/pkg/s00000/follow/view.json"
 python -m cfsd.enhance.e_library "$D_ROOT" "$work/pkg" "$work/e" --view follow
 python -m cfsd.viewer.serve --library "$work/e/library.json" --deps "$E_NODE_MODULES" --port 8775
 ```
