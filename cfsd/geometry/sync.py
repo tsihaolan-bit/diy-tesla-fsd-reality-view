@@ -1,16 +1,91 @@
 """Group exposures by the upstream rig synchronizer; preserve unmatched observations as singletons."""
 
+import hashlib
 from rv.sources import load_rig
-from .inputs import check, ns, pose, read
+from .inputs import check, ns, pose, read, resource
 
 
-def align(scene, root, front, require_sync):
+def published_groups(scene, root, require_sync, limit):
+    path = resource(root, scene["sync_index_path"])
+    index = read(path)
+    for key in ("scene_id", "snapshot_id", "input_sha256"):
+        check(index[key] == scene[key], "mixed B sync index: " + key)
+    check(
+        index["schema_version"] == "2.0"
+        and index["observation_clock_domain"] == scene["clock_domain"],
+        "unsupported B sync version or clock",
+    )
+    tolerance = ns(index["tolerance_ns"])
+    captures = read(root / "snapshot.json")
+    clocks = {r["frame_id"]: r["sensor_timestamps_ns"] for r in captures["frames"]}
+
+    by_id = {f["frame_id"]: f for f in scene["frames"]}
+    used = set()
+    count = 0
+    for group in index["groups"]:
+        clock = ns(group["available_at_ns"])
+        if clock > limit:
+            continue
+        members = group["members"]
+        check(
+            set(members) == set(index["required_camera_ids"]) and len(members) > 1,
+            "incomplete B sync group",
+        )
+        available = max(
+            ns(value)
+            for item in members.values()
+            for value in clocks[item["frame_id"]].values()
+        )
+        check(clock == available, "B group availability disagrees with sensor clock")
+        primary = ns(members[index["primary_camera_id"]]["timestamp_ns"])
+        for cid, item in members.items():
+            fid = item["frame_id"]
+            check(
+                fid in by_id and fid not in used, "unknown or duplicate B sync exposure"
+            )
+            f = by_id[fid]
+            stamp = ns(item["timestamp_ns"])
+            check(
+                cid == f["camera_id"]
+                and item["rig_index"] == f["rig_index"]
+                and stamp == ns(f["timestamp_ns"]),
+                "B sync member disagrees with rig",
+            )
+            check(
+                stamp <= clock
+                and stamp - primary == ns(item["skew_ns"])
+                and abs(stamp - primary) < tolerance,
+                "invalid B sync member time",
+            )
+            f["epoch_ns"] = str(clock)
+            used.add(fid)
+        count += 1
+    check(
+        count or not require_sync,
+        "no synchronized multicamera group at "
+        + str(tolerance / 1e6).rstrip("0").rstrip(".")
+        + " ms",
+    )
+    return dict(
+        method="B.sync_groups/2",
+        index_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+        input_sha256=index["input_sha256"],
+        tolerance_ns=str(tolerance),
+        matched=count,
+        unmatched=len(by_id) - len(used),
+        master=index["primary_camera_id"],
+    )
+
+
+def align(scene, root, front, require_sync, limit):
+    if scene.get("sync_index_path"):
+        return published_groups(scene, root, require_sync, limit)
     check(
         scene.get("rig_path") == "rig.json", "sync mode requires the original rig.json"
     )
     rig = read(root / "rig.json")
     names = list(rig["cams"])
-    if front is not None:
+    if front in names:
         names.remove(front)
         names.insert(0, front)
     raw = load_rig(root, cams=names, tol=0.020)

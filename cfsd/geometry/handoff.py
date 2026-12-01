@@ -20,16 +20,30 @@ def calibration_context(scene, root, front):
             == (scene["scene_id"], scene["snapshot_id"], scene["clock_domain"]),
             "mixed rig and snapshot",
         )
+        declared_mapping = scene.get("capture_world_mapping")
+        if declared_mapping:
+            check(
+                all(
+                    declared_mapping[k] == b[k]
+                    for k in (
+                        "source_world_frame",
+                        "T_flu_source_world",
+                        "translation_origin_m",
+                    )
+                ),
+                "conflicting source-world mapping",
+            )
         origin = np.eye(4)
         origin[:3, 3] = b["translation_origin_m"]
         restore = inv_T(pose(b["T_flu_source_world"])) @ origin @ local_shift
-        source_poses = {
-            r["frame_id"]: pose(r["T_source_world_ego"]) for r in b["frames"]
-        }
+        source_poses = {r["frame_id"]: r["T_source_world_ego"] for r in b["frames"]}
         for f in scene["frames"]:
             check(
                 np.allclose(
-                    restore @ f["T_we"], source_poses[f["frame_id"]], atol=1e-6, rtol=0
+                    restore @ f["T_we"],
+                    pose(source_poses[f["frame_id"]]),
+                    atol=1e-6,
+                    rtol=0,
                 ),
                 "source-world and rig pose disagree",
             )
@@ -50,6 +64,20 @@ def calibration_context(scene, root, front):
             directions[cid] = labels[np.argmax(abs(forward))]
     else:
         directions = {f["camera_id"]: "front" for f in scene["frames"]}
+    if scene.get("camera_identity"):
+        for cid, identity in scene["camera_identity"].items():
+            if identity["available"]:
+                expected = pose(rig["cams"][cid]["T_ego_cam"])[:3, 2]
+                check(
+                    np.allclose(
+                        expected, identity["optical_forward_in_ego"], atol=1e-6
+                    ),
+                    "camera direction disagrees with extrinsic",
+                )
+            directions[cid] = identity["orientation"]
+        declared = scene.get("primary_camera_id")
+        if front is None and directions.get(declared) == "front":
+            front = declared
     candidates = [k for k, v in directions.items() if v == "front"]
     if front is None:
         check(
@@ -58,6 +86,8 @@ def calibration_context(scene, root, front):
         )
         front = next(iter(candidates), None)
     else:
+        # The caller may name the expected front stream in an entirely side-only recording.
+        directions.setdefault(front, "front")
         check(
             directions.get(front) == "front",
             "selected front camera is missing or not front-facing",

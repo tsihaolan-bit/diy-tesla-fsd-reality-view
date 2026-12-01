@@ -22,3 +22,9 @@ python -m cfsd.geometry build "$work/short-rig/observations.json" "$work/short-b
 python -m cfsd.geometry export "$work/short-build" "$work/short-web"
 python -m cfsd.geometry replay "$work/short-web" --at-ns 1800000012007000123
 ```
+
+## 全段与正式同步索引
+
+B `042d50156d5b685d25966286765bb8a2873ae8ba` 正式使用 build-recording，在 observations.json 中给出 sync_index_path。D 自动读取该文件并在 trajectory.json 的 sync 中登记原文件 SHA；普通旧 rig 仍可显式选择 --sync-rig 运行原版同步器。负例使用 B 的 --mode diagnostic 和 D 的 --sync-rig，严格路径使用 B 的 --mode multi-required 和 D 的 --require-sync。
+
+common-full/web 是自包含回放包，raw/ 含 593 路次原片，trajectory.json 覆盖全部 300 个时刻。C/E/F 可继续使用 D `82a03ae22b8dcaff94b27e5fd80be695339f0a5c` 发布的 6 个几何快照；从 B 正式同步索引回放得到的逐快照资产与该版字节一致。完整命令、运行成本与误差见 [RESULT.md](RESULT.md)。

@@ -1,0 +1,68 @@
+{
+  "scene_id": "diy-b-turn-occlusion",
+  "snapshot_id": "diy-b-turn-occlusion-full",
+  "input_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "primary_camera_id": "front",
+  "camera_identity": {
+    "front": {
+      "orientation": "front",
+      "optical_forward_in_ego": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "role": "primary",
+      "available": true
+    },
+    "left": {
+      "orientation": "left",
+      "optical_forward_in_ego": [
+        0.406736643076,
+        0.913545457643,
+        0.0
+      ],
+      "role": "secondary",
+      "available": true
+    }
+  },
+  "source_descriptor": {
+    "acquisition": "procedural",
+    "container": "directory_sequence",
+    "nature": "synthetic"
+  },
+  "capture_world_mapping": {
+    "source_world_frame": "survey_demo_flu",
+    "T_flu_source_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation_origin_m": [
+      1012.5,
+      -75.0,
+      21.0
+    ]
+  },
+  "clock_domain": "diy_b_synthetic_sensor_ns"
+}

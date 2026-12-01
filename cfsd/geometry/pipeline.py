@@ -45,15 +45,17 @@ def groups(scene, cutoff, max_skew):
                 continue
             t = ns(f.get(sensor + "_timestamp_ns", stamp))
             # Geometry can be omitted independently. A mask belongs to the RGB exposure:
-            # without a usable supplied mask the whole observation must be skipped.
+            # an unusable mask withdraws geometry, but the historical photograph survives.
             if t > cutoff or abs(t - stamp) > max_skew:
                 f[sensor + "_path"] = None
                 if sensor in ("dynamic", "valid"):
+                    for channel in ("depth", "lidar", "dynamic", "valid"):
+                        f[channel + "_path"] = None
+                    times = [stamp]
                     break
             else:
                 times.append(t)
-        else:
-            batches[epoch].append((f, min(times), max(times)))
+        batches[epoch].append((f, min(times), max(times)))
     return batches
 
 
@@ -215,8 +217,8 @@ def build(
     ).is_file():
         lidar_samples(scene, path.parent)
     sync = (
-        align(scene, path.parent, context["front_camera_id"], require_sync)
-        if sync_rig or require_sync
+        align(scene, path.parent, context["front_camera_id"], require_sync, limit)
+        if sync_rig or require_sync or scene.get("sync_index_path")
         else None
     )
     check(type(key_every) is int and key_every >= 1, "invalid keyframe interval")
@@ -326,6 +328,23 @@ def build(
                 path=name,
             )
         )
+    if scene.get("sync_index_path"):
+        write(
+            output / "capture.json",
+            {
+                key: scene[key]
+                for key in (
+                    "scene_id",
+                    "snapshot_id",
+                    "input_sha256",
+                    "primary_camera_id",
+                    "camera_identity",
+                    "source_descriptor",
+                    "capture_world_mapping",
+                    "clock_domain",
+                )
+            },
+        )
     write(output / "trajectory.json", dict(**context, sync=sync, groups=trajectory))
     write(
         output / "index.json",
@@ -363,6 +382,8 @@ def export(build_dir, output):
             shutil.copytree(src / "originals", dst / "originals")
         # Point exchange and image products stay with the build. Link by snapshot ID, not by host paths.
         write(dst / "source.json", {k: v for k, v in meta.items() if k != "views"})
+    if (build_dir / "capture.json").is_file():
+        shutil.copyfile(build_dir / "capture.json", output / "capture.json")
     if (build_dir / "raw").is_dir():
         shutil.copytree(build_dir / "raw", output / "raw")
     if (build_dir / "trajectory.json").is_file():
