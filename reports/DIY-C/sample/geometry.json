@@ -1,0 +1,71 @@
+{
+  "source": "synthetic",
+  "f_enhancer": "off",
+  "time_mapping": {
+    "clock_domain": "synthetic_sensor",
+    "t_origin_s": 0.0,
+    "at_origin_ns": "1700000000123456789",
+    "ns_per_second": "1000000000"
+  },
+  "scene_id": "synthetic-plane",
+  "snapshot_id": "snap-01",
+  "frame_id": "view-3",
+  "source_frame_ids": [
+    "sensor-3"
+  ],
+  "sequence": 3,
+  "t": 0.15,
+  "clock_domain": "synthetic_sensor",
+  "observed_until_ns": "1700000000273456789",
+  "observation_cutoff_ns": "1700000000523456789",
+  "confirmation": "historical",
+  "K": [
+    [
+      32,
+      0,
+      24.0
+    ],
+    [
+      0,
+      32,
+      16.0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "T_cw": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.375
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "depth_units": "m",
+  "rgb_kind": "geometry_reconstruction",
+  "rgb_path": "geometry.png",
+  "depth_path": "depth.npy",
+  "support_path": "support.png",
+  "dynamic_path": "dynamic.png"
+}

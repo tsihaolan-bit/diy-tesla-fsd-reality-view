@@ -1,0 +1,73 @@
+{
+  "mode": "mock",
+  "key_every": 3,
+  "max_key_age_s": 0.25,
+  "wait_at_keys": false,
+  "frames": [
+    {
+      "view": "0000/view.json",
+      "reason": "no_key",
+      "display_ms": 0.014876
+    },
+    {
+      "view": "0001/view.json",
+      "reason": "enhanced",
+      "display_ms": 1.100528
+    },
+    {
+      "view": "0002/view.json",
+      "reason": "enhanced",
+      "display_ms": 0.576733
+    },
+    {
+      "view": "0003/view.json",
+      "reason": "invalidated",
+      "display_ms": 1.515808
+    },
+    {
+      "view": "0004/view.json",
+      "reason": "enhanced",
+      "display_ms": 0.382364
+    },
+    {
+      "view": "0005/view.json",
+      "reason": "enhanced",
+      "display_ms": 0.441644
+    },
+    {
+      "view": "0006/view.json",
+      "reason": "invalidated",
+      "display_ms": 1.866101
+    },
+    {
+      "view": "0007/view.json",
+      "reason": "enhanced",
+      "display_ms": 0.484251
+    },
+    {
+      "view": "0008/view.json",
+      "reason": "enhanced",
+      "display_ms": 0.400514
+    }
+  ],
+  "jobs": [
+    {
+      "frame_id": "view-0",
+      "status": "ready",
+      "queue_wait_ms": 0.118436,
+      "compute_ms": 3.294008
+    },
+    {
+      "frame_id": "view-3",
+      "status": "ready",
+      "queue_wait_ms": 0.207128,
+      "compute_ms": 1.272156
+    },
+    {
+      "frame_id": "view-6",
+      "status": "ready",
+      "queue_wait_ms": 0.086417,
+      "compute_ms": 1.620801
+    }
+  ]
+}

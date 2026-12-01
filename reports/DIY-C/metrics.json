@@ -1,0 +1,251 @@
+{
+  "input_sha256": "a1fb0e3a7a180cd8858c5ab5b40d1cbdc24b9c7f2206a7362661dc35e5b1bc01",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "pillow": "13.0.0",
+  "width": 48,
+  "height": 32,
+  "frames": 9,
+  "seed": 4217,
+  "metric_window": "frames 1..8; flicker includes transition from frame 0",
+  "metrics_rgb_levels": {
+    "raw": {
+      "supported_mae": 8.29313043478261,
+      "unknown_mae": 103.10321489001691,
+      "change_from_raw_mae": 0.0,
+      "tracked_static_flicker_mae": 11.11988494015032
+    },
+    "off": {
+      "supported_mae": 8.29313043478261,
+      "unknown_mae": 103.10321489001691,
+      "change_from_raw_mae": 0.0,
+      "tracked_static_flicker_mae": 11.11988494015032
+    },
+    "mock": {
+      "supported_mae": 4.993594202898551,
+      "unknown_mae": 79.56514382402707,
+      "change_from_raw_mae": 6.52197265625,
+      "tracked_static_flicker_mae": 5.504129163960286
+    },
+    "expired": {
+      "supported_mae": 8.29313043478261,
+      "unknown_mae": 103.10321489001691,
+      "change_from_raw_mae": 0.0,
+      "tracked_static_flicker_mae": 10.923757384553525
+    }
+  },
+  "feedback_static": [
+    {
+      "passes": 1,
+      "recursive_vs_first_mae": 0.0,
+      "independent_vs_first_mae": 0.0,
+      "recursive_truth_mae": 4.62487922705314
+    },
+    {
+      "passes": 8,
+      "recursive_vs_first_mae": 5.847584541062802,
+      "independent_vs_first_mae": 0.0,
+      "recursive_truth_mae": 6.584057971014492
+    },
+    {
+      "passes": 32,
+      "recursive_vs_first_mae": 13.36256038647343,
+      "independent_vs_first_mae": 0.0,
+      "recursive_truth_mae": 14.493236714975845
+    }
+  ],
+  "trace": {
+    "off": {
+      "jobs": [
+        {
+          "frame_id": "view-0",
+          "status": "disabled"
+        },
+        {
+          "frame_id": "view-3",
+          "status": "disabled"
+        },
+        {
+          "frame_id": "view-6",
+          "status": "disabled"
+        }
+      ],
+      "frames": [
+        {
+          "view": "0000/view.json",
+          "reason": "disabled",
+          "display_ms": 0.009951
+        },
+        {
+          "view": "0001/view.json",
+          "reason": "disabled",
+          "display_ms": 0.008434
+        },
+        {
+          "view": "0002/view.json",
+          "reason": "disabled",
+          "display_ms": 0.006241
+        },
+        {
+          "view": "0003/view.json",
+          "reason": "disabled",
+          "display_ms": 0.007145
+        },
+        {
+          "view": "0004/view.json",
+          "reason": "disabled",
+          "display_ms": 1.544641
+        },
+        {
+          "view": "0005/view.json",
+          "reason": "disabled",
+          "display_ms": 0.006262
+        },
+        {
+          "view": "0006/view.json",
+          "reason": "disabled",
+          "display_ms": 0.005131
+        },
+        {
+          "view": "0007/view.json",
+          "reason": "disabled",
+          "display_ms": 0.006319
+        },
+        {
+          "view": "0008/view.json",
+          "reason": "disabled",
+          "display_ms": 0.006228
+        }
+      ]
+    },
+    "mock": {
+      "jobs": [
+        {
+          "frame_id": "view-0",
+          "status": "ready",
+          "queue_wait_ms": 0.035654,
+          "compute_ms": 1.268751
+        },
+        {
+          "frame_id": "view-3",
+          "status": "ready",
+          "queue_wait_ms": 0.055555,
+          "compute_ms": 0.450404
+        },
+        {
+          "frame_id": "view-6",
+          "status": "ready",
+          "queue_wait_ms": 0.093783,
+          "compute_ms": 0.435943
+        }
+      ],
+      "frames": [
+        {
+          "view": "0000/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.107687
+        },
+        {
+          "view": "0001/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.602454
+        },
+        {
+          "view": "0002/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.480894
+        },
+        {
+          "view": "0003/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.079372
+        },
+        {
+          "view": "0004/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.68791
+        },
+        {
+          "view": "0005/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.381861
+        },
+        {
+          "view": "0006/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.079611
+        },
+        {
+          "view": "0007/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.598047
+        },
+        {
+          "view": "0008/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.401525
+        }
+      ]
+    },
+    "expired": {
+      "jobs": [
+        {
+          "frame_id": "view-0",
+          "status": "ready",
+          "queue_wait_ms": 0.031172,
+          "compute_ms": 0.381889
+        }
+      ],
+      "frames": [
+        {
+          "view": "0000/view.json",
+          "reason": "enhanced",
+          "display_ms": 0.078005
+        },
+        {
+          "view": "0001/view.json",
+          "reason": "expired",
+          "display_ms": 0.009311
+        },
+        {
+          "view": "0002/view.json",
+          "reason": "expired",
+          "display_ms": 0.008869
+        },
+        {
+          "view": "0003/view.json",
+          "reason": "expired",
+          "display_ms": 0.008323
+        },
+        {
+          "view": "0004/view.json",
+          "reason": "expired",
+          "display_ms": 0.007677
+        },
+        {
+          "view": "0005/view.json",
+          "reason": "expired",
+          "display_ms": 0.007756
+        },
+        {
+          "view": "0006/view.json",
+          "reason": "expired",
+          "display_ms": 0.007757
+        },
+        {
+          "view": "0007/view.json",
+          "reason": "expired",
+          "display_ms": 0.008267
+        },
+        {
+          "view": "0008/view.json",
+          "reason": "expired",
+          "display_ms": 0.008161
+        }
+      ]
+    }
+  },
+  "cpu_process_peak_rss_bytes": 31862784,
+  "gpu_peak_bytes": null,
+  "real_weight_quality": null
+}
