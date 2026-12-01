@@ -1,0 +1,158 @@
+{
+  "scene_id": "diy-b-turn-occlusion",
+  "input_snapshot_id": "diy-b-turn-occlusion-full",
+  "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+  "clock_domain": "diy_b_synthetic_sensor_ns",
+  "origin_ns": "1799999999000000123",
+  "observation_cutoff_ns": "1799999999000000123",
+  "observed_until_ns": "1799999999000000123",
+  "epoch_ns": "1799999999000000123",
+  "world_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "front-0000",
+      "camera_id": "front",
+      "rgb_ns": "1799999999000000123",
+      "first_ns": "1799999999000000123",
+      "last_ns": "1799999999000000123",
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 1877,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000000.png",
+          "capture_ns": "1799999999000000123"
+        },
+        "depth": {
+          "path": "depth/000000.npy",
+          "capture_ns": "1799999999000000123"
+        }
+      }
+    }
+  ],
+  "current_frames": [
+    "front-0000"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 1690,
+  "dynamic_points": 0,
+  "originals": [
+    {
+      "camera_id": "front",
+      "direction": "front",
+      "available": true,
+      "path": "originals/c00.png",
+      "frame_id": "front-0000",
+      "timestamp_ns": "1799999999000000123",
+      "sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995",
+      "T_world_camera": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.55
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_we": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "front_camera_id": "front",
+  "camera_directions": {
+    "front": "front"
+  },
+  "rig_translation_subtracted_m": [
+    0,
+    0,
+    0
+  ],
+  "T_source_world_local": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      1012.5
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -75.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      21.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_world_frame": "survey_demo_flu"
+}

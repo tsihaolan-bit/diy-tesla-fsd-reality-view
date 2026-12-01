@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "diy-b-turn-occlusion",
+  "snapshot_id": "diy-b-turn-occlusion-full",
+  "source": "synthetic",
+  "observation_clock_domain": "diy_b_synthetic_sensor_ns",
+  "observation_cutoff_ns": "1799999999000000123",
+  "observed_until_ns": "1799999999000000123",
+  "time_origin_ns": "1799999999000000123",
+  "source_world_frame": "survey_demo_flu",
+  "local_world_axes": "flu",
+  "T_flu_source_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation_origin_m": [
+    1012.5,
+    -75.0,
+    21.0
+  ],
+  "camera_order": [
+    "front",
+    "left"
+  ],
+  "calibration_provenance": "synthetic_fixture",
+  "camera_calibration_ids": {
+    "front": "front-synthetic-r2",
+    "left": "left-synthetic-r2"
+  },
+  "pixel_center": "integer",
+  "source_pixel_center": "integer",
+  "max_skew_ns": "50000000",
+  "frames": [
+    {
+      "frame_id": "front-0000",
+      "camera_id": "front",
+      "rig_index": 0,
+      "timestamp_ns": "1799999999000000123",
+      "relative_time_ns": "0",
+      "sensor_timestamps_ns": {
+        "rgb": "1799999999000000123",
+        "depth": "1799999999000000123"
+      },
+      "ego_pose_source": "supplied_ego_pose",
+      "T_source_world_ego": [
+        [
+          1.0,
+          -0.0,
+          0.0,
+          1012.5
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -75.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          21.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "kind": "raw_observation",
+      "freshness": "historical",
+      "confirmed_at_ns": null
+    }
+  ],
+  "dropped": [],
+  "view_requests": [
+    {
+      "request_id": "follow",
+      "snapshot_id": "diy-b-turn-occlusion-full",
+      "view_type": "follow",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_width": 64,
+      "image_height": 40,
+      "T_world_camera": [
+        [
+          0.221621103589,
+          -0.219012314116,
+          0.950219812838,
+          -2.0
+        ],
+        [
+          -0.975132855791,
+          -0.049775525935,
+          0.215959048372,
+          -0.5
+        ],
+        [
+          0.0,
+          -0.974451642352,
+          -0.224597410307,
+          3.3000000000000007
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "request_id": "side",
+      "snapshot_id": "diy-b-turn-occlusion-full",
+      "view_type": "side",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_width": 64,
+      "image_height": 40,
+      "T_world_camera": [
+        [
+          -0.99730762529,
+          0.021584929515,
+          -0.07008274649,
+          7.5
+        ],
+        [
+          0.073331443036,
+          0.293555041399,
+          -0.953125352266,
+          7.799999999999997
+        ],
+        [
+          0.0,
+          -0.955698450604,
+          -0.294347535259,
+          2.6999999999999993
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "request_id": "bev",
+      "snapshot_id": "diy-b-turn-occlusion-full",
+      "view_type": "bev",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_width": 64,
+      "image_height": 40,
+      "T_world_camera": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          7.5
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          2.5
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          12.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "capture_provenance": {
+    "acquisition": "procedural",
+    "container": "directory_sequence",
+    "nature": "synthetic",
+    "basis": "explicit"
+  },
+  "camera_identity": {
+    "front": {
+      "orientation": "front",
+      "optical_forward_in_ego": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "role": "primary",
+      "available": true
+    },
+    "left": {
+      "orientation": "left",
+      "optical_forward_in_ego": [
+        0.406736643076,
+        0.913545457643,
+        0.0
+      ],
+      "role": "secondary",
+      "available": true
+    }
+  },
+  "primary_camera_id": "front",
+  "input_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "source_descriptor": {
+    "acquisition": "procedural",
+    "container": "directory_sequence",
+    "nature": "synthetic"
+  },
+  "camera_metadata": {
+    "front": {
+      "direction": "front",
+      "role": "front"
+    },
+    "left": {
+      "direction": "left",
+      "role": "other"
+    }
+  }
+}

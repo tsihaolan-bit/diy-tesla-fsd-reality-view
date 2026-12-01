@@ -120,12 +120,13 @@ def legacy_b(doc):
     )
 
 
-def rig_sidecar(doc, root):
+def rig_sidecar(doc, root, rig=None):
     check(
         doc["format"] == "diy-d-rig/1" and doc["axes"] == "FLU" and doc["units"] == "m",
         "expected metre FLU rig sidecar",
     )
-    rig = read(resource(root, doc["rig_path"]))
+    if rig is None:
+        rig = read(resource(root, doc["rig_path"]))
     origin = np.asarray(doc["world_origin_m"], dtype=float)
     check(origin.shape == (3,) and np.isfinite(origin).all(), "invalid world origin")
     frames = []
