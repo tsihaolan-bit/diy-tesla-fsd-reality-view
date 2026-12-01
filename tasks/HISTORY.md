@@ -17,3 +17,7 @@
 ## 第三轮 · Isaac 个人测试
 
 本轮复核的成果 SHA 为 `f37d63d0ce01150c357a84c8a97db646eb28f423`。6 快照、18 固定视角接通；现有增强为 CPU mock。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/31959d74bad753b62ec31bee2f2dd6250877bbff/tasks/TASK.md)。 已发布 v3.0，待领取。
+
+## 第四轮 · 云端公开数据与增量重建
+
+正式 v4.0，DIY-P0-C-004，唯一执行者 Agent C。本轮开发与审核基线 `17f838caadff97707a842265549ecec72481f875`。 [此前任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/568791f19fe1085129071784b471cef318c68c95/tasks/TASK.md)。本轮说明位于 tasks/TASK.md。发布与实际领取分别记录。
