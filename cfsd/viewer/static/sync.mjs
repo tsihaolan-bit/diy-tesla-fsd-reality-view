@@ -11,12 +11,16 @@ const labels = { follow: "跟随", side: "侧视", bev: "俯视" };
 const live = new URLSearchParams(location.search).get("live") === "1";
 const received = new Map();
 const MAX_EVENTS = 2048;
+const reviewNames = { geometry: "基础几何", reference: "独立评测相机", support: "观测支持",
+  unknown: "未知", revealed: "再次显露", ghost: "动态残影候选", ai: "CPU mock",
+  repair: "修复掩码", completion: "补全掩码" };
 let replay, current, active, timer, view = "follow", index = 0, revision = 0;
 let connected = true, playing = false, verifying = false, ready = false, firstPaint = false;
 let switchedGeometryId = null;
 let playbackGeneration = 0;
 let liveState, realtime = true, loadingHead = false, transportLost = false;
 let finalReady = false;
+let reviewsEnabled = false, reviewPanel = null, reviewMode = "off";
 
 function emit(type, detail = {}) {
   const event = { type, elapsed_ms: performance.now(), ...detail };
@@ -56,6 +60,7 @@ async function prepareGeometry(geometry, isCurrent) {
       d: `/bundles/${geometry.bundle}`, car: "0", traffic: "0", play: "0",
       ground: "0", scope: "cutoff", view: presets[view], dpr: String(dpr),
     });
+    if (replay.source.legacy_source === "public_dataset") args.set("anchor", "camera");
     frame.src = `/render/viewer3d.html?${args}`;
     $("geometry").append(frame);
     slot = { frame, bridge: null, geometry: null, view: null };
@@ -107,6 +112,51 @@ function updateReadiness() {
   });
 }
 
+function showReview() {
+  const content = $("review-media");
+  content.replaceChildren();
+  const asset = reviewPanel?.layers[reviewMode];
+  content.hidden = !asset;
+  if (!asset) return;
+  const image = new Image();
+  image.alt = reviewNames[reviewMode];
+  image.onload = () => {
+    if (image.isConnected) emit("review_layer_drawn", { geometry_id: current.geometry_id,
+      layer: reviewMode, cutoff_ns: reviewPanel.cutoff_ns, url: asset.url });
+  };
+  image.onerror = () => {
+    if (!image.isConnected) return;
+    emit("review_layer_error", { geometry_id: current.geometry_id, layer: reviewMode });
+    $("review-source").textContent = "评测资源不可读取 · 保留可操作基础几何";
+    content.hidden = true;
+  };
+  image.src = asset.url;
+  content.append(image);
+}
+
+function updateReview() {
+  if (!reviewsEnabled) return;
+  const geometry = geometryById.get(current.geometry_id);
+  const panel = geometry?.reviews?.find((item) => item.projection === current.view &&
+    BigInt(item.cutoff_ns) <= BigInt(current.cutoff_ns));
+  if (panel === reviewPanel) return;
+  if (reviewMode !== "off") {
+    emit("review_layer_fallback", { geometry_id: current.geometry_id, layer: reviewMode });
+    reviewMode = "off";
+  }
+  reviewPanel = panel;
+  const selector = $("review-layer");
+  selector.replaceChildren(new Option("关闭", "off"));
+  for (const [name, asset] of Object.entries(panel?.layers ?? {})) {
+    if (asset.status === "available") selector.append(new Option(reviewNames[name], name));
+  }
+  selector.value = reviewMode;
+  selector.disabled = !panel;
+  $("review-source").textContent = panel ?
+    `${panel.name} · ${panel.source} · 评测截止 ${panel.cutoff_ns} ns` : "当前几何或视角没有同批评测图层";
+  showReview();
+}
+
 async function recordGeometry(slot, selection, previous, isCurrent) {
   const deadline = performance.now() + 12000;
   await afterPaint();
@@ -117,7 +167,7 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
       if (live && (rendered.snapshot !== selection.geometry_id ||
           rendered.frame_index !== geometryById.get(selection.geometry_id)?.frame_index)) return;
       const detail = { ...selection, ...pixels, method: "spark_framebuffer_difference",
-        rendered_snapshot_id: rendered.snapshot, local_pose: slot.bridge.localCameraPose(),
+        rendered_snapshot_id: rendered.snapshot, local_pose: slot.bridge.localCameraPose(), anchor: rendered.anchor,
         received_elapsed_ms: received.get(selection.geometry_id) ?? null };
       if (!firstPaint) {
         firstPaint = true;
@@ -193,6 +243,7 @@ async function select(next, { forceProbe = false } = {}) {
     button.setAttribute("aria-pressed", String(button.dataset.view === orientation));
   }
   current = { ...selection, original_decoded: Boolean(image), geometry_active: Boolean(slot) };
+  updateReview();
   const error = geometryError ?? imageError;
   $("status").textContent = error ? error.message : "已显示所选回放时刻";
   if (error) emit("asset_error", { ...current, error: error.message });
@@ -301,16 +352,22 @@ function setReplay(scene) {
   replay = scene.sensor_replay;
   const at = performance.now();
   for (const geometry of scene.snapshots) {
+    if (geometry.reviews) reviewsEnabled = true;
     if (geometryById.has(geometry.snapshot_id)) continue;
     geometryById.set(geometry.snapshot_id, geometry);
     received.set(geometry.snapshot_id, at);
     if (live) emit("snapshot_received", { geometry_id: geometry.snapshot_id,
       cutoff_ns: geometry.cutoff.ns, received_elapsed_ms: at, sequence: liveState.sequence });
   }
+  $("review").hidden = !reviewsEnabled;
   $("timeline").max = replay.ticks.length - 1;
   if (!initial) return;
   $("source").textContent = [replay.recording_id, replay.source.nature, replay.source.acquisition,
     replay.source.container, replay.input_sha256].filter(Boolean).join(" · ");
+  if (replay.source.legacy_source === "public_dataset") {
+    $("source").textContent += " · 相机坐标标记";
+    if (replay.source.container === "redwood_rgbd_zip") $("source").textContent += " · 10 Hz 演示时钟";
+  }
   $("domain").textContent = replay.clock_domain;
   for (const camera of replay.cameras) {
     $("camera").append(new Option(`${camera.camera_id} · ${camera.direction}`, camera.camera_id));
@@ -344,7 +401,8 @@ async function followHead() {
     while (realtime && connected && !transportLost) {
       const first = !current && replay.ticks.findIndex((tick) => tick.geometry_id);
       const target = Number.isInteger(first) && first >= 0 ? first : replay.ticks.length - 1;
-      if (current?.cutoff_ns === replay.ticks[target].cutoff_ns) break;
+      const tick = replay.ticks[target];
+      if (current?.cutoff_ns === tick.cutoff_ns && current.geometry_id === tick.geometry_id) break;
       if (!await select(target)) break;
     }
   } finally {
@@ -395,6 +453,10 @@ async function poll() {
 }
 
 function bindControls() {
+  $("review-layer").onchange = () => {
+    reviewMode = $("review-layer").value;
+    showReview();
+  };
   $("timeline").oninput = () => {
     const target = Number($("timeline").value);
     setRealtime(false);

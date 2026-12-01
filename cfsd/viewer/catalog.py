@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from .handoff import check_exposures, d_coordinates, originals, read_capture
-from .enhancement import read_index
+from .enhancement import read_index, review_layers
 from .recording import source_info
 from .sync import synchronized_replay
 
@@ -221,7 +221,7 @@ def upstream_scene(bundle, timeline):
 
 class Library:
     def __init__(self, manifest=None, bundle=None, d_export=None, b_capture=None, c_results=None, *,
-                 d_index=None, previous=None, live_cutoff=None):
+                 d_index=None, previous=None, live_cutoff=None, c_review=None):
         self.bundles = list(previous.bundles) if previous else []
         self.bundle_numbers = dict(previous.bundle_numbers) if previous else {}
         self.bundle_assets = dict(previous.bundle_assets) if previous else {}
@@ -229,7 +229,7 @@ class Library:
         self.media_keys = {path: key for key, path in self.layer_assets.items()}
         self.scenes = []
         if d_export:
-            self.scenes.append(self.load_recording(d_export, b_capture, c_results, d_index, live_cutoff))
+            self.scenes.append(self.load_recording(d_export, b_capture, c_results, d_index, live_cutoff, c_review))
         elif bundle:
             bundle = bundle.resolve()
             timeline = read_json(relative(bundle, "timeline.json"))
@@ -249,8 +249,10 @@ class Library:
         if len({s["scene_id"] for s in self.scenes}) != len(self.scenes):
             raise ValueError("Duplicate scene ID")
 
-    def load_recording(self, d_export, b_capture, c_results, d_index=None, live_cutoff=None):
+    def load_recording(self, d_export, b_capture, c_results, d_index=None, live_cutoff=None, c_review=None):
         root = d_export.resolve()
+        if d_index is None:
+            d_index = read_json(relative(root, "web/index.json"))
         capture = read_capture(b_capture.resolve(), read_json, relative, ns) if b_capture else None
         scene = self.scene(root, d_scene(root, capture, d_index))
         if capture:
@@ -258,6 +260,10 @@ class Library:
             groups = read_json(groups_path) if groups_path.is_file() else None
             scene["sensor_replay"] = synchronized_replay(
                 capture, scene["snapshots"], groups, self.media, root, ns, live_cutoff)
+        if c_review:
+            reviews = review_layers(c_review.resolve(), root, d_index, read_json, relative, ns, self.media)
+            for snapshot in scene["snapshots"]:
+                snapshot["reviews"] = reviews.get(snapshot["snapshot_id"], [])
         if c_results:
             scene_id, results = read_index(c_results.resolve(), relative(root, "build"), read_json, relative)
             if scene_id != scene["scene_id"]:

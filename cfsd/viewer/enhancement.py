@@ -56,3 +56,37 @@ def read_index(root, d_build, read_json, relative):
             "clock_domain": view["clock_domain"],
         }
     return index["scene_id"], out
+
+
+REVIEW_LAYERS = {
+    "基础几何": "geometry", "独立评测相机": "reference", "观测支持": "support", "未知": "unknown",
+    "再次显露": "revealed", "动态残影候选": "ghost", "CPU mock（可选）": "ai",
+    "修复掩码": "repair", "补全掩码": "completion",
+}
+
+
+def review_layers(root, d_root, index, read_json, relative, timestamp, media):
+    """Bind C's fixed side comparison to the exact rendered D projection."""
+    panels = read_json(relative(root, "layers.json"))["panels"]
+    if len(panels) > 64:
+        raise ValueError("C review exceeds the panel limit")
+    snapshots = {item["snapshot_id"]: item for item in index["snapshots"]}
+    matches = {}
+    for panel in panels:
+        item = snapshots.get(panel["snapshot"])
+        if not item:
+            continue
+        cutoff = timestamp(panel["cutoff_ns"])
+        if int(cutoff) < int(timestamp(item["observation_cutoff_ns"])):
+            raise ValueError("C evaluation cutoff precedes its geometry")
+        baseline = relative(d_root, f"build/{item['path']}/views/side/rgb.png")
+        reviewed = relative(root, panel["layers"]["基础几何"])
+        if not baseline.is_file() or digest(baseline) != digest(reviewed):
+            continue
+        layers = {REVIEW_LAYERS[name]: media(root, {"path": path})
+                  for name, path in panel["layers"].items() if name in REVIEW_LAYERS}
+        matches.setdefault(panel["snapshot"], []).append({
+            "name": panel["name"], "source": panel["source"], "cutoff_ns": cutoff,
+            "projection": "side", "layers": layers, "geometry_sha256": digest(baseline),
+        })
+    return matches

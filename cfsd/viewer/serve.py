@@ -86,6 +86,18 @@ def extended_viewer(upstream, local_dependencies):
     text = replace_once(text, photo_line, "")
     text = replace_once(text, "renderer.setAnimationLoop(frame);", "renderer.setAnimationLoop(observerFrame);")
     text = replace_once(text, "dbg.ready = true; dbg.nStatic", "dbg.ready = true; requestDraw(); dbg.nStatic")
+    text = replace_once(text, "p.z = grdA[i] + (grdA[j] - grdA[i]) * a;",
+                        'if (qs.get("anchor") !== "camera") p.z = grdA[i] + (grdA[j] - grdA[i]) * a;')
+    text = replace_once(text, "  car.add(carShadow(tl.car || {}));", """
+  if (qs.get("anchor") === "camera") {
+    markSensor();
+    PRESETS.tesla = { cam: [-0.65, 0.35, 0], tgt: [1.4, 0, 0] };
+    PRESETS.side = { cam: [-0.55, 0.4, 1.15], tgt: [1.2, 0, 0] };
+    PRESETS.top = { cam: [0.7, 3.3, 0], tgt: [1.05, 0, 0] };
+  } else {
+  car.add(carShadow(tl.car || {}));""")
+    text = replace_once(text, '    .catch((e) => { dbg.errors.push("car glb: " + e); });',
+                        '    .catch((e) => { dbg.errors.push("car glb: " + e); });\n  }')
     # All geometry views use the parent's explicit snapshots and the original presets.
     text = replace_once(text, "boot().catch(fail);",
                         (STATIC / "bridge.js").read_text(encoding="utf-8") + "\nboot().catch(fail);")
@@ -191,6 +203,7 @@ def main():
     source.add_argument("--live-export", type=Path, help="D session directory, which may not exist yet")
     parser.add_argument("--b-capture", type=Path, help="B normalized output with snapshot.json and rig.json (for --d-export)")
     parser.add_argument("--c-results", type=Path, help="optional C enhancement index directory (for --d-export)")
+    parser.add_argument("--c-review", type=Path, help="optional C side comparison directory with layers.json")
     parser.add_argument("--final-cutoff-ns", help="expected final D geometry cutoff of this live session")
     deps = parser.add_mutually_exclusive_group()
     deps.add_argument("--deps", type=Path, help="private node_modules containing upstream's pinned packages")
@@ -199,10 +212,8 @@ def main():
     parser.add_argument("--inspect", action="store_true", help="print the normalized catalog and exit")
     parser.add_argument("--port", type=int, default=8775)
     args = parser.parse_args()
-    if (args.b_capture or args.c_results) and not (args.d_export or args.live_export):
+    if (args.b_capture or args.c_results or args.c_review) and not (args.d_export or args.live_export):
         parser.error("--b-capture and --c-results require a D export or equivalent fields in --library v2.0")
-    if args.live_export and not args.b_capture:
-        parser.error("--live-export requires --b-capture")
     if args.final_cutoff_ns is not None and not args.live_export:
         parser.error("--final-cutoff-ns applies only to --live-export")
     if args.offline and not (args.deps or args.a_package):
@@ -210,10 +221,10 @@ def main():
     try:
         if args.live_export:
             final_cutoff = ns(args.final_cutoff_ns) if args.final_cutoff_ns is not None else None
-            library = LiveLibrary(args.live_export, args.b_capture, args.c_results, final_cutoff)
+            library = LiveLibrary(args.live_export, args.b_capture, args.c_results, final_cutoff, args.c_review)
         else:
             library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export,
-                              b_capture=args.b_capture, c_results=args.c_results)
+                              b_capture=args.b_capture, c_results=args.c_results, c_review=args.c_review)
         dependencies = dependencies_for(args.deps, args.a_package)
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))

@@ -8,6 +8,14 @@ function requestDraw() {
   drawBudget = 5;
 }
 
+function markSensor() {
+  const corners = [[.25, -.12, -.09], [.25, .12, -.09], [.25, .12, .09], [.25, -.12, .09]];
+  const edges = corners.flatMap((point, i) => [[0, 0, 0], point, point, corners[(i + 1) % 4]]);
+  const outline = new THREE.BufferGeometry().setAttribute("position",
+    new THREE.Float32BufferAttribute(edges.flat(), 3));
+  car.add(new THREE.LineSegments(outline, new THREE.LineBasicMaterial({ color: 0x62e5ff })));
+}
+
 controls.addEventListener("change", requestDraw);
 addEventListener("resize", requestDraw);
 
@@ -142,7 +150,7 @@ window.diyObserverBridge = {
     webgl: gl.getParameter(gl.VERSION),
     staticSplats: dbg.nStatic, activeSplats: spark.activeSplats, frames: dbg.frames,
     object: objShown, camera: dbg.observerCamera, eye: camera.position.toArray(), t,
-    snapshot: tl?.title ?? null, frame_index: fi,
+    snapshot: tl?.title ?? null, frame_index: fi, anchor: qs.get("anchor") ?? "vehicle",
     errors: [...dbg.errors], carGlb: Boolean(dbg.carGlb),
   }),
 };
