@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "error": "b_sync exited 1. See b_sync.log",
+  "prefix_seconds": 30,
+  "repeat": 1,
+  "stages": {
+    "unpack_stage": {
+      "start_ns": "21637980340303",
+      "exit_code": 0,
+      "end_ns": "21638881633522",
+      "elapsed_ms": 901.293
+    },
+    "b_sync": {
+      "start_ns": "21638881685460",
+      "exit_code": 1,
+      "argv": [
+        "/workspace/scratch/diy-a-runtime/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "build-recording",
+        "--manifest",
+        "/workspace/scratch/diy-a-round3/first-30s/30s-01/capture/capture.json",
+        "--calibration",
+        "/workspace/scratch/diy-a-round3/first-30s/30s-01/capture/calibration.json",
+        "--output",
+        "/workspace/scratch/diy-a-round3/first-30s/30s-01/rig",
+        "--mode",
+        "multi-required",
+        "--tolerance-ns",
+        "20000000"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round3/first-30s/peers/B",
+      "log": "b_sync.log",
+      "error": "b_sync exited 1. See b_sync.log",
+      "end_ns": "21639536296863",
+      "elapsed_ms": 654.611
+    }
+  },
+  "case": "30s-01",
+  "metrics_ms": {
+    "unpack_stage_ms": 901.293,
+    "b_sync_ms": 654.611
+  },
+  "offline_start_ns": "21637980333009",
+  "input": {
+    "scene_id": "diy-b-turn-occlusion",
+    "source": "synthetic",
+    "capture_provenance": {
+      "acquisition": "procedural",
+      "container": "directory_sequence",
+      "nature": "synthetic"
+    },
+    "clock_domain": "diy_b_synthetic_sensor_ns",
+    "recording": "diy-b-turn-occlusion",
+    "recording_format": "2.0",
+    "original_checksums_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+    "original_capture_sha256": "946994f2b19c72543145f22648227f544e35116b1579005abac193338c6d861b",
+    "prefix_sha256": "730d4a9799e1639136bf2aaf6d2510536e9a500e065e328eda2477c525afeb09",
+    "source_frames_total": 593,
+    "prefix_seconds": 30,
+    "source_nominal_duration_ns": "30000000000",
+    "capture_wall_duration_ns": null,
+    "source_variant": "full",
+    "seed": 42002,
+    "window_origin_ns": "1799999999000000123",
+    "prefix_cutoff_ns": "1800000028907000123",
+    "earliest_exposure_ns": "1799999999000000123",
+    "latest_exposure_ns": "1800000028907000123",
+    "exposure_span_ns": "29907000000",
+    "camera_counts": {
+      "front": 293,
+      "left": 300
+    },
+    "file_count": 1193,
+    "resolutions": [
+      [
+        64,
+        40
+      ]
+    ]
+  },
+  "data_class": "synthetic regression",
+  "offline_end_ns": "21639536393945"
+}

@@ -9,8 +9,14 @@ DIY_RUN=$(mktemp -d)
 python3 -m venv "$DIY_RUN/venv"
 DIY_PY="$DIY_RUN/venv/bin/python"
 "$DIY_PY" -m pip install --no-cache-dir -r cfsd/repro/requirements-cpu.txt -r cfsd/repro/requirements-browser.txt
-# 按固定 B SHA 在独立只读检出的根目录生成，不生成真值。
+# 在私有目录检出固定 B 提交，生成仅含观测的合成录制。
 DIY_RUN=$(realpath "$DIY_RUN")
+B_CHECKOUT="$DIY_RUN/b-src"
+git init "$B_CHECKOUT"
+git -C "$B_CHECKOUT" fetch --no-tags --depth=1 \
+  https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view.git \
+  22defd75b53ae9251b6a07d4a6e7f05f394b2a16
+git -C "$B_CHECKOUT" switch --detach FETCH_HEAD
 (cd "$B_CHECKOUT" && OPENBLAS_NUM_THREADS=1 "$DIY_PY" -B -m cfsd.sensors.capture_sequence \
   --variant full --seed 42002 --output "$DIY_RUN/recording")
 (cd "$DIY_RUN/recording" && sha256sum -c SHA256SUMS --status && sha256sum SHA256SUMS)
@@ -44,3 +50,5 @@ D 的 `first_chunk_ready` 在首次 SPZ 可读、校验和发布之后发出。E
 ```
 
 浏览器为系统 Chromium，录制需要系统 FFmpeg（libx264）和 ffprobe。每次测时使用新的浏览器上下文和输出目录，重用已验证的同一套本机 JS，未清空 OS 页缓存。D 分段融合与原版 export 校验的内部用时另列，端到端结果直接取同机单调时钟起止。视频独立使用本地 E 同步页；相机原片时刻与历史几何截止分别通过页面标签和相同像素验证。
+
+[正式验收](RESULT.md) · [操作视频](operation.mp4)
