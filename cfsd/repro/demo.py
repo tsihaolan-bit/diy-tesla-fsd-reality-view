@@ -152,6 +152,7 @@ def run(args):
         "peers": spec["peers"], "profile": args.profile, "settings": {
             "voxel": args.voxel, "dpr": args.dpr, "viewport": args.viewport, "pace": args.pace,
             "algorithm": args.algorithm, "budget_seconds": args.budget_seconds, "fault": args.fault,
+            "record_operation": args.record_operation,
             "mapping_cameras": args.cameras, "d_sample_limit": args.sample_limit, "d_point_limit": args.point_limit,
         }, "a_package_sha256": digest(args.root / "a-package/package_manifest.json"),
     }
@@ -250,6 +251,7 @@ def main():
     run_cli.add_argument("--admission", choices=("auto", "diagnostic", "multi-required"), default="auto")
     run_cli.add_argument("--tolerance-ns", type=int, default=20_000_000)
     run_cli.add_argument("--authorized-isaac", action="store_true")
+    run_cli.add_argument("--record-operation", action="store_true", help="capture a separate live operation run")
     replay_cli = commands.add_parser("replay")
     replay_cli.add_argument("--case", required=True)
     replay_cli.add_argument("--out", type=Path, required=True)
@@ -261,6 +263,8 @@ def main():
     if args.operation == "run" and (min(args.seconds if args.seconds is not None else 1, args.repeats, args.budget_seconds, args.sample_limit, args.point_limit) < 1
             or args.tolerance_ns < 0 or (args.voxel is not None and args.voxel <= 0)):
         parser.error("Use a positive duration, budget, repeat count and voxel size")
+    if args.operation == "run" and args.record_operation and (args.algorithm != "live" or args.repeats != 1):
+        parser.error("Use a single separate live run for operation video")
     try:
         return (run if args.operation == "run" else replay)(args)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:

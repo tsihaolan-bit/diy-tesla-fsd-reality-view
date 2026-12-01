@@ -196,7 +196,12 @@ def run_live(args, case, seconds, repeat, *, stage_input):
                 page = chrome.new_page(viewport={"width": args.viewport[0], "height": args.viewport[1]},
                                        device_scale_factor=1)
                 attach(page, browser_report, origin)
-                watched_session(args, case, report, page, origin, browser_report)
+                if args.record_operation:
+                    from .demo_live_video import record_live
+                    with record_live(page, case, report):
+                        watched_session(args, case, report, page, origin, browser_report)
+                else:
+                    watched_session(args, case, report, page, origin, browser_report)
         index = case / "d/web/index.json"
         report["index"] = "d/web/index.json"
         report["index_sha256"] = digest(index)
