@@ -1,0 +1,171 @@
+{
+  "scene_id": "diy-multi",
+  "input_snapshot_id": "fixture-1",
+  "snapshot_id": "fixture-1@1799999998993000123",
+  "clock_domain": "synthetic_rig_ns",
+  "origin_ns": "1799999998993000123",
+  "observation_cutoff_ns": "1799999998993000123",
+  "observed_until_ns": "1799999998993000123",
+  "epoch_ns": "1799999998993000123",
+  "world_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "offset-left-0",
+      "camera_id": "offset-left",
+      "rgb_ns": "1799999998993000123",
+      "first_ns": "1799999998992000123",
+      "last_ns": "1799999998993000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000000.png",
+          "capture_ns": "1799999998993000123"
+        },
+        "depth": {
+          "path": "depth/000000.npy",
+          "capture_ns": "1799999998992000123"
+        },
+        "valid": {
+          "path": "validity/000000-rgb.png",
+          "capture_ns": "1799999998993000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 1
+    }
+  ],
+  "current_frames": [
+    "offset-left-0"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 1,
+  "dynamic_points": 0,
+  "originals": [
+    {
+      "camera_id": "front-wide",
+      "direction": "front",
+      "available": false,
+      "path": null,
+      "frame_id": null,
+      "timestamp_ns": null
+    },
+    {
+      "camera_id": "offset-left",
+      "direction": "left",
+      "available": true,
+      "path": "originals/c01.png",
+      "frame_id": "offset-left-0",
+      "timestamp_ns": "1799999998993000123",
+      "sha256": "d3cf6bc0868671c7095ed0368de8ef4782d0144588d48be8247eb2f967613646",
+      "T_world_camera": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.15300000000004274
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.44
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.92
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_we": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0030000000000427463
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "front_camera_id": "front-wide",
+  "camera_directions": {
+    "front-wide": "front",
+    "offset-left": "left"
+  },
+  "rig_translation_subtracted_m": [
+    0,
+    0,
+    0
+  ],
+  "T_source_world_local": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      1012.5
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -75.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

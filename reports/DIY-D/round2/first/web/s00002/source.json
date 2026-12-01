@@ -1,0 +1,221 @@
+{
+  "scene_id": "diy-multi",
+  "input_snapshot_id": "fixture-1",
+  "snapshot_id": "fixture-1@1799999999093000124",
+  "clock_domain": "synthetic_rig_ns",
+  "origin_ns": "1799999998993000123",
+  "observation_cutoff_ns": "1799999999093000124",
+  "observed_until_ns": "1799999999093000124",
+  "epoch_ns": "1799999999093000124",
+  "world_origin_m": [
+    0,
+    0,
+    0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "offset-left-0",
+      "camera_id": "offset-left",
+      "rgb_ns": "1799999998993000123",
+      "first_ns": "1799999998992000123",
+      "last_ns": "1799999998993000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000000.png",
+          "capture_ns": "1799999998993000123"
+        },
+        "depth": {
+          "path": "depth/000000.npy",
+          "capture_ns": "1799999998992000123"
+        },
+        "valid": {
+          "path": "validity/000000-rgb.png",
+          "capture_ns": "1799999998993000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 1
+    },
+    {
+      "frame_id": "front-wide-0",
+      "camera_id": "front-wide",
+      "rgb_ns": "1799999999000000123",
+      "first_ns": "1799999998999000123",
+      "last_ns": "1799999999000000123",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000001.png",
+          "capture_ns": "1799999999000000123"
+        },
+        "depth": {
+          "path": "depth/000001.npy",
+          "capture_ns": "1799999998999000123"
+        },
+        "valid": {
+          "path": "validity/000001-rgb.png",
+          "capture_ns": "1799999999000000123"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 1
+    },
+    {
+      "frame_id": "offset-left-1",
+      "camera_id": "offset-left",
+      "rgb_ns": "1799999999093000124",
+      "first_ns": "1799999999092000124",
+      "last_ns": "1799999999093000124",
+      "lidar_frame": null,
+      "resources": {
+        "rgb": {
+          "path": "rgb/000002.png",
+          "capture_ns": "1799999999093000124"
+        },
+        "depth": {
+          "path": "depth/000002.npy",
+          "capture_ns": "1799999999092000124"
+        },
+        "valid": {
+          "path": "validity/000002-rgb.png",
+          "capture_ns": "1799999999093000124"
+        }
+      },
+      "depth_unit": "m",
+      "dynamic_mask_supplied": false,
+      "points": 1
+    }
+  ],
+  "current_frames": [
+    "offset-left-1"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 3,
+  "dynamic_points": 0,
+  "originals": [
+    {
+      "camera_id": "front-wide",
+      "direction": "front",
+      "available": false,
+      "path": null,
+      "frame_id": null,
+      "timestamp_ns": null
+    },
+    {
+      "camera_id": "offset-left",
+      "direction": "left",
+      "available": true,
+      "path": "originals/c01.png",
+      "frame_id": "offset-left-1",
+      "timestamp_ns": "1799999999093000124",
+      "sha256": "5d1005d67baaca835e35061caef13d5b9ef51d16a7f1f6283ca2729d967d8b39",
+      "T_world_camera": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.27800000000004277
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.44
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.92
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_we": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.12800000000004275
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "front_camera_id": "front-wide",
+  "camera_directions": {
+    "front-wide": "front",
+    "offset-left": "left"
+  },
+  "rig_translation_subtracted_m": [
+    0,
+    0,
+    0
+  ],
+  "T_source_world_local": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      1012.5
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -75.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

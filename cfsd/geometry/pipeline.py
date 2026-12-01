@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -9,6 +10,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 
+from .handoff import calibration_context, originals, c_frame
 from .cloud import empty_cloud, fused, observation, raster
 from .inputs import check, load, ns, read, resource, write
 
@@ -54,7 +56,7 @@ def groups(scene, cutoff, max_skew):
     return batches
 
 
-def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutoff):
+def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutoff, root, context, seq, conservative=False):
     xyz, rgb, w = static
     latest, colors, dyn = current
     bundle = folder / "bundle"
@@ -74,11 +76,16 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
         bundle / "objects/current.npz", xyz=latest[dyn].astype("f4"), rgb=colors[dyn]
     )
     (bundle / "front").mkdir()
-    front = batch[0][0]
+    images = originals(folder, root, batch, context)
+    front = next((f for f,_,_ in batch if f["camera_id"]==context["front_camera_id"]),None)
+    primary = batch[0][0] if front is None else front
+    if front is not None:
+        with Image.open(resource(root,front["rgb_path"])) as src:
+            src.convert("RGB").save(bundle/"front/current.jpg",quality=92)
     frame = dict(
-        t=(ns(front["timestamp_ns"]) - ns(scene["origin_ns"])) * 1e-9,
-        T_we=front["T_we"].tolist(),
-        front="front/current.jpg",
+        t=(ns(primary["timestamp_ns"]) - ns(scene["origin_ns"])) * 1e-9,
+        T_we=primary["T_we"].tolist(),
+        front="front/current.jpg" if front is not None else None,
         objects="objects/current.npz",
     )
     snapshot_id = f"{scene['snapshot_id']}@{cutoff}"
@@ -94,11 +101,13 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
         image, z, mask, dynamic, confirmed = raster(
             static, latest, colors, dyn, cam, voxel
         )
+        undetermined = mask & ~dynamic if any(not f["dynamic_mask_supplied"] for f in history) else np.zeros_like(mask)
         Image.fromarray(image).save(dest / "rgb.png")
         for filename, data in [
             ("support", mask),
             ("dynamic", dynamic),
             ("current", confirmed),
+            ("undetermined",undetermined),
         ]:
             Image.fromarray(data.astype("u1") * 255).save(dest / (filename + ".png"))
         np.save(dest / "depth.npy", z)
@@ -113,6 +122,8 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
             depth=f"views/{name}/depth.npy",
             support=f"views/{name}/support.png",
             dynamic=f"views/{name}/dynamic.png",
+            dynamic_undetermined=f"views/{name}/undetermined.png",
+            c_frame=f"views/{name}/frame.json",
             confirmed_at_snapshot=f"views/{name}/current.png",
         )
     meta = dict(
@@ -147,22 +158,30 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
         static_points=len(xyz),
         dynamic_points=int(dyn.sum()),
         views=views,
+        originals=images,
+        **context,
     )
+    for cam in scene["views"]:
+        c_frame(folder/"views"/cam["request_id"],cam,meta,seq,frame["t"])
     write(folder / "source.json", meta)
     return meta
 
 
-def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000):
+def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_camera=None, key_every=1, conservative=False):
     check(voxel > 0 and np.isfinite(voxel) and max_skew >= 0, "invalid voxel/skew")
     scene = load(path, cutoff)
     limit = ns(scene["observation_cutoff_ns"])
     if cutoff is not None:
         limit = min(limit, ns(cutoff))
+    context = calibration_context(scene,path.parent,front_camera)
+    check(type(key_every) is int and key_every>=1,"invalid keyframe interval")
     eligible = groups(scene, limit, max_skew)
     check(eligible, "no eligible measured observations at cutoff")
     history, entries, static = [], [], empty_cloud()
     last_time = None
-    for epoch, batch in sorted(eligible.items()):
+    trajectory=[]
+    previous_cameras=None
+    for seq,(epoch, batch) in enumerate(sorted(eligible.items())):
         # Freeze exact membership using each epoch's acquired resources. Reject overlapping
         # batches: a later group must not retroactively provide an earlier "current" object.
         first = min(v for _, v, _ in batch)
@@ -201,13 +220,19 @@ def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000):
             )
         x, c, d = (np.concatenate(parts) for parts in zip(*current))
         static = fused(static, x[~d], c[~d], voxel)
-        name = f"s{len(entries):05d}"
+        cameras = [f["camera_id"] for f,_,_ in batch]
+        keep = seq%key_every==0 or seq==len(eligible)-1 or set(cameras)!=previous_cameras
+        previous_cameras=set(cameras)
+        trajectory.append(dict(epoch_ns=str(epoch),observed_until_ns=str(cutoff),retained=keep,
+             observations=[dict(frame_id=f["frame_id"],camera_id=f["camera_id"],timestamp_ns=str(f["timestamp_ns"]),
+                                T_we=f["T_we"].tolist(),T_world_camera=f["T_world_camera"].tolist()) for f,_,_ in batch]))
+        if not keep:
+            continue
+        name = f"s{seq:05d}"
         folder = output / name
         meta = snapshot(
-            folder, scene, history, batch, static, (x, c, d), voxel, epoch, cutoff
+            folder, scene, history, batch, static, (x, c, d), voxel, epoch, cutoff,path.parent,context,seq,conservative
         )
-        with Image.open(resource(path.parent, batch[0][0]["rgb_path"])) as src:
-            src.convert("RGB").save(folder / "bundle/front/current.jpg", quality=92)
         entries.append(
             dict(
                 snapshot_id=meta["snapshot_id"],
@@ -215,6 +240,7 @@ def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000):
                 path=name,
             )
         )
+    write(output/"trajectory.json",dict(**context,groups=trajectory))
     write(
         output / "index.json",
         dict(
@@ -247,8 +273,12 @@ def export(build_dir, output):
             check=True,
         )
         meta = read(src / "source.json")
+        if (src/"originals").is_dir():
+            shutil.copytree(src/"originals",dst/"originals")
         # Point exchange and image products stay with the build. Link by snapshot ID, not by host paths.
         write(dst / "source.json", {k: v for k, v in meta.items() if k != "views"})
+    if (build_dir/"trajectory.json").is_file():
+        shutil.copyfile(build_dir/"trajectory.json",output/"trajectory.json")
     write(output / "index.json", index)
 
 

@@ -1,0 +1,73 @@
+{
+  "scene_id": "diy-multi",
+  "snapshot_id": "fixture-1@1799999999000000123",
+  "clock_domain": "synthetic_rig_ns",
+  "frame_id": "side@fixture-1@1799999999000000123",
+  "sequence": 1,
+  "t": 0.007,
+  "observed_until_ns": "1799999999000000123",
+  "observation_cutoff_ns": "1799999999000000123",
+  "source_frame_ids": [
+    "offset-left-0",
+    "front-wide-0"
+  ],
+  "confirmation": "historical",
+  "rgb_kind": "geometry_reconstruction",
+  "depth_units": "m",
+  "f_enhancer": "off",
+  "rgb_path": "rgb.png",
+  "depth_path": "depth.npy",
+  "support_path": "support.png",
+  "dynamic_path": "dynamic.png",
+  "dynamic_undetermined_path": "undetermined.png",
+  "K": [
+    [
+      4.0,
+      0.0,
+      3.5
+    ],
+    [
+      0.0,
+      4.0,
+      2.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_cw": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      -0.14000000000000057
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.81
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.6699999999999591
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "pixel_center": "integer",
+  "time_mapping": {
+    "clock_domain": "synthetic_rig_ns",
+    "at_origin_ns": "1799999998993000123",
+    "t_origin_s": 0,
+    "ns_per_second": "1000000000"
+  }
+}

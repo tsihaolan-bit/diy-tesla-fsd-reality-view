@@ -16,6 +16,8 @@ def main():
     b.add_argument("--cutoff-ns", type=int)
     b.add_argument("--voxel", type=float, default=0.045)
     b.add_argument("--max-skew-ns", type=int, default=50_000_000)
+    b.add_argument("--front-camera")
+    b.add_argument("--key-every", type=int, default=1)
     e = subs.add_parser("export")
     e.add_argument("build", type=Path)
     for p in (b, e):
@@ -29,6 +31,7 @@ def main():
             cutoff=a.cutoff_ns,
             voxel=a.voxel,
             max_skew=a.max_skew_ns,
+            front_camera=a.front_camera, key_every=a.key_every,
         )
     else:
         publish(export, a.output, a.build)
