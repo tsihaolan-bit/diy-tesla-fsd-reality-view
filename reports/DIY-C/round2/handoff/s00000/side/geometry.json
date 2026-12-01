@@ -1,0 +1,74 @@
+{
+  "scene_id": "yard",
+  "snapshot_id": "yard-run@1796100000000000123",
+  "frame_id": "side-0",
+  "source_frame_ids": [
+    "obs-0"
+  ],
+  "clock_domain": "fixture_capture_ns",
+  "source": "synthetic",
+  "f_enhancer": "off",
+  "sequence": 0,
+  "t": 0.0,
+  "observed_until_ns": "1796100000000000123",
+  "observation_cutoff_ns": "1796100000000000123",
+  "confirmation": "historical",
+  "K": [
+    [
+      69.0,
+      0.0,
+      47.5
+    ],
+    [
+      0.0,
+      69.0,
+      31.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_cw": [
+    [
+      0.9774141654398673,
+      -0.21133279252753873,
+      -5.2891310942496406e-18,
+      -5.375777909919269
+    ],
+    [
+      -0.08657634348315957,
+      -0.40041558860961324,
+      -0.9122345603777041,
+      1.0691223534028855
+    ],
+    [
+      0.19278507708475182,
+      0.8916309815169776,
+      -0.40966828880509787,
+      3.355665248006465
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "depth_units": "m",
+  "rgb_kind": "geometry_reconstruction",
+  "rgb_path": "geometry.png",
+  "depth_path": "depth.npy",
+  "dynamic_path": "dynamic.png",
+  "support_path": "support.png",
+  "confirmed_at_snapshot_path": "confirmed.png",
+  "view_type": "side",
+  "dynamic_information": "provided",
+  "time_mapping": {
+    "clock_domain": "fixture_capture_ns",
+    "t_origin_s": 0,
+    "at_origin_ns": "1796100000000000123",
+    "ns_per_second": "1000000000"
+  }
+}

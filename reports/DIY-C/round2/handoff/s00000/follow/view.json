@@ -1,0 +1,54 @@
+{
+  "scene_id": "yard",
+  "snapshot_id": "yard-run@1796100000000000123",
+  "frame_id": "follow-0",
+  "sequence": 0,
+  "t": 0.0,
+  "source_frame_ids": [
+    "obs-0"
+  ],
+  "observed_until_ns": "1796100000000000123",
+  "observation_cutoff_ns": "1796100000000000123",
+  "clock_domain": "fixture_capture_ns",
+  "completed_at_ns": "1796124464647467885",
+  "completion_clock_domain": "unix",
+  "source": "synthetic",
+  "time_mapping": {
+    "clock_domain": "fixture_capture_ns",
+    "t_origin_s": 0,
+    "at_origin_ns": "1796100000000000123",
+    "ns_per_second": "1000000000"
+  },
+  "geometry": "geometry.json",
+  "source_kind": "geometry_reconstruction",
+  "source_frame_kind": "original_observation",
+  "input_confirmation": "historical",
+  "enhanced_confirmation": "unconfirmed",
+  "backend": "mock",
+  "other_enhancer": "off",
+  "reason": "enhanced",
+  "keyframe": {
+    "frame_id": "follow-0",
+    "sequence": 0,
+    "source_frame_ids": [
+      "obs-0"
+    ],
+    "scene_id": "yard",
+    "snapshot_id": "yard-run@1796100000000000123",
+    "t": 0.0,
+    "clock_domain": "fixture_capture_ns",
+    "observed_until_ns": "1796100000000000123",
+    "observation_cutoff_ns": "1796100000000000123",
+    "completed_at_ns": "1796124464642998716",
+    "completion_clock_domain": "unix",
+    "timings_ms": {
+      "queue_wait_ms": 0.08876,
+      "compute_ms": 3.148182
+    }
+  },
+  "enhanced_rgb": "enhanced.png",
+  "pixel_masks": {
+    "ai_repair": "ai_repair.png",
+    "ai_completion": "ai_completion.png"
+  }
+}
