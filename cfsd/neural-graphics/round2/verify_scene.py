@@ -32,7 +32,7 @@ def read(path):
 
 
 def write(path, data):
-    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_bytes((json.dumps(data, indent=2, allow_nan=False) + "\n").encode("utf-8"))
 
 
 def child(root, name):
@@ -67,6 +67,12 @@ def check_clock(meta, entry, frame, index):
             "dynamic frame time mismatch")
 
 
+def niantic(path, wasm):
+    args = ["node", str(HERE.parent / "read_spz.mjs"), str(wasm), str(path)]
+    output = subprocess.check_output(args, text=True, encoding="utf-8")
+    return json.loads(output.strip().splitlines()[-1])
+
+
 def decode(path, wasm, xyz, rgb, sigma):
     raw = gzip.decompress(path.read_bytes())
     magic, version, n, degree, bits, flags, reserved = struct.unpack_from("<IIIBBBB", raw)
@@ -74,9 +80,7 @@ def decode(path, wasm, xyz, rgb, sigma):
             and 1 <= bits <= 23 and len(raw) == 16 + 19*n, "unsupported SPZ header/layout")
     require(xyz.shape == rgb.shape == (n, 3), "source/encoded point count mismatch")
     require(np.isfinite(sigma) and sigma > 0, "invalid source scale")
-    args = ["node", str(HERE.parent / "read_spz.mjs"), str(wasm), str(path)]
-    output = subprocess.check_output(args, text=True, encoding="utf-8")
-    cloud = json.loads(output.strip().splitlines()[-1])
+    cloud = niantic(path, wasm)
     def array(key, width):
         a = np.asarray(cloud[key], dtype=float).reshape(n, width)
         require(np.isfinite(a).all(), f"nonfinite {key}")
@@ -124,6 +128,8 @@ def verify_one(build, web, entry, index, wasm):
         plypath = folder / "static.ply"
         ply = PlyData.read(plypath)["vertex"]
         require(all(k in ply.data.dtype.names for k in ("x","y","z","red","green","blue")), "PLY missing XYZ/RGB")
+        require(not {"rot_0","opacity","scale_0","f_dc_0"}.intersection(ply.data.dtype.names),
+                "Gaussian PLY unsupported by XYZ/RGB exchange profile")
         for names, expected in [(("x","y","z"),xyz), (("red","green","blue"),rgb)]:
             require(np.array_equal(np.column_stack([ply[k] for k in names]), expected), "PLY axes/colour differ")
         static = decode(child(dst, tl["static"]), wasm, xyz, rgb, float(data["sigma"]))

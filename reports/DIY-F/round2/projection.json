@@ -1,0 +1,716 @@
+{
+  "axes": {
+    "T_world_camera": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        -2.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "K": [
+      [
+        80.0,
+        0.0,
+        48.5
+      ],
+      [
+        0.0,
+        80.0,
+        32.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "xyz": [
+      [
+        7,
+        -2,
+        1
+      ],
+      [
+        7,
+        -3,
+        1
+      ],
+      [
+        7,
+        -2,
+        2
+      ]
+    ],
+    "rgb": [
+      [
+        255,
+        60,
+        60
+      ],
+      [
+        40,
+        240,
+        80
+      ],
+      [
+        40,
+        110,
+        255
+      ]
+    ],
+    "expected_uv": [
+      [
+        48.5,
+        32.5
+      ],
+      [
+        68.5,
+        32.5
+      ],
+      [
+        48.5,
+        12.5
+      ]
+    ],
+    "actual_uv": [
+      [
+        48.5,
+        32.5
+      ],
+      [
+        68.5,
+        32.5
+      ],
+      [
+        48.5,
+        12.5
+      ]
+    ]
+  },
+  "views": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "follow",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "e1b631a397577637b4fa1562cd22cf83157f801b5ed2983419bfcdeb5f16a913",
+      "source_points": 3612,
+      "tested_points": 300,
+      "max_pose_projection_px": 4.0529357647756115e-11,
+      "supported_pixels": 603,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 898,
+      "mismatch_without_rejection": 0,
+      "reference": "s00000-follow.png",
+      "difference": "s00000-follow-diff.png",
+      "quantized_spz": {
+        "compared_points": 2194,
+        "max_axis_projection_px": 0.012065950916665957,
+        "crossed_pixel": 12,
+        "supported_different_rgb_pixels": 366
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "side",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "051c408558a50a430b71521ab99cdc914e14de7f54d0cad4eb38ba293c3e955d",
+      "source_points": 3612,
+      "tested_points": 300,
+      "max_pose_projection_px": 3.0598812372772954e-10,
+      "supported_pixels": 199,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 396,
+      "mismatch_without_rejection": 0,
+      "reference": "s00000-side.png",
+      "difference": "s00000-side-diff.png",
+      "quantized_spz": {
+        "compared_points": 1278,
+        "max_axis_projection_px": 0.018577409292340974,
+        "crossed_pixel": 8,
+        "supported_different_rgb_pixels": 162
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "bev",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "82568d0a48132d51a8ad3c1ead4fb4f0b5dc92dc2490707e2111a3ef34e4246e",
+      "source_points": 3612,
+      "tested_points": 300,
+      "max_pose_projection_px": 0.0,
+      "supported_pixels": 549,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 289,
+      "mismatch_without_rejection": 0,
+      "reference": "s00000-bev.png",
+      "difference": "s00000-bev-diff.png",
+      "quantized_spz": {
+        "compared_points": 1827,
+        "max_axis_projection_px": 0.00738408397467627,
+        "crossed_pixel": 4,
+        "supported_different_rgb_pixels": 496
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "follow",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "f2ce6ccdf73a57335044bb69687616d21caf1c8bb778b02b46b78dc457854c79",
+      "source_points": 23274,
+      "tested_points": 300,
+      "max_pose_projection_px": 4.0529357647756115e-11,
+      "supported_pixels": 715,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1160,
+      "mismatch_without_rejection": 0,
+      "reference": "s00100-follow.png",
+      "difference": "s00100-follow-diff.png",
+      "quantized_spz": {
+        "compared_points": 18846,
+        "max_axis_projection_px": 0.011936369238531919,
+        "crossed_pixel": 69,
+        "supported_different_rgb_pixels": 494
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "side",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "bcfa9183253bfc3d7f7f08f58e94ef76c7cc6a1e446d5c9f13de7b389acaedff",
+      "source_points": 23274,
+      "tested_points": 300,
+      "max_pose_projection_px": 3.056470632145647e-10,
+      "supported_pixels": 556,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1000,
+      "mismatch_without_rejection": 0,
+      "reference": "s00100-side.png",
+      "difference": "s00100-side-diff.png",
+      "quantized_spz": {
+        "compared_points": 11081,
+        "max_axis_projection_px": 0.018786104377710444,
+        "crossed_pixel": 65,
+        "supported_different_rgb_pixels": 486
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "bev",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "5edb200f7ade9e548fa8c5cdaab60a9d9225675ffbe2f6476a5aefee6bd1a312",
+      "source_points": 23274,
+      "tested_points": 300,
+      "max_pose_projection_px": 0.0,
+      "supported_pixels": 1528,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 508,
+      "mismatch_without_rejection": 0,
+      "reference": "s00100-bev.png",
+      "difference": "s00100-bev-diff.png",
+      "quantized_spz": {
+        "compared_points": 14567,
+        "max_axis_projection_px": 0.007667050222150085,
+        "crossed_pixel": 56,
+        "supported_different_rgb_pixels": 1435
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "follow",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "b2955dd5f55e79b85bdef5d39f52d632e5fe0c052def2ec8d5894c1e166d67d2",
+      "source_points": 24861,
+      "tested_points": 300,
+      "max_pose_projection_px": 4.0529357647756115e-11,
+      "supported_pixels": 747,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1131,
+      "mismatch_without_rejection": 0,
+      "reference": "s00125-follow.png",
+      "difference": "s00125-follow-diff.png",
+      "quantized_spz": {
+        "compared_points": 20407,
+        "max_axis_projection_px": 0.011936369238531919,
+        "crossed_pixel": 69,
+        "supported_different_rgb_pixels": 514
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "side",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "fd48198d2e87a0d851d4cfac249f6a9b1daa9e194f3fde8248320e9d908525f1",
+      "source_points": 24861,
+      "tested_points": 300,
+      "max_pose_projection_px": 3.056470632145647e-10,
+      "supported_pixels": 568,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 987,
+      "mismatch_without_rejection": 0,
+      "reference": "s00125-side.png",
+      "difference": "s00125-side-diff.png",
+      "quantized_spz": {
+        "compared_points": 11767,
+        "max_axis_projection_px": 0.018109835808445496,
+        "crossed_pixel": 73,
+        "supported_different_rgb_pixels": 480
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "bev",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "5886a3d8d48d7c9365b96563e32107360991f0ba65b98c7eec6635e43ee8a63f",
+      "source_points": 24861,
+      "tested_points": 300,
+      "max_pose_projection_px": 0.0,
+      "supported_pixels": 1529,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 540,
+      "mismatch_without_rejection": 0,
+      "reference": "s00125-bev.png",
+      "difference": "s00125-bev-diff.png",
+      "quantized_spz": {
+        "compared_points": 15511,
+        "max_axis_projection_px": 0.007620469931865451,
+        "crossed_pixel": 72,
+        "supported_different_rgb_pixels": 1430
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "follow",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "25a420d6af4d1786765a0b14f3114ef80053194cb564a76f5b8aa678b718f2c6",
+      "source_points": 25081,
+      "tested_points": 300,
+      "max_pose_projection_px": 4.0529357647756115e-11,
+      "supported_pixels": 747,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1131,
+      "mismatch_without_rejection": 0,
+      "reference": "s00132-follow.png",
+      "difference": "s00132-follow-diff.png",
+      "quantized_spz": {
+        "compared_points": 20617,
+        "max_axis_projection_px": 0.011936369238531919,
+        "crossed_pixel": 79,
+        "supported_different_rgb_pixels": 525
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "side",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "6ad29dec7c5ad8e4411482f4d37112e3700ad87ffb762db64f49a94bf5f25750",
+      "source_points": 25081,
+      "tested_points": 300,
+      "max_pose_projection_px": 3.056470632145647e-10,
+      "supported_pixels": 563,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 996,
+      "mismatch_without_rejection": 0,
+      "reference": "s00132-side.png",
+      "difference": "s00132-side-diff.png",
+      "quantized_spz": {
+        "compared_points": 11836,
+        "max_axis_projection_px": 0.02128459659082438,
+        "crossed_pixel": 72,
+        "supported_different_rgb_pixels": 486
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "bev",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "c40b4b906ac4719e3ebecd4ef357c1db950c85501522f902a09c3b567eea887c",
+      "source_points": 25081,
+      "tested_points": 300,
+      "max_pose_projection_px": 0.0,
+      "supported_pixels": 1535,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 544,
+      "mismatch_without_rejection": 0,
+      "reference": "s00132-bev.png",
+      "difference": "s00132-bev-diff.png",
+      "quantized_spz": {
+        "compared_points": 15677,
+        "max_axis_projection_px": 0.007542589241882336,
+        "crossed_pixel": 58,
+        "supported_different_rgb_pixels": 1425
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "follow",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "500dbf42cb4de64d371a84df8a391280607832daf9b7a517af9d6d6dd0ca2c12",
+      "source_points": 29414,
+      "tested_points": 300,
+      "max_pose_projection_px": 6.8098415795248e-11,
+      "supported_pixels": 757,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1127,
+      "mismatch_without_rejection": 0,
+      "reference": "s00200-follow.png",
+      "difference": "s00200-follow-diff.png",
+      "quantized_spz": {
+        "compared_points": 23367,
+        "max_axis_projection_px": 0.012305441926639737,
+        "crossed_pixel": 85,
+        "supported_different_rgb_pixels": 521
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "side",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "e436643e535dc287f950454d9d588b68ac98fe87ac3d0d3b56096796c454049f",
+      "source_points": 29414,
+      "tested_points": 300,
+      "max_pose_projection_px": 5.368292477214709e-10,
+      "supported_pixels": 542,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1026,
+      "mismatch_without_rejection": 0,
+      "reference": "s00200-side.png",
+      "difference": "s00200-side-diff.png",
+      "quantized_spz": {
+        "compared_points": 13054,
+        "max_axis_projection_px": 0.019408014546755226,
+        "crossed_pixel": 74,
+        "supported_different_rgb_pixels": 466
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "bev",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "86babf1ea03e4ac6ecdeb212ab1118e55cb5f5c9f94298d05f800922eb17dfb0",
+      "source_points": 29414,
+      "tested_points": 300,
+      "max_pose_projection_px": 0.0,
+      "supported_pixels": 1557,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 590,
+      "mismatch_without_rejection": 0,
+      "reference": "s00200-bev.png",
+      "difference": "s00200-bev-diff.png",
+      "quantized_spz": {
+        "compared_points": 18202,
+        "max_axis_projection_px": 0.0073236376199828125,
+        "crossed_pixel": 88,
+        "supported_different_rgb_pixels": 1456
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "follow",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "039197151f99b2b14233d7b479eb4f246182c888303b4a92714ea5c7c6c98b0a",
+      "source_points": 31595,
+      "tested_points": 300,
+      "max_pose_projection_px": 6.792788553866558e-11,
+      "supported_pixels": 761,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1127,
+      "mismatch_without_rejection": 0,
+      "reference": "s00299-follow.png",
+      "difference": "s00299-follow-diff.png",
+      "quantized_spz": {
+        "compared_points": 25252,
+        "max_axis_projection_px": 0.012305441926639737,
+        "crossed_pixel": 96,
+        "supported_different_rgb_pixels": 520
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "side",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "e7da00ad8f444903bba87c84be0bf1ca472feb1dac4b5271238c1abe4caa65ea",
+      "source_points": 31595,
+      "tested_points": 300,
+      "max_pose_projection_px": 5.368292477214709e-10,
+      "supported_pixels": 531,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 1042,
+      "mismatch_without_rejection": 0,
+      "reference": "s00299-side.png",
+      "difference": "s00299-side-diff.png",
+      "quantized_spz": {
+        "compared_points": 13281,
+        "max_axis_projection_px": 0.019763847756856023,
+        "crossed_pixel": 82,
+        "supported_different_rgb_pixels": 465
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "bev",
+      "size": [
+        64,
+        40
+      ],
+      "rgb_sha256": "de28c8f83db175097ab97dea6d4fdc31148b24709a5cfe08cf9c102e3a3a7266",
+      "source_points": 31595,
+      "tested_points": 300,
+      "max_pose_projection_px": 0.0,
+      "supported_pixels": 1571,
+      "supported_mismatch_pixels": 0,
+      "all_mismatch_pixels": 597,
+      "mismatch_without_rejection": 0,
+      "reference": "s00299-bev.png",
+      "difference": "s00299-bev-diff.png",
+      "quantized_spz": {
+        "compared_points": 19745,
+        "max_axis_projection_px": 0.007414525957021391,
+        "crossed_pixel": 90,
+        "supported_different_rgb_pixels": 1459
+      }
+    }
+  ],
+  "shots": [
+    {
+      "folder": "s00000-follow",
+      "positions": 2,
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "follow"
+    },
+    {
+      "folder": "s00000-top",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "top"
+    },
+    {
+      "folder": "s00000-side",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "side"
+    },
+    {
+      "folder": "s00100-follow",
+      "positions": 4,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "follow"
+    },
+    {
+      "folder": "s00100-top",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "top"
+    },
+    {
+      "folder": "s00100-side",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "side"
+    },
+    {
+      "folder": "s00125-follow",
+      "positions": 4,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "follow"
+    },
+    {
+      "folder": "s00125-top",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "top"
+    },
+    {
+      "folder": "s00125-side",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "side"
+    },
+    {
+      "folder": "s00132-follow",
+      "positions": 4,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "follow"
+    },
+    {
+      "folder": "s00132-top",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "top"
+    },
+    {
+      "folder": "s00132-side",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "side"
+    },
+    {
+      "folder": "s00200-follow",
+      "positions": 4,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "follow"
+    },
+    {
+      "folder": "s00200-top",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "top"
+    },
+    {
+      "folder": "s00200-side",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "side"
+    },
+    {
+      "folder": "s00299-follow",
+      "positions": 4,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "follow"
+    },
+    {
+      "folder": "s00299-top",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "top"
+    },
+    {
+      "folder": "s00299-side",
+      "positions": 1,
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "side"
+    }
+  ],
+  "known_point": {
+    "frame_id": "left-0118",
+    "capture_ns": "1800000010807000123",
+    "known_point_sha256": "86e57557171c5cb9a3f80a42b53e344be2d1d3ed6e985ac0ea0c2ccae71375f6",
+    "source_xyz_m": [
+      1017.537118587895,
+      -69.020016967905,
+      21.000071428571
+    ],
+    "source_K_integer": [
+      [
+        49.0,
+        0.0,
+        31.5
+      ],
+      [
+        0.0,
+        49.0,
+        19.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_source_world_camera": [
+      [
+        0.988856638356499,
+        0.0,
+        0.14887091314228842,
+        1016.6544065611666
+      ],
+      [
+        -0.1488709131422884,
+        0.0,
+        0.988856638356499,
+        -74.50270236865114
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        22.19
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "expected_uv": [
+      32.5,
+      30.5
+    ],
+    "actual_uv": [
+      32.500000000002004,
+      30.499999999987114
+    ],
+    "error_px": 1.2885692513009417e-11,
+    "z_m": 5.553000000008815
+  }
+}
