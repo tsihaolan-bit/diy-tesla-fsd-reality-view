@@ -17,3 +17,7 @@
 ## 第三轮 · Isaac 个人测试
 
 本轮复核的成果 SHA 为 `22defd75b53ae9251b6a07d4a6e7f05f394b2a16`。30 秒记录有 593 次曝光，293 个同步组，缺前相机 7 次。ROS 离线回环仅覆盖测试包。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/83dd56f44c75ed7c136952912a00be474972b8b3/tasks/TASK.md)。 已发布 v3.0，待领取。
+
+## 第四轮 · 云端公开数据与增量重建
+
+正式 v4.0，DIY-P0-B-004，唯一执行者 Agent B。本轮开发与审核基线 `b256848ae462e9924ffaca8363f22aff8759d51a`。 [此前任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/073d19070ceb23b87b507da9173b09758fc4f9a8/tasks/TASK.md)。本轮说明位于 tasks/TASK.md。发布与实际领取分别记录。
