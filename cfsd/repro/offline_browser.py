@@ -148,7 +148,10 @@ def exercise(args, output, persist):
         output["chromium"] = browser.version
         context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
         first = None
-        for visit, view in (("cold", "follow"), ("warm", "follow"), ("side", "side"), ("top", "top")):
+        visits = (("cold", "follow"), ("warm", "follow"), ("side", "side"), ("top", "top"))
+        if args.view:
+            visits = ((args.view, args.view),)
+        for visit, view in visits:
             check = output["stages"][visit] = {}
             query = urlencode({**base_query, "view": VIEWS[view]})
             url = urljoin(origin, path.path + "?" + query)
@@ -180,6 +183,7 @@ def main():
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--tier", choices=("full", "lite"), required=True)
+    parser.add_argument("--view", choices=VIEWS, help="capture an independent fixed view without interaction tests")
     parser.add_argument("--chromium", default="/usr/bin/chromium")
     parser.add_argument("--dpr", default=0.55, type=float)
     parser.add_argument("--viewport", nargs=2, default=(768, 512), type=int)

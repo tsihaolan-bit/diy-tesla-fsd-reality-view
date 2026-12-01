@@ -210,17 +210,24 @@ def verify(root):
         raise ValueError("Unsupported package version or dependency lock")
     web = root / "web"
     missing, bad = [], []
+    lock = read_json(LOCK_PATH)
+    for url, spec in lock["files"].items():
+        name = "vendor/" + vendor_name(url, lock)
+        if manifest["files"].get(name) != spec["sha256"]:
+            bad.append(name)
     for name, expected in manifest["files"].items():
         path = safe_path(web, name)
         if not path.is_file():
             missing.append(name)
-        elif digest(path) != expected:
+        elif digest(path) != expected and name not in bad:
             bad.append(name)
     extra = sorted(set(inventory(web)) - set(manifest["files"]))
     result = {"status": "failed" if missing or bad or extra else "ready",
               "missing": missing, "hash_mismatches": bad, "untracked": extra}
-    result["error"] = ("Missing: " + ", ".join(missing) + "; invalid hashes: " + ", ".join(bad)
-                       + "; untracked: " + ", ".join(extra)) if result["status"] == "failed" else None
+    details = [f"{label}: {', '.join(paths)}" for label, paths in (
+        ("Missing", missing), ("Invalid hashes", bad), ("Untracked", extra),
+    ) if paths]
+    result["error"] = ". ".join(details) or None
     return result
 
 
