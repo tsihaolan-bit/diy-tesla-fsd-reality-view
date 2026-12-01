@@ -30,7 +30,7 @@ def provenance_for(document):
         "isaac": ("simulation", "unknown", "synthetic"),
         "rosbag": ("unknown", "rosbag", "unknown"),
         "waymo": ("public_dataset", "unknown", "real"),
-        "public_dataset": ("public_dataset", "unknown", "real"),
+        "public_dataset": ("public_dataset", "unknown", "unknown"),
     }
     source = document["source"]
     acquisition, container, nature = defaults[source]

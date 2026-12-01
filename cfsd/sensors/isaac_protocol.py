@@ -29,7 +29,7 @@ def _tf_message(store, stamp, parent, child, T):
 
 
 def generate_protocol(source, output, case="valid", pose_mode="tf"):
-    require(case in {"valid", "clock-reset", "late-depth", "bad-depth-unit"}, "Unsupported protocol fixture case")
+    require(case in {"valid", "clock-reset", "late-depth", "bad-depth-unit", "missing-front"}, "Unsupported protocol fixture case")
     require(pose_mode in {"tf", "pose_stamped"}, "Unsupported fixture pose mode")
     source, output = Path(source).resolve(), Path(output).absolute()
     require(not output.resolve().is_relative_to(source), "Fixture output must be outside the input")
@@ -85,6 +85,8 @@ def generate_protocol(source, output, case="valid", pose_mode="tf"):
             transform = (_tf_message(store, stamp, world, ego, matrix) if pose_mode == "tf"
                          else make_pose(stamp, world, matrix))
             outputs.append((receipt, pose_topic, transform))
+            if case == "missing-front" and camera == "front" and index == 1:
+                continue
             width, height = frame["image_width"], frame["image_height"]
             K = np.asarray(frame["K"])
             with Image.open(source_file(source, frame["rgb_path"])) as image:
@@ -130,7 +132,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--case", choices=("valid", "clock-reset", "late-depth", "bad-depth-unit"), default="valid")
+    parser.add_argument("--case", choices=("valid", "clock-reset", "late-depth", "bad-depth-unit", "missing-front"), default="valid")
     parser.add_argument("--pose-mode", choices=("tf", "pose_stamped"), default="tf")
     args = parser.parse_args()
     print(json.dumps(generate_protocol(args.input, args.output, args.case, args.pose_mode)))

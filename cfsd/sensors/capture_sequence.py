@@ -76,10 +76,10 @@ def _moving(seconds):
     return np.array([x, y, 0]), np.array([x + .58, y + .92, 1.95]), [199, 65, 50], "moving_occluder"
 
 
-def _raster(camera, objects):
-    width, height = SIZE
+def _raster(camera, objects, *, size=SIZE, k=K):
+    width, height = size
     row, col = np.indices((height, width))
-    optical = np.stack(((col - K[0, 2]) / K[0, 0], (row - K[1, 2]) / K[1, 1],
+    optical = np.stack(((col - k[0, 2]) / k[0, 0], (row - k[1, 2]) / k[1, 1],
                         np.ones_like(row)), axis=-1)
     eye = camera[:3, 3] - ORIGIN
     rays = optical @ camera[:3, :3].T

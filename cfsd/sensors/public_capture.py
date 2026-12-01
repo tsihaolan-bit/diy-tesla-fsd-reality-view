@@ -130,8 +130,8 @@ def import_redwood(archive, output):
         snapshot = "redwood-rgbd-00000-00003"
         source = {
             "archive_url": REDWOOD_URL, "archive_sha256": sha, "official_md5": md5,
-            "dataset": "Open3D SampleRedwoodRGBDImages", "scene_kind": "indoor_rgbd",
-            "sensor": "PrimeSense calibration shipped with the registered RGB-D sample; exact device model unspecified",
+            "dataset": "Open3D SampleRedwoodRGBDImages", "scene_kind": "indoor_public_synthetic_rgbd",
+            "sensor": "PrimeSense pinhole calibration for a rendered RGB-D sample from Augmented ICL-NUIM living-room1",
             "pose": "odometry.log camera-to-world in metres; no inversion on ingestion",
             "clock": {"kind": "arranged_demo_timeline", "period_ns": str(PERIOD_NS), "source_capture_time": None},
             "colour_depth_pairing": "rgbd.match",
@@ -153,7 +153,7 @@ def import_redwood(archive, output):
         write_json(observed / "capture.json", {
             "schema_version": "1.0", "scene_id": "open3d-sample-redwood-rgbd", "snapshot_id": snapshot,
             "source": "public_dataset", "capture_provenance": {"acquisition": "public_dataset",
-                       "container": "redwood_rgbd_zip", "nature": "real"},
+                       "container": "redwood_rgbd_zip", "nature": "synthetic"},
             "map_frame": calibration["world_frame"], "units": "m", "pixel_center": "integer",
             "clock_domain": "redwood_demo_schedule_ns", "observation_cutoff_ns": str(3 * PERIOD_NS),
             "frames": frames[:4], "view_requests": _views(K, poses[0][0], snapshot),
