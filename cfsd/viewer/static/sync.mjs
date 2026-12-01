@@ -9,6 +9,8 @@ const loadedOriginals = new Set();
 const presets = { follow: "tesla", side: "side" };
 let replay, current, active, timer, view = "follow", index = 0, revision = 0;
 let connected = true, playing = false, verifying = false, ready = false, firstPaint = false;
+let switchedGeometryId = null;
+let playbackGeneration = 0;
 
 function emit(type, detail = {}) {
   const event = { type, elapsed_ms: performance.now(), ...detail };
@@ -66,6 +68,7 @@ async function prepareGeometry(geometry, isCurrent) {
 }
 
 function showGeometry(slot, geometry, orientation) {
+  const newlyActive = active !== slot;
   if (active && active !== slot) {
     active.frame.classList.remove("active");
     active.bridge.setRendering(false);
@@ -79,24 +82,22 @@ function showGeometry(slot, geometry, orientation) {
   if (slot.view !== orientation) slot.bridge.selectCamera(presets[orientation]);
   slot.geometry = geometry;
   slot.view = orientation;
-  slot.bridge.setRendering(true);
-  return changed;
+  if (newlyActive) slot.bridge.setRendering(true);
+  return newlyActive || changed;
 }
 
 function updateReadiness() {
-  if (ready || loadedOriginals.size !== Object.keys(replay.originals).length) return;
+  if (ready || !switchedGeometryId || loadedOriginals.size !== Object.keys(replay.originals).length) return;
   const all = [...geometryById.keys()].every((id) => drawn.has(id));
-  const switched = [...drawn.values()].find(({ follow, side }) => follow && side &&
-    Math.hypot(...follow.eye.map((coordinate, i) => coordinate - side.eye[i])) > .01);
-  if (!all || !switched) return;
+  if (!all) return;
   ready = true;
   emit("sequence_interaction_ready", {
     originals_decoded: loadedOriginals.size, geometries_drawn: drawn.size,
-    switched_geometry_id: switched.follow.geometry_id, input_sha256: replay.input_sha256,
+    switched_geometry_id: switchedGeometryId, input_sha256: replay.input_sha256,
   });
 }
 
-async function recordGeometry(slot, selection, isCurrent) {
+async function recordGeometry(slot, selection, previous, isCurrent) {
   const deadline = performance.now() + 3500;
   await afterPaint();
   while (isCurrent() && slot === active && performance.now() < deadline) {
@@ -110,8 +111,9 @@ async function recordGeometry(slot, selection, isCurrent) {
       emit("view_drawn", detail);
       const views = drawn.get(selection.geometry_id) ?? {};
       const other = views[selection.view === "follow" ? "side" : "follow"];
-      if (other && !views[selection.view] &&
+      if (other && previous?.geometry_id === selection.geometry_id && previous.view !== selection.view &&
           Math.hypot(...other.eye.map((coordinate, i) => coordinate - pixels.eye[i])) > .01) {
+        switchedGeometryId = selection.geometry_id;
         emit("view_switch_drawn", detail);
       }
       views[selection.view] = detail;
@@ -154,6 +156,7 @@ async function select(next, { forceProbe = false } = {}) {
     prepareGeometry(geometry, isCurrent).catch((error) => { geometryError = error; }),
   ]);
   if (!isCurrent()) return false;
+  const previous = current;
   const changed = showGeometry(slot, geometry, orientation);
   $("original").querySelector("img")?.remove();
   if (image) $("original").append(image);
@@ -175,7 +178,7 @@ async function select(next, { forceProbe = false } = {}) {
   if (error) emit("asset_error", { ...current, error: error.message });
   else emit("selection_committed", current);
   if (slot && (changed || forceProbe || !drawn.get(selection.geometry_id)?.[orientation])) {
-    await recordGeometry(slot, selection, isCurrent);
+    await recordGeometry(slot, selection, previous, isCurrent);
   }
   updateReadiness();
   return isCurrent() && !error;
@@ -183,16 +186,30 @@ async function select(next, { forceProbe = false } = {}) {
 
 function pause() {
   playing = false;
+  ++playbackGeneration;
   clearTimeout(timer);
   $("play").setAttribute("aria-pressed", "false");
   $("play").textContent = "播放";
 }
 
-function advance() {
-  if (!playing || index + 1 >= replay.ticks.length) return pause();
+function holdConfirmed() {
+  pause();
+  ++revision;
+  if (!current) return;
+  index = current.index;
+  view = current.view;
+  $("timeline").value = index;
+  $("camera").value = current.sensor_id;
+}
+
+function advance(generation) {
+  if (!playing || generation !== playbackGeneration) return;
+  if (index + 1 >= replay.ticks.length) return pause();
   const now = BigInt(replay.ticks[index].cutoff_ns), next = BigInt(replay.ticks[index + 1].cutoff_ns);
   timer = setTimeout(async () => {
-    if (await select(index + 1)) advance();
+    const committed = await select(index + 1);
+    if (generation !== playbackGeneration) return;
+    if (committed) advance(generation);
     else pause();
   }, Math.max(0, Number(next - now) / 1e6));
 }
@@ -277,24 +294,25 @@ async function boot() {
     button.onclick = () => { pause(); view = button.dataset.view; void select(index); };
   }
   $("play").onclick = () => {
-    if (playing) return pause();
+    if (playing) {
+      holdConfirmed();
+      $("status").textContent = "已暂停";
+      return;
+    }
     playing = true;
+    const generation = ++playbackGeneration;
     $("play").textContent = "暂停";
     $("play").setAttribute("aria-pressed", "true");
-    if (index + 1 === replay.ticks.length) void select(0).then(() => advance());
-    else advance();
+    if (index + 1 === replay.ticks.length) void select(0).then(() => advance(generation));
+    else advance(generation);
   };
   $("connection").onclick = () => {
     connected = !connected;
     if (!connected) {
-      pause();
-      ++revision;
-      if (current) {
-        index = current.index;
-        view = current.view;
-        $("timeline").value = index;
-        $("camera").value = current.sensor_id;
-      }
+      holdConfirmed();
+      active?.bridge.setRendering(false);
+    } else {
+      active?.bridge.setRendering(true);
     }
     $("connection").textContent = connected ? "模拟断链" : "恢复连接";
     linkState();

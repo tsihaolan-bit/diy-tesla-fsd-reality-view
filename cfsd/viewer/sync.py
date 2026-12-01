@@ -6,6 +6,12 @@ def synchronized_replay(capture, snapshots, groups, media, root, ns):
     exposures = capture["frames"]
     buckets = {}
     assigned = set()
+    exact = {}
+    for frame_id, frame in exposures.items():
+        same_time = exact.setdefault(int(frame["rgb_ns"]), {})
+        if frame["camera_id"] in same_time:
+            raise ValueError("B camera has more than one exposure at the same instant")
+        same_time[frame["camera_id"]] = frame_id
 
     def add(cutoff, frame_ids):
         members = buckets.setdefault(cutoff, {})
@@ -40,8 +46,13 @@ def synchronized_replay(capture, snapshots, groups, media, root, ns):
         cutoff = item["cutoff"]
         if cutoff["clock_domain"] != domain or int(item["observed"]["ns"]) > int(cutoff["ns"]):
             raise ValueError("D geometry cannot be joined to the B observation clock")
-        geometry[int(cutoff["ns"])] = item["snapshot_id"]
-        buckets.setdefault(int(cutoff["ns"]), {})
+        timestamp = int(cutoff["ns"])
+        if timestamp in geometry:
+            raise ValueError("D published more than one geometry for a replay cutoff")
+        geometry[timestamp] = item["snapshot_id"]
+        # A first chunk can precede its full camera group. Exact exposures are
+        # already available at that cutoff, while later group members are not.
+        buckets.setdefault(timestamp, dict(exact.get(timestamp, {})))
 
     originals = {}
     for frame_id, frame in exposures.items():

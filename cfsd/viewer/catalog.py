@@ -110,6 +110,8 @@ def d_scene(root, capture=None):
     provenance = None
     if capture and capture["identity"] != (scene_id, domain):
         raise ValueError("B and D scene identity or clock differs")
+    if capture and index.get("input_sha256") is not None and index["input_sha256"] != capture["input_sha256"]:
+        raise ValueError("B and D recording hashes differ")
     for item in index["snapshots"]:
         name = token(item["path"])
         bundle = f"web/{name}"

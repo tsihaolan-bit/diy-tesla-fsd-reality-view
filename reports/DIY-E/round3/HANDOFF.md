@@ -40,3 +40,7 @@ python3 -B -m cfsd.viewer.serve --offline --port 18775 \
 - `view_switch_drawn` 表示同一几何在跟随与侧视下均有可见像素，且相机眼点改变。 `sequence_interaction_ready` 要求全数原片可解码、各关键几何均有像素且完成一次有效切视角。各次浏览器运行从导航独立计时，录包时钟另列。
 
 首轮冒烟记录在 SwiftShader 上确认第 0 槽跟随 2,991 像素、侧视 3,692 像素发生变化，完整序列的测量继续追加。
+
+## D 第三轮发布包
+
+D 的 `ebb94d5e79329c910cc65648a30dcd8efd1c0d37` 提供 `reports/DIY-D/round3/first` 和单前相机的 `first-input`。D 的 `4ad0eb2d528f57125785a9fcdfec70d8d25d2090` 提供同一路线的 [整段包](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/4ad0eb2d528f57125785a9fcdfec70d8d25d2090/reports/DIY-D/round3/HANDOFF.md)，解压后用作 `--d-export`，B 的 `full-admitted` 仍用作 `--b-capture`。首截止直接显示 `front-0000`，`left-0000` 晚 7 ms，仅在下一组截止时可选。
