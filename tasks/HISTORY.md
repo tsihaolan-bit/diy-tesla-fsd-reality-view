@@ -7,3 +7,9 @@
 12 项 CPU 测试已复验。复用标定、时序筛选、RGB-D/LiDAR 测试和合成源数据；原 StreetNVS 视频编码退居可选。旧 schema 只接受米，无法读取 D 的毫米深度，结果时钟与 C/D/E 不一致。 [旧实现](https://github.com/tsihaolan-bit/Challenger_localVLM/tree/bc3be80510dbdc7de5f8258ca005e6766d3e54e9/nvs/sensors) · [旧结果与原始证据](https://github.com/tsihaolan-bit/Challenger_localVLM/blob/bc3be80510dbdc7de5f8258ca005e6766d3e54e9/reports/NVS-B/RESULT.md)
 
 首版全文保存在本分支首次任务提交的 `tasks/TASK.md`。查看任一旧版可使用 `git log --follow -- tasks/TASK.md` 和 `git show <任务提交>:tasks/TASK.md`。后续发布在本分支追加提交和历史行，保留旧提交；验收结论记录所审成果 SHA。
+
+## v2.0 · DIY-P0-B-002 · 可回放的双相机采集包与同步准入
+
+上一轮复核（成果 `53a8dea4ff63d9538ea22c1a03e803792a5731b9`）：双相机正常样例有两个同步帧组；33 ms 错时仍可校验成功，实际原版 master 帧组为零。已有标定、米制转换与精确时钟可复用。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/3e24e629914138e29f1384194f7ffb939293d668/tasks/TASK.md)
+
+调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
