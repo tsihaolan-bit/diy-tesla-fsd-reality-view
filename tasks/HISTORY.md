@@ -13,3 +13,7 @@
 上一轮复核（成果 `8c0647298e7034b1c19bebc752c3a9063580cfed`）：CPU 异步队列、关键帧回退、修复与补全掩码已复验；上轮使用本组合成帧。D 交付的半整数像素中心、相机位姿方向与 C 的入口需显式转换。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/31a90ab49253292d50fef8259a23235704ec14cc/tasks/TASK.md)
 
 调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
+
+## 第三轮 · Isaac 个人测试
+
+本轮复核的成果 SHA 为 `f37d63d0ce01150c357a84c8a97db646eb28f423`。6 快照、18 固定视角接通；现有增强为 CPU mock。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/31959d74bad753b62ec31bee2f2dd6250877bbff/tasks/TASK.md)。 已发布 v3.0，待领取。
