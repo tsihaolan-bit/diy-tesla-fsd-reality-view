@@ -1,0 +1,40 @@
+{
+  "batches": 50,
+  "originals": 100,
+  "snapshots": [
+    {
+      "path": "s00000",
+      "cutoff": "1799999999007000123",
+      "points": 3612,
+      "spz": "be7136e643d6fa2ea3e336abe90e6f8b6a410ceffadd942c3f4c9a0d9333d761",
+      "ply": "9b60068eb3ca00860b233651ba80206a7fa63951427c1fc890673e0decfbf908",
+      "n_source_frames": 2,
+      "coverage": {
+        "follow": 0.235546875,
+        "side": 0.077734375,
+        "bev": 0.214453125
+      },
+      "swept_volume_ghost_candidates": 0
+    },
+    {
+      "path": "s00049",
+      "cutoff": "1800000003907000123",
+      "points": 16856,
+      "spz": "a26302593e2688b7846159ca3ceae7b826ceac60b0c1743c9484e12f986c8b50",
+      "ply": "5126e2a38c22d2271fc069d012f5629c86d42f98b5da78f7629cfb0f28e4d8e0",
+      "n_source_frames": 100,
+      "coverage": {
+        "follow": 0.250390625,
+        "side": 0.18671875,
+        "bev": 0.52734375
+      },
+      "swept_volume_ghost_candidates": 32
+    }
+  ],
+  "first_ready_ms": 328.87217000097735,
+  "sum_apply_ms": 2299.0059179865057,
+  "p95_batch_ms": 48.644720400261576,
+  "peak_process_rss_kib": 36708,
+  "discarded": 0,
+  "evicted": 0
+}

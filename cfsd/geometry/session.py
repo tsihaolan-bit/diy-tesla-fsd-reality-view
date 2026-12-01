@@ -14,7 +14,7 @@ import time
 import numpy as np
 from PIL import Image
 
-from .cloud import empty_cloud, fused, observation
+from .cloud import array, empty_cloud, fused, mask, transform
 from .handoff import originals
 from .inputs import K_edge, check, ns, pose, read, resource, write
 from .pipeline import export, snapshot
@@ -116,15 +116,39 @@ def measurements(packet, src, limits):
             dynamic_path=None,
         )
         f["T_world_camera"] = f["T_we"] @ pose(f["T_ego_camera"])
-        x, c, m = observation(src, f)
-        raw = len(x)
+        raw_depth = array(src, f["depth_path"])
+        check(
+            raw_depth.dtype.kind in "iuf" and f["depth_unit"] in ("m", "mm"),
+            "invalid metric depth",
+        )
+        valid = (
+            np.isfinite(raw_depth)
+            & (raw_depth > 0)
+            & (raw_depth != f["depth_invalid_value"])
+        )
+        if data.get("valid_path"):
+            check(
+                digest(resource(src, data["valid_path"])) == data["valid_sha256"],
+                "changed validity mask",
+            )
+            valid &= mask(src, data["valid_path"], raw_depth.shape, True)
+        ids = np.flatnonzero(valid)
+        raw = len(ids)
         total_raw += raw
         if raw > limits["samples"]:
-            # Evenly spaced ranks among valid measurements preserve sparse depth support.
-            ids = (
+            ids = ids[
                 np.arange(limits["samples"], dtype=np.int64) * raw // limits["samples"]
-            )
-            x, c, m = x[ids], c[ids], m[ids]
+            ]
+        v, u = np.unravel_index(ids, raw_depth.shape)
+        rays = (
+            np.column_stack((u + 0.5, v + 0.5, np.ones(len(u))))
+            @ np.linalg.inv(f["K"]).T
+        )
+        z = raw_depth[v, u].astype(float) * (0.001 if f["depth_unit"] == "mm" else 1)
+        x = transform(rays * z[:, None], f["T_world_camera"])
+        with Image.open(resource(src, f["rgb_path"])) as picture:
+            c = np.asarray(picture.convert("RGB"))[v, u]
+        m = np.zeros(len(x), dtype=bool)
         parts.append((x, c, m))
         batch.append((f, min(stamp, ds), max(stamp, ds)))
         rows.append(
@@ -152,6 +176,10 @@ def measurements(packet, src, limits):
 def commit_view(out, dest):
     """Install immutable assets before changing the one visible generation pointer."""
     data = read(dest / "batch.json")
+    ids_dir = out / "exposures"
+    ids_dir.mkdir(exist_ok=True)
+    for row in data["rows"]:
+        (ids_dir / identity(row["frame_id"])).write_text(str(data["sequence"]))
     for kind in ("build", "web"):
         for photo in data["trajectory"]["originals"]:
             if photo["available"]:
@@ -208,7 +236,9 @@ def apply(
         )
         check(seq <= expect, f"retry after missing sequence {expect}")
         dest = out / "versions" / f"{seq:05d}"
-        fingerprint = identity(packet)
+        fingerprint = identity(
+            {k: v for k, v in packet.items() if k != "received_unix_ns"}
+        )
         if dest.exists():
             prior = read(dest / "batch.json")
             check(
@@ -228,6 +258,14 @@ def apply(
                 status="duplicate" if seq < expect else "recovered", sequence=seq
             )
         batch, rows, current, raw = measurements(packet, path.parent, limits)
+        ids_dir = out / "exposures"
+        ids_dir.mkdir(exist_ok=True)
+        for row in rows:
+            mark = ids_dir / identity(row["frame_id"])
+            check(
+                not mark.exists() or int(mark.read_text()) == seq,
+                "repeated exposure ID",
+            )
         cut = max(b[2] for b in batch)
         check(
             not old or cut > int(old["cutoff_ns"]),

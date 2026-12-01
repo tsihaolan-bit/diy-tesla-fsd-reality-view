@@ -27,15 +27,11 @@ def packets(rig, out, cameras=None, seconds=None):
     views = doc.get("views") or default_views(
         cal["cams"][primary], pose(cal["frames"][primary][0][2])
     )
-    views = [
-        dict(
-            v,
-            T_world_camera=(
-                pose(v["T_world_camera"]) - np.pad(origin[:, None], ((0, 1), (3, 0)))
-            ).tolist(),
-        )
-        for v in views
-    ]
+    local_views = []
+    for view in views:
+        transform = pose(view["T_world_camera"]).copy()
+        transform[:3, 3] -= origin
+        local_views.append(dict(view, T_world_camera=transform.tolist()))
     header = dict(
         scene_id=doc["scene_id"],
         snapshot_id=doc["snapshot_id"],
@@ -53,7 +49,7 @@ def packets(rig, out, cameras=None, seconds=None):
             for c in selected
         },
         pixel_center=doc["pixel_center"],
-        views=views,
+        views=local_views,
     )
     rows = {r["frame_id"]: r for r in doc["observations"] if r["camera_id"] in selected}
     groups = []
@@ -122,6 +118,11 @@ def packets(rig, out, cameras=None, seconds=None):
                     shutil.copyfile(src, stage / name)
                     f[k + "_path"] = name
                     f[k + "_sha256"] = digest(stage / name)
+                if r.get("valid_path"):
+                    src = resource(rig, r["valid_path"])
+                    name = f"{i}-valid{src.suffix}"
+                    shutil.copyfile(src, stage / name)
+                    f.update(valid_path=name, valid_sha256=digest(stage / name))
                 frames.append(f)
             dt = (ns(frames[0]["timestamp_ns"]) - start) / 1e9
             keep = (

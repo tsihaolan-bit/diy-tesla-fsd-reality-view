@@ -1,0 +1,40 @@
+{
+  "batches": 50,
+  "originals": 50,
+  "snapshots": [
+    {
+      "path": "s00000",
+      "cutoff": "1799999999000000123",
+      "points": 1690,
+      "spz": "661bee10cd9c821f256fa8fe09f4b2637a5ff50a729c7e1fede3534a8254a608",
+      "ply": "d200119eb51c9ef838cb15aa3ab8b729198571cf9310997e6e2c6fb6908d91e7",
+      "n_source_frames": 1,
+      "coverage": {
+        "follow": 0.201953125,
+        "side": 0.078125,
+        "bev": 0.128125
+      },
+      "swept_volume_ghost_candidates": 0
+    },
+    {
+      "path": "s00049",
+      "cutoff": "1800000003900000123",
+      "points": 9676,
+      "spz": "200cb7de2468721e6e0af0ef5150edd0afd69d7ac3bcaf5505ff497be21baade",
+      "ply": "3d7e791c417315421d000b5b9ce428038cb287e9321423d6749aa6984886a75b",
+      "n_source_frames": 50,
+      "coverage": {
+        "follow": 0.218359375,
+        "side": 0.1921875,
+        "bev": 0.328515625
+      },
+      "swept_volume_ghost_candidates": 32
+    }
+  ],
+  "first_ready_ms": 410.046307999437,
+  "sum_apply_ms": 1909.1719549978734,
+  "p95_batch_ms": 117.04388229991302,
+  "peak_process_rss_kib": 34732,
+  "discarded": 0,
+  "evicted": 0
+}
