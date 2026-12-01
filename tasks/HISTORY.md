@@ -7,3 +7,9 @@
 9 项 CPU 测试已复验。延用重投影、遮挡、截止时间、观测掩码及三视角基准。旧合成侧视深度 P95 误差 2.834 m，有投影支持的点仍可能属于错误表面。 [旧实现](https://github.com/tsihaolan-bit/Challenger_localVLM/tree/8cdcacfd565d48ca2f9e48249c805174a64095dc/nvs/geometry) · [旧结果与原始证据](https://github.com/tsihaolan-bit/Challenger_localVLM/blob/8cdcacfd565d48ca2f9e48249c805174a64095dc/reports/NVS-D/RESULT.md)
 
 首版全文保存在本分支首次任务提交的 `tasks/TASK.md`。查看任一旧版可使用 `git log --follow -- tasks/TASK.md` 和 `git show <任务提交>:tasks/TASK.md`。后续发布在本分支追加提交和历史行，保留旧提交；验收结论记录所审成果 SHA。
+
+## v2.0 · DIY-P0-D-002 · 多相机长序列重建、来源保真与侧视误差控制
+
+上一轮复核（成果 `f7abdefdb0f62c83252b9c1f98ac3263e2da1582`）：B→D→E 及 F 对真实 SPZ 导出的 CPU 读回已复验。上轮末帧侧视深度 P95 为 1.7201 m（配对 2448 像素），侧相机有时被填入 front/current.jpg，两条接口的地图原点含义不同。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/2bcadff231f926f9115e174669411c3bf2deee85/tasks/TASK.md)
+
+调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
