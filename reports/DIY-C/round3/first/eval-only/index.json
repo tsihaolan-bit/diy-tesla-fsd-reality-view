@@ -1,0 +1,176 @@
+{
+  "schema": "diy-c-evaluation/1",
+  "source": "synthetic",
+  "recording_id": "diy-b-turn-occlusion-full",
+  "scene": "diy-b-turn-occlusion",
+  "clock": "diy_b_synthetic_sensor_ns",
+  "depth": "optical_z_m",
+  "pixel_center": "integer",
+  "max_z_m": 16.0,
+  "moving_label": 9,
+  "capture_sha256": "946994f2b19c72543145f22648227f544e35116b1579005abac193338c6d861b",
+  "views": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "view": "follow",
+      "exposure_ns": "1799999999000000123",
+      "camera_id": "eval-follow",
+      "frame_id": "eval-00-follow",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_source_world_camera": [
+        [
+          0.221621103589,
+          -0.219012314116,
+          0.950219812838,
+          1010.5
+        ],
+        [
+          -0.975132855791,
+          -0.049775525935,
+          0.215959048372,
+          -75.5
+        ],
+        [
+          0.0,
+          -0.974451642352,
+          -0.224597410307,
+          24.3
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "depth": "00-follow-z.npy",
+      "rgb": "00-follow-rgb.png",
+      "state": "00-follow-state.png",
+      "objects": "00-follow-objects.png"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "view": "side",
+      "exposure_ns": "1799999999000000123",
+      "camera_id": "eval-side",
+      "frame_id": "eval-00-side",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_source_world_camera": [
+        [
+          -0.99730762529,
+          0.021584929515,
+          -0.07008274649,
+          1020.0
+        ],
+        [
+          0.073331443036,
+          0.293555041399,
+          -0.953125352266,
+          -67.2
+        ],
+        [
+          0.0,
+          -0.955698450604,
+          -0.294347535259,
+          23.7
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "depth": "00-side-z.npy",
+      "rgb": "00-side-rgb.png",
+      "state": "00-side-state.png",
+      "objects": "00-side-objects.png"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "view": "bev",
+      "exposure_ns": "1799999999000000123",
+      "camera_id": "eval-bev",
+      "frame_id": "eval-00-bev",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_source_world_camera": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1020.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          -72.5
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          33.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "depth": "00-bev-z.npy",
+      "rgb": "00-bev-rgb.png",
+      "state": "00-bev-state.png",
+      "objects": "00-bev-objects.png"
+    }
+  ]
+}

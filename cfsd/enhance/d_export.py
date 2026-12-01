@@ -126,7 +126,7 @@ def regions(frame, result, undetermined):
                                  ("unknown", ~support), ("motion_undetermined", undetermined))}
 
 
-def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limit=None):
+def convert(build, output, *, mode="off", views=("follow", "side", "bev"), limit=None):
     build, output = Path(build).resolve(), Path(output).resolve()
     if mode not in ("off", "mock", "timeout") or output.is_relative_to(build) or output.exists():
         raise ValueError("choose a supported mode and a new output outside D input")
@@ -246,7 +246,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("build", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--mode", choices=("off", "mock", "timeout"), default="mock")
+    p.add_argument("--mode", choices=("off", "mock", "timeout"), default="off")
     p.add_argument("--views", nargs="+", choices=("follow", "side", "bev"), default=["follow", "side", "bev"])
     p.add_argument("--limit", type=int)
     a = p.parse_args()
