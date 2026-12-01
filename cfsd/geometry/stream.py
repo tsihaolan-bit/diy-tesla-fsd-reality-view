@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import resource as usage
+import shutil
 from tempfile import TemporaryDirectory
 import time
 
@@ -15,6 +16,7 @@ from rv.geom import inv_T, look_at
 from .cloud import empty_cloud, fused, observation
 from .inputs import check, ns, pose, read, resource, rig_sidecar, write
 from .pipeline import export, snapshot
+from .handoff import originals
 
 
 def atomic_json(path, data):
@@ -136,6 +138,7 @@ def stream(
     seconds=(5, 12.5, 18, 30),
     first_only=False,
     guard=True,
+    duration_s=None,
 ):
     start = time.perf_counter_ns()
     check(
@@ -174,6 +177,22 @@ def stream(
         "duplicate source frame or timestamp",
     )
     origin = ns(rows[0]["timestamp_ns"])
+    if duration_s is not None:
+        check(np.isfinite(duration_s) and duration_s > 0, "invalid duration")
+        limit = min(limit, origin + round(duration_s * 1e9) - 1)
+        rows = [r for r in rows if ns(r["timestamp_ns"]) <= limit]
+    views = doc.get("views") or []
+    ids = [v["request_id"] for v in views]
+    check(
+        all(
+            isinstance(k, str)
+            and k.isascii()
+            and k.replace("-", "").replace("_", "").isalnum()
+            for k in ids
+        )
+        and len(ids) == len(set(ids)),
+        "unsafe or duplicate view request",
+    )
     boundaries = {s: origin + round(s * 1e9) for s in seconds}
     slot_times = np.array(
         [ns(r["timestamp_ns"]) - origin for r in rows], dtype=np.int64
@@ -185,7 +204,6 @@ def stream(
             np.median(np.diff(slot_times)) if len(rows) > 1 else 0
         ):
             keys.setdefault(i, []).append(f"end_{s:g}s")
-    depth_rows = {}
     if (root / "depth.json").is_file():
         d = read(root / "depth.json")
         check(
@@ -193,6 +211,8 @@ def stream(
             "mixed depth sidecar",
         )
         depth_rows = {r["frame_id"]: r for r in d["frames"] if r["camera_id"] == camera}
+    else:
+        raise ValueError("missing depth.json declaring registered optical-Z depth")
     bmeta = read(root / "snapshot.json") if (root / "snapshot.json").is_file() else {}
     if bmeta:
         check(
@@ -219,12 +239,36 @@ def stream(
         T_source_world_local=restore.tolist(),
         source_world_frame=bmeta.get("source_world_frame"),
     )
+    if doc.get("source_descriptor"):
+        context["source_descriptor"] = doc["source_descriptor"]
+    if doc.get("capture_world_mapping"):
+        check(
+            all(
+                doc["capture_world_mapping"][k] == bmeta.get(k)
+                for k in (
+                    "source_world_frame",
+                    "T_flu_source_world",
+                    "translation_origin_m",
+                )
+            ),
+            "conflicting source-world mapping",
+        )
     check(not out.exists(), "output exists; choose a fresh run directory")
     out.mkdir(parents=True)
+    write(
+        out / "recording.json",
+        dict(
+            scene_id=doc["scene_id"],
+            snapshot_id=doc["snapshot_id"],
+            input_sha256=doc.get("input_sha256"),
+            capture_provenance=doc.get("capture_provenance"),
+            clock_domain=doc["clock_domain"],
+            primary_camera_id=camera,
+        ),
+    )
     history, entries, trajectory, diagnostics = [], [], [], []
     static = empty_cloud()
     load_ms = fuse_ms = 0.0
-    events = []
     last_good = None
     last_yaw = None
     last_cut = None
@@ -236,7 +280,6 @@ def stream(
             clock="host_monotonic_elapsed_and_unix_utc",
             **memory(),
         )
-        events.append(event)
         line = json.dumps(event, allow_nan=False)
         with (out / "events.jsonl").open("a") as file:
             file.write(line + "\n")
@@ -285,19 +328,15 @@ def stream(
                 "depth outside cutoff or sync tolerance",
             )
             cut = max(stamp, ds)
+            first_time = min(stamp, ds)
+            d = depth_rows[fid]
             check(
-                last_cut is None or cut > last_cut,
-                "non-increasing accepted observation time",
+                d["registration"] == "rgb_aligned_optical_z"
+                and d["unit"] == row["depth_unit"]
+                and d["path"] == row["depth_path"]
+                and ns(d["timestamp_ns"]) == ds,
+                "inconsistent depth metadata",
             )
-            if depth_rows:
-                d = depth_rows[fid]
-                check(
-                    d["registration"] == "rgb_aligned_optical_z"
-                    and d["unit"] == row["depth_unit"]
-                    and d["path"] == row["depth_path"]
-                    and ns(d["timestamp_ns"]) == ds,
-                    "inconsistent depth metadata",
-                )
             f = dict(
                 row,
                 lidar_path=None,
@@ -312,9 +351,14 @@ def stream(
                 )
                 f["valid_path"] = row["valid_path"]
                 cut = max(cut, vs)
-            scene = rig_sidecar(dict(doc, observations=[f]), root, rig)
+                first_time = min(first_time, vs)
+            check(
+                last_cut is None or cut > last_cut,
+                "non-increasing accepted observation time",
+            )
+            scene = rig_sidecar(dict(doc, observations=[f], views=views), root, rig)
             f = scene["frames"][0]
-            if fid in source_poses:
+            if bmeta:
                 check(
                     np.allclose(
                         restore @ f["T_we"], pose(source_poses[fid]), atol=1e-6, rtol=0
@@ -331,17 +375,26 @@ def stream(
                     error=f"{type(exc).__name__}: {exc}",
                 )
             )
+            if (
+                seq in keys
+                and last_good
+                and entries[-1]["observation_cutoff_ns"] != str(last_good[-1])
+            ):
+                checkpoint(last_good, keys[seq] + ["last_valid_before_boundary"])
             continue
         load_ms += (time.perf_counter_ns() - tick) / 1e6
         tick = time.perf_counter_ns()
         static = fused(static, x, c, voxel)
         fuse_ms += (time.perf_counter_ns() - tick) / 1e6
+        if not views:
+            views = default_views(rig["cams"][camera], shift @ f["T_we"])
+            scene = rig_sidecar(dict(doc, observations=[f], views=views), root, rig)
         history.append(
             dict(
                 frame_id=fid,
                 camera_id=camera,
                 rgb_ns=str(stamp),
-                first_ns=str(min(stamp, ds)),
+                first_ns=str(first_time),
                 last_ns=str(cut),
                 depth_unit=f["depth_unit"],
                 dynamic_mask_supplied=False,
@@ -356,8 +409,20 @@ def stream(
                 },
             )
         )
+        (out / "web").mkdir(exist_ok=True)
+        original = originals(
+            out / "web",
+            root,
+            [(f, first_time, cut)],
+            context,
+            prefix=f"raw/g{seq:05d}-c",
+        )
+        photo = Path(original[0]["path"])
+        (out / "build" / photo.parent).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(out / "web" / photo, out / "build" / photo)
         trajectory.append(
             dict(
+                originals=original,
                 epoch_ns=str(stamp),
                 observed_until_ns=str(cut),
                 observations=[
@@ -415,6 +480,11 @@ def main():
     p.add_argument("--camera")
     p.add_argument("--voxel", type=float, default=0.12)
     p.add_argument("--at-seconds", type=float, nargs="+", default=[5, 12.5, 18, 30])
+    p.add_argument(
+        "--duration-s",
+        type=float,
+        help="exclusive observation window from the first RGB timestamp",
+    )
     p.add_argument("--first-only", action="store_true")
     p.add_argument("--unguarded", action="store_true")
     a = p.parse_args()
@@ -426,6 +496,7 @@ def main():
         a.at_seconds,
         a.first_only,
         not a.unguarded,
+        a.duration_s,
     )
 
 

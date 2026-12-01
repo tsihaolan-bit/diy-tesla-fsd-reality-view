@@ -8,5 +8,20 @@ A/E/F 可直接读 [web/index.json](first/web/index.json)、[时间事件](first
 run=$(mktemp -d)
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 python -m cfsd.geometry.stream reports/DIY-D/round3/first-input/observations.json "$run/first" --first-only
-diff -qr reports/DIY-D/round3/first/web "$run/first/web"
+sha256sum "$run/first/web/s00000/static.spz"
+cmp reports/DIY-D/round3/first/web/s00000/static.spz "$run/first/web/s00000/static.spz"
 ```
+
+## 30 秒整段交接
+
+[full.zip](full.zip) 打包 build/、web/、全部 293 张前视原片与轨迹、7 个几何截止和计时事件。首发之后的版本另存完整轨迹原片并传递 B 标注的采集类别。A 可直接取 [5 秒](events-5.jsonl) 和 [30 秒](events-30.jsonl) 两组 JSONL 计时；first_chunk_ready 表示可读取文件的墙钟时刻，浏览器首绘由 E 单独计时。
+
+```bash
+r=$(realpath reports/DIY-D/round3)
+run=$(mktemp -d)
+unzip -q "$r/full.zip" -d "$run/scene"
+(cd "$run/scene" && sha256sum --check --status "$r/full-files.sha256")
+python -m cfsd.geometry replay "$run/scene/web" --at-ns 1800000028900000123
+```
+
+E 的 --d-export 可指向解压得到的 scene/。将 --b-capture 指向同一份规范化 B 录制目录，可取 593 张双相机原片；D 自身的重建只使用前向 293 帧。F 的 verify_scene.py 消费 scene/build 与 scene/web。[E 读回](e-readback.json) · [F 解码](f-readback.json)
