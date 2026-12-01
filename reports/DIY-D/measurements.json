@@ -1,0 +1,156 @@
+[
+  {
+    "snapshot_id": "yard-run@1796100000000000123",
+    "static": {
+      "count": 5860,
+      "max_coordinate_error_m": 0.0009764432907104492,
+      "max_color_error_u8": 1,
+      "decoded_sigma_m": 0.022092876955866814,
+      "bounds_m": [
+        [
+          2.908203125,
+          -3.9921875,
+          0.0
+        ],
+        [
+          8.8046875,
+          4.0,
+          3.294921875
+        ]
+      ]
+    },
+    "dynamic": {
+      "count": 277,
+      "max_coordinate_error_m": 0.0009725689888000488,
+      "max_color_error_u8": 1,
+      "decoded_sigma_m": 0.022092876955866814,
+      "bounds_m": [
+        [
+          5.19921875,
+          -0.623046875,
+          0.03125
+        ],
+        [
+          5.779296875,
+          -0.0703125,
+          1.07421875
+        ]
+      ]
+    },
+    "views": {
+      "follow": {
+        "supported": 2209,
+        "pixels": 6144,
+        "coverage": 0.3595377604166667,
+        "paired": 2138,
+        "supported_without_gt": 71,
+        "p50_depth_error_m": 0.011358199145718118,
+        "p95_depth_error_m": 0.1327880570703571,
+        "error_over_10cm": 194,
+        "dynamic_pixels": 56,
+        "dynamic_false_pixels": 2
+      },
+      "side": {
+        "supported": 1942,
+        "pixels": 6144,
+        "coverage": 0.3160807291666667,
+        "paired": 1927,
+        "supported_without_gt": 15,
+        "p50_depth_error_m": 0.05501634506264619,
+        "p95_depth_error_m": 2.6469566310940293,
+        "error_over_10cm": 721,
+        "dynamic_pixels": 59,
+        "dynamic_false_pixels": 2
+      },
+      "bev": {
+        "supported": 1268,
+        "pixels": 6144,
+        "coverage": 0.20638020833333334,
+        "paired": 1260,
+        "supported_without_gt": 8,
+        "p50_depth_error_m": 5.626678466796875e-05,
+        "p95_depth_error_m": 0.44822078531438203,
+        "error_over_10cm": 91,
+        "dynamic_pixels": 18,
+        "dynamic_false_pixels": 11
+      }
+    }
+  },
+  {
+    "snapshot_id": "yard-run@1796100000125000130",
+    "static": {
+      "count": 9824,
+      "max_coordinate_error_m": 0.0009764432907104492,
+      "max_color_error_u8": 1,
+      "decoded_sigma_m": 0.022092876955866814,
+      "bounds_m": [
+        [
+          2.908203125,
+          -3.9921875,
+          0.0
+        ],
+        [
+          8.8046875,
+          4.0,
+          3.294921875
+        ]
+      ]
+    },
+    "dynamic": {
+      "count": 509,
+      "max_coordinate_error_m": 0.0009741783142089844,
+      "max_color_error_u8": 1,
+      "decoded_sigma_m": 0.022092876955866814,
+      "bounds_m": [
+        [
+          5.19921875,
+          0.76953125,
+          0.0078125
+        ],
+        [
+          6.044921875,
+          1.521484375,
+          1.078125
+        ]
+      ]
+    },
+    "views": {
+      "follow": {
+        "supported": 2380,
+        "pixels": 6144,
+        "coverage": 0.3873697916666667,
+        "paired": 2302,
+        "supported_without_gt": 78,
+        "p50_depth_error_m": 0.012717559759763741,
+        "p95_depth_error_m": 0.15152284571684285,
+        "error_over_10cm": 262,
+        "dynamic_pixels": 100,
+        "dynamic_false_pixels": 4
+      },
+      "side": {
+        "supported": 2464,
+        "pixels": 6144,
+        "coverage": 0.4010416666666667,
+        "paired": 2448,
+        "supported_without_gt": 16,
+        "p50_depth_error_m": 0.04428860145033031,
+        "p95_depth_error_m": 1.7201410591074693,
+        "error_over_10cm": 700,
+        "dynamic_pixels": 89,
+        "dynamic_false_pixels": 4
+      },
+      "bev": {
+        "supported": 1895,
+        "pixels": 6144,
+        "coverage": 0.3084309895833333,
+        "paired": 1883,
+        "supported_without_gt": 12,
+        "p50_depth_error_m": 5.626678466796875e-05,
+        "p95_depth_error_m": 0.789591598510742,
+        "error_over_10cm": 149,
+        "dynamic_pixels": 31,
+        "dynamic_false_pixels": 14
+      }
+    }
+  }
+]

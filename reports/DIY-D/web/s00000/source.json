@@ -1,0 +1,68 @@
+{
+  "scene_id": "yard",
+  "input_snapshot_id": "yard-run",
+  "snapshot_id": "yard-run@1796100000000000123",
+  "clock_domain": "fixture_capture_ns",
+  "origin_ns": "1796100000000000123",
+  "observation_cutoff_ns": "1796100000000000123",
+  "observed_until_ns": "1796100000000000123",
+  "epoch_ns": "1796100000000000123",
+  "world_origin_m": [
+    12.0,
+    -7.0,
+    0.0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "obs-0",
+      "camera_id": "front",
+      "rgb_ns": "1796100000000000123",
+      "first_ns": "1796100000000000123",
+      "last_ns": "1796100000000000123",
+      "lidar_frame": "synthetic_lidar",
+      "resources": {
+        "rgb": {
+          "path": "front-0.png",
+          "capture_ns": "1796100000000000123"
+        },
+        "depth": {
+          "path": "depth-0.npy",
+          "capture_ns": "1796100000000000123"
+        },
+        "lidar": {
+          "path": "lidar-0.npy",
+          "capture_ns": "1796100000000000123"
+        },
+        "dynamic": {
+          "path": "moving-0.png",
+          "capture_ns": "1796100000000000123"
+        }
+      },
+      "depth_unit": "mm",
+      "dynamic_mask_supplied": true,
+      "points": 7123
+    }
+  ],
+  "current_frames": [
+    "obs-0"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 5860,
+  "dynamic_points": 277
+}

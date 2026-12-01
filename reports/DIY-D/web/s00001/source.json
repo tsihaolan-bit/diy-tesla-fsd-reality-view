@@ -1,0 +1,97 @@
+{
+  "scene_id": "yard",
+  "input_snapshot_id": "yard-run",
+  "snapshot_id": "yard-run@1796100000125000130",
+  "clock_domain": "fixture_capture_ns",
+  "origin_ns": "1796100000000000123",
+  "observation_cutoff_ns": "1796100000125000130",
+  "observed_until_ns": "1796100000125000130",
+  "epoch_ns": "1796100000125000130",
+  "world_origin_m": [
+    12.0,
+    -7.0,
+    0.0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "obs-0",
+      "camera_id": "front",
+      "rgb_ns": "1796100000000000123",
+      "first_ns": "1796100000000000123",
+      "last_ns": "1796100000000000123",
+      "lidar_frame": "synthetic_lidar",
+      "resources": {
+        "rgb": {
+          "path": "front-0.png",
+          "capture_ns": "1796100000000000123"
+        },
+        "depth": {
+          "path": "depth-0.npy",
+          "capture_ns": "1796100000000000123"
+        },
+        "lidar": {
+          "path": "lidar-0.npy",
+          "capture_ns": "1796100000000000123"
+        },
+        "dynamic": {
+          "path": "moving-0.png",
+          "capture_ns": "1796100000000000123"
+        }
+      },
+      "depth_unit": "mm",
+      "dynamic_mask_supplied": true,
+      "points": 7123
+    },
+    {
+      "frame_id": "obs-1",
+      "camera_id": "front",
+      "rgb_ns": "1796100000125000130",
+      "first_ns": "1796100000125000130",
+      "last_ns": "1796100000125000130",
+      "lidar_frame": "synthetic_lidar",
+      "resources": {
+        "rgb": {
+          "path": "front-1.png",
+          "capture_ns": "1796100000125000130"
+        },
+        "depth": {
+          "path": "depth-1.npy",
+          "capture_ns": "1796100000125000130"
+        },
+        "lidar": {
+          "path": "lidar-1.npy",
+          "capture_ns": "1796100000125000130"
+        },
+        "dynamic": {
+          "path": "moving-1.png",
+          "capture_ns": "1796100000125000130"
+        }
+      },
+      "depth_unit": "mm",
+      "dynamic_mask_supplied": true,
+      "points": 7620
+    }
+  ],
+  "current_frames": [
+    "obs-1"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 9824,
+  "dynamic_points": 509
+}

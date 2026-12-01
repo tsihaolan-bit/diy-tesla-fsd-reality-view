@@ -1,0 +1,239 @@
+{
+  "format": "diy-d-rig/1",
+  "rig_path": "rig.json",
+  "source": "synthetic",
+  "scene_id": "yard",
+  "snapshot_id": "yard-run",
+  "clock_domain": "fixture_capture_ns",
+  "origin_ns": "1796100000000000123",
+  "observation_cutoff_ns": "1796100000125000130",
+  "axes": "FLU",
+  "units": "m",
+  "world_origin_m": [
+    12.0,
+    -7.0,
+    0.0
+  ],
+  "pixel_center": "half_integer",
+  "lidars": {
+    "synthetic_lidar": {
+      "frame_id": "synthetic_lidar",
+      "units": "m",
+      "T_ego_lidar": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.3
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.1
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.2
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "observations": [
+    {
+      "frame_id": "obs-0",
+      "camera_id": "front",
+      "rig_index": 0,
+      "epoch_ns": "1796100000000000123",
+      "timestamp_ns": "1796100000000000123",
+      "depth_path": "depth-0.npy",
+      "depth_unit": "mm",
+      "depth_invalid_value": 0,
+      "dynamic_path": "moving-0.png",
+      "lidar_frame": "synthetic_lidar",
+      "lidar_fields": [
+        "x",
+        "y",
+        "z"
+      ],
+      "lidar_path": "lidar-0.npy",
+      "lidar_timestamp_ns": "1796100000000000123"
+    },
+    {
+      "frame_id": "obs-1",
+      "camera_id": "front",
+      "rig_index": 1,
+      "epoch_ns": "1796100000125000130",
+      "timestamp_ns": "1796100000125000130",
+      "depth_path": "depth-1.npy",
+      "depth_unit": "mm",
+      "depth_invalid_value": 0,
+      "dynamic_path": "moving-1.png",
+      "lidar_frame": "synthetic_lidar",
+      "lidar_fields": [
+        "x",
+        "y",
+        "z"
+      ],
+      "lidar_path": "lidar-1.npy",
+      "lidar_timestamp_ns": "1796100000125000130"
+    }
+  ],
+  "views": [
+    {
+      "request_id": "follow",
+      "view_type": "follow",
+      "image_width": 96,
+      "image_height": 64,
+      "K": [
+        [
+          69.0,
+          0.0,
+          48.0
+        ],
+        [
+          0.0,
+          69.0,
+          32.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_world_camera": [
+        [
+          -0.015623093000542114,
+          -0.2424781674115755,
+          0.970031059963453,
+          10.600000000000001
+        ],
+        [
+          -0.9998779520346953,
+          0.003788721365805867,
+          -0.015156735311928952,
+          -6.9
+        ],
+        [
+          0.0,
+          -0.970149464731665,
+          -0.2425077649908632,
+          2.2999999999999994
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "request_id": "side",
+      "view_type": "side",
+      "image_width": 96,
+      "image_height": 64,
+      "K": [
+        [
+          69.0,
+          0.0,
+          48.0
+        ],
+        [
+          0.0,
+          69.0,
+          32.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_world_camera": [
+        [
+          0.9774141654398673,
+          -0.0865763434831596,
+          0.1927850770847519,
+          16.7
+        ],
+        [
+          -0.21133279252753878,
+          -0.4004155886096133,
+          0.8916309815169778,
+          -10.700000000000001
+        ],
+        [
+          0.0,
+          -0.912234560377704,
+          -0.4096682888050979,
+          2.3500000000000005
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "request_id": "bev",
+      "view_type": "bev",
+      "image_width": 96,
+      "image_height": 64,
+      "K": [
+        [
+          69.0,
+          0.0,
+          48.0
+        ],
+        [
+          0.0,
+          69.0,
+          32.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_world_camera": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          17.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          -7.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          7.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "scene_id": "yard",
+  "input_snapshot_id": "yard-run",
+  "snapshot_id": "yard-run@1796100000000000123",
+  "clock_domain": "fixture_capture_ns",
+  "origin_ns": "1796100000000000123",
+  "observation_cutoff_ns": "1796100000000000123",
+  "observed_until_ns": "1796100000000000123",
+  "epoch_ns": "1796100000000000123",
+  "world_origin_m": [
+    12.0,
+    -7.0,
+    0.0
+  ],
+  "axes": "FLU",
+  "units": "m",
+  "T_we": "row-major ego-to-local-world",
+  "pixel_center": "half_integer",
+  "depth": "optical Z metres; 0 unknown",
+  "source": "synthetic",
+  "source_frames": [
+    {
+      "frame_id": "obs-0",
+      "camera_id": "front",
+      "rgb_ns": "1796100000000000123",
+      "first_ns": "1796100000000000123",
+      "last_ns": "1796100000000000123",
+      "lidar_frame": "synthetic_lidar",
+      "resources": {
+        "rgb": {
+          "path": "front-0.png",
+          "capture_ns": "1796100000000000123"
+        },
+        "depth": {
+          "path": "depth-0.npy",
+          "capture_ns": "1796100000000000123"
+        },
+        "lidar": {
+          "path": "lidar-0.npy",
+          "capture_ns": "1796100000000000123"
+        },
+        "dynamic": {
+          "path": "moving-0.png",
+          "capture_ns": "1796100000000000123"
+        }
+      },
+      "depth_unit": "mm",
+      "dynamic_mask_supplied": true,
+      "points": 7123
+    }
+  ],
+  "current_frames": [
+    "obs-0"
+  ],
+  "profile": "diy-d-rig/1",
+  "layers": {
+    "front": "raw_observation (JPEG re-encoding)",
+    "static": "geometric_reconstruction",
+    "objects": "geometric_reconstruction",
+    "views": "geometric_reconstruction",
+    "ai_repair": false,
+    "ai_completion": false
+  },
+  "observation_state": "historical_snapshot",
+  "initialization": "isotropic point initialization; untrained",
+  "static_points": 5860,
+  "dynamic_points": 277,
+  "views": {
+    "follow": {
+      "view_type": "follow",
+      "K": [
+        [
+          69.0,
+          0.0,
+          48.0
+        ],
+        [
+          0.0,
+          69.0,
+          32.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_world_camera": [
+        [
+          -0.015623093000542114,
+          -0.2424781674115755,
+          0.970031059963453,
+          -1.3999999999999986
+        ],
+        [
+          -0.9998779520346953,
+          0.003788721365805867,
+          -0.015156735311928952,
+          0.09999999999999964
+        ],
+        [
+          0.0,
+          -0.970149464731665,
+          -0.2425077649908632,
+          2.2999999999999994
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        96,
+        64
+      ],
+      "coverage": 0.3595377604166667,
+      "dynamic_pixels": 56,
+      "rgb": "views/follow/rgb.png",
+      "depth": "views/follow/depth.npy",
+      "support": "views/follow/support.png",
+      "dynamic": "views/follow/dynamic.png",
+      "confirmed_at_snapshot": "views/follow/current.png"
+    },
+    "side": {
+      "view_type": "side",
+      "K": [
+        [
+          69.0,
+          0.0,
+          48.0
+        ],
+        [
+          0.0,
+          69.0,
+          32.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_world_camera": [
+        [
+          0.9774141654398673,
+          -0.0865763434831596,
+          0.1927850770847519,
+          4.699999999999999
+        ],
+        [
+          -0.21133279252753878,
+          -0.4004155886096133,
+          0.8916309815169778,
+          -3.700000000000001
+        ],
+        [
+          0.0,
+          -0.912234560377704,
+          -0.4096682888050979,
+          2.3500000000000005
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        96,
+        64
+      ],
+      "coverage": 0.3160807291666667,
+      "dynamic_pixels": 59,
+      "rgb": "views/side/rgb.png",
+      "depth": "views/side/depth.npy",
+      "support": "views/side/support.png",
+      "dynamic": "views/side/dynamic.png",
+      "confirmed_at_snapshot": "views/side/current.png"
+    },
+    "bev": {
+      "view_type": "bev",
+      "K": [
+        [
+          69.0,
+          0.0,
+          48.0
+        ],
+        [
+          0.0,
+          69.0,
+          32.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_world_camera": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          5.0
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0,
+          -1.0,
+          7.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "size": [
+        96,
+        64
+      ],
+      "coverage": 0.20638020833333334,
+      "dynamic_pixels": 18,
+      "rgb": "views/bev/rgb.png",
+      "depth": "views/bev/depth.npy",
+      "support": "views/bev/support.png",
+      "dynamic": "views/bev/dynamic.png",
+      "confirmed_at_snapshot": "views/bev/current.png"
+    }
+  }
+}
