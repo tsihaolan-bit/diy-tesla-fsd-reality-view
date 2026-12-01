@@ -1,0 +1,57 @@
+{
+  "format": "diy-f-readback/2",
+  "index_sha256": "3fb6725dcfbf67b56c9fb8b225ed5a7701a3c342b0f0c52ff3934818a2882861",
+  "snapshots": [
+    {
+      "snapshot_id": "kitti-local-scan@0",
+      "cutoff_ns": "0",
+      "current_frames": [
+        "kitti-000008"
+      ],
+      "t": 0.0,
+      "scene_id": "kitti-object-000008",
+      "static": {
+        "sha256": "e323ef9e2ddde767fec85cb2e086079229fe80f22cb50cf28e8037d0fd310ade",
+        "count": 8648,
+        "bits": 9,
+        "max_axis_m": 0.0009765625,
+        "max_rgb8": 1,
+        "worst_source_index": 7366,
+        "worst_axis": "X",
+        "bbox_m": [
+          [
+            2.623046875,
+            -26.490234375,
+            -3.6796875
+          ],
+          [
+            76.580078125,
+            10.224609375,
+            2.400390625
+          ]
+        ],
+        "sigma_m": 0.060054667895307945,
+        "opacity": 0.9019607832598866
+      },
+      "dynamic": {
+        "sha256": "92db3d8675469c7796cec0a851d416840f4031819b6b48c99f4575574cf2d35e",
+        "count": 0,
+        "bits": 9,
+        "max_axis_m": 0.0,
+        "max_rgb8": 0,
+        "worst_source_index": null,
+        "worst_axis": null,
+        "bbox_m": null,
+        "sigma_m": null,
+        "opacity": null
+      },
+      "ply": {
+        "sha256": "ffbdab445c80e5adb497e873a23211505cbd55ce65f037bea455ce62f81c359d",
+        "profile": "XYZ/RGB point cloud"
+      },
+      "source_sha256": "b0dbd9cc458024e600bfbb10840d70bb966b63c1c9ae33614d85cbaa6d004852",
+      "timeline_sha256": "c2a812e8b934952a48686781f934567d4f2b67b191034e3d4d5cfd34d9cc62be",
+      "status": "PASS"
+    }
+  ]
+}

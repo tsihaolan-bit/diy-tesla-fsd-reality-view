@@ -4,7 +4,6 @@ import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import time
 import numpy as np
 from PIL import Image
 from cfsd.geometry.inputs import read, write

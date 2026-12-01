@@ -1,0 +1,34 @@
+{
+  "out_of_order": "retry after missing sequence 50",
+  "backpressure": "session busy; retry the unacknowledged batch",
+  "delayed_repeat": {
+    "status": "duplicate",
+    "sequence": 50
+  },
+  "killed_writer": {
+    "exit": 79,
+    "visible_before_retry": 124,
+    "retry": {
+      "status": "recovered",
+      "sequence": 125
+    }
+  },
+  "identical_files": {
+    "web/s00000": 7,
+    "build/s00000": 32,
+    "web/s00049": 7,
+    "build/s00049": 32,
+    "web/s00124": 7,
+    "build/s00124": 32,
+    "web/s00136": 7,
+    "build/s00136": 32,
+    "web/s00179": 7,
+    "build/s00179": 32,
+    "web/s00182": 7,
+    "build/s00182": 32,
+    "web/s00299": 7,
+    "build/s00299": 32
+  },
+  "trajectory_groups": 300,
+  "index_sha256": "7860faa0edab9f5b1a81cfd6f38363ea8fb017770462ed3e3bb69ab99b055f20"
+}

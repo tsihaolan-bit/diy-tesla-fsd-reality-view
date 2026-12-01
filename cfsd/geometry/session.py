@@ -126,7 +126,16 @@ def measurements(packet, src, limits):
             & (raw_depth > 0)
             & (raw_depth != f["depth_invalid_value"])
         )
+        mask_time = (
+            ns(data.get("valid_timestamp_ns", stamp))
+            if data.get("valid_path")
+            else stamp
+        )
         if data.get("valid_path"):
+            check(
+                abs(mask_time - stamp) <= int(header.get("max_skew_ns", 50_000_000)),
+                "invalid mask timestamp",
+            )
             check(
                 digest(resource(src, data["valid_path"])) == data["valid_sha256"],
                 "changed validity mask",
@@ -150,14 +159,14 @@ def measurements(packet, src, limits):
             c = np.asarray(picture.convert("RGB"))[v, u]
         m = np.zeros(len(x), dtype=bool)
         parts.append((x, c, m))
-        batch.append((f, min(stamp, ds), max(stamp, ds)))
+        batch.append((f, min(stamp, ds, mask_time), max(stamp, ds, mask_time)))
         rows.append(
             dict(
                 frame_id=f["frame_id"],
                 camera_id=cid,
                 rgb_ns=str(stamp),
-                first_ns=str(min(stamp, ds)),
-                last_ns=str(max(stamp, ds)),
+                first_ns=str(min(stamp, ds, mask_time)),
+                last_ns=str(max(stamp, ds, mask_time)),
                 points=len(x),
                 valid_measurements=raw,
                 depth_unit=f["depth_unit"],
@@ -170,6 +179,12 @@ def measurements(packet, src, limits):
                 },
             )
         )
+        if data.get("valid_path"):
+            rows[-1]["resources"]["valid"] = dict(
+                path=data["valid_path"],
+                capture_ns=str(mask_time),
+                sha256=data["valid_sha256"],
+            )
     return batch, rows, tuple(np.concatenate(v) for v in zip(*parts)), total_raw
 
 
@@ -207,6 +222,7 @@ def apply(
     max_batches=1200,
 ):
     start = time.perf_counter()
+    check(path.stat().st_size <= 1024 * 1024, "packet metadata exceeds 1 MiB")
     packet = read(path)
     check(packet["format"] == "diy-d-batch/1", "unsupported arrival")
     seq = packet["sequence"]
@@ -226,7 +242,15 @@ def apply(
     signature = identity([packet["header"], limits, voxel])
     out.mkdir(parents=True, exist_ok=True)
     with (out / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise BlockingIOError(
+                "session busy; retry the unacknowledged batch"
+            ) from error
+        for stale in out.glob(".incoming-*"):
+            if stale.is_dir() and not stale.is_symlink():
+                shutil.rmtree(stale)
         setup(out)
         latest = out / "latest"
         old = read(latest / "batch.json") if latest.exists() else None
@@ -246,7 +270,9 @@ def apply(
                 "conflicting replay",
             )
             for f in packet["frames"]:
-                for k in ("rgb", "depth"):
+                for k in ("rgb", "depth", "valid"):
+                    if k == "valid" and not f.get("valid_path"):
+                        continue
                     check(
                         digest(resource(path.parent, f[k + "_path"]))
                         == f[k + "_sha256"],
@@ -254,6 +280,10 @@ def apply(
                     )
             if seq == expect:
                 commit_view(out, dest)
+                if old:
+                    (out / "versions" / f"{seq - 1:05d}" / "state.npz").unlink(
+                        missing_ok=True
+                    )
             return dict(
                 status="duplicate" if seq < expect else "recovered", sequence=seq
             )
@@ -276,6 +306,11 @@ def apply(
             "observation precedes session origin",
         )
         header = packet["header"]
+        check(
+            header.get("projection_filter", "conservative")
+            in ("conservative", "z_buffer"),
+            "unknown projection filter",
+        )
         tick = time.perf_counter()
         if old:
             with np.load(latest / "state.npz") as d:
@@ -308,7 +343,7 @@ def apply(
         wants_publish = (
             not old or packet.get("keyframe") or not old["has_snapshot"]
         ) and len(static[0]) > 0
-        with TemporaryDirectory(dir=out) as temp:
+        with TemporaryDirectory(dir=out, prefix=".incoming-") as temp:
             stage = Path(temp) / "batch"
             stage.mkdir()
             np.savez(stage / "state.npz", xyz=static[0], rgb=static[1], w=static[2])
@@ -382,10 +417,43 @@ def apply(
                     path.parent,
                     context,
                     seq,
-                    True,
+                    header.get("projection_filter", "conservative") == "conservative",
                 )
+                if header.get("depth_sampling") == "sparse_lidar_zbuffer":
+                    measured = {}
+                    for i, (frame, _, _) in enumerate(batch):
+                        depth = array(path.parent, frame["depth_path"])
+                        valid = (
+                            np.isfinite(depth)
+                            & (depth > 0)
+                            & (depth != frame["depth_invalid_value"])
+                        )
+                        base = Path("measured") / f"camera-{i}"
+                        folder = stage / "build" / key / base
+                        folder.mkdir(parents=True)
+                        np.save(folder / "optical-z.npy", np.where(valid, depth, 0))
+                        Image.fromarray(valid.astype("uint8") * 255).save(
+                            folder / "support.png"
+                        )
+                        measured[frame["camera_id"]] = dict(
+                            depth=str(base / "optical-z.npy"),
+                            unit=frame["depth_unit"],
+                            support=str(base / "support.png"),
+                            observed_pixels=int(valid.sum()),
+                            pixels=int(valid.size),
+                            pixel_center="half_integer",
+                            K=frame["K"].tolist(),
+                            T_world_camera=frame["T_world_camera"].tolist(),
+                        )
+                    meta["registered_measurements"] = measured
+                    write(stage / "build" / key / "source.json", meta)
                 write(stage / "build/index.json", dict(index, snapshots=[snap]))
                 export(stage / "build", stage / "web")
+                if "registered_measurements" in meta:
+                    shutil.copytree(
+                        stage / "build" / key / "measured",
+                        stage / "web" / key / "measured",
+                    )
                 write(
                     stage / "index.json",
                     dict(
@@ -432,7 +500,13 @@ def apply(
                 stage / "event.json",
                 dict(
                     result,
-                    event="snapshot_ready" if snap else "batch_applied",
+                    event=(
+                        "first_chunk_ready"
+                        if (not old or not old["has_snapshot"])
+                        else "snapshot_ready"
+                    )
+                    if snap
+                    else "batch_applied",
                     elapsed_to_staged_ms=1000 * (time.perf_counter() - start),
                     received_unix_ns=packet.get("received_unix_ns"),
                 ),

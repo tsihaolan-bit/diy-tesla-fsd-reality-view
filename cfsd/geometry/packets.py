@@ -51,7 +51,19 @@ def packets(rig, out, cameras=None, seconds=None):
         pixel_center=doc["pixel_center"],
         views=local_views,
     )
-    rows = {r["frame_id"]: r for r in doc["observations"] if r["camera_id"] in selected}
+    cutoff = ns(doc["observation_cutoff_ns"])
+    if seconds is not None:
+        check(np.isfinite(seconds) and seconds > 0, "invalid duration")
+        cutoff = min(cutoff, ns(doc["origin_ns"]) + round(seconds * 1e9) - 1)
+    rows = {
+        r["frame_id"]: r
+        for r in doc["observations"]
+        if r["camera_id"] in selected
+        and all(
+            ns(r.get(k, r["timestamp_ns"])) <= cutoff
+            for k in ("timestamp_ns", "depth_timestamp_ns", "valid_timestamp_ns")
+        )
+    }
     groups = []
     used = set()
     if len(selected) > 1 and (rig / "sync_groups.json").exists():
@@ -65,13 +77,6 @@ def packets(rig, out, cameras=None, seconds=None):
     groups.extend([[k] for k in rows if k not in used])
     groups.sort(key=lambda group: max(ns(rows[k]["timestamp_ns"]) for k in group))
     start = ns(doc["origin_ns"])
-    if seconds is not None:
-        groups = [
-            g
-            for g in groups
-            if max(ns(rows[k]["timestamp_ns"]) for k in g)
-            < start + round(seconds * 1e9)
-        ]
     out.mkdir(parents=True, exist_ok=True)
     for seq, group in enumerate(groups):
         with TemporaryDirectory(dir=out) as tmp:
@@ -122,7 +127,13 @@ def packets(rig, out, cameras=None, seconds=None):
                     src = resource(rig, r["valid_path"])
                     name = f"{i}-valid{src.suffix}"
                     shutil.copyfile(src, stage / name)
-                    f.update(valid_path=name, valid_sha256=digest(stage / name))
+                    f.update(
+                        valid_path=name,
+                        valid_sha256=digest(stage / name),
+                        valid_timestamp_ns=r.get(
+                            "valid_timestamp_ns", r["timestamp_ns"]
+                        ),
+                    )
                 frames.append(f)
             dt = (ns(frames[0]["timestamp_ns"]) - start) / 1e9
             keep = (

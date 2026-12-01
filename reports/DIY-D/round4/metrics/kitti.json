@@ -1,0 +1,81 @@
+{
+  "input_hashes": {
+    "000008.bin": "3b9de6cc966534900f6a1bdc93b21772e47a334eb2ef18082021956520d902d1",
+    "000008.png": "5b988d2a04d51850610b38ce50a66fd4027f3f5e645e5f2198d0522f4cf9a640",
+    "000008.pkl": "b187a5f9185789125e04618645ecfb7c5e9afb5d41ab11b06b9a0cf381f0c45a"
+  },
+  "probe": {
+    "dataset": "KITTI Object Detection, frame 000008",
+    "source": "https://raw.githubusercontent.com/open-mmlab/mmdetection3d/fe25f7a51d36e3702f961e198894580d83c4387b/demo/data/kitti",
+    "media_license": "CC BY-NC-SA 3.0 per KITTI",
+    "real_road_frames": 1,
+    "sensor": "rectified CAM2 colour and Velodyne HDL-64E",
+    "calibration": "CAM2 lidar2img and lidar2cam shipped in the pinned MMDetection3D sample",
+    "world_pose_source": null,
+    "capture_time_source": null,
+    "continuous_segment": false,
+    "size": [
+      1242,
+      375
+    ],
+    "lidar_xyz_intensity_rows": 17238,
+    "projected_in_image": 17209,
+    "supported_pixels": 17107,
+    "unmeasured_pixels": 448643,
+    "farther_same_pixel_returns_removed": 102,
+    "invalid_depth": 0,
+    "depth_unit": "m",
+    "depth_quantity": "camera optical z",
+    "positive_depth_min_m": 2.612138271331787,
+    "positive_depth_max_m": 76.57998657226562,
+    "input_sha256": {
+      "000008.bin": "3b9de6cc966534900f6a1bdc93b21772e47a334eb2ef18082021956520d902d1",
+      "000008.png": "5b988d2a04d51850610b38ce50a66fd4027f3f5e645e5f2198d0522f4cf9a640",
+      "000008.pkl": "b187a5f9185789125e04618645ecfb7c5e9afb5d41ab11b06b9a0cf381f0c45a"
+    },
+    "output_sha256": "55d4e32227f66492f3e0445e08cf4d4651142d887aa0bc87556ab73472d47b00"
+  },
+  "packet_sha256": "7d26770a769912772754fbb3a445eb77643b2b5d9fbdabb49f5b272cb70414f1",
+  "ack": {
+    "sequence": 0,
+    "cutoff_ns": "0",
+    "snapshot": {
+      "path": "s00000",
+      "observation_cutoff_ns": "0",
+      "snapshot_id": "kitti-local-scan@0"
+    },
+    "has_snapshot": true,
+    "sampled": 17107,
+    "valid_measurements": 17107,
+    "discarded_samples": 0,
+    "evicted_voxels": 0,
+    "static_points": 8648,
+    "fusion_ms": 17.356888001813786,
+    "peak_rss_kib": 47556,
+    "coverage": {
+      "front": 0.01848201825013419
+    },
+    "wall_ms": 423.4790750015236,
+    "ready_unix_ns": "1796140701352070766"
+  },
+  "world_pose": null,
+  "capture_time": null,
+  "geometry_frame": "single local Velodyne frame",
+  "known_pixel": [
+    295,
+    232
+  ],
+  "source_point": [
+    12.430000305175781,
+    5.367000102996826,
+    -0.8849999904632568
+  ],
+  "restored_point": [
+    12.430000834612642,
+    5.367085073262021,
+    -0.8850456963268352
+  ],
+  "pixel_quantization_error_m": 9.648446629417426e-05,
+  "spz_sha256": "e323ef9e2ddde767fec85cb2e086079229fe80f22cb50cf28e8037d0fd310ade",
+  "ply_sha256": "ffbdab445c80e5adb497e873a23211505cbd55ce65f037bea455ce62f81c359d"
+}

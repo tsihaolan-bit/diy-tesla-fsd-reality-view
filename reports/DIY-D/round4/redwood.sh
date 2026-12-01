@@ -4,7 +4,7 @@ set -eu
 work=$(realpath -m "${1:?provide a new private output directory}")
 mkdir "$work"
 export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-b_sha=198efd3f635885899b799ca370535829a9cd9f1e
+b_sha=da100b3c4061b4b0243e6bc591fb2bfeae9fbf01
 if ! git cat-file -e "$b_sha^{commit}" 2>/dev/null; then
     git fetch --no-tags origin refs/heads/exec/diy-b-sensors
 fi
