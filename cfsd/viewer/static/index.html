@@ -41,10 +41,14 @@
         <fieldset aria-label="画面">
           <legend>画面</legend>
           <button type="button" data-mode="geometry" aria-pressed="true">3D 几何</button>
-          <button type="button" data-mode="original" aria-pressed="false">原始前视</button>
+          <button type="button" data-mode="original" aria-pressed="false">原始相机</button>
           <button type="button" data-mode="ai_repair" aria-pressed="false" disabled>AI 修复</button>
           <button type="button" data-mode="ai_completion" aria-pressed="false" disabled>AI 补全</button>
         </fieldset>
+      </div>
+      <div class="original-picker" id="original-picker" hidden>
+        <label for="original-camera">原片相机</label><select id="original-camera"></select>
+        <span id="camera-notice"></span>
       </div>
       <div class="timeline">
         <button type="button" id="play" aria-pressed="false">播放</button>

@@ -9,10 +9,23 @@ import re
 from urllib.parse import urlsplit
 
 from .catalog import Library, MEDIA, read_json, relative
+from .raster import ppm_as_png
 
 MODULE = Path(__file__).resolve().parent
 ROOT = MODULE.parents[1]
 STATIC = MODULE / "static"
+OFFLINE_CSP = (
+    "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; "
+    "style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' data: blob:; "
+    "object-src 'none'; base-uri 'none'; form-action 'none'"
+)
+PINS = {
+    "three": ("0.180.0", ("build/three.module.js", "build/three.core.js",
+             "examples/jsm/controls/OrbitControls.js", "examples/jsm/geometries/RoundedBoxGeometry.js",
+             "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/loaders/KTX2Loader.js",
+             "examples/jsm/environments/RoomEnvironment.js", "examples/jsm/libs/meshopt_decoder.module.js")),
+    "@sparkjsdev/spark": ("2.4.0", ("dist/spark.module.min.js",)),
+}
 
 
 def replace_once(text, old, new):
@@ -21,11 +34,15 @@ def replace_once(text, old, new):
     return text.replace(old, new)
 
 
+def local_imports(text):
+    return (text.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/", "/deps/three/")
+            .replace("https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/", "/deps/spark/"))
+
+
 def extended_viewer(upstream, local_dependencies):
     text = upstream.read_text(encoding="utf-8")
     if local_dependencies:
-        text = text.replace("https://cdn.jsdelivr.net/npm/three@0.180.0/", "/deps/three/")
-        text = text.replace("https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/", "/deps/spark/")
+        text = local_imports(text)
     text = replace_once(text, "</style>", """
   #bar, #hud, #front { display:none !important; }
   </style>""")
@@ -42,10 +59,11 @@ def extended_viewer(upstream, local_dependencies):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def __init__(self, *args, library, dependencies, rendered, **kwargs):
+    def __init__(self, *args, library, dependencies, rendered, offline=False, **kwargs):
         self.library = library
         self.dependencies = dependencies
         self.rendered = rendered
+        self.offline = offline
         super().__init__(*args, **kwargs)
 
     def payload(self, data, content_type, status=200):
@@ -54,6 +72,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-cache")
+        if self.offline:
+            self.send_header("Content-Security-Policy", OFFLINE_CSP)
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -69,7 +89,10 @@ class Handler(BaseHTTPRequestHandler):
         }.get(suffix)
         if not mime:
             raise FileNotFoundError
-        self.payload(path.read_bytes(), mime)
+        payload = path.read_bytes()
+        if suffix == "ppm":
+            payload = ppm_as_png(payload)
+        self.payload(payload, mime)
 
     def do_GET(self):
         path = urlsplit(self.path).path
@@ -79,7 +102,12 @@ class Handler(BaseHTTPRequestHandler):
             elif path == "/render/viewer3d.html":
                 self.payload(self.rendered, "text/html; charset=utf-8")
             elif path == "/upstream/viewer3d.html":
-                self.file(ROOT / "viewer/viewer3d.html")
+                upstream = ROOT / "viewer/viewer3d.html"
+                if self.offline:
+                    self.payload(local_imports(upstream.read_text(encoding="utf-8")).encode(),
+                                 "text/html; charset=utf-8")
+                else:
+                    self.file(upstream)
             elif path in {"/", "/observer.mjs", "/state.mjs", "/style.css"}:
                 self.file(STATIC / ("index.html" if path == "/" else path[1:]))
             elif match := re.fullmatch(r"/bundles/(\d+)/(.+)", path):
@@ -101,16 +129,33 @@ def main():
     source.add_argument("--library", type=Path, help="v0.1 observer library JSON")
     source.add_argument("--bundle", type=Path, help="unmodified single DIY web export")
     source.add_argument("--d-export", type=Path, help="D output directory containing web/index.json and build/")
+    parser.add_argument("--b-capture", type=Path, help="B normalized output with snapshot.json and rig.json (for --d-export)")
     parser.add_argument("--deps", type=Path, help="private node_modules containing upstream's pinned packages")
+    parser.add_argument("--offline", action="store_true", help="require matching local dependencies and reject external page resources")
+    parser.add_argument("--inspect", action="store_true", help="print the normalized catalog and exit")
     parser.add_argument("--port", type=int, default=8775)
     args = parser.parse_args()
-    library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export)
-    if args.deps:
-        for package, version in (("three", "0.180.0"), ("@sparkjsdev/spark", "2.4.0")):
-            if read_json(args.deps / package / "package.json")["version"] != version:
-                parser.error(f"{package} must be {version}")
+    if args.b_capture and not args.d_export:
+        parser.error("--b-capture requires --d-export; --library v2.0 can declare b_capture")
+    if args.offline and not args.deps:
+        parser.error("--offline requires --deps pointing to pinned local node_modules")
+    try:
+        library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export, b_capture=args.b_capture)
+        if args.deps:
+            for package, (version, files) in PINS.items():
+                root = args.deps / package
+                if read_json(root / "package.json")["version"] != version:
+                    raise ValueError(f"{package} must be {version}")
+                absent = next((name for name in files if not (root / name).is_file()), None)
+                if absent:
+                    raise ValueError(f"Missing pinned file: {package}/{absent}")
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    if args.inspect:
+        print(json.dumps({"scenes": library.scenes}, ensure_ascii=False))
+        return
     rendered = extended_viewer(ROOT / "viewer/viewer3d.html", bool(args.deps))
-    handler = partial(Handler, library=library, dependencies=args.deps, rendered=rendered)
+    handler = partial(Handler, library=library, dependencies=args.deps, rendered=rendered, offline=args.offline)
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Observer: http://127.0.0.1:{server.server_port}/", flush=True)
         try:

@@ -5,9 +5,12 @@ import math
 from pathlib import Path, PurePosixPath
 import re
 
+from .handoff import check_exposures, d_coordinates, originals, read_capture
+from .recording import source_info
+
 MEDIA = {
     "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
-    "webp": "image/webp", "mp4": "video/mp4", "webm": "video/webm",
+    "webp": "image/webp", "mp4": "video/mp4", "webm": "video/webm", "ppm": "image/png",
 }
 VIDEO = {"mp4", "webm"}
 KINDS = ("geometry", "ai_repair", "ai_completion")
@@ -94,14 +97,17 @@ def layer_observation(layer, observed):
     return candidate
 
 
-def d_scene(root):
+def d_scene(root, capture=None):
     """Map the published D index/source pair without copying or rewriting its bundles."""
     index = read_json(relative(root, "web/index.json"))
     scene_id = token(index["scene_id"])
     domain = label(index["clock_domain"])
     records = []
     source_type = None
-    map_origin = None
+    coordinates = None
+    provenance = None
+    if capture and capture["identity"] != (scene_id, domain):
+        raise ValueError("B and D scene identity or clock differs")
     for item in index["snapshots"]:
         name = token(item["path"])
         bundle = f"web/{name}"
@@ -115,9 +121,15 @@ def d_scene(root):
             raise ValueError("D source and replay index disagree")
         if source_type is not None and source_type != source["source"]:
             raise ValueError("D snapshot sources differ")
-        if map_origin is not None and map_origin != source["world_origin_m"]:
+        coordinate = d_coordinates(source, capture)
+        if coordinates is not None and coordinates != coordinate:
             raise ValueError("D snapshots changed local map origin")
-        source_type, map_origin = source["source"], source["world_origin_m"]
+        coordinates = coordinate
+        source_type = source["source"]
+        provenance = capture["source"] if capture else source_info(
+            source_type, source.get("source_descriptor") or source.get("source_profile"))
+        if capture:
+            check_exposures(capture, source["source_frames"])
         observed = ns(source["observed_until_ns"])
         if int(observed) > int(cutoff):
             raise ValueError("D observations exceed the published cutoff")
@@ -126,21 +138,26 @@ def d_scene(root):
             rgb, last = ns(frame["rgb_ns"]), ns(frame["last_ns"])
             if not int(rgb) <= int(last) <= int(observed):
                 raise ValueError("D source frame exposures exceed the observation cutoff")
-            frames.append({"frame_id": frame["frame_id"], "captured_at_ns": rgb})
-        # D's exporter writes batch[0] to front/current.jpg, independent of camera name.
-        photo = next(iter(source["current_frames"]), None)
-        timeline = read_json(relative(root, f"{bundle}/timeline.json"))
+            frames.append({"frame_id": frame["frame_id"], "camera_id": frame["camera_id"],
+                           "captured_at_ns": rgb})
+        bundle_root = relative(root, bundle)
+        build_root = relative(root, build)
+        timeline = read_json(relative(bundle_root, "timeline.json"))
+        camera_photos = originals(source, build_root, bundle_root, timeline, capture, relative, ns)
         projected = {name: {"path": f"{build}/{view['support']}", "polarity": "white_observed"}
                      for name, view in source["views"].items() if name in PROJECTIONS and view.get("support")}
         records.append({
             "snapshot_id": source["snapshot_id"], "bundle": bundle,
             "frame_index": len(timeline["frames"]) - 1, "clock_domain": domain,
             "observed_until_ns": observed, "source_frames": frames,
-            **({"front_frame_id": photo} if photo else {}),
+            "camera_photos": camera_photos,
             "layers": {"geometry": {"masks": projected}},
         })
-    return {"scene_id": scene_id, "title": f"D 几何 · {scene_id}", "source": source_type,
-            "scope": "cutoff", "map_frame": f"{scene_id}_local_flu", "map_origin_m": map_origin,
+    return {"scene_id": scene_id, "title": f"D 几何 · {scene_id}", "source": provenance["legacy_source"] if provenance else source_type,
+            "source_profile": provenance, "coordinates": coordinates,
+            "primary_camera_id": capture["primary_camera_id"] if capture else (index.get("primary_camera_id") or source.get("front_camera_id")),
+            "scope": "cutoff", "map_frame": f"{scene_id}_local_flu",
+            "map_origin_m": (coordinates["source_origin_m"] or coordinates["d_origin_in_input_m"]) if coordinates else None,
             "snapshots": records}
 
 
@@ -196,15 +213,14 @@ def upstream_scene(bundle, timeline):
 
 
 class Library:
-    def __init__(self, manifest=None, bundle=None, d_export=None):
+    def __init__(self, manifest=None, bundle=None, d_export=None, b_capture=None):
         self.bundles = []
         self.bundle_numbers = {}
         self.bundle_assets = {}
         self.layer_assets = {}
         self.scenes = []
         if d_export:
-            root = d_export.resolve()
-            self.scenes.append(self.scene(root, d_scene(root)))
+            self.scenes.append(self.load_recording(d_export, b_capture))
         elif bundle:
             bundle = bundle.resolve()
             timeline = read_json(relative(bundle, "timeline.json"))
@@ -212,11 +228,21 @@ class Library:
         else:
             manifest = manifest.resolve()
             data = read_json(manifest)
-            if data.get("schema_version") != "0.1" or not data.get("scenes"):
-                raise ValueError("Expected a nonempty v0.1 observer library")
-            self.scenes = [self.scene(manifest.parent, s) for s in data["scenes"]]
+            if data.get("schema_version") == "2.0":
+                spec = data["recording"]
+                self.scenes.append(self.load_recording(relative(manifest.parent, spec["d_export"]),
+                    relative(manifest.parent, spec["b_capture"]) if spec.get("b_capture") else None))
+            elif data.get("schema_version") == "0.1" and data.get("scenes"):
+                self.scenes = [self.scene(manifest.parent, s) for s in data["scenes"]]
+            else:
+                raise ValueError("Expected observer library v0.1 or v2.0")
         if len({s["scene_id"] for s in self.scenes}) != len(self.scenes):
             raise ValueError("Duplicate scene ID")
+
+    def load_recording(self, d_export, b_capture):
+        root = d_export.resolve()
+        capture = read_capture(b_capture.resolve(), read_json, relative, ns) if b_capture else None
+        return self.scene(root, d_scene(root, capture))
 
     def register_bundle(self, folder):
         if folder in self.bundle_numbers:
@@ -258,7 +284,9 @@ class Library:
     def media(self, root, item, mask=False):
         if item is None:
             return None
-        path = relative(root, item["path"])
+        # Only the internal B/D adapter can construct a validated Path object.
+        name = item["path"]
+        path = name if isinstance(name, Path) else relative(root, name)
         suffix = path.suffix[1:].lower()
         declared = item.get("format", suffix)
         allowed = ({"png"} | VIDEO) if mask else set(MEDIA)
@@ -347,12 +375,15 @@ class Library:
             raise ValueError("Unknown geometry scope")
         scene = {
             "scene_id": scene_id, "title": label(spec["title"]), "scope": scope,
-            "source": label(spec.get("source", "unspecified")),
+            "source": source_info(spec.get("source", "unspecified"), spec.get("source_profile"))["legacy_source"],
+            "source_profile": source_info(spec.get("source", "unspecified"), spec.get("source_profile")),
             "map_frame": spec.get("map_frame"),
             "clock_anchor": None, "clock_mapping": None, "snapshots": [],
         }
-        if scene["source"] not in {"synthetic", "captured", "unspecified"}:
-            raise ValueError("Source must be synthetic, captured or unspecified")
+        if isinstance(spec.get("coordinates"), dict):
+            scene["coordinates"] = spec["coordinates"]
+        if spec.get("primary_camera_id"):
+            scene["primary_camera_id"] = token(spec["primary_camera_id"])
         if scene["map_frame"] is not None:
             label(scene["map_frame"])
         if (origin := spec.get("map_origin_m")) is not None:
@@ -360,7 +391,7 @@ class Library:
                 raise ValueError("Invalid map origin")
             scene["map_origin_m"] = origin
         if (anchor := spec.get("clock_anchor")) is not None:
-            if scene["source"] != "synthetic":
+            if scene["source_profile"]["nature"] not in {"synthetic", "simulated"}:
                 raise ValueError("A fixture clock requires a synthetic source")
             scene["clock_anchor"] = stamp(anchor["now_ns"], anchor["clock_domain"])
         if (mapping := spec.get("clock_mapping")) is not None:
@@ -386,7 +417,8 @@ class Library:
                 captured = stamp(source["captured_at_ns"], source.get("clock_domain", record.get("clock_domain")))
                 if not observed or captured["clock_domain"] != observed["clock_domain"] or int(captured["ns"]) > int(observed["ns"]):
                     raise ValueError("Source frame cannot be proven at or before this cutoff")
-                source_frames.append({"frame_id": token(source["frame_id"]), "captured": captured})
+                source_frames.append({"frame_id": token(source["frame_id"]), "captured": captured,
+                                      **({"camera_id": token(source["camera_id"])} if source.get("camera_id") else {})})
             if scope == "cutoff":
                 if not observed or not source_frames or index != len(timeline["frames"]) - 1:
                     raise ValueError("Cutoff scene needs bounded sources and the last frame of its bundle")
@@ -409,13 +441,33 @@ class Library:
                                    if source["frame_id"] == record.get("front_frame_id")), None)
             if "front_frame_id" in record and not front_captured:
                 raise ValueError("Front photo frame ID is absent from snapshot sources")
+            cameras = []
+            for photo in record.get("camera_photos", []):
+                camera = token(photo["camera_id"])
+                source = next((item for item in source_frames if item["frame_id"] == photo["frame_id"]), None)
+                if not source or source.get("camera_id") != camera or source["captured"]["ns"] != photo["rgb_ns"]:
+                    raise ValueError("Original photo does not match the snapshot source")
+                asset = self.media(root, {"path": photo["file"]})
+                if asset["status"] == "available" and asset["type"] == "image":
+                    cameras.append({"camera_id": camera, "frame_id": source["frame_id"],
+                                    "captured": source["captured"], "media": asset,
+                                    "role": photo.get("role") or "other",
+                                    "direction": photo.get("direction") or "unknown"})
+            if "camera_photos" in record:
+                front_view = next((photo for photo in cameras if photo["role"] == "front" and
+                                  (not scene.get("primary_camera_id") or photo["camera_id"] == scene["primary_camera_id"])), None)
+                front = front_view["media"]["url"] if front_view else None
+                front_captured = front_view["captured"] if front_view else None
+            elif front:
+                front = f"/bundles/{bundle}/{front}"
             scene["snapshots"].append({
                 "snapshot_id": sid, "bundle": bundle, "frame_index": index,
                 "parent_snapshot_id": snapshot_id(record["parent_snapshot_id"]) if record.get("parent_snapshot_id") else None,
                 "t": frame["t"], "observed": observed, "received": received,
                 "source_frames": source_frames, "completed": completion(record),
-                "front": (f"/bundles/{bundle}/{front}" if front else None),
+                "front": front,
                 "front_captured": front_captured, "layers": layers,
+                **({"cameras": cameras} if "camera_photos" in record else {}),
             })
         if not scene["snapshots"]:
             raise ValueError("No snapshots in scene")

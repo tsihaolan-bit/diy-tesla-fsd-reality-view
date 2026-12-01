@@ -42,6 +42,9 @@ iframe.active { opacity: 1; pointer-events: auto; }
 .age-hud span { color: #c9dadb; font-size: 11px; }
 #age { font: 600 15px var(--mono); }
 .toolbar, .timeline, .readout { background: var(--panel); padding: 9px 11px; border-top: 1px solid var(--line); }
+.original-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 11px; border-top: 1px solid var(--line); background: var(--panel); font-size: 12px; }
+.original-picker select { max-width: 100%; }
+#camera-notice { color: var(--muted); overflow-wrap: anywhere; }
 .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; row-gap: 6px; }
 fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
 legend { padding: 0 0 4px; color: var(--muted); font-size: 11px; }

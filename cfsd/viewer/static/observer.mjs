@@ -15,6 +15,8 @@ const statusLabels = {
 };
 const kindLabels = { geometry: "几何重建", original: "原始前视", ai_repair: "AI 修复", ai_completion: "AI 补全" };
 const projections = { tesla: ["follow", "跟随"], side: ["side", "侧视"], top: ["bev", "鸟瞰"] };
+const directions = { front: "向前", forward: "向前", left: "向左", right: "向右", rear: "向后", down: "向下", up: "向上" };
+const sourceLabels = { synthetic: "合成演示", simulated: "模拟采集", captured: "实拍记录", replayed: "历史数据回放", unknown: "来源性质未知" };
 let scenes = [];
 let scene = null;
 let camera = "tesla";
@@ -27,6 +29,8 @@ let playerRevision = 0;
 let draft = null;
 let visualContext;
 let lastEvent;
+let preferredOriginal;
+let shownCameras;
 
 function buildRenderer(bundle) {
   if (slots.has(bundle)) return slots.get(bundle);
@@ -90,9 +94,11 @@ async function prepareSnapshot(snapshot, isCurrent) {
   const slot = buildRenderer(snapshot.bundle);
   if (!slot.bridge) await waitForRenderer(slot, isCurrent);
   await slot.bridge.prepareFrame(snapshot.frame_index);
-  if (snapshot.front && isCurrent()) {
-    // Geometry confirmation stays available even when its optional original photograph is missing.
-    await mediaElement({ type: "image", url: snapshot.front }).catch(() => {});
+  if (isCurrent()) {
+    // Keep camera choices on an already confirmed snapshot available offline.
+    const photos = snapshot.cameras?.map((photo) => photo.media) ??
+      (snapshot.front ? [{ type: "image", url: snapshot.front }] : []);
+    await Promise.all(photos.map((asset) => mediaElement(asset).catch(() => {})));
   }
   const valid = () => slot.frame.isConnected && slot.bridge.preparedFrame(snapshot.frame_index);
   return {
@@ -120,9 +126,38 @@ function showStamp(id, stamp) {
   $(id).textContent = stamp ? `${stamp.ns} ns · ${stamp.clock_domain}` : "未知";
 }
 
+function originalPhoto(snapshot) {
+  if (!snapshot) return null;
+  if (snapshot.cameras) {
+    return snapshot.cameras.find((item) => item.camera_id === preferredOriginal)
+      ?? snapshot.cameras.find((item) => item.camera_id === scene?.primary_camera_id)
+      ?? snapshot.cameras[0] ?? null;
+  }
+  return snapshot.front ? { media: { url: snapshot.front, type: "image", status: "available" },
+    captured: snapshot.front_captured, role: "legacy" } : null;
+}
+
+function renderCameraPicker(snapshot, photo) {
+  const list = snapshot?.cameras;
+  $("original-picker").hidden = mode !== "original" || !list;
+  if (!list) return;
+  const select = $("original-camera");
+  if (list !== shownCameras) {
+    shownCameras = list;
+    select.replaceChildren(...list.map((item) => new Option(
+      `${item.camera_id} · ${directions[item.direction] ?? item.direction}`, item.camera_id)));
+  }
+  select.disabled = list.length === 0;
+  select.value = photo?.camera_id ?? "";
+  const primary = scene?.primary_camera_id;
+  const absent = primary ? !list.some((item) => item.camera_id === primary) : !list.some((item) => item.role === "front");
+  $("camera-notice").textContent = [absent ? "无已确认前相机原片" : null,
+    photo ? `${photo.frame_id} · ${photo.captured.ns} ns` : null].filter(Boolean).join(" · ");
+}
+
 function visibleObservation(snapshot) {
   if (!snapshot) return null;
-  if (mode === "original") return snapshot.front_captured;
+  if (mode === "original") return originalPhoto(snapshot)?.captured ?? null;
   const layer = snapshot.layers[mode];
   if (mode !== "geometry" && layer?.media?.status !== "available") return null;
   return layer?.observed ?? snapshot.observed;
@@ -156,19 +191,21 @@ function showMedia(container, asset, description, fallback, key, selected) {
 
 function renderLayer(snapshot) {
   const layer = snapshot?.layers[mode];
-  const synthetic = scene?.source === "synthetic";
+  const photo = mode === "original" ? originalPhoto(snapshot) : null;
+  renderCameraPicker(snapshot, photo);
+  const sourceLabel = sourceLabels[scene?.source_profile?.nature];
   const available = Boolean(snapshot && (mode === "geometry"
-    || (mode === "original" ? snapshot.front : layer?.media?.status === "available")));
-  const provenance = mode === "original" && !synthetic && scene?.source !== "unspecified"
-    ? "实拍原片" : kindLabels[mode];
+    || (mode === "original" ? photo : layer?.media?.status === "available")));
+  const provenance = mode === "original" && snapshot?.cameras
+    ? `原始相机${photo ? ` · ${photo.camera_id}` : ""}` : kindLabels[mode];
   $("provenance").textContent = !snapshot ? "等待画面"
-    : synthetic ? `合成演示 · ${provenance}` : provenance;
+    : sourceLabel ? `${sourceLabel} · ${provenance}` : provenance;
   if (snapshot && !available) $("provenance").textContent += " · 未知";
-  if (snapshot && scene?.source === "unspecified") $("provenance").textContent += " · 来源未声明";
+  $("provenance").title = scene?.source_profile ? Object.values(scene.source_profile).join(" · ") : "";
   if (layer?.freshness === "historical") $("provenance").textContent += " · 历史产物";
   showStamp("completed", snapshot && (layer?.completed ?? (mode === "geometry" ? snapshot.completed : null)));
   const online = state.link.online;
-  const key = JSON.stringify([scene?.scene_id, snapshot?.snapshot_id, mode, online]);
+  const key = JSON.stringify([scene?.scene_id, snapshot?.snapshot_id, mode, online, photo?.camera_id]);
 
   if (key !== shownMediaKey) {
     shownMediaKey = key;
@@ -177,9 +214,7 @@ function renderLayer(snapshot) {
     box.hidden = !snapshot || mode === "geometry";
     if (box.hidden) box.replaceChildren();
     else {
-      const asset = mode === "original"
-        ? (snapshot.front && { url: snapshot.front, type: "image", status: "available" })
-        : layer?.media;
+      const asset = mode === "original" ? photo?.media : layer?.media;
       showMedia(box, asset, provenance, "未知 · 图层缺失或不可用", key, () => shownMediaKey);
     }
   }
@@ -274,6 +309,7 @@ function selectIndex(index) {
 async function selectScene(next) {
   pause();
   scene = next;
+  preferredOriginal = undefined;
   draft = null;
   for (const slot of slots.values()) slot.frame.remove();
   slots.clear();
@@ -331,6 +367,10 @@ $("online").addEventListener("click", () => {
   if (state.link.online && state.desired) selectIndex(state.desired.index);
 });
 $("profile").addEventListener("change", () => state.setProfile(PROFILES[$("profile").value]));
+$("original-camera").addEventListener("change", (event) => {
+  preferredOriginal = event.target.value;
+  render();
+});
 $("ai").addEventListener("change", () => {
   for (const button of layerButtons) if (button.dataset.mode.startsWith("ai")) button.disabled = !$("ai").checked;
   if (!$("ai").checked && mode.startsWith("ai")) setMode("geometry");
@@ -370,6 +410,9 @@ window.diyObserver = {
     status: state.status, discarded: state.discarded, online: state.link.online,
     renderer: active?.bridge.info(), scope: scene?.scope, desired: state.desired?.snapshot.snapshot_id,
     activeBundle: active?.bundle, slots: slots.size,
+    original: originalPhoto(state.current?.snapshot)?.camera_id ?? null,
+    cameras: state.current?.snapshot.cameras ?? null, coordinates: scene?.coordinates ?? null,
+    sourceProfile: scene?.source_profile ?? null,
   }),
 };
 boot().catch((error) => {

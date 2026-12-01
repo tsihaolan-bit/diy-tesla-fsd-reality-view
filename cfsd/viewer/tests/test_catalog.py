@@ -138,6 +138,7 @@ class CatalogTest(unittest.TestCase):
             "snapshots": [{"snapshot_id": sid, "path": "s00000", "observation_cutoff_ns": CUTOFF}],
         })
         write(self.root / "web/s00000/timeline.json", self.timeline)
+        (self.root / "web/s00000/photo.jpg").touch()
         sidecar = self.root / "build/s00000/source.json"
         record = {
             "scene_id": "yard", "snapshot_id": sid, "clock_domain": "fixture_capture_ns",
