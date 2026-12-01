@@ -13,10 +13,12 @@
   <header>
     <a href="/">DIY Reality View</a>
     <h1>同步回放</h1>
+    <button id="live-mode" type="button" hidden aria-pressed="true">暂停实时</button>
     <button id="connection" type="button" disabled>模拟断链</button>
   </header>
   <main>
     <p id="source"></p>
+    <p id="transport" role="status" hidden></p>
     <div class="layout">
       <section aria-labelledby="geometry-heading">
         <h2 id="geometry-heading">重建几何</h2>
@@ -24,11 +26,13 @@
         <div class="controls" aria-label="生成视角">
           <button type="button" data-view="follow" aria-pressed="true">跟随</button>
           <button type="button" data-view="side" aria-pressed="false">侧视</button>
+          <button type="button" data-view="bev" aria-pressed="false">俯视</button>
         </div>
         <dl>
           <div><dt>视角</dt><dd id="view">跟随 · 生成视角（几何）</dd></div>
           <div><dt>几何观测截止</dt><dd id="geometry-cutoff">—</dd></div>
           <div><dt>距回放截止</dt><dd id="geometry-age">未知</dd></div>
+          <div id="wall-age" hidden><dt>本页收到后经过</dt><dd id="geometry-wall">—</dd></div>
         </dl>
       </section>
       <section aria-labelledby="original-heading">

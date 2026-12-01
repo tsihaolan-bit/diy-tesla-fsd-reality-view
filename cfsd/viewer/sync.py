@@ -1,9 +1,10 @@
 """Join a normalized sensor index and bounded geometry by observation cutoff."""
 
 
-def synchronized_replay(capture, snapshots, groups, media, root, ns):
+def synchronized_replay(capture, snapshots, groups, media, root, ns, live_cutoff=None):
     scene_id, domain = capture["identity"]
-    exposures = capture["frames"]
+    exposures = {key: frame for key, frame in capture["frames"].items()
+                 if live_cutoff is None or int(frame["rgb_ns"]) <= live_cutoff}
     buckets = {}
     assigned = set()
     exact = {}
@@ -28,6 +29,8 @@ def synchronized_replay(capture, snapshots, groups, media, root, ns):
             raise ValueError("B synchronization index belongs to another recording")
         for group in groups["groups"]:
             cutoff = int(ns(group["available_at_ns"]))
+            if live_cutoff is not None and cutoff > live_cutoff:
+                continue
             member_ids = []
             for camera, item in group["members"].items():
                 frame = exposures[item["frame_id"]]
@@ -39,6 +42,9 @@ def synchronized_replay(capture, snapshots, groups, media, root, ns):
     for frame_id, frame in exposures.items():
         if frame_id not in assigned:
             add(int(frame["rgb_ns"]), [frame_id])
+    if live_cutoff is not None:
+        for timestamp, members in exact.items():
+            buckets.setdefault(timestamp, dict(members))
 
     # A published D cutoff is eligible only after its own observation boundary.
     geometry = {}

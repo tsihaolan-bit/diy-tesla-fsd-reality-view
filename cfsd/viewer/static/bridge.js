@@ -77,6 +77,25 @@ function selectCamera(name) {
   requestDraw();
 }
 
+function localCameraPose() {
+  return {
+    eye: toLocal(camera.position, new THREE.Vector3()).toArray(),
+    target: toLocal(controls.target, new THREE.Vector3()).toArray(),
+  };
+}
+
+function retainCameraPose(name, pose) {
+  tween = null;
+  follow = true;
+  toWorld(new THREE.Vector3(...pose.eye), camera.position);
+  toWorld(new THREE.Vector3(...pose.target), controls.target);
+  controls.update();
+  prevP.copy(P3);
+  prevYaw = yaw;
+  dbg.observerCamera = name;
+  requestDraw();
+}
+
 if (qs.get("scope") === "cutoff") pathOn = false;
 const gl = renderer.getContext();
 const rendererDebug = gl.getExtension("WEBGL_debug_renderer_info");
@@ -113,7 +132,7 @@ function probeGeometry() {
 window.diyObserverBridge = {
   ready: () => dbg.ready,
   error: () => $("msg").classList.contains("err") ? $("msgText").textContent : null,
-  prepareFrame, preparedFrame, activateFrame, selectCamera, probeGeometry,
+  prepareFrame, preparedFrame, activateFrame, selectCamera, probeGeometry, localCameraPose, retainCameraPose,
   setRendering(enabled) {
     if (enabled) requestDraw();
     renderer.setAnimationLoop(enabled ? observerFrame : null);
@@ -123,6 +142,7 @@ window.diyObserverBridge = {
     webgl: gl.getParameter(gl.VERSION),
     staticSplats: dbg.nStatic, activeSplats: spark.activeSplats, frames: dbg.frames,
     object: objShown, camera: dbg.observerCamera, eye: camera.position.toArray(), t,
+    snapshot: tl?.title ?? null, frame_index: fi,
     errors: [...dbg.errors], carGlb: Boolean(dbg.carGlb),
   }),
 };

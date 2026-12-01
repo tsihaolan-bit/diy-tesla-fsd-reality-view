@@ -9,7 +9,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from .catalog import Library, MEDIA, read_json, relative
+from .catalog import Library, MEDIA, ns, read_json, relative
+from .live import LiveLibrary
 from .raster import ppm_as_png
 
 MODULE = Path(__file__).resolve().parent
@@ -143,6 +144,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/library.json":
                 self.payload(json.dumps({"scenes": self.library.scenes}).encode(), "application/json")
+            elif path == "/live.json" and isinstance(self.library, LiveLibrary):
+                self.payload(self.library.response(), "application/json")
             elif path == "/render/viewer3d.html":
                 self.payload(self.rendered, "text/html; charset=utf-8")
             elif path == "/upstream/viewer3d.html":
@@ -185,8 +188,10 @@ def main():
     source.add_argument("--library", type=Path, help="v0.1 observer library JSON")
     source.add_argument("--bundle", type=Path, help="unmodified single DIY web export")
     source.add_argument("--d-export", type=Path, help="D output directory containing web/index.json and build/")
+    source.add_argument("--live-export", type=Path, help="D session directory, which may not exist yet")
     parser.add_argument("--b-capture", type=Path, help="B normalized output with snapshot.json and rig.json (for --d-export)")
     parser.add_argument("--c-results", type=Path, help="optional C enhancement index directory (for --d-export)")
+    parser.add_argument("--final-cutoff-ns", help="expected final D geometry cutoff of this live session")
     deps = parser.add_mutually_exclusive_group()
     deps.add_argument("--deps", type=Path, help="private node_modules containing upstream's pinned packages")
     deps.add_argument("--a-package", type=Path, help="A's hash-locked offline package root (local vendor resources)")
@@ -194,18 +199,27 @@ def main():
     parser.add_argument("--inspect", action="store_true", help="print the normalized catalog and exit")
     parser.add_argument("--port", type=int, default=8775)
     args = parser.parse_args()
-    if (args.b_capture or args.c_results) and not args.d_export:
-        parser.error("--b-capture and --c-results require --d-export or equivalent fields in --library v2.0")
+    if (args.b_capture or args.c_results) and not (args.d_export or args.live_export):
+        parser.error("--b-capture and --c-results require a D export or equivalent fields in --library v2.0")
+    if args.live_export and not args.b_capture:
+        parser.error("--live-export requires --b-capture")
+    if args.final_cutoff_ns is not None and not args.live_export:
+        parser.error("--final-cutoff-ns applies only to --live-export")
     if args.offline and not (args.deps or args.a_package):
         parser.error("--offline requires --deps or --a-package with pinned local JavaScript")
     try:
-        library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export,
-                          b_capture=args.b_capture, c_results=args.c_results)
+        if args.live_export:
+            final_cutoff = ns(args.final_cutoff_ns) if args.final_cutoff_ns is not None else None
+            library = LiveLibrary(args.live_export, args.b_capture, args.c_results, final_cutoff)
+        else:
+            library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export,
+                              b_capture=args.b_capture, c_results=args.c_results)
         dependencies = dependencies_for(args.deps, args.a_package)
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))
     if args.inspect:
-        print(json.dumps({"scenes": library.scenes}, ensure_ascii=False))
+        print(library.response().decode() if args.live_export else
+              json.dumps({"scenes": library.scenes}, ensure_ascii=False))
         return
     rendered = extended_viewer(ROOT / "viewer/viewer3d.html", bool(dependencies))
     handler = partial(Handler, library=library, dependencies=dependencies, rendered=rendered, offline=args.offline)

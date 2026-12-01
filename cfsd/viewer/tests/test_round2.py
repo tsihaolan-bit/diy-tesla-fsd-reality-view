@@ -68,6 +68,7 @@ class ProtocolTests(unittest.TestCase):
                 (root / f"mask{i}.png").touch()
             reader = Library.__new__(Library)
             reader.layer_assets = {}
+            reader.media_keys = {}
             frames = [{"path": "mask0.png", "presentation_time_ns": "0", "frame_index": 0},
                       {"path": "mask1.png", "presentation_time_ns": "250000000", "frame_index": 1}]
             value = reader.sequence_mask(root, frames, "white_observed", True)

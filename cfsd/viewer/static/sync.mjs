@@ -6,15 +6,22 @@ const slots = new Map();
 const events = [];
 const drawn = new Map();
 const loadedOriginals = new Set();
-const presets = { follow: "tesla", side: "side" };
+const presets = { follow: "tesla", side: "side", bev: "top" };
+const labels = { follow: "跟随", side: "侧视", bev: "俯视" };
+const live = new URLSearchParams(location.search).get("live") === "1";
+const received = new Map();
+const MAX_EVENTS = 2048;
 let replay, current, active, timer, view = "follow", index = 0, revision = 0;
 let connected = true, playing = false, verifying = false, ready = false, firstPaint = false;
 let switchedGeometryId = null;
 let playbackGeneration = 0;
+let liveState, realtime = true, loadingHead = false, transportLost = false;
+let finalReady = false;
 
 function emit(type, detail = {}) {
   const event = { type, elapsed_ms: performance.now(), ...detail };
   events.push(event);
+  if (events.length > MAX_EVENTS) events.shift();
   window.dispatchEvent(new CustomEvent(`diy:${type}`, { detail: event }));
 }
 
@@ -63,12 +70,14 @@ async function prepareGeometry(geometry, isCurrent) {
   }
   if (!isCurrent()) return null;
   if (!slot.bridge) throw new Error("三维几何加载超时");
+  if (live && slot.bridge.info().snapshot !== geometry.snapshot_id) throw new Error("渲染器快照身份不符");
   await slot.bridge.prepareFrame(geometry.frame_index);
   return slot;
 }
 
 function showGeometry(slot, geometry, orientation) {
   const newlyActive = active !== slot;
+  const pose = live && newlyActive && active?.view === orientation ? active.bridge.localCameraPose() : null;
   if (active && active !== slot) {
     active.frame.classList.remove("active");
     active.bridge.setRendering(false);
@@ -79,7 +88,8 @@ function showGeometry(slot, geometry, orientation) {
   slot.frame.classList.add("active");
   const changed = slot.geometry !== geometry || slot.view !== orientation;
   if (slot.geometry !== geometry) slot.bridge.activateFrame(geometry.frame_index);
-  if (slot.view !== orientation) slot.bridge.selectCamera(presets[orientation]);
+  if (pose) slot.bridge.retainCameraPose(presets[orientation], pose);
+  else if (slot.view !== orientation) slot.bridge.selectCamera(presets[orientation]);
   slot.geometry = geometry;
   slot.view = orientation;
   if (newlyActive) slot.bridge.setRendering(true);
@@ -103,18 +113,27 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
   while (isCurrent() && slot === active && performance.now() < deadline) {
     const pixels = slot.bridge.probeGeometry();
     if (pixels) {
-      const detail = { ...selection, ...pixels, method: "spark_framebuffer_difference" };
+      const rendered = slot.bridge.info();
+      if (live && (rendered.snapshot !== selection.geometry_id ||
+          rendered.frame_index !== geometryById.get(selection.geometry_id)?.frame_index)) return;
+      const detail = { ...selection, ...pixels, method: "spark_framebuffer_difference",
+        rendered_snapshot_id: rendered.snapshot, local_pose: slot.bridge.localCameraPose(),
+        received_elapsed_ms: received.get(selection.geometry_id) ?? null };
       if (!firstPaint) {
         firstPaint = true;
         emit("geometry_first_paint", detail);
       }
       emit("view_drawn", detail);
       const views = drawn.get(selection.geometry_id) ?? {};
-      const other = views[selection.view === "follow" ? "side" : "follow"];
+      const other = views[previous?.view];
       if (other && previous?.geometry_id === selection.geometry_id && previous.view !== selection.view &&
           Math.hypot(...other.eye.map((coordinate, i) => coordinate - pixels.eye[i])) > .01) {
         switchedGeometryId = selection.geometry_id;
         emit("view_switch_drawn", detail);
+        if (!finalReady && liveState?.final_snapshot_id === selection.geometry_id) {
+          finalReady = true;
+          emit("final_snapshot_interaction_ready", detail);
+        }
       }
       views[selection.view] = detail;
       drawn.set(selection.geometry_id, views);
@@ -169,7 +188,7 @@ async function select(next, { forceProbe = false } = {}) {
   $("selected").textContent = `${tick.cutoff_ns} ns`;
   $("geometry-cutoff").textContent = geometry ? `${geometry.cutoff.ns} ns` : "—";
   $("geometry-age").textContent = geometry ? `${geometryAge} ns（同一录包时钟）` : "未知";
-  $("view").textContent = `${orientation === "follow" ? "跟随" : "侧视"} · 生成视角（几何）`;
+  $("view").textContent = `${labels[orientation]} · 生成视角（几何）`;
   for (const button of document.querySelectorAll("[data-view]")) {
     button.setAttribute("aria-pressed", String(button.dataset.view === orientation));
   }
@@ -220,6 +239,7 @@ function linkState() {
   for (const id of ["play", "previous", "next", "timeline", "camera"]) $(id).disabled = locked;
   for (const button of document.querySelectorAll("[data-view]")) button.disabled = locked;
   $("connection").disabled = verifying;
+  $("live-mode").disabled = locked;
 }
 
 async function verifySequence() {
@@ -271,16 +291,24 @@ window.diySyncReplay = {
     originals_decoded: loadedOriginals.size, geometries_drawn: drawn.size }),
   events: () => structuredClone(events),
   verifySequence,
+  liveStatus: () => ({ live, realtime, transport_lost: transportLost, final_ready: finalReady,
+    renderer_cache: slots.size, event_cache: events.length, discarded: liveState?.discarded ?? 0,
+    sequence: liveState?.sequence ?? null, latest_cutoff_ns: liveState?.cutoff_ns ?? null }),
 };
 
-async function boot() {
-  const response = await fetch("/library.json");
-  if (!response.ok) throw new Error(`索引 HTTP ${response.status}`);
-  const catalog = await response.json();
-  const scene = catalog.scenes.find((entry) => entry.sensor_replay);
-  if (!scene) throw new Error("同步回放需要 B 原片索引和 D 截止几何");
+function setReplay(scene) {
+  const initial = !replay;
   replay = scene.sensor_replay;
-  for (const geometry of scene.snapshots) geometryById.set(geometry.snapshot_id, geometry);
+  const at = performance.now();
+  for (const geometry of scene.snapshots) {
+    if (geometryById.has(geometry.snapshot_id)) continue;
+    geometryById.set(geometry.snapshot_id, geometry);
+    received.set(geometry.snapshot_id, at);
+    if (live) emit("snapshot_received", { geometry_id: geometry.snapshot_id,
+      cutoff_ns: geometry.cutoff.ns, received_elapsed_ms: at, sequence: liveState.sequence });
+  }
+  $("timeline").max = replay.ticks.length - 1;
+  if (!initial) return;
   $("source").textContent = [replay.recording_id, replay.source.nature, replay.source.acquisition,
     replay.source.container, replay.input_sha256].filter(Boolean).join(" · ");
   $("domain").textContent = replay.clock_domain;
@@ -288,14 +316,93 @@ async function boot() {
     $("camera").append(new Option(`${camera.camera_id} · ${camera.direction}`, camera.camera_id));
   }
   $("camera").value = replay.primary_camera_id;
-  $("timeline").max = replay.ticks.length - 1;
   const requested = new URLSearchParams(location.search).get("index");
   if (requested !== null && /^\d+$/.test(requested)) index = Math.min(Number(requested), replay.ticks.length - 1);
   emit("catalog_loaded", { ticks: replay.ticks.length, originals: Object.keys(replay.originals).length,
     geometries: geometryById.size, input_sha256: replay.input_sha256 });
-  $("timeline").oninput = () => { pause(); void select(Number($("timeline").value)); };
-  $("previous").onclick = () => { pause(); void select(index - 1); };
-  $("next").onclick = () => { pause(); void select(index + 1); };
+  linkState();
+}
+
+function setRealtime(enabled) {
+  if (!live || enabled === realtime) return;
+  realtime = enabled;
+  $("live-mode").textContent = enabled ? "暂停实时" : "恢复实时";
+  $("live-mode").setAttribute("aria-pressed", String(enabled));
+  emit(enabled ? "live_resumed" : "live_paused", current ?? {});
+  if (enabled) {
+    pause();
+    void followHead();
+  } else {
+    holdConfirmed();
+  }
+}
+
+async function followHead() {
+  if (!replay || loadingHead || !connected || !realtime || verifying || transportLost) return;
+  loadingHead = true;
+  try {
+    while (realtime && connected && !transportLost) {
+      const first = !current && replay.ticks.findIndex((tick) => tick.geometry_id);
+      const target = Number.isInteger(first) && first >= 0 ? first : replay.ticks.length - 1;
+      if (current?.cutoff_ns === replay.ticks[target].cutoff_ns) break;
+      if (!await select(target)) break;
+    }
+  } finally {
+    loadingHead = false;
+  }
+}
+
+function updateTransport() {
+  const states = { waiting: "等待 D 发布首块", rejected: "已丢弃异常发布", stale: "发布暂不可用" };
+  const label = !connected || transportLost ? "断线 · 保留上次确认" :
+    states[liveState?.status] ?? (realtime ? "实时接收中" : "历史暂停 · 仍在接收");
+  $("transport").textContent = [label, liveState?.cutoff_ns && `最新截止 ${liveState.cutoff_ns} ns`,
+    liveState?.error].filter(Boolean).join(" · ");
+  const at = received.get(current?.geometry_id);
+  $("geometry-wall").textContent = at === undefined ? "—" : `${Math.max(0, Math.round(performance.now() - at))} ms`;
+}
+
+async function poll() {
+  if (connected) {
+    try {
+      const response = await fetch("/live.json", { cache: "no-store", signal: AbortSignal.timeout(3500) });
+      if (!response.ok) throw new Error(`本地发布接口 HTTP ${response.status}`);
+      const state = await response.json();
+      if (transportLost) emit("transport_reconnected");
+      transportLost = false;
+      if (state.discarded > (liveState?.discarded ?? 0)) {
+        emit("update_discarded", { count: state.discarded, error: state.error });
+      }
+      const changed = state.revision !== liveState?.revision;
+      // Accepted media and history remain stable across producer generations.
+      liveState = state;
+      if (changed && state.scene) {
+        const chosen = current?.cutoff_ns;
+        setReplay(state.scene);
+        if (!realtime && chosen) {
+          const historical = replay.ticks.findIndex((tick) => tick.cutoff_ns === chosen);
+          if (historical >= 0) $("timeline").value = index = historical;
+        }
+      }
+      void followHead();
+    } catch (error) {
+      if (!transportLost) emit("transport_disconnected", { error: error.message });
+      transportLost = true;
+    }
+  }
+  updateTransport();
+  setTimeout(poll, 500);
+}
+
+function bindControls() {
+  $("timeline").oninput = () => {
+    const target = Number($("timeline").value);
+    setRealtime(false);
+    pause();
+    void select(target);
+  };
+  $("previous").onclick = () => { setRealtime(false); pause(); void select(index - 1); };
+  $("next").onclick = () => { setRealtime(false); pause(); void select(index + 1); };
   $("camera").onchange = () => { pause(); void select(index); };
   for (const button of document.querySelectorAll("[data-view]")) {
     button.onclick = () => { pause(); view = button.dataset.view; void select(index); };
@@ -306,6 +413,7 @@ async function boot() {
       $("status").textContent = "已暂停";
       return;
     }
+    setRealtime(false);
     playing = true;
     const generation = ++playbackGeneration;
     $("play").textContent = "暂停";
@@ -325,8 +433,27 @@ async function boot() {
     linkState();
     $("status").textContent = connected ? "已恢复连接" : "断链 · 保留最后确认的几何与原片";
     emit(connected ? "link_restored" : "link_disconnected", current ?? {});
+    if (live) updateTransport();
   };
-  linkState();
+  $("live-mode").onclick = () => setRealtime(!realtime);
+}
+
+async function boot() {
+  bindControls();
+  if (live) {
+    $("live-mode").hidden = false;
+    $("transport").hidden = false;
+    $("wall-age").hidden = false;
+    $("status").textContent = "等待可读的 D 快照";
+    void poll();
+    return;
+  }
+  const response = await fetch("/library.json");
+  if (!response.ok) throw new Error(`索引 HTTP ${response.status}`);
+  const catalog = await response.json();
+  const scene = catalog.scenes.find((entry) => entry.sensor_replay);
+  if (!scene) throw new Error("同步回放需要 B 原片索引和 D 截止几何");
+  setReplay(scene);
   await select(index);
 }
 
