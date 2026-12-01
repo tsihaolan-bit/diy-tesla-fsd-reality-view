@@ -1,0 +1,91 @@
+last events [
+  {
+    type: 'view_switch_drawn',
+    elapsed_ms: 153432.09999999776,
+    index: 1,
+    clock_domain: 'diy_b_synthetic_sensor_ns',
+    cutoff_ns: '1799999999007000123',
+    geometry_id: 'diy-b-turn-occlusion-full@1799999999007000123',
+    geometry_cutoff_ns: '1799999999007000123',
+    geometry_age_ns: '0',
+    sensor_id: 'front',
+    frame_id: 'front-0000',
+    captured_at_ns: '1799999999000000123',
+    view: 'side',
+    selected_elapsed_ms: 152589.19999999925,
+    changed_pixels: 3692,
+    width: 177,
+    height: 109,
+    static_splats: 3612,
+    eye: [ -3, 4.5, 10 ],
+    camera: 'side',
+    renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+    method: 'spark_framebuffer_difference',
+    rendered_snapshot_id: 'diy-b-turn-occlusion-full@1799999999007000123',
+    local_pose: { eye: [Array], target: [Array] },
+    anchor: 'vehicle',
+    received_elapsed_ms: 458
+  },
+  {
+    type: 'transport_disconnected',
+    elapsed_ms: 157584.59999999776,
+    error: 'signal timed out'
+  },
+  {
+    type: 'selection_committed',
+    elapsed_ms: 157618.30000000075,
+    index: 592,
+    clock_domain: 'diy_b_synthetic_sensor_ns',
+    cutoff_ns: '1800000028907000123',
+    geometry_id: 'diy-b-turn-occlusion-full@1800000028907000123',
+    geometry_cutoff_ns: '1800000028907000123',
+    geometry_age_ns: '0',
+    sensor_id: 'front',
+    frame_id: 'front-0299',
+    captured_at_ns: '1800000028900000123',
+    view: 'follow',
+    selected_elapsed_ms: 153432.30000000075,
+    original_decoded: true,
+    geometry_active: true
+  },
+  {
+    type: 'view_drawn',
+    elapsed_ms: 160237.69999999925,
+    index: 592,
+    clock_domain: 'diy_b_synthetic_sensor_ns',
+    cutoff_ns: '1800000028907000123',
+    geometry_id: 'diy-b-turn-occlusion-full@1800000028907000123',
+    geometry_cutoff_ns: '1800000028907000123',
+    geometry_age_ns: '0',
+    sensor_id: 'front',
+    frame_id: 'front-0299',
+    captured_at_ns: '1800000028900000123',
+    view: 'follow',
+    selected_elapsed_ms: 153432.30000000075,
+    changed_pixels: 10497,
+    width: 177,
+    height: 109,
+    static_splats: 31595,
+    eye: [ 1.6850425429081657, 7.999999999999998, 4.990796368382409 ],
+    camera: 'tesla',
+    renderer: 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)',
+    method: 'spark_framebuffer_difference',
+    rendered_snapshot_id: 'diy-b-turn-occlusion-full@1800000028907000123',
+    local_pose: { eye: [Array], target: [Array] },
+    anchor: 'vehicle',
+    received_elapsed_ms: 458
+  },
+  { type: 'transport_reconnected', elapsed_ms: 160260.3999999985 }
+] []
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(trace.ready)
+
+    at main (/workspace/scratch/diy-e/cfsd/viewer/tests/round4.cjs:248:7) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

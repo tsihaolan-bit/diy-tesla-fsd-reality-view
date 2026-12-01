@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "error": null,
+  "events": [
+    {
+      "stage": "1. Follow, synchronized original and 3D",
+      "clock_ns": "26063758209485",
+      "current": {
+        "index": 0,
+        "clock_domain": "redwood_demo_schedule_ns",
+        "cutoff_ns": "0",
+        "geometry_id": "redwood-rgbd-00000-00003@0",
+        "geometry_cutoff_ns": "0",
+        "geometry_age_ns": "0",
+        "sensor_id": "rgbd",
+        "frame_id": "redwood-00000",
+        "captured_at_ns": "0",
+        "view": "follow",
+        "selected_elapsed_ms": 161.69999999925494,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "rgbd",
+        "frame_id": "redwood-00000",
+        "exposure_ns": "0",
+        "clock_domain": "redwood_demo_schedule_ns",
+        "rgb_sha256": "de9878225fcbb6ccaa17b8af41ba901cfe828138d0de3860d0ce176c8afcd88a",
+        "display_rgba_sha256": "f8b07de19ebd317e41372748107b849297cb5b495dadc9d5cbc57e53c5e73a6c",
+        "geometry_cutoff_ns": "0",
+        "replay_cutoff_ns": "0"
+      }
+    },
+    {
+      "stage": "2. Side, render from a new eye",
+      "clock_ns": "26070578188600",
+      "current": {
+        "index": 0,
+        "clock_domain": "redwood_demo_schedule_ns",
+        "cutoff_ns": "0",
+        "geometry_id": "redwood-rgbd-00000-00003@0",
+        "geometry_cutoff_ns": "0",
+        "geometry_age_ns": "0",
+        "sensor_id": "rgbd",
+        "frame_id": "redwood-00000",
+        "captured_at_ns": "0",
+        "view": "side",
+        "selected_elapsed_ms": 10469.5,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "rgbd",
+        "frame_id": "redwood-00000",
+        "exposure_ns": "0",
+        "clock_domain": "redwood_demo_schedule_ns",
+        "rgb_sha256": "de9878225fcbb6ccaa17b8af41ba901cfe828138d0de3860d0ce176c8afcd88a",
+        "display_rgba_sha256": "f8b07de19ebd317e41372748107b849297cb5b495dadc9d5cbc57e53c5e73a6c",
+        "geometry_cutoff_ns": "0",
+        "replay_cutoff_ns": "0"
+      }
+    },
+    {
+      "stage": "3. Paused after advancing original exposures",
+      "clock_ns": "26073026097043",
+      "current": {
+        "index": 2,
+        "clock_domain": "redwood_demo_schedule_ns",
+        "cutoff_ns": "200000000",
+        "geometry_id": "redwood-rgbd-00000-00003@0",
+        "geometry_cutoff_ns": "0",
+        "geometry_age_ns": "200000000",
+        "sensor_id": "rgbd",
+        "frame_id": "redwood-00002",
+        "captured_at_ns": "200000000",
+        "view": "side",
+        "selected_elapsed_ms": 17598.300000000745,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "rgbd",
+        "frame_id": "redwood-00002",
+        "exposure_ns": "200000000",
+        "clock_domain": "redwood_demo_schedule_ns",
+        "rgb_sha256": "191b3e5cb0191ee8ef4e6b54d5188ce1dad749070a59bc85817073bce04a9c34",
+        "display_rgba_sha256": "3a8c654257dbee9eb3403b4581201c75eea279d6acc54292184b8f84e81645da",
+        "geometry_cutoff_ns": "0",
+        "replay_cutoff_ns": "200000000"
+      }
+    },
+    {
+      "stage": "4. Historical jump, first exposure while paused",
+      "clock_ns": "26075077176914",
+      "current": {
+        "index": 0,
+        "clock_domain": "redwood_demo_schedule_ns",
+        "cutoff_ns": "0",
+        "geometry_id": "redwood-rgbd-00000-00003@0",
+        "geometry_cutoff_ns": "0",
+        "geometry_age_ns": "0",
+        "sensor_id": "rgbd",
+        "frame_id": "redwood-00000",
+        "captured_at_ns": "0",
+        "view": "side",
+        "selected_elapsed_ms": 19753.099999997765,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "original": {
+        "camera_id": "rgbd",
+        "frame_id": "redwood-00000",
+        "exposure_ns": "0",
+        "clock_domain": "redwood_demo_schedule_ns",
+        "rgb_sha256": "de9878225fcbb6ccaa17b8af41ba901cfe828138d0de3860d0ce176c8afcd88a",
+        "display_rgba_sha256": "f8b07de19ebd317e41372748107b849297cb5b495dadc9d5cbc57e53c5e73a6c",
+        "geometry_cutoff_ns": "0",
+        "replay_cutoff_ns": "0"
+      }
+    }
+  ],
+  "stages": {
+    "e_start": {
+      "start_ns": "26052301318524",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-e-r4/a-demo-live/a-package",
+        "--offline",
+        "--port",
+        "0"
+      ],
+      "log": "server.log",
+      "end_ns": "26052508105543",
+      "elapsed_ms": 206.787
+    }
+  },
+  "external_requests": [],
+  "request_failures": [],
+  "errors": [],
+  "separate_from_benchmark": true,
+  "side_switch_wall_ms": 3662.349635,
+  "service_shutdown_code": -15,
+  "video_sha256": "74ce3f3284c7a1df3b6fbf338cc96af683b3072671b8c056a597d081ff9707fa",
+  "source_status": "public_dataset",
+  "frames_captured": 19,
+  "duration_s": "15.916667",
+  "codec": "h264",
+  "size": [
+    1000,
+    700
+  ],
+  "fps": "24/1",
+  "frames_encoded": 382
+}

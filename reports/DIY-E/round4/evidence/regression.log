@@ -1,0 +1,40 @@
+test_a_sidecar_preserves_parent_and_uses_exact_nearest_object_source (test_catalog.CatalogTest.test_a_sidecar_preserves_parent_and_uses_exact_nearest_object_source) ... ok
+test_cutoff_guards_future_frame_and_reuse_across_cutoffs (test_catalog.CatalogTest.test_cutoff_guards_future_frame_and_reuse_across_cutoffs) ... ok
+test_d_index_joins_sources_and_keeps_published_id_and_projection (test_catalog.CatalogTest.test_d_index_joins_sources_and_keeps_published_id_and_projection) ... ok
+test_independent_clocks_and_front_capture_keep_exact_decimal_nanoseconds (test_catalog.CatalogTest.test_independent_clocks_and_front_capture_keep_exact_decimal_nanoseconds) ... ok
+test_legacy_bundle_stays_readable_and_has_unknown_clock_and_source (test_catalog.CatalogTest.test_legacy_bundle_stays_readable_and_has_unknown_clock_and_source) ... ok
+test_png_and_mp4_mask_and_unsupported_or_missing_degrade (test_catalog.CatalogTest.test_png_and_mp4_mask_and_unsupported_or_missing_degrade) ... ok
+test_traversal_and_symlink_rejected_and_upstream_extension_uses_pins (test_catalog.CatalogTest.test_traversal_and_symlink_rejected_and_upstream_extension_uses_pins) ... ok
+test_view_result_bridge_maps_legacy_clock_and_rejects_future_or_wrong_provenance (test_catalog.CatalogTest.test_view_result_bridge_maps_legacy_clock_and_rejects_future_or_wrong_provenance) ... ok
+test_mask_pts_integrity (test_round2.ProtocolTests.test_mask_pts_integrity) ... ok
+test_ppm_pixels_with_whitespace_prefix_are_not_consumed_as_header (test_round2.ProtocolTests.test_ppm_pixels_with_whitespace_prefix_are_not_consumed_as_header) ... ok
+test_protocol_only_inputs_pass_the_original_library_entry (test_round2.ProtocolTests.test_protocol_only_inputs_pass_the_original_library_entry) ... ok
+test_source_space_is_inverse_rotation_plus_both_origins (test_round2.ProtocolTests.test_source_space_is_inverse_rotation_plus_both_origins) ... ok
+test_sources_describe_protocol_without_creating_a_capture (test_round2.ProtocolTests.test_sources_describe_protocol_without_creating_a_capture) ... ok
+test_video_ranges (test_round2.ProtocolTests.test_video_ranges) ... ok
+test_before_geometry_has_no_future_match_and_missing_camera_stays_missing (test_sync.SynchronizedReplayTest.test_before_geometry_has_no_future_match_and_missing_camera_stays_missing) ... ok
+test_first_geometry_at_front_exposure_precedes_complete_camera_group (test_sync.SynchronizedReplayTest.test_first_geometry_at_front_exposure_precedes_complete_camera_group) ... ok
+test_group_and_geometry_future_observations_are_rejected (test_sync.SynchronizedReplayTest.test_group_and_geometry_future_observations_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.031s
+
+OK
+✔ precision and clock mapping stay independent of receipt and completion clocks (6.056777ms)
+✔ empty cache remains empty offline, reconnect can confirm (3.030569ms)
+✔ disconnection preserves the screen, invalid cache is never shown and cached history is labeled (1.029108ms)
+✔ duplicate requests merge and completed stale preparations cannot activate (1.039841ms)
+✔ a response that finishes after disconnect and reconnect is still stale (1.788701ms)
+✔ timeout, loss and decoder failure keep the confirmed snapshot (1.574127ms)
+✔ pausing invalidates the in-flight frame and freezes the displayed time (0.54437ms)
+✔ draft uses the rendered snapshot and expires in thirty seconds (4.224502ms)
+✔ media PTS selects the held mask and supports backwards seeking (0.699822ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.8578
+OK: 251 listed files checked, 0 problems

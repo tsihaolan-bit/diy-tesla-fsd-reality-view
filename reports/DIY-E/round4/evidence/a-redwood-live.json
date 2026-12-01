@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "error": null,
+  "case": "redwood-01",
+  "prefix_seconds": null,
+  "repeat": 1,
+  "stages": {
+    "redwood_prepare": {
+      "start_ns": "25982154172093",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.sensors.public_capture",
+        "redwood",
+        "--archive",
+        "/workspace/scratch/diy-e-r4/redwood.zip",
+        "--output",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/redwood-input"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r4/a-demo-live/peers/B",
+      "log": "redwood_prepare.log",
+      "end_ns": "25983604632981",
+      "elapsed_ms": 1450.461
+    },
+    "unpack_stage": {
+      "start_ns": "25983604860066",
+      "exit_code": 0,
+      "end_ns": "25983614926200",
+      "elapsed_ms": 10.066
+    },
+    "b_sync": {
+      "start_ns": "25983614973609",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "build-recording",
+        "--manifest",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/capture/capture.json",
+        "--calibration",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/capture/calibration.json",
+        "--output",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/rig",
+        "--mode",
+        "diagnostic",
+        "--tolerance-ns",
+        "20000000"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r4/a-demo-live/peers/B",
+      "log": "b_sync.log",
+      "end_ns": "25984605253219",
+      "elapsed_ms": 990.28
+    },
+    "b_validate": {
+      "start_ns": "25984605315617",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "validate-recording",
+        "--data",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/rig"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r4/a-demo-live/peers/B",
+      "log": "b_validate.log",
+      "end_ns": "25984905733599",
+      "elapsed_ms": 300.418
+    },
+    "e_start": {
+      "start_ns": "25984906234186",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--offline",
+        "--port",
+        "0",
+        "--live-export",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-e-r4/a-demo-live/a-package",
+        "--final-cutoff-ns",
+        "300000000"
+      ],
+      "log": "e_live_server.log",
+      "end_ns": "25985011866008",
+      "elapsed_ms": 105.632
+    },
+    "d_live": {
+      "start_ns": "25987656619875",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/diy-e-r4/A-checkout/cfsd/repro/demo_worker.py",
+        "--rig",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/rig",
+        "--inbox",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/packets",
+        "--session",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/d",
+        "--pace",
+        "source",
+        "--voxel",
+        "0.025",
+        "--samples",
+        "400000",
+        "--points",
+        "150000",
+        "--camera",
+        "rgbd"
+      ],
+      "log": "d_live.log",
+      "cwd": "/workspace/scratch/diy-e-r4/a-demo-live/peers/D",
+      "end_ns": "25991826304075",
+      "elapsed_ms": 4169.684
+    },
+    "e_catchup": {
+      "start_ns": "25991826757396",
+      "exit_code": 0,
+      "end_ns": "26000684133049",
+      "elapsed_ms": 8857.376
+    },
+    "e_camera_switch": {
+      "start_ns": "26000684150829",
+      "exit_code": 0,
+      "end_ns": "26008284868594",
+      "elapsed_ms": 7600.718
+    },
+    "e_catalog": {
+      "start_ns": "26009157998437",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-e-r4/a-demo-live/redwood-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-e-r4/a-demo-live/a-package",
+        "--offline",
+        "--inspect"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r4/a-demo-live/peers/E",
+      "log": "catalog.json",
+      "end_ns": "26009285257687",
+      "elapsed_ms": 127.259
+    }
+  },
+  "metrics_ms": {
+    "first_geometry_from_fusion_ms": 1723.851,
+    "fusion_ms": 1513.238,
+    "d_stream_wall_ms": 4169.684,
+    "offline_to_complete_scene_ms": 9557.917,
+    "last_input_to_final_geometry_ms": 3181.568,
+    "offline_to_first_viewer_frame_ms": 12709.471,
+    "first_pixel_lead_over_last_input_ms": -6333.122,
+    "last_input_to_catchup_ms": 12118.558,
+    "camera_switch_ms": 5912.656,
+    "unpack_stage_ms": 10.066,
+    "b_sync_ms": 990.28,
+    "e_start_ms": 105.632
+  },
+  "offline_start_ns": "25982154130570",
+  "redwood": {
+    "archive_url": "https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip",
+    "archive_sha256": "4f161ba04d81cbe628fc69dac20552749f1b255b0090fe51c766e5d02355937b",
+    "official_md5": "43971c5f690c9cfc52dda8c96a0140ee",
+    "dataset": "Open3D SampleRedwoodRGBDImages",
+    "scene_kind": "indoor_public_synthetic_rgbd",
+    "sensor": "PrimeSense pinhole calibration for a rendered RGB-D sample from Augmented ICL-NUIM living-room1",
+    "pose": "odometry.log camera-to-world in metres; no inversion on ingestion",
+    "clock": {
+      "kind": "arranged_demo_timeline",
+      "period_ns": "100000000",
+      "source_capture_time": null
+    },
+    "colour_depth_pairing": "rgbd.match",
+    "data_license_status": "archive has no media license; share commands and checksums only",
+    "reference_axes": "ego is the camera-centred FLU reference for the native Rig, no vehicle model/extrinsic"
+  },
+  "input": {
+    "scene_id": "open3d-sample-redwood-rgbd",
+    "source": "public_dataset",
+    "source_snapshot_id": "redwood-rgbd-00000-00003",
+    "capture_provenance": {
+      "acquisition": "public_dataset",
+      "container": "redwood_rgbd_zip",
+      "nature": "synthetic"
+    },
+    "clock_domain": "redwood_demo_schedule_ns",
+    "recording": null,
+    "recording_format": "1.0",
+    "original_checksums_sha256": "b322fb913d1df545d1ce80cf4002eabcaaadb30cb44960cfb0f5a90e3223baf6",
+    "original_capture_sha256": "5a8d47b503ece2d5263a745c9931fbf69924eb1835c3027a7d4632e726b14294",
+    "prefix_sha256": "a0e5a6e9b7a8924c92b25dbeb621ed8806634d6ed9dd4905cfd17c2e033b7941",
+    "source_frames_total": 4,
+    "prefix_seconds": null,
+    "source_nominal_duration_ns": null,
+    "capture_wall_duration_ns": null,
+    "capture_wall_metadata": null,
+    "capture_wall_clock_domain": null,
+    "capture_wall_basis": null,
+    "capture_wall_start_ns": null,
+    "capture_wall_end_ns": null,
+    "capture_wall_to_host_offset_ns": null,
+    "source_descriptor": {
+      "data_class": "public indoor RGB-D",
+      "sensor": "PrimeSense pinhole calibration for a rendered RGB-D sample from Augmented ICL-NUIM living-room1",
+      "pose_source": "published camera-to-world odometry.log"
+    },
+    "source_variant": null,
+    "seed": null,
+    "window_origin_ns": "0",
+    "prefix_cutoff_ns": "300000000",
+    "earliest_exposure_ns": "0",
+    "latest_exposure_ns": "300000000",
+    "exposure_span_ns": "300000000",
+    "camera_counts": {
+      "rgbd": 4
+    },
+    "file_count": 10,
+    "resolutions": [
+      [
+        640,
+        480
+      ]
+    ]
+  },
+  "admission_selection": "diagnostic",
+  "admission": {
+    "schema_version": "2.0",
+    "mode": "diagnostic",
+    "published": true,
+    "capture_provenance": {
+      "acquisition": "public_dataset",
+      "container": "redwood_rgbd_zip",
+      "nature": "synthetic",
+      "basis": "explicit"
+    },
+    "input_sha256": "a0e5a6e9b7a8924c92b25dbeb621ed8806634d6ed9dd4905cfd17c2e033b7941",
+    "readable_camera_ids": [
+      "rgbd"
+    ],
+    "missing_camera_ids": [],
+    "multi_camera_synchronized": false,
+    "geometry_available": true,
+    "exact_groups": 0,
+    "tolerance_ns": "20000000",
+    "native_loader": {
+      "master_groups": 4,
+      "comparable_multicamera_groups": 0,
+      "exact_only": 0,
+      "native_only": 0
+    },
+    "skew_candidates": {},
+    "rejection_reasons": {}
+  },
+  "rig_observations_sha256": "16b0ce3f2fef5fca1778fd622cd4f390f57c922913cdc7ba0b31ed2aee883531",
+  "wait_screen_seen_ns": "25987624272860",
+  "e_adapter": "E native live session with Spark pixel checks",
+  "sampled_d_peak_rss_kib": 81648,
+  "browser_paint_events": [
+    {
+      "type": "geometry_first_paint",
+      "elapsed_ms": 7385.900000002235,
+      "index": 0,
+      "clock_domain": "redwood_demo_schedule_ns",
+      "cutoff_ns": "0",
+      "geometry_id": "redwood-rgbd-00000-00003@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "rgbd",
+      "frame_id": "redwood-00000",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 2111.300000000745,
+      "changed_pixels": 6675,
+      "width": 198,
+      "height": 123,
+      "static_splats": 13071,
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "camera": "tesla",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "redwood-rgbd-00000-00003@0",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999999,
+          0.3499999999999998,
+          1.2552629691260368e-16
+        ],
+        "target": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 2105,
+      "host_observed_ns": "25994863601720"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 7387.400000002235,
+      "index": 0,
+      "clock_domain": "redwood_demo_schedule_ns",
+      "cutoff_ns": "0",
+      "geometry_id": "redwood-rgbd-00000-00003@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "rgbd",
+      "frame_id": "redwood-00000",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 2111.300000000745,
+      "changed_pixels": 6675,
+      "width": 198,
+      "height": 123,
+      "static_splats": 13071,
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "camera": "tesla",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "redwood-rgbd-00000-00003@0",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999999,
+          0.3499999999999998,
+          1.2552629691260368e-16
+        ],
+        "target": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 2105,
+      "host_observed_ns": "25994865337891"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 13167,
+      "index": 3,
+      "clock_domain": "redwood_demo_schedule_ns",
+      "cutoff_ns": "300000000",
+      "geometry_id": "redwood-rgbd-00000-00003@300000000",
+      "geometry_cutoff_ns": "300000000",
+      "geometry_age_ns": "0",
+      "sensor_id": "rgbd",
+      "frame_id": "redwood-00003",
+      "captured_at_ns": "300000000",
+      "view": "follow",
+      "selected_elapsed_ms": 7390.300000000745,
+      "changed_pixels": 6801,
+      "width": 198,
+      "height": 123,
+      "static_splats": 16609,
+      "eye": [
+        -0.653105006872748,
+        0.42018999999999984,
+        -0.009971672389776896
+      ],
+      "camera": "tesla",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "redwood-rgbd-00000-00003@300000000",
+      "local_pose": {
+        "eye": [
+          -0.65,
+          0.34999999999999987,
+          3.067144418490448e-16
+        ],
+        "target": [
+          1.4,
+          0,
+          1.7156652346635853e-18
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 5781.20000000298,
+      "host_observed_ns": "26000649037141"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 19112.10000000149,
+      "index": 3,
+      "clock_domain": "redwood_demo_schedule_ns",
+      "cutoff_ns": "300000000",
+      "geometry_id": "redwood-rgbd-00000-00003@300000000",
+      "geometry_cutoff_ns": "300000000",
+      "geometry_age_ns": "0",
+      "sensor_id": "rgbd",
+      "frame_id": "redwood-00003",
+      "captured_at_ns": "300000000",
+      "view": "side",
+      "selected_elapsed_ms": 13303.400000002235,
+      "changed_pixels": 5927,
+      "width": 198,
+      "height": 123,
+      "static_splats": 16609,
+      "eye": [
+        -0.5693771954280848,
+        0.4701900000000001,
+        1.141327443214281
+      ],
+      "camera": "side",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "redwood-rgbd-00000-00003@300000000",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999999,
+          0.40000000000000013,
+          1.15
+        ],
+        "target": [
+          1.2,
+          0,
+          -5.122431748520381e-19
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 5781.20000000298,
+      "host_observed_ns": "26006592700314"
+    },
+    {
+      "type": "view_switch_drawn",
+      "elapsed_ms": 19112.5,
+      "index": 3,
+      "clock_domain": "redwood_demo_schedule_ns",
+      "cutoff_ns": "300000000",
+      "geometry_id": "redwood-rgbd-00000-00003@300000000",
+      "geometry_cutoff_ns": "300000000",
+      "geometry_age_ns": "0",
+      "sensor_id": "rgbd",
+      "frame_id": "redwood-00003",
+      "captured_at_ns": "300000000",
+      "view": "side",
+      "selected_elapsed_ms": 13303.400000002235,
+      "changed_pixels": 5927,
+      "width": 198,
+      "height": 123,
+      "static_splats": 16609,
+      "eye": [
+        -0.5693771954280848,
+        0.4701900000000001,
+        1.141327443214281
+      ],
+      "camera": "side",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "redwood-rgbd-00000-00003@300000000",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999999,
+          0.40000000000000013,
+          1.15
+        ],
+        "target": [
+          1.2,
+          0,
+          -5.122431748520381e-19
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 5781.20000000298,
+      "host_observed_ns": "26006598258649"
+    }
+  ],
+  "first_geometry": {
+    "event": "applied",
+    "host_ns": "25989380470919",
+    "sequence": 0,
+    "cutoff_ns": "0",
+    "snapshot": {
+      "path": "s00000",
+      "observation_cutoff_ns": "0",
+      "snapshot_id": "redwood-rgbd-00000-00003@0"
+    },
+    "has_snapshot": true,
+    "sampled": 267129,
+    "valid_measurements": 267129,
+    "discarded_samples": 0,
+    "evicted_voxels": 0,
+    "static_points": 13071,
+    "fusion_ms": 338.3818020010949,
+    "peak_rss_kib": 79832,
+    "coverage": {
+      "follow": 0.006988932291666666,
+      "side": 0.00220703125,
+      "bev": 0.00042317708333333335
+    },
+    "wall_ms": 1396.0883649997413,
+    "ready_unix_ns": "1796141266303518233",
+    "packet_arrival_ns": "25987984126568"
+  },
+  "last_input": {
+    "event": "arrival",
+    "host_ns": "25988530487912",
+    "sequence": 3,
+    "observation_cutoff_ns": "300000000",
+    "scheduled_host_ns": "25988265008313",
+    "arrival_ns": "25988530479385",
+    "queued": 3
+  },
+  "final_geometry": {
+    "event": "applied",
+    "host_ns": "25991712047689",
+    "sequence": 3,
+    "cutoff_ns": "300000000",
+    "snapshot": {
+      "path": "s00003",
+      "observation_cutoff_ns": "300000000",
+      "snapshot_id": "redwood-rgbd-00000-00003@300000000"
+    },
+    "has_snapshot": true,
+    "sampled": 268620,
+    "valid_measurements": 268620,
+    "discarded_samples": 0,
+    "evicted_voxels": 0,
+    "static_points": 16609,
+    "fusion_ms": 353.19043599884026,
+    "peak_rss_kib": 81648,
+    "coverage": {
+      "follow": 0.012682291666666666,
+      "side": 0.005393880208333333,
+      "bev": 0.0006217447916666667
+    },
+    "wall_ms": 1395.697382002254,
+    "ready_unix_ns": "1796141268635072483",
+    "packet_arrival_ns": "25988530479385"
+  },
+  "d_summary": {
+    "received_batches": 4,
+    "applied_batches": 4,
+    "duplicates": 0,
+    "out_of_order": 0,
+    "missing_primary": 0,
+    "snapshots": 2,
+    "queue_peak": 3,
+    "max_process_rss_kib": 81648,
+    "input_schedule_span_ms": 546.353,
+    "direct_source_origin": "0",
+    "d_fusion_total_ms": 1513.238,
+    "discarded_samples": 0,
+    "evicted_voxels": 0
+  },
+  "first_valid_pixels": {
+    "type": "geometry_first_paint",
+    "elapsed_ms": 7385.900000002235,
+    "index": 0,
+    "clock_domain": "redwood_demo_schedule_ns",
+    "cutoff_ns": "0",
+    "geometry_id": "redwood-rgbd-00000-00003@0",
+    "geometry_cutoff_ns": "0",
+    "geometry_age_ns": "0",
+    "sensor_id": "rgbd",
+    "frame_id": "redwood-00000",
+    "captured_at_ns": "0",
+    "view": "follow",
+    "selected_elapsed_ms": 2111.300000000745,
+    "changed_pixels": 6675,
+    "width": 198,
+    "height": 123,
+    "static_splats": 13071,
+    "eye": [
+      -0.6499999999999999,
+      0.3499999999999998,
+      1.2552629691260368e-16
+    ],
+    "camera": "tesla",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "redwood-rgbd-00000-00003@0",
+    "local_pose": {
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "target": [
+        1.4,
+        0,
+        0
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 2105,
+    "host_observed_ns": "25994863601720"
+  },
+  "final_valid_pixels": {
+    "type": "view_drawn",
+    "elapsed_ms": 13167,
+    "index": 3,
+    "clock_domain": "redwood_demo_schedule_ns",
+    "cutoff_ns": "300000000",
+    "geometry_id": "redwood-rgbd-00000-00003@300000000",
+    "geometry_cutoff_ns": "300000000",
+    "geometry_age_ns": "0",
+    "sensor_id": "rgbd",
+    "frame_id": "redwood-00003",
+    "captured_at_ns": "300000000",
+    "view": "follow",
+    "selected_elapsed_ms": 7390.300000000745,
+    "changed_pixels": 6801,
+    "width": 198,
+    "height": 123,
+    "static_splats": 16609,
+    "eye": [
+      -0.653105006872748,
+      0.42018999999999984,
+      -0.009971672389776896
+    ],
+    "camera": "tesla",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "redwood-rgbd-00000-00003@300000000",
+    "local_pose": {
+      "eye": [
+        -0.65,
+        0.34999999999999987,
+        3.067144418490448e-16
+      ],
+      "target": [
+        1.4,
+        0,
+        1.7156652346635853e-18
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 5781.20000000298,
+    "host_observed_ns": "26000649037141"
+  },
+  "first_pixels_before_last_input": false,
+  "first_pixels_from_first_chunk": true,
+  "camera_switch": {
+    "type": "view_switch_drawn",
+    "elapsed_ms": 19112.5,
+    "index": 3,
+    "clock_domain": "redwood_demo_schedule_ns",
+    "cutoff_ns": "300000000",
+    "geometry_id": "redwood-rgbd-00000-00003@300000000",
+    "geometry_cutoff_ns": "300000000",
+    "geometry_age_ns": "0",
+    "sensor_id": "rgbd",
+    "frame_id": "redwood-00003",
+    "captured_at_ns": "300000000",
+    "view": "side",
+    "selected_elapsed_ms": 13303.400000002235,
+    "changed_pixels": 5927,
+    "width": 198,
+    "height": 123,
+    "static_splats": 16609,
+    "eye": [
+      -0.5693771954280848,
+      0.4701900000000001,
+      1.141327443214281
+    ],
+    "camera": "side",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "redwood-rgbd-00000-00003@300000000",
+    "local_pose": {
+      "eye": [
+        -0.5499999999999999,
+        0.40000000000000013,
+        1.15
+      ],
+      "target": [
+        1.2,
+        0,
+        -5.122431748520381e-19
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 5781.20000000298
+  },
+  "final_interaction_event": {
+    "type": "final_snapshot_interaction_ready",
+    "elapsed_ms": 19112.70000000298,
+    "index": 3,
+    "clock_domain": "redwood_demo_schedule_ns",
+    "cutoff_ns": "300000000",
+    "geometry_id": "redwood-rgbd-00000-00003@300000000",
+    "geometry_cutoff_ns": "300000000",
+    "geometry_age_ns": "0",
+    "sensor_id": "rgbd",
+    "frame_id": "redwood-00003",
+    "captured_at_ns": "300000000",
+    "view": "side",
+    "selected_elapsed_ms": 13303.400000002235,
+    "changed_pixels": 5927,
+    "width": 198,
+    "height": 123,
+    "static_splats": 16609,
+    "eye": [
+      -0.5693771954280848,
+      0.4701900000000001,
+      1.141327443214281
+    ],
+    "camera": "side",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "redwood-rgbd-00000-00003@300000000",
+    "local_pose": {
+      "eye": [
+        -0.5499999999999999,
+        0.40000000000000013,
+        1.15
+      ],
+      "target": [
+        1.2,
+        0,
+        -5.122431748520381e-19
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 5781.20000000298
+  },
+  "e_live_status": {
+    "live": true,
+    "realtime": true,
+    "transport_lost": false,
+    "final_ready": true,
+    "renderer_cache": 2,
+    "event_cache": 12,
+    "discarded": 0,
+    "sequence": 3,
+    "latest_cutoff_ns": "300000000"
+  },
+  "verified_original": {
+    "camera_id": "rgbd",
+    "frame_id": "redwood-00003",
+    "exposure_ns": "300000000",
+    "clock_domain": "redwood_demo_schedule_ns",
+    "rgb_sha256": "adbe792de50303ef2557bc62ffff462fb78f33ec91cc2c92b4d172e9192cd170",
+    "display_rgba_sha256": "d9439f11d300fd13f225c3513830ee7ccb9478b9c8ce297c6ffc80dbb33e6c10",
+    "geometry_cutoff_ns": "300000000",
+    "replay_cutoff_ns": "300000000"
+  },
+  "service_shutdown_code": -15,
+  "index": "d/web/index.json",
+  "index_sha256": "93ed28cd1208af5c8fd56f2e9fad728ecbb685a50740cf1d838ff844ced47026",
+  "snapshots": [
+    {
+      "path": "s00000",
+      "observation_cutoff_ns": "0",
+      "snapshot_id": "redwood-rgbd-00000-00003@0"
+    },
+    {
+      "path": "s00003",
+      "observation_cutoff_ns": "300000000",
+      "snapshot_id": "redwood-rgbd-00000-00003@300000000"
+    }
+  ],
+  "catalog_sha256": "e1422cdb06a57a0d0cf1bfe98322386c80bb4bb3cb24f852a41515f38d3ff976",
+  "offline_end_ns": "26009285729803",
+  "browser": {
+    "errors": [],
+    "external_requests": [],
+    "request_failures": [],
+    "chromium": "156.0.8078.79"
+  },
+  "partial_counts": {
+    "arrival": 4,
+    "applied": 4
+  },
+  "observed_d_peak_rss_kib": 81648,
+  "replay_file_count": 139,
+  "replay_inventory_sha256": "7f910a9a86be0ba763d89a7e9c8984d90e3d513f4d857ccd9ea012bfb18f3933"
+}
