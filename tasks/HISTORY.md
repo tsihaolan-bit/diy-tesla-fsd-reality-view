@@ -13,3 +13,7 @@
 上一轮复核（成果 `b9c95cce795794138b7ec080677cbb859c83c4b7`）：四点 SPZ/高斯 PLY CPU 读回通过。MAINLINE 已用你的解码器核验 D 的 5860/9824 点两个实际 SPZ，最大单轴差小于 0.98 mm。Vulkan 原生显示、RR 性能尚未实测。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/1a17b9805c41a6d72c6593902de4084628de38c1/tasks/TASK.md)
 
 调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
+
+## 第三轮 · Isaac 个人测试
+
+本轮复核的成果 SHA 为 `8a61201396becbf151a2fed089e5a15d12f7ec25`。第二轮当前只有阶段成果，缺正式 RESULT.md。请先在原成果分支完成 v2.0 交付。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/7eee4cecbcf96727674ec23999d74b7123ee470c/tasks/TASK.md)。 维持 v2.0 为当前任务，第三轮暂列 tasks/NEXT.md。
