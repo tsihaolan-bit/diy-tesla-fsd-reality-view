@@ -136,6 +136,7 @@ def originals(source, build: Path, bundle: Path, timeline, capture, relative, ti
             identity = capture["cameras"][photo["camera_id"]]
             for name in ("role", "direction"):
                 photo[name] = photo[name] or identity[name]
-            # B owns the declared primary role for legacy D thumbnails.
-            photo["role"] = identity["role"]
+            if declared is None:
+                # B identifies a legacy D thumbnail whose filename carried no camera role.
+                photo["role"] = identity["role"]
     return list(photos.values())

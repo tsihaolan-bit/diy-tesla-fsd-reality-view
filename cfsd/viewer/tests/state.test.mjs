@@ -177,3 +177,13 @@ test("draft uses the rendered snapshot and expires in thirty seconds", () => {
   assert.equal(Date.parse(result.expires_at) - Date.parse(result.created_at), 30_000);
   assert.deepEqual(result.constraints, { local_only: true, historical_observation: true });
 });
+
+test("media PTS selects the held mask and supports backwards seeking", async () => {
+  const { maskFrameAt } = await import("../static/state.mjs");
+  const masks = ["0", "250000000", "510000001"].map((presentation_time_ns, frame_index) =>
+    ({ presentation_time_ns, frame_index }));
+  assert.equal(maskFrameAt(masks, .249).frame_index, 0);
+  assert.equal(maskFrameAt(masks, .510).frame_index, 2);
+  assert.equal(maskFrameAt(masks, .26).frame_index, 1);
+  assert.equal(maskFrameAt(masks, NaN), null);
+});

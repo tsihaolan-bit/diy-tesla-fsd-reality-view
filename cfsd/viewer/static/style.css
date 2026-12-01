@@ -30,6 +30,10 @@ iframe { opacity: 0; pointer-events: none; }
 iframe.active { opacity: 1; pointer-events: auto; }
 #media-view, #empty { display: grid; place-content: center; place-items: center; background: #10191d; }
 #media-view img, #media-view video { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.comparison { align-self: stretch; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 10px; padding: 65px 10px 10px; }
+.comparison figure { display: grid; margin: 0; gap: 8px; align-content: center; min-width: 0; }
+.comparison figcaption { color: var(--muted); font-size: 12px; }
+.comparison canvas, .comparison img { width: 100%; max-height: 45vh; object-fit: contain; image-rendering: pixelated; }
 #media-view { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 #empty { gap: 8px; background-image: linear-gradient(#29353980 1px, transparent 1px), linear-gradient(90deg, #29353980 1px, transparent 1px); background-size: 28px 28px; color: var(--muted); }
 #empty-detail { color: var(--amber); max-width: 85%; text-align: center; }
@@ -52,7 +56,7 @@ fieldset button, .timeline button { font-size: 12px; }
 .timeline { display: flex; gap: 7px; align-items: center; }
 #timeline { accent-color: var(--accent); flex: 1; min-width: 30px; }
 #t { min-width: 76px; text-align: right; font-family: var(--mono); font-size: 12px; }
-.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .readout span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
 .readout output { font: 11px var(--mono); overflow-wrap: anywhere; }
 aside { display: grid; align-content: start; gap: 10px; min-width: 0; }
@@ -78,6 +82,7 @@ li { overflow-wrap: anywhere; padding: 4px 0; }
   .viewport { height: 53vh; }
 }
 @media (max-width: 460px) {
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   header { padding: 9px; }
   .brand { gap: 5px; }
   h1 { font-size: 14px; }

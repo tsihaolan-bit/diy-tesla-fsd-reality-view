@@ -2,6 +2,7 @@
 
 import argparse
 from functools import partial
+from hashlib import file_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -23,9 +24,41 @@ PINS = {
     "three": ("0.180.0", ("build/three.module.js", "build/three.core.js",
              "examples/jsm/controls/OrbitControls.js", "examples/jsm/geometries/RoundedBoxGeometry.js",
              "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/loaders/KTX2Loader.js",
-             "examples/jsm/environments/RoomEnvironment.js", "examples/jsm/libs/meshopt_decoder.module.js")),
+             "examples/jsm/environments/RoomEnvironment.js", "examples/jsm/libs/meshopt_decoder.module.js",
+             "examples/jsm/utils/WorkerPool.js", "examples/jsm/libs/ktx-parse.module.js",
+             "examples/jsm/libs/zstddec.module.js", "examples/jsm/math/ColorSpaces.js",
+             "examples/jsm/utils/BufferGeometryUtils.js", "examples/jsm/postprocessing/Pass.js")),
     "@sparkjsdev/spark": ("2.4.0", ("dist/spark.module.min.js",)),
 }
+A_VENDOR_LOCK = "8370fe740ee2b508b0c87a0031e1417f0a343c05c8dfcd7abe5295cea497cdf1"
+
+
+def dependencies_for(npm, a_package):
+    if a_package:
+        root = relative(a_package, "web")
+        manifest = read_json(relative(a_package, "package_manifest.json"))
+        if manifest.get("schema_version") != 1 or manifest.get("vendor_lock_sha256") != A_VENDOR_LOCK:
+            raise ValueError("A package does not use the supported Three.js/Spark dependency lock")
+        assets = {name: expected for name, expected in manifest["files"].items() if name.startswith("vendor/")}
+        for package, (_, files) in PINS.items():
+            for name in (*files, "LICENSE"):
+                key = f"vendor/{package}/{name}"
+                if key not in assets:
+                    raise ValueError(f"Missing pinned entry in A package: {key}")
+        for name, expected in assets.items():
+            with relative(root, name).open("rb") as data:
+                if file_digest(data, "sha256").hexdigest() != expected:
+                    raise ValueError(f"A package dependency SHA-256 differs: {name}")
+        return relative(root, "vendor")
+    if npm:
+        for package, (version, files) in PINS.items():
+            root = relative(npm, package)
+            if read_json(root / "package.json")["version"] != version:
+                raise ValueError(f"{package} must be {version}")
+            absent = next((name for name in files if not (root / name).is_file()), None)
+            if absent:
+                raise ValueError(f"Missing pinned file: {package}/{absent}")
+    return npm
 
 
 def replace_once(text, old, new):
@@ -66,12 +99,14 @@ class Handler(BaseHTTPRequestHandler):
         self.offline = offline
         super().__init__(*args, **kwargs)
 
-    def payload(self, data, content_type, status=200):
+    def payload(self, data, content_type, status=200, extra_headers=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-cache")
+        for name, value in (extra_headers or {}).items():
+            self.send_header(name, value)
         if self.offline:
             self.send_header("Content-Security-Policy", OFFLINE_CSP)
         self.end_headers()
@@ -92,7 +127,16 @@ class Handler(BaseHTTPRequestHandler):
         payload = path.read_bytes()
         if suffix == "ppm":
             payload = ppm_as_png(payload)
-        self.payload(payload, mime)
+        if mime.startswith("video/") and self.headers.get("Range"):
+            first, last = video_range(self.headers["Range"], len(payload))
+            length = len(payload)
+            if first >= last:
+                self.payload(b"", mime, 416, {"Content-Range": f"bytes */{length}"})
+                return
+            self.payload(payload[first:last], mime, 206,
+                         {"Content-Range": f"bytes {first}-{last - 1}/{length}", "Accept-Ranges": "bytes"})
+        else:
+            self.payload(payload, mime)
 
     def do_GET(self):
         path = urlsplit(self.path).path
@@ -123,6 +167,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
 
+def video_range(field, length):
+    match = re.fullmatch(r"bytes=(\d*)-(\d*)", field)
+    if not match or not any(match.groups()):
+        return 0, 0
+    left, right = match.groups()
+    if not left:
+        return max(0, length - int(right)), length
+    return int(left), min(length, int(right) + 1) if right else length
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
@@ -130,32 +184,29 @@ def main():
     source.add_argument("--bundle", type=Path, help="unmodified single DIY web export")
     source.add_argument("--d-export", type=Path, help="D output directory containing web/index.json and build/")
     parser.add_argument("--b-capture", type=Path, help="B normalized output with snapshot.json and rig.json (for --d-export)")
-    parser.add_argument("--deps", type=Path, help="private node_modules containing upstream's pinned packages")
+    parser.add_argument("--c-results", type=Path, help="optional C enhancement index directory (for --d-export)")
+    deps = parser.add_mutually_exclusive_group()
+    deps.add_argument("--deps", type=Path, help="private node_modules containing upstream's pinned packages")
+    deps.add_argument("--a-package", type=Path, help="A's hash-locked offline package root (local vendor resources)")
     parser.add_argument("--offline", action="store_true", help="require matching local dependencies and reject external page resources")
     parser.add_argument("--inspect", action="store_true", help="print the normalized catalog and exit")
     parser.add_argument("--port", type=int, default=8775)
     args = parser.parse_args()
-    if args.b_capture and not args.d_export:
-        parser.error("--b-capture requires --d-export; --library v2.0 can declare b_capture")
-    if args.offline and not args.deps:
-        parser.error("--offline requires --deps pointing to pinned local node_modules")
+    if (args.b_capture or args.c_results) and not args.d_export:
+        parser.error("--b-capture and --c-results require --d-export or equivalent fields in --library v2.0")
+    if args.offline and not (args.deps or args.a_package):
+        parser.error("--offline requires --deps or --a-package with pinned local JavaScript")
     try:
-        library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export, b_capture=args.b_capture)
-        if args.deps:
-            for package, (version, files) in PINS.items():
-                root = args.deps / package
-                if read_json(root / "package.json")["version"] != version:
-                    raise ValueError(f"{package} must be {version}")
-                absent = next((name for name in files if not (root / name).is_file()), None)
-                if absent:
-                    raise ValueError(f"Missing pinned file: {package}/{absent}")
+        library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export,
+                          b_capture=args.b_capture, c_results=args.c_results)
+        dependencies = dependencies_for(args.deps, args.a_package)
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))
     if args.inspect:
         print(json.dumps({"scenes": library.scenes}, ensure_ascii=False))
         return
-    rendered = extended_viewer(ROOT / "viewer/viewer3d.html", bool(args.deps))
-    handler = partial(Handler, library=library, dependencies=args.deps, rendered=rendered, offline=args.offline)
+    rendered = extended_viewer(ROOT / "viewer/viewer3d.html", bool(dependencies))
+    handler = partial(Handler, library=library, dependencies=dependencies, rendered=rendered, offline=args.offline)
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Observer: http://127.0.0.1:{server.server_port}/", flush=True)
         try:

@@ -7,7 +7,7 @@ from pathlib import Path
 from cfsd.viewer.catalog import read_json
 
 
-def make_library(b_root, d_root, output):
+def make_library(b_root, d_root, output, view_result=None):
     capture = read_json(b_root / "snapshot.json")
     index = read_json(d_root / "web/index.json")
     scene_id, sid = capture["scene_id"], capture["snapshot_id"]
@@ -25,7 +25,7 @@ def make_library(b_root, d_root, output):
     folder = output.parent.resolve()
     bundle = d_root / "web" / item["path"]
     timeline = read_json(bundle / "timeline.json")
-    result = b_root / "view/view_result.json"
+    result = view_result or b_root / "view/view_result.json"
     doc = {"schema_version": "0.1", "scenes": [{
         "scene_id": scene_id, "title": "B 传感器与 D 几何交接验证", "source": capture["source"],
         "scope": "cutoff", "map_frame": f"{scene_id}_local_flu",
@@ -47,8 +47,9 @@ def main():
     parser.add_argument("--b", type=Path, required=True)
     parser.add_argument("--d", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--view-result", type=Path, help="optional B-normalized result file for this snapshot")
     args = parser.parse_args()
-    make_library(args.b, args.d, args.output)
+    make_library(args.b, args.d, args.output, args.view_result)
 
 
 if __name__ == "__main__":

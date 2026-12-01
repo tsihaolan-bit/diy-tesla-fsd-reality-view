@@ -42,6 +42,7 @@
           <legend>画面</legend>
           <button type="button" data-mode="geometry" aria-pressed="true">3D 几何</button>
           <button type="button" data-mode="original" aria-pressed="false">原始相机</button>
+          <button type="button" data-mode="projection" aria-pressed="false" hidden>投影记录</button>
           <button type="button" data-mode="ai_repair" aria-pressed="false" disabled>AI 修复</button>
           <button type="button" data-mode="ai_completion" aria-pressed="false" disabled>AI 补全</button>
         </fieldset>
@@ -61,6 +62,7 @@
         <div><span>采集截止</span><output id="observed">—</output></div>
         <div><span>图层生成</span><output id="completed">—</output></div>
         <div><span>采集链路接收</span><output id="received">—</output></div>
+        <div><span>源坐标系</span><output id="world">—</output></div>
       </div>
     </section>
     <aside>
@@ -75,6 +77,8 @@
         <dl>
           <div><dt>最后确认快照</dt><dd id="confirmed">—</dd></div>
           <div><dt>请求往返</dt><dd id="roundtrip">—</dd></div>
+          <div><dt>模拟链路等待</dt><dd id="link-wait">—</dd></div>
+          <div><dt>渲染器就绪</dt><dd id="render-ready">—</dd></div>
           <div><dt>过期丢弃</dt><dd id="discarded">0</dd></div>
         </dl>
       </section>
@@ -90,7 +94,7 @@
         <pre id="draft-json" hidden></pre>
       </section>
       <section class="panel log">
-        <div class="panel-heading"><h2>快照事件</h2></div>
+        <div class="panel-heading"><h2>快照事件</h2><button type="button" id="export-session">导出会话</button></div>
         <ol id="events"></ol>
       </section>
     </aside>

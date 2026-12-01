@@ -6,6 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 
 from .handoff import check_exposures, d_coordinates, originals, read_capture
+from .enhancement import read_index
 from .recording import source_info
 
 MEDIA = {
@@ -27,7 +28,7 @@ def read_json(path):
 
 
 def relative(base, name):
-    if not isinstance(name, str) or not name or not re.fullmatch(r"[\w./-]+", name, re.ASCII):
+    if not isinstance(name, str) or not name or not re.fullmatch(r"[\w@./-]+", name, re.ASCII):
         raise ValueError("Use a portable relative asset path")
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts:
@@ -213,14 +214,14 @@ def upstream_scene(bundle, timeline):
 
 
 class Library:
-    def __init__(self, manifest=None, bundle=None, d_export=None, b_capture=None):
+    def __init__(self, manifest=None, bundle=None, d_export=None, b_capture=None, c_results=None):
         self.bundles = []
         self.bundle_numbers = {}
         self.bundle_assets = {}
         self.layer_assets = {}
         self.scenes = []
         if d_export:
-            self.scenes.append(self.load_recording(d_export, b_capture))
+            self.scenes.append(self.load_recording(d_export, b_capture, c_results))
         elif bundle:
             bundle = bundle.resolve()
             timeline = read_json(relative(bundle, "timeline.json"))
@@ -231,7 +232,8 @@ class Library:
             if data.get("schema_version") == "2.0":
                 spec = data["recording"]
                 self.scenes.append(self.load_recording(relative(manifest.parent, spec["d_export"]),
-                    relative(manifest.parent, spec["b_capture"]) if spec.get("b_capture") else None))
+                    relative(manifest.parent, spec["b_capture"]) if spec.get("b_capture") else None,
+                    relative(manifest.parent, spec["c_results"]) if spec.get("c_results") else None))
             elif data.get("schema_version") == "0.1" and data.get("scenes"):
                 self.scenes = [self.scene(manifest.parent, s) for s in data["scenes"]]
             else:
@@ -239,10 +241,33 @@ class Library:
         if len({s["scene_id"] for s in self.scenes}) != len(self.scenes):
             raise ValueError("Duplicate scene ID")
 
-    def load_recording(self, d_export, b_capture):
+    def load_recording(self, d_export, b_capture, c_results):
         root = d_export.resolve()
         capture = read_capture(b_capture.resolve(), read_json, relative, ns) if b_capture else None
-        return self.scene(root, d_scene(root, capture))
+        scene = self.scene(root, d_scene(root, capture))
+        if c_results:
+            scene_id, results = read_index(c_results.resolve(), relative(root, "build"), read_json, relative)
+            if scene_id != scene["scene_id"]:
+                raise ValueError("C index is for another scene")
+            snapshots = {item["snapshot_id"]: item for item in scene["snapshots"]}
+            for (sid, view), row in results.items():
+                if sid not in snapshots:
+                    raise ValueError("C result is for an unknown D snapshot")
+                snapshot = snapshots[sid]
+                observed = layer_observation(row, snapshot["observed"])
+                if not set(row["source_ids"]) <= {item["frame_id"] for item in snapshot["source_frames"]}:
+                    raise ValueError("C result references an unknown observation")
+                for kind, mask in row["masks"].items():
+                    if row["enhanced"] is None:
+                        continue
+                    # Category membership is not an observation-support mask.
+                    descriptor = self.media(root, {"path": mask})
+                    descriptor["polarity"] = "white_changed"
+                    layer = {"media": self.media(root, {"path": row["enhanced"]}), "mask": descriptor,
+                             "comparison": self.media(root, {"path": row["original"]}), "observed": observed,
+                             "backend": row["backend"], "completed": completion(row)}
+                    snapshot["layers"].setdefault(kind, {"projections": {}})["projections"][view] = layer
+        return scene
 
     def register_bundle(self, folder):
         if folder in self.bundle_numbers:
@@ -351,13 +376,8 @@ class Library:
                                 mask=True) if mask else None
         if version == "1.0" and (observed_masks := result.get("observed_masks")):
             frames = observed_masks.get("frames", [])
-            if (len(frames) == 1 and frames[0].get("frame_index") == 0
-                    and str(frames[0].get("presentation_time_ns")) == "0" and not result.get("video_path")):
-                polarity = {"white_is_observed": "white_observed", "white_is_unknown": "white_unknown"}
-                descriptor = self.media(path.parent, {"path": frames[0]["path"],
-                                        "polarity": polarity.get(observed_masks.get("polarity"))}, mask=True)
-            else:
-                descriptor = {"status": "unsupported", "format": "B per-frame sequence"}
+            polarity = {"white_is_observed": "white_observed", "white_is_unknown": "white_unknown"}.get(observed_masks.get("polarity"))
+            descriptor = self.sequence_mask(path.parent, frames, polarity, bool(result.get("video_path")))
         projection = result.get("view_type")
         return {
             "media": self.media(path.parent, {"path": media}) if media else None,
@@ -368,15 +388,33 @@ class Library:
             "freshness": result.get("freshness"),
         }
 
+    def sequence_mask(self, folder, frames, polarity, video):
+        if not frames or not polarity or (len(frames) != 1 and not video):
+            return {"status": "unsupported", "format": "B per-frame sequence"}
+        previous = -1
+        items = []
+        for index, frame in enumerate(frames):
+            present = ns(frame.get("presentation_time_ns"))
+            if type(frame.get("frame_index")) is not int or frame["frame_index"] != index or int(present) <= previous:
+                raise ValueError("B masks need increasing presentation time and consecutive indices")
+            previous = int(present)
+            asset = self.media(folder, {"path": frame["path"], "polarity": polarity, "format": "png"}, mask=True)
+            items.append({"presentation_time_ns": present, "frame_index": index, **asset})
+        if not video:
+            if items[0]["presentation_time_ns"] != "0":
+                return {"status": "unsupported", "format": "B image mask time"}
+            return items[0]
+        return {"status": "available", "type": "sequence", "polarity": polarity, "frames": items}
+
     def scene(self, root, spec):
         scene_id = token(spec["scene_id"])
         scope = spec["scope"]
         if scope not in {"offline_full_sequence", "cutoff"}:
             raise ValueError("Unknown geometry scope")
+        source = source_info(spec.get("source", "unspecified"), spec.get("source_profile"))
         scene = {
             "scene_id": scene_id, "title": label(spec["title"]), "scope": scope,
-            "source": source_info(spec.get("source", "unspecified"), spec.get("source_profile"))["legacy_source"],
-            "source_profile": source_info(spec.get("source", "unspecified"), spec.get("source_profile")),
+            "source": source["legacy_source"], "source_profile": source,
             "map_frame": spec.get("map_frame"),
             "clock_anchor": None, "clock_mapping": None, "snapshots": [],
         }
