@@ -7,3 +7,9 @@
 新增专席，由负责人亲自创建。复用 D 的合成 SPZ/PLY、A 的相机轨迹以及 E 的视角定义。上游 nvpro-samples/vk_gaussian_splatting（d9253468591e03ede90ee519d81d500f444362ef）已有 PLY、SPZ 和可选 DLSS 相关实现，先核对具体版本、构建选项及许可。 [Vulkan 样例](https://github.com/nvpro-samples/vk_gaussian_splatting/tree/d9253468591e03ede90ee519d81d500f444362ef)
 
 首版全文保存在本分支首次任务提交的 `tasks/TASK.md`。查看任一旧版可使用 `git log --follow -- tasks/TASK.md` 和 `git show <任务提交>:tasks/TASK.md`。后续发布在本分支追加提交和历史行，保留旧提交；验收结论记录所审成果 SHA。
+
+## v2.0 · DIY-P0-F-002 · 独立场景读回、轨迹与神经图形对照工具
+
+上一轮复核（成果 `b9c95cce795794138b7ec080677cbb859c83c4b7`）：四点 SPZ/高斯 PLY CPU 读回通过。MAINLINE 已用你的解码器核验 D 的 5860/9824 点两个实际 SPZ，最大单轴差小于 0.98 mm。Vulkan 原生显示、RR 性能尚未实测。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/1a17b9805c41a6d72c6593902de4084628de38c1/tasks/TASK.md)
+
+调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
