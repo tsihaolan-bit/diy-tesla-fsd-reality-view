@@ -25,3 +25,9 @@ PYTHONPATH="$DIY_D_CHECKOUT:$PWD" python -m cfsd.geometry build "$work/$variant-
 ```
 
 需要评估统计时，在生成命令中另加 `--truth "$work/$variant-eval-only"`，该目录须在录制目录之外，不传给 D。D 从 Rig 目录读取 `observations.json` 及相对资源。E 可按 `rig.json` 中的 `front`、`left` 选图，用 `snapshot.json` 的 `camera_id + rig_index` 找原始曝光。原版 loader 的默认容差下，本次 `short` 已实测返回 23 个 master 组。后续提交将补齐严格同步准入、诊断与 bag 入口。
+
+## 严格准入与回放
+
+第二轮正式使用 `build-recording`，参数与上面的 `build` 一致。它默认拒收没有同步组的 `skew33`，退出码为 2。用 `--mode diagnostic` 可保留两路可读记录及错时统计。使用 `validate-recording --data "$work/$variant-rig"` 复验同步索引、实际 native loader 计数及原世界往返。
+
+E 的真实交接经过离线目录入口验证。整段在首个截止点提供 front/left，在槽 125 只提供 left-0125，在槽 132 恢复 front/left。可直接用 [切换与来源标签用例](cross_check.json) 核对。[入口说明](../../../cfsd/sensors/ROUND2.md)

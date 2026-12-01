@@ -18,7 +18,7 @@ def _indexed(records, key="frame_id"):
     return indexed
 
 
-def validate_capture(root, *, run_loader=False):
+def validate_capture(root, *, run_loader=False, loader_tolerance=None):
     root = Path(root).resolve()
     snapshot, rig, bridge = [read_json(root / name) for name in ("snapshot.json", "rig.json", "scene_manifest.json")]
     key = snapshot["scene_id"], snapshot["snapshot_id"]
@@ -160,7 +160,7 @@ def validate_capture(root, *, run_loader=False):
     if run_loader:
         from rv.sources import load_rig
 
-        scene = load_rig(root)
+        scene = load_rig(root) if loader_tolerance is None else load_rig(root, tol=loader_tolerance)
         require(scene.cams == order, "Upstream loader returned different camera order")
         local_time_origin = min(rig["frames"][camera][0][0] for camera in order)
         local_xyz_origin = np.asarray(rig["frames"][order[0]][0][2])[:3, 3]

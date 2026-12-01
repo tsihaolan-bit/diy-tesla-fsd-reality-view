@@ -136,8 +136,12 @@ def _lidar_subset(depth):
                                      (row - K[1, 2]) / K[1, 1] * zs, zs)), 9).astype("<f4")
 
 
-def _write_truth(truth, witnesses, seed):
+def _write_truth(truth, witnesses, rasters, seed):
     truth.mkdir(parents=True, exist_ok=False)
+    (truth / "rasters").mkdir()
+    for frame_id, moving, unoccluded in rasters:
+        np.save(truth / "rasters" / f"{frame_id}-moving.npy", moving, allow_pickle=False)
+        np.save(truth / "rasters" / f"{frame_id}-uncensored-mm.npy", unoccluded, allow_pickle=False)
     write_json(truth / "evaluation_only.json", {"recording": NAME, "seed": seed,
                "sampled_exposures": witnesses, "object_names": [item[3] for item in _objects(seed)],
                "generator": "analytic_synthetic_first_hit", "reconstruction_input": False})
@@ -165,7 +169,7 @@ def generate(output, variant, seed=SEED, truth=None):
     snapshot = f"{NAME}-{variant}"
     mounts = _mounts()
     objects = _objects(seed)
-    frames, witnesses = [], []
+    frames, witnesses, truth_rasters = [], [], []
     known_point = None
     gap = [index for index in slots if index in FRONT_GAP]
     provenance = {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic"}
@@ -215,11 +219,15 @@ def generate(output, variant, seed=SEED, truth=None):
                     }
                 if truth is not None and (index % 4 == 0 or index in [slots.start, slots.stop - 1]):
                     _, unoccluded, _ = _raster(camera, objects)
+                    moving_pixels = labels == len(objects) + 2
+                    truth_rasters.append((frame_id, moving_pixels, unoccluded))
                     witnesses.append({
                         "frame_id": frame_id, "timestamp_ns": str(stamp),
-                        "moving_visible_pixels": int(np.count_nonzero(labels == len(objects) + 2)),
+                        "moving_visible_pixels": int(np.count_nonzero(moving_pixels)),
                         "hidden_background_pixels": int(np.count_nonzero((depth > 0) & (unoccluded > depth))),
                         "left_reveal_visible_pixels": int(np.count_nonzero(labels == 6)),
+                        "moving_mask": f"rasters/{frame_id}-moving.npy",
+                        "depth_without_occluder_mm": f"rasters/{frame_id}-uncensored-mm.npy",
                         "occluder_source_world_bounds_m": [(pos + ORIGIN).tolist() for pos in moving[:2]],
                     })
         cutoff = EPOCH_NS + (slots.stop - 1) * PERIOD_NS + skew_ns
@@ -260,7 +268,7 @@ def generate(output, variant, seed=SEED, truth=None):
         })
         digest = _index_hash(root)
         if truth is not None:
-            _write_truth(truth, witnesses, seed)
+            _write_truth(truth, witnesses, truth_rasters, seed)
         root.rename(output)
     return {"variant": variant, "seed": seed, "frames": len(frames), "sha256_manifest": digest,
             "nominal_duration_s": len(slots) / 10, "primary_camera_id": "front", "left_offset_ns": str(skew_ns)}

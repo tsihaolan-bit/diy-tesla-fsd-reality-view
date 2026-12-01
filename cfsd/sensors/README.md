@@ -81,3 +81,7 @@ python -m cfsd.sensors validate-c-view --view /path/to/DIY-C/sample/view.json
 - StreetNVS 条件视频可沿用旧模块，DIY 播放入口直接用 RGB 和标定。已固定的旧 B、D 合成样例分别用 `legacy-calibration --profile legacy-b|legacy-d` 生成合成标定。
 
 固定提交、软件版本、验收证据及跨组命令见 [RESULT.md](../../reports/DIY-B/RESULT.md)。第三方记录见 [NOTICE](NOTICE)。
+
+## 第二轮录制入口
+
+[第二轮目录序列、同步准入与离线 ROS 2 bag](ROUND2.md) · [共同录制及哈希](../../reports/DIY-B/round2/HANDOFF.md)

@@ -305,7 +305,7 @@ def _diy_d_sidecar(snapshot, frames, validity, lidars):
                 row.update(lidar_path=lidar["path"], lidar_frame=sensor_id, lidar_fields=lidar["fields"],
                            lidar_timestamp_ns=lidar["timestamp_ns"])
         observations.append(row)
-    return {
+    output = {
         "format": "diy-d-rig/1", "rig_path": "rig.json", "axes": "FLU", "units": "m",
         "scene_id": snapshot["scene_id"], "snapshot_id": snapshot["snapshot_id"], "source": snapshot["source"],
         "clock_domain": snapshot["observation_clock_domain"], "origin_ns": snapshot["time_origin_ns"],
@@ -313,9 +313,18 @@ def _diy_d_sidecar(snapshot, frames, validity, lidars):
         "observation_cutoff_ns": snapshot["observation_cutoff_ns"], "views": snapshot["view_requests"],
         "observations": observations, "lidars": sensors, "omitted_sensors": omitted,
     }
+    for key in ("capture_provenance", "input_sha256", "primary_camera_id", "camera_identity", "source_descriptor"):
+        if key in snapshot:
+            output[key] = snapshot[key]
+    if "primary_camera_id" in snapshot:
+        output["capture_world_mapping"] = {
+            key: snapshot[key] for key in ("source_world_frame", "T_flu_source_world", "translation_origin_m")
+        }
+        output["sync_index_path"] = "sync_groups.json"
+    return output
 
 
-def export_capture(manifest, calibration_path, output, max_skew_ns=50_000_000):
+def export_capture(manifest, calibration_path, output, max_skew_ns=50_000_000, *, allow_missing_cameras=False):
     manifest = Path(manifest).resolve()
     document = read_json(manifest)
     calibration = read_json(calibration_path)
@@ -331,7 +340,10 @@ def export_capture(manifest, calibration_path, output, max_skew_ns=50_000_000):
     profile, centre, world_axes, order, camera_poses = _coordinate_setup(document, calibration)
     captures, dropped = _select_frames(document, source_clock, camera_poses, cutoff, max_skew_ns)
     counts = Counter(item[2]["camera_id"] for item in captures)
-    require(all(counts[c] for c in order), f"Missing camera observations: {[c for c in order if not counts[c]]}")
+    missing = [camera for camera in order if not counts[camera]]
+    require(not missing or allow_missing_cameras, f"Missing camera observations: {missing}")
+    order = [camera for camera in order if counts[camera]]
+    require(order, "No readable RGB observations before cutoff")
 
     master = next(frame for _, _, frame, _ in captures if frame["camera_id"] == order[0])
     master_ego, _, _ = _ego_and_camera(master, camera_poses[order[0]])
