@@ -224,13 +224,18 @@ def prepare(args, receipt):
     py = [sys.executable, "-B", "-m"]
     b = root / "peers/B"
     d_checkout = root / "peers/D"
+    protocol = spec["recording"].get("b_protocol", "capture")
+    if protocol not in ("capture", "strict-recording"):
+        raise ValueError(f"Unknown B CLI protocol: {protocol}")
     recording = stage(root, "capture", b, lambda dst: [*py, "cfsd.sensors.capture_sequence", "--variant",
                       args.variant, "--seed", str(settings["seed"]), "--output", dst], receipt)
     receipt["input_files"] = len(check_record(recording, expected))
-    rig = stage(root, "rig", b, lambda dst: [*py, "cfsd.sensors", "build", "--manifest", recording / "capture.json",
+    build_verb = "build-recording" if protocol == "strict-recording" else "build"
+    rig = stage(root, "rig", b, lambda dst: [*py, "cfsd.sensors", build_verb, "--manifest", recording / "capture.json",
                 "--calibration", recording / "calibration.json", "--output", dst], receipt)
-    command([*py, "cfsd.sensors", "validate-capture", "--data", rig, "--load-rig"], root / "peers/B",
-            root / "b-validate.log", receipt, "b_validate")
+    check = (["validate-recording", "--data", rig] if protocol == "strict-recording"
+             else ["validate-capture", "--data", rig, "--load-rig"])
+    command([*py, "cfsd.sensors", *check], b, root / "b-validate.log", receipt, "b_validate")
     d = root / "d"
     d.mkdir(exist_ok=True)
     build = stage(d, "build", d_checkout, lambda dst: [
