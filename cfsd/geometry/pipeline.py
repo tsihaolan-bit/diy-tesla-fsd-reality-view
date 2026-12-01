@@ -53,12 +53,25 @@ def groups(scene, cutoff, max_skew):
             else:
                 times.append(t)
         else:
-            if f.get("depth_path") or f.get("lidar_path"):
-                batches[epoch].append((f, min(times), max(times)))
+            batches[epoch].append((f, min(times), max(times)))
     return batches
 
 
-def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutoff, root, context, seq, conservative=False):
+def snapshot(
+    folder,
+    scene,
+    history,
+    batch,
+    static,
+    current,
+    voxel,
+    epoch,
+    cutoff,
+    root,
+    context,
+    seq,
+    conservative=False,
+):
     xyz, rgb, w = static
     latest, colors, dyn = current
     bundle = folder / "bundle"
@@ -79,11 +92,13 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
     )
     (bundle / "front").mkdir()
     images = originals(folder, root, batch, context)
-    front = next((f for f,_,_ in batch if f["camera_id"]==context["front_camera_id"]),None)
+    front = next(
+        (f for f, _, _ in batch if f["camera_id"] == context["front_camera_id"]), None
+    )
     primary = batch[0][0] if front is None else front
     if front is not None:
-        with Image.open(resource(root,front["rgb_path"])) as src:
-            src.convert("RGB").save(bundle/"front/current.jpg",quality=92)
+        with Image.open(resource(root, front["rgb_path"])) as src:
+            src.convert("RGB").save(bundle / "front/current.jpg", quality=92)
     frame = dict(
         t=(ns(primary["timestamp_ns"]) - ns(scene["origin_ns"])) * 1e-9,
         T_we=primary["T_we"].tolist(),
@@ -104,15 +119,19 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
             static, latest, colors, dyn, cam, voxel
         )
         if conservative:
-            reason=apply_guard(image,z,mask,dynamic,confirmed)
-            Image.fromarray(reason).save(dest/"rejection.png")
-        undetermined = mask & ~dynamic if any(not f["dynamic_mask_supplied"] for f in history) else np.zeros_like(mask)
+            reason = apply_guard(image, z, mask, dynamic, confirmed)
+            Image.fromarray(reason).save(dest / "rejection.png")
+        undetermined = (
+            mask & ~dynamic
+            if any(not f["dynamic_mask_supplied"] for f in history)
+            else np.zeros_like(mask)
+        )
         Image.fromarray(image).save(dest / "rgb.png")
         for filename, data in [
             ("support", mask),
             ("dynamic", dynamic),
             ("current", confirmed),
-            ("undetermined",undetermined),
+            ("undetermined", undetermined),
         ]:
             Image.fromarray(data.astype("u1") * 255).save(dest / (filename + ".png"))
         np.save(dest / "depth.npy", z)
@@ -168,29 +187,46 @@ def snapshot(folder, scene, history, batch, static, current, voxel, epoch, cutof
         **context,
     )
     for cam in scene["views"]:
-        c_frame(folder/"views"/cam["request_id"],cam,meta,seq,frame["t"])
+        c_frame(folder / "views" / cam["request_id"], cam, meta, seq, frame["t"])
     write(folder / "source.json", meta)
     return meta
 
 
-def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_camera=None, key_every=1, conservative=False, sync_rig=False, require_sync=False):
+def build(
+    path,
+    output,
+    cutoff=None,
+    voxel=0.045,
+    max_skew=50_000_000,
+    front_camera=None,
+    key_every=1,
+    conservative=False,
+    sync_rig=False,
+    require_sync=False,
+):
     check(voxel > 0 and np.isfinite(voxel) and max_skew >= 0, "invalid voxel/skew")
     scene = load(path, cutoff)
     limit = ns(scene["observation_cutoff_ns"])
     if cutoff is not None:
         limit = min(limit, ns(cutoff))
-    context = calibration_context(scene,path.parent,front_camera)
-    if (path.parent/"snapshot.json").is_file() and (path.parent/"lidar.json").is_file():
-        lidar_samples(scene,path.parent)
-    sync = align(scene,path.parent,context["front_camera_id"],require_sync) if sync_rig or require_sync else None
-    check(type(key_every) is int and key_every>=1,"invalid keyframe interval")
+    context = calibration_context(scene, path.parent, front_camera)
+    if (path.parent / "snapshot.json").is_file() and (
+        path.parent / "lidar.json"
+    ).is_file():
+        lidar_samples(scene, path.parent)
+    sync = (
+        align(scene, path.parent, context["front_camera_id"], require_sync)
+        if sync_rig or require_sync
+        else None
+    )
+    check(type(key_every) is int and key_every >= 1, "invalid keyframe interval")
     eligible = groups(scene, limit, max_skew)
     check(eligible, "no eligible measured observations at cutoff")
     history, entries, static = [], [], empty_cloud()
     last_time = None
-    trajectory=[]
-    previous_cameras=None
-    for seq,(epoch, batch) in enumerate(sorted(eligible.items())):
+    trajectory = []
+    previous_cameras = None
+    for seq, (epoch, batch) in enumerate(sorted(eligible.items())):
         # Freeze exact membership using each epoch's acquired resources. Reject overlapping
         # batches: a later group must not retroactively provide an earlier "current" object.
         first = min(v for _, v, _ in batch)
@@ -202,7 +238,11 @@ def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_cam
         last_time = cutoff
         current = []
         for f, start, end in batch:
-            x, c, d = observation(path.parent, f)
+            if f.get("depth_path") or f.get("lidar_path"):
+                x, c, d = observation(path.parent, f)
+            else:
+                x, c, _ = empty_cloud()
+                d = np.empty(0, bool)
             current.append((x, c, d))
             history.append(
                 dict(
@@ -229,18 +269,55 @@ def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_cam
             )
         x, c, d = (np.concatenate(parts) for parts in zip(*current))
         static = fused(static, x[~d], c[~d], voxel)
-        cameras = [f["camera_id"] for f,_,_ in batch]
-        keep = seq%key_every==0 or seq==len(eligible)-1 or set(cameras)!=previous_cameras
-        previous_cameras=set(cameras)
-        trajectory.append(dict(epoch_ns=str(epoch),observed_until_ns=str(cutoff),retained=keep,
-             observations=[dict(frame_id=f["frame_id"],camera_id=f["camera_id"],timestamp_ns=str(f["timestamp_ns"]),
-                                T_we=f["T_we"].tolist(),T_world_camera=f["T_world_camera"].tolist()) for f,_,_ in batch]))
+        cameras = [f["camera_id"] for f, _, _ in batch]
+        keep = (
+            seq % key_every == 0
+            or seq == len(eligible) - 1
+            or set(cameras) != previous_cameras
+        )
+        previous_cameras = set(cameras)
+        source_images = originals(
+            output, path.parent, batch, context, prefix=f"raw/g{seq:05d}-c"
+        )
+        trajectory.append(
+            dict(
+                originals=source_images,
+                epoch_ns=str(epoch),
+                observed_until_ns=str(cutoff),
+                retained=keep,
+                observations=[
+                    dict(
+                        frame_id=f["frame_id"],
+                        camera_id=f["camera_id"],
+                        timestamp_ns=str(f["timestamp_ns"]),
+                        T_we=f["T_we"].tolist(),
+                        T_world_camera=f["T_world_camera"].tolist(),
+                    )
+                    for f, _, _ in batch
+                ],
+            )
+        )
+        if len(static[0]) == 0:
+            trajectory[-1]["retained"] = False
+            continue
         if not keep:
             continue
         name = f"s{seq:05d}"
         folder = output / name
         meta = snapshot(
-            folder, scene, history, batch, static, (x, c, d), voxel, epoch, cutoff,path.parent,context,seq,conservative
+            folder,
+            scene,
+            history,
+            batch,
+            static,
+            (x, c, d),
+            voxel,
+            epoch,
+            cutoff,
+            path.parent,
+            context,
+            seq,
+            conservative,
         )
         entries.append(
             dict(
@@ -249,7 +326,7 @@ def build(path, output, cutoff=None, voxel=0.045, max_skew=50_000_000, front_cam
                 path=name,
             )
         )
-    write(output/"trajectory.json",dict(**context,sync=sync,groups=trajectory))
+    write(output / "trajectory.json", dict(**context, sync=sync, groups=trajectory))
     write(
         output / "index.json",
         dict(
@@ -282,12 +359,14 @@ def export(build_dir, output):
             check=True,
         )
         meta = read(src / "source.json")
-        if (src/"originals").is_dir():
-            shutil.copytree(src/"originals",dst/"originals")
+        if (src / "originals").is_dir():
+            shutil.copytree(src / "originals", dst / "originals")
         # Point exchange and image products stay with the build. Link by snapshot ID, not by host paths.
         write(dst / "source.json", {k: v for k, v in meta.items() if k != "views"})
-    if (build_dir/"trajectory.json").is_file():
-        shutil.copyfile(build_dir/"trajectory.json",output/"trajectory.json")
+    if (build_dir / "raw").is_dir():
+        shutil.copytree(build_dir / "raw", output / "raw")
+    if (build_dir / "trajectory.json").is_file():
+        shutil.copyfile(build_dir / "trajectory.json", output / "trajectory.json")
     write(output / "index.json", index)
 
 
