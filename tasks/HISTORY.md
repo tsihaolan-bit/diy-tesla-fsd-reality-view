@@ -7,3 +7,9 @@
 10 项 CPU 测试已复验，含缩小的原版模块与 1/2/4/6 个 CPU 逻辑分片。沿用独立参考、数值等价、计时与失败记录；暂缓 StreetNVS 多卡分片开发。 [旧实现](https://github.com/tsihaolan-bit/Challenger_localVLM/tree/7407aa5d2149adcb812543d843635cff7bb9506a/nvs/inference) · [旧结果与原始证据](https://github.com/tsihaolan-bit/Challenger_localVLM/blob/7407aa5d2149adcb812543d843635cff7bb9506a/reports/NVS-C/RESULT.md)
 
 首版全文保存在本分支首次任务提交的 `tasks/TASK.md`。查看任一旧版可使用 `git log --follow -- tasks/TASK.md` 和 `git show <任务提交>:tasks/TASK.md`。后续发布在本分支追加提交和历史行，保留旧提交；验收结论记录所审成果 SHA。
+
+## v2.0 · DIY-P0-C-002 · 将画质增强接入 D 的真实交付格式并交给 E
+
+上一轮复核（成果 `8c0647298e7034b1c19bebc752c3a9063580cfed`）：CPU 异步队列、关键帧回退、修复与补全掩码已复验；上轮使用本组合成帧。D 交付的半整数像素中心、相机位姿方向与 C 的入口需显式转换。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/31a90ab49253292d50fef8259a23235704ec14cc/tasks/TASK.md)
+
+调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
