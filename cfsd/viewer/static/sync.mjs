@@ -102,7 +102,8 @@ function showGeometry(slot, geometry, orientation) {
 }
 
 function updateReadiness() {
-  if (ready || !switchedGeometryId || loadedOriginals.size !== Object.keys(replay.originals).length) return;
+  if (ready || (live && !finalReady) || !switchedGeometryId ||
+      loadedOriginals.size !== Object.keys(replay.originals).length) return;
   const all = [...geometryById.keys()].every((id) => drawn.has(id));
   if (!all) return;
   ready = true;
@@ -295,10 +296,10 @@ function linkState() {
 
 async function verifySequence() {
   if (!replay || !connected || verifying) throw new Error("验收需要已就绪的本地索引");
-  pause();
+  holdConfirmed();
   verifying = true;
   linkState();
-  const saved = { index, view };
+  const saved = { index, view, cutoff: current?.cutoff_ns };
   try {
     const originals = Object.values(replay.originals).filter((item) => !loadedOriginals.has(item.frame_id));
     const failures = [];
@@ -314,24 +315,26 @@ async function verifySequence() {
       const i = replay.ticks.findIndex((tick) => tick.geometry_id === snapshot.snapshot_id);
       if (i < 0) continue;
       // Sparse forward-only observations can fall outside one camera preset.
-      for (const orientation of ["follow", "side"]) {
+      for (const orientation of Object.keys(presets)) {
         view = orientation;
         await select(i, { forceProbe: true });
         if (drawn.has(snapshot.snapshot_id)) break;
       }
     }
-    const first = replay.ticks.findIndex((tick) => tick.geometry_id);
-    if (first >= 0) {
+    const target = replay.ticks.findIndex((tick) =>
+      live && liveState?.final_snapshot_id ? tick.geometry_id === liveState.final_snapshot_id : Boolean(tick.geometry_id));
+    if (target >= 0) {
       view = "follow";
-      await select(first, { forceProbe: true });
+      await select(target, { forceProbe: true });
       view = "side";
-      await select(first, { forceProbe: true });
+      await select(target, { forceProbe: true });
     }
     updateReadiness();
     return { ready, originals_decoded: loadedOriginals.size, geometries_drawn: drawn.size, failures };
   } finally {
     view = saved.view;
-    await select(saved.index);
+    const position = replay.ticks.findIndex((tick) => tick.cutoff_ns === saved.cutoff);
+    await select(position >= 0 ? position : saved.index);
     verifying = false;
     linkState();
   }
@@ -366,7 +369,12 @@ function setReplay(scene) {
     replay.source.container, replay.input_sha256].filter(Boolean).join(" · ");
   if (replay.source.legacy_source === "public_dataset") {
     $("source").textContent += " · 相机坐标标记";
-    if (replay.source.container === "redwood_rgbd_zip") $("source").textContent += " · 10 Hz 演示时钟";
+    if (replay.source.container === "redwood_rgbd_zip") {
+      $("source").textContent += " · 10 Hz 演示时钟";
+      $("captured-label").textContent = "演示时刻（原采集时间未知）";
+    } else if (replay.source.container === "kitti_detection_demo") {
+      $("captured-label").textContent = "单帧索引（原采集时间未知）";
+    }
   }
   $("domain").textContent = replay.clock_domain;
   for (const camera of replay.cameras) {
@@ -398,7 +406,7 @@ async function followHead() {
   if (!replay || loadingHead || !connected || !realtime || verifying || transportLost) return;
   loadingHead = true;
   try {
-    while (realtime && connected && !transportLost) {
+    while (realtime && connected && !transportLost && !verifying) {
       const first = !current && replay.ticks.findIndex((tick) => tick.geometry_id);
       const target = Number.isInteger(first) && first >= 0 ? first : replay.ticks.length - 1;
       const tick = replay.ticks[target];

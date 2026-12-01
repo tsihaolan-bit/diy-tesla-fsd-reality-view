@@ -99,6 +99,8 @@ async function stream(page, context) {
   assert.notDeepEqual(side.eye, second.eye);
   const top = await switchView(page, "bev", next.snapshot.snapshot_id);
   assert.notDeepEqual(top.eye, side.eye);
+  assert(!(await events(page)).some(({ type }) => type === "sequence_interaction_ready"),
+    "a view switch on a partial publication must not mark the whole sequence ready");
 
   if (scenario === "stream") {
     await page.locator("#live-mode").click();
@@ -246,6 +248,8 @@ async function main() {
       pixelProof(first);
       const trace = await page.evaluate(() => window.diySyncReplay.verifySequence());
       assert(trace.ready);
+      const final = await event(page, "final_snapshot_interaction_ready");
+      pixelProof(final);
       result = { first, trace };
     } else result = await stream(page, context);
     assert.deepEqual(pageErrors, []);
