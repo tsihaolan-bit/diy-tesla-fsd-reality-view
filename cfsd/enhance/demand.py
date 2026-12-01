@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 
 from .imaging import mock
-from .worker import Enhancer, raw
+from .worker import Enhancer
 
 
 @dataclass(frozen=True)
@@ -18,12 +18,14 @@ class Demand:
         self.selection = None
         self.epoch = 0
         self.last_request = None
+        self.displayed_seq = -1
 
     def select(self, frame, projection):
         if self.selection and (frame.scope, projection) == (self.selection.scope, self.selection.projection):
             return self.selection
         self.epoch += 1
         self.selection = Selection(self.epoch, frame.scope, projection)
+        self.displayed_seq = -1
         self.worker.reset(frame.scope)
         self.last_request = None
         return self.selection
@@ -43,7 +45,15 @@ class Demand:
             self.last_request = frame.seq, ticket
         return ticket
 
+    def accept(self, token, frame):
+        # The UI owner calls this again immediately before any delayed paint callback.
+        if token != self.selection or frame.scope != token.scope or frame.seq < self.displayed_seq:
+            return False
+        self.displayed_seq = frame.seq
+        return True
+
     def display(self, token, frame):
-        if token != self.selection or frame.scope != token.scope:
-            return raw(frame, "obsolete_selection")
-        return self.worker.view(frame)
+        if not self.accept(token, frame):
+            return None
+        result = self.worker.view(frame)
+        return result if self.accept(token, frame) else None

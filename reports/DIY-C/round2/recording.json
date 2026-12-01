@@ -1,0 +1,143 @@
+{
+  "recording": {
+    "format_version": "2.0",
+    "recording": "diy-b-turn-occlusion",
+    "variant": "full",
+    "seed": 42002,
+    "capture": "capture.json",
+    "calibration": "calibration.json",
+    "integrity": "SHA256SUMS",
+    "capture_provenance": {
+      "acquisition": "procedural",
+      "container": "directory_sequence",
+      "nature": "synthetic"
+    },
+    "image_size": [
+      64,
+      40
+    ],
+    "nominal_hz_per_camera": 10,
+    "slot_interval": [
+      0,
+      300
+    ],
+    "nominal_duration_ns": "30000000000",
+    "camera_order": [
+      "front",
+      "left"
+    ],
+    "primary_camera_id": "front",
+    "source_clock_domain": "diy_b_synthetic_sensor_ns",
+    "source_clock_origin_ns": "1799999999000000123",
+    "left_offset_ns": "7000000",
+    "observation_cutoff_ns": "1800000028907000123",
+    "retained": {
+      "front": 293,
+      "left": 300
+    },
+    "dropped_front_slots": [
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131
+    ],
+    "lidar_capture_ids": [
+      "front-0116",
+      "front-0117",
+      "front-0118",
+      "front-0119",
+      "front-0120"
+    ],
+    "asset_sampling": "all retained first-hit RGB/depth frames; five source-local sparse LiDAR captures",
+    "truth_location": "separate evaluation directory generated only with --truth",
+    "generator": "python -m cfsd.sensors.capture_sequence --variant full --seed 42002 --output NEW_DIR"
+  },
+  "b_checksums_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+  "exposure_count": 593,
+  "slots": 300,
+  "sync": {
+    "method": "rv.sources.load_rig",
+    "tolerance_ns": "20000000",
+    "matched": 293,
+    "unmatched": 7,
+    "master": "front"
+  },
+  "snapshots": [
+    "s00000",
+    "s00100",
+    "s00125",
+    "s00132",
+    "s00200",
+    "s00299"
+  ],
+  "missing_originals": [
+    [
+      "s00125",
+      "front"
+    ]
+  ],
+  "checked_originals": [
+    {
+      "frame_id": "front-0000",
+      "d_sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995",
+      "b_sha256": "ebe8dfc6e9ce35405e716fc02e4b9f538595feb8d57d58c42a6cea553790747f"
+    },
+    {
+      "frame_id": "left-0000",
+      "d_sha256": "fd8d01531281c921c6f526496b7c48ecca6bd492c21b07a6aa9f4bbbe28ebd93",
+      "b_sha256": "1a634c64ee81b4f6132d39318c580bda6d8ac67ff33cfe7edcf8e3756234817f"
+    },
+    {
+      "frame_id": "front-0100",
+      "d_sha256": "d09eeacc9455f6dfe19f69af7c40c5dc25a897409d2cb9fb4e7afa4bba9d0acc",
+      "b_sha256": "6127d8e6fb8ea07ca4407e91969336b9b9eb8bd060155b2ba537f4fbc62e3869"
+    },
+    {
+      "frame_id": "left-0100",
+      "d_sha256": "eebd19544c9cbb2fbbe2beb9ad6a03c4e5c51b2e337121e1f74593d93523ea35",
+      "b_sha256": "e43ee870f03f528a9243984f07d00eaaff37fe7cc508d8bde4213b51eda65613"
+    },
+    {
+      "frame_id": "left-0125",
+      "d_sha256": "597e309b3a1cb95bae38253285461f83fcb08d08fe5ed4e071fbd142c1a54538",
+      "b_sha256": "1e9d229a4a06e8b053906c1e4a221b173127211b6abf3888abc02098f9a779de"
+    },
+    {
+      "frame_id": "front-0132",
+      "d_sha256": "0f648486a4dab7675540c8130597eb6bf7ec298c8ce631dd4d1280835ffbbc3b",
+      "b_sha256": "0938bf918e8b914df0bcd837f8ec7acb8b9d4957b0f28968e2a3535e61ae957d"
+    },
+    {
+      "frame_id": "left-0132",
+      "d_sha256": "4ef9b749862148d0457d9e3800df760d03cf7492d4522d820ec18e78dca773e1",
+      "b_sha256": "51f546dc1a3c630e6005f2302378bba5b8c328fbb636c76adffa84cd832168e3"
+    },
+    {
+      "frame_id": "front-0200",
+      "d_sha256": "2db59d0a76029b45c3b3c1e17b18d7088390c69adddeee76f0a7a7d5285f5dd4",
+      "b_sha256": "490a872d66b67d95ffe1bb1eba108171783810118f12fca522d3fdd846745191"
+    },
+    {
+      "frame_id": "left-0200",
+      "d_sha256": "ecc9d7e67336ee4a9846f2ffd312aa1e923da5438453e64f7d93e4fc3050834b",
+      "b_sha256": "7489b6967e38254cd3dffd931cbce62ecfa964a53f1f48e204debec01486a971"
+    },
+    {
+      "frame_id": "front-0299",
+      "d_sha256": "85f53238f54c58a17d7c687f1c4e7eba6b959977830375d709a8a020f0cf939f",
+      "b_sha256": "d9ee8564dd573875b692c03272a4c64d36347c1b5bc0a843531cb633f9060cbe"
+    },
+    {
+      "frame_id": "left-0299",
+      "d_sha256": "adc6c217fa71e5f48cf3bd229e972a8328b2ff2b247acc7f9d5d8d9185db3fc8",
+      "b_sha256": "f8b2db9f631adba05bb6eb378501af639971c0d7074c5ce4e7bacbe8a32262c7"
+    }
+  ],
+  "rebuild_input_files": 121,
+  "rebuild_mismatches": [],
+  "c_build_sha256": "5a0cdc497e6a469f40f8ee0ef53fb97330d2fd8d994ae078568dbe16d7f9fb60",
+  "c_package_index_sha256": "1e6043f05f91f793e1a0f3cad74953378b4c24e86cedd888c89dc86eb8684dfd"
+}

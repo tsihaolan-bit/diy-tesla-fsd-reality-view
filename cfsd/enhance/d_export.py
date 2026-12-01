@@ -139,10 +139,11 @@ def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limi
         stage.mkdir()
         entries = []
         files = {"index.json": digest(build/"index.json")}
-        gate = Event()
+        gate, started = Event(), Event()
         eligible_current = None
 
         def backend(f):
+            started.set()
             gate.wait()
             if eligible_current is None:
                 return mock(f)
@@ -169,7 +170,9 @@ def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limi
                             eligible_current = (mask_image(paths["confirmed_at_snapshot"]) != 0) & (frame.dynamic == 0)
                         request = reliable or eligible_current is not None
                         token = session.select(frame, kind)
+                        deadline_ms = None
                         if mode == "timeout":
+                            started.clear()
                             gate.clear()
                         else:
                             gate.set()
@@ -178,13 +181,17 @@ def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limi
                             job = session.request(token, frame)
                             if mode != "timeout":
                                 job.wait()
+                            elif not started.wait(5):
+                                raise RuntimeError("timeout probe worker did not start")
                         start = perf_counter_ns()
                         if mode == "off" or not request:
                             result = raw(frame, "disabled" if mode == "off" else "dynamic_unavailable")
                         elif mode == "timeout":
                             try:
-                                job.wait(timeout=0)
+                                job.wait(timeout=0.005)
                             except TimeoutError:
+                                deadline_ms = (perf_counter_ns()-start)/1e6
+                                start = perf_counter_ns()
                                 result = session.display(token, frame)
                                 result.reason = "deadline_expired"
                                 session.disconnect()
@@ -217,7 +224,7 @@ def convert(build, output, *, mode="mock", views=("follow", "side", "bev"), limi
                     entries.append(dict(scene_id=frame.scene, snapshot_id=frame.snapshot, view_type=kind,
                                         source_path=row["path"], view=f"{rel}/view.json", difference=f"{rel}/difference.png",
                                         confirmed_at_snapshot=f"{rel}/confirmed.png", reason=result.reason,
-                                        job=timing, display_ms=display, reproject_ms=result.reproject_ms, regions=regions(frame, result, unknown_motion)))
+                                        job=timing, deadline_wait_ms=deadline_ms, display_ms=display, reproject_ms=result.reproject_ms, regions=regions(frame, result, unknown_motion)))
         finally:
             gate.set()
             session.worker.close()

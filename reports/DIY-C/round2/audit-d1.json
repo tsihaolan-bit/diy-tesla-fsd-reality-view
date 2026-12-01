@@ -1,0 +1,882 @@
+{
+  "off": {
+    "build_sha256": "cc2ab48a5e71c7c13f317f20b6346ff66a37c6fab9b5eccb84792c29202c55fd",
+    "package_and_io_seconds": 0.06971656600035203,
+    "count": 6,
+    "reasons": {
+      "disabled": 6
+    },
+    "queue_ms": null,
+    "compute_ms": null,
+    "reproject_ms": {
+      "n": 6,
+      "first": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "display_ms": {
+      "n": 6,
+      "first": 0.007493,
+      "median": 0.005693,
+      "max": 0.007493
+    },
+    "deadline_wait_ms": null,
+    "rows": [
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "follow",
+        "reason": "disabled",
+        "job": {
+          "status": "not_requested"
+        },
+        "display_ms": 0.007493,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "87dbf44dd6f5aa08fdf7e734fa6fa31c1cd9eb0eb16387de206710b486ff0496",
+          "depth": "e6d04fbadaffa99ee9ce54c5aa4e26f81e40dbec678c7bcc64b1b72b387b886e",
+          "support": "ff05588695b3493c61c6b3125698fcbb7ea5c65013aa679bd458bb8d41ae4610",
+          "confirmed_at_snapshot": "163e558ac31abb1d6f4e87cbd1c5a8e918f4eea460bbe964674182ec4f310602",
+          "dynamic": "8117d13b07f0b72af845023d521fa715ace0bba221e31ff228f66e755bea2f0a"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 1441,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 1032,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3935,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "side",
+        "reason": "disabled",
+        "job": {
+          "status": "not_requested"
+        },
+        "display_ms": 0.00688,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "5d760c05932a107e16337740235cfe3e7f32683d844536cbc631e0ec58fea494",
+          "depth": "09cea35f90e5a04553c6913c8ad149a35323299b79d887e603314824d52c344a",
+          "support": "be0f93ed5b67fd4abe142ebde4c21911eac93a092eef49f10a1fb11b8432c3be",
+          "confirmed_at_snapshot": "3bdb05bdb2bf90f117e24393af58e11e8a4040e1e9be83c6582b00d9eb01e270",
+          "dynamic": "13acecb75f394fbe5dfa5fb22ced99ada8b48243239992519763600f054dde19"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2632,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 312,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4202,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "bev",
+        "reason": "disabled",
+        "job": {
+          "status": "not_requested"
+        },
+        "display_ms": 0.005221,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "acfe33fc75caeeee452c1e09425b8d6c86cdf7c23a25f3f12e9f9d65266a4cd9",
+          "depth": "215113db78a5176c96236a2f826e4451ed490e9e54de55ea6d885bf64c862b8a",
+          "support": "08cdd0422abbbf74d8e56fa6587914cad33e576e45efcd7425df494003bd7750",
+          "confirmed_at_snapshot": "09637af4adfa2148cd4ca2c09251fd368016faad0976fb116b1ad39e5f699c8f",
+          "dynamic": "fb0a960d06021ecb5530da163e70c69aba84517db582e581af71fa4d81b125e4"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2112,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 281,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4876,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "follow",
+        "reason": "disabled",
+        "job": {
+          "status": "not_requested"
+        },
+        "display_ms": 0.005659,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "22c8a8810390136e629deb5ea1dbb05d70f0f25ff3a8b5e024bf1d4f878cd923",
+          "depth": "d03fa2c2f651a9d6c4ed2986ecf6f161b7e61617a2fd2b251ab4ed710e5e8996",
+          "support": "467368964a605dd6e2531104f77075e3deac10c22464be135f35b9050a62f435",
+          "confirmed_at_snapshot": "0a696ac566a94d1136c81bfe06e0364a28b1c9db35ff43d156883d92b1880933",
+          "dynamic": "3100a83f118b336c11f608b0e265ef4125334303fcb314664266a3d2e63b5787"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 1504,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 1087,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3764,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "side",
+        "reason": "disabled",
+        "job": {
+          "status": "not_requested"
+        },
+        "display_ms": 0.005727,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "9cc26cad271b2832ef60d81098b132ab81a174a29718b7ccce9a4fb7fb000a2d",
+          "depth": "78166a2081d0eb810920d54e7231216cd5e21c11f3a91caace76cb01aa8662c2",
+          "support": "9024e6c4433df3fcf564dfeb53de6594972f65fb76d00c8dbc60668ee414021e",
+          "confirmed_at_snapshot": "00acbfdd93f372e29b55ebb86309edef91b64111a6f1705409867c3b33e28898",
+          "dynamic": "e1caf67d986c97cd1433b1d441f3e2972ef336e553ddef53bdc6766dd0763d41"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2786,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 567,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3680,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "bev",
+        "reason": "disabled",
+        "job": {
+          "status": "not_requested"
+        },
+        "display_ms": 0.005113,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "96611741cf59896cccc0a095767ca074517e3b4b9574a2327a1957960fcf55fe",
+          "depth": "4e5b92b3aefec6fe52638324bd354a5f54a2643edd84298b207ba731f8d23870",
+          "support": "9a437bc5cee61cfd867358020a1ec2324ec798c8df0f07c686a6083e259f59e2",
+          "confirmed_at_snapshot": "d50fb9abc07cc1b72adef4df38aa233559e1dd3cd7938006ef5a88f8e9b4a015",
+          "dynamic": "e19053c27dcafe44a047d310230116e4fda7dc0292ec446230b936e686a2e7e6"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2312,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 651,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4249,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      }
+    ]
+  },
+  "mock": {
+    "build_sha256": "cc2ab48a5e71c7c13f317f20b6346ff66a37c6fab9b5eccb84792c29202c55fd",
+    "package_and_io_seconds": 0.0675516270002845,
+    "count": 6,
+    "reasons": {
+      "enhanced": 6
+    },
+    "queue_ms": {
+      "n": 6,
+      "first": 0.054926,
+      "median": 0.060469999999999996,
+      "max": 0.264808
+    },
+    "compute_ms": {
+      "n": 6,
+      "first": 1.222161,
+      "median": 0.8526515,
+      "max": 1.222161
+    },
+    "reproject_ms": {
+      "n": 6,
+      "first": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "display_ms": {
+      "n": 6,
+      "first": 0.2868,
+      "median": 0.2138805,
+      "max": 0.693053
+    },
+    "deadline_wait_ms": null,
+    "rows": [
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "follow",
+        "reason": "enhanced",
+        "job": {
+          "status": "ready",
+          "queue_wait_ms": 0.054926,
+          "compute_ms": 1.222161
+        },
+        "display_ms": 0.2868,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "87dbf44dd6f5aa08fdf7e734fa6fa31c1cd9eb0eb16387de206710b486ff0496",
+          "depth": "e6d04fbadaffa99ee9ce54c5aa4e26f81e40dbec678c7bcc64b1b72b387b886e",
+          "support": "ff05588695b3493c61c6b3125698fcbb7ea5c65013aa679bd458bb8d41ae4610",
+          "confirmed_at_snapshot": "163e558ac31abb1d6f4e87cbd1c5a8e918f4eea460bbe964674182ec4f310602",
+          "dynamic": "8117d13b07f0b72af845023d521fa715ace0bba221e31ff228f66e755bea2f0a"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 1441,
+            "repair": 278,
+            "completion": 290
+          },
+          "static": {
+            "pixels": 1032,
+            "repair": 620,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3935,
+            "repair": 0,
+            "completion": 290
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 898,
+        "b_completion": 290
+      },
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "side",
+        "reason": "enhanced",
+        "job": {
+          "status": "ready",
+          "queue_wait_ms": 0.264808,
+          "compute_ms": 0.897069
+        },
+        "display_ms": 0.232343,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "5d760c05932a107e16337740235cfe3e7f32683d844536cbc631e0ec58fea494",
+          "depth": "09cea35f90e5a04553c6913c8ad149a35323299b79d887e603314824d52c344a",
+          "support": "be0f93ed5b67fd4abe142ebde4c21911eac93a092eef49f10a1fb11b8432c3be",
+          "confirmed_at_snapshot": "3bdb05bdb2bf90f117e24393af58e11e8a4040e1e9be83c6582b00d9eb01e270",
+          "dynamic": "13acecb75f394fbe5dfa5fb22ced99ada8b48243239992519763600f054dde19"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2632,
+            "repair": 164,
+            "completion": 983
+          },
+          "static": {
+            "pixels": 312,
+            "repair": 97,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4202,
+            "repair": 0,
+            "completion": 983
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 261,
+        "b_completion": 983
+      },
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "bev",
+        "reason": "enhanced",
+        "job": {
+          "status": "ready",
+          "queue_wait_ms": 0.063731,
+          "compute_ms": 0.823983
+        },
+        "display_ms": 0.693053,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "acfe33fc75caeeee452c1e09425b8d6c86cdf7c23a25f3f12e9f9d65266a4cd9",
+          "depth": "215113db78a5176c96236a2f826e4451ed490e9e54de55ea6d885bf64c862b8a",
+          "support": "08cdd0422abbbf74d8e56fa6587914cad33e576e45efcd7425df494003bd7750",
+          "confirmed_at_snapshot": "09637af4adfa2148cd4ca2c09251fd368016faad0976fb116b1ad39e5f699c8f",
+          "dynamic": "fb0a960d06021ecb5530da163e70c69aba84517db582e581af71fa4d81b125e4"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2112,
+            "repair": 255,
+            "completion": 1111
+          },
+          "static": {
+            "pixels": 281,
+            "repair": 132,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4876,
+            "repair": 0,
+            "completion": 1111
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 387,
+        "b_completion": 1111
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "follow",
+        "reason": "enhanced",
+        "job": {
+          "status": "ready",
+          "queue_wait_ms": 0.057209,
+          "compute_ms": 0.754714
+        },
+        "display_ms": 0.182269,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "22c8a8810390136e629deb5ea1dbb05d70f0f25ff3a8b5e024bf1d4f878cd923",
+          "depth": "d03fa2c2f651a9d6c4ed2986ecf6f161b7e61617a2fd2b251ab4ed710e5e8996",
+          "support": "467368964a605dd6e2531104f77075e3deac10c22464be135f35b9050a62f435",
+          "confirmed_at_snapshot": "0a696ac566a94d1136c81bfe06e0364a28b1c9db35ff43d156883d92b1880933",
+          "dynamic": "3100a83f118b336c11f608b0e265ef4125334303fcb314664266a3d2e63b5787"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 1504,
+            "repair": 323,
+            "completion": 274
+          },
+          "static": {
+            "pixels": 1087,
+            "repair": 663,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3764,
+            "repair": 0,
+            "completion": 274
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 986,
+        "b_completion": 274
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "side",
+        "reason": "enhanced",
+        "job": {
+          "status": "ready",
+          "queue_wait_ms": 0.068954,
+          "compute_ms": 0.88132
+        },
+        "display_ms": 0.194841,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "9cc26cad271b2832ef60d81098b132ab81a174a29718b7ccce9a4fb7fb000a2d",
+          "depth": "78166a2081d0eb810920d54e7231216cd5e21c11f3a91caace76cb01aa8662c2",
+          "support": "9024e6c4433df3fcf564dfeb53de6594972f65fb76d00c8dbc60668ee414021e",
+          "confirmed_at_snapshot": "00acbfdd93f372e29b55ebb86309edef91b64111a6f1705409867c3b33e28898",
+          "dynamic": "e1caf67d986c97cd1433b1d441f3e2972ef336e553ddef53bdc6766dd0763d41"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2786,
+            "repair": 210,
+            "completion": 866
+          },
+          "static": {
+            "pixels": 567,
+            "repair": 173,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3680,
+            "repair": 0,
+            "completion": 866
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 383,
+        "b_completion": 866
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "bev",
+        "reason": "enhanced",
+        "job": {
+          "status": "ready",
+          "queue_wait_ms": 0.057041,
+          "compute_ms": 0.820477
+        },
+        "display_ms": 0.195418,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": null,
+        "sha256": {
+          "rgb": "96611741cf59896cccc0a095767ca074517e3b4b9574a2327a1957960fcf55fe",
+          "depth": "4e5b92b3aefec6fe52638324bd354a5f54a2643edd84298b207ba731f8d23870",
+          "support": "9a437bc5cee61cfd867358020a1ec2324ec798c8df0f07c686a6083e259f59e2",
+          "confirmed_at_snapshot": "d50fb9abc07cc1b72adef4df38aa233559e1dd3cd7938006ef5a88f8e9b4a015",
+          "dynamic": "e19053c27dcafe44a047d310230116e4fda7dc0292ec446230b936e686a2e7e6"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2312,
+            "repair": 332,
+            "completion": 1066
+          },
+          "static": {
+            "pixels": 651,
+            "repair": 336,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4249,
+            "repair": 0,
+            "completion": 1066
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 668,
+        "b_completion": 1066
+      }
+    ]
+  },
+  "timeout": {
+    "build_sha256": "cc2ab48a5e71c7c13f317f20b6346ff66a37c6fab9b5eccb84792c29202c55fd",
+    "package_and_io_seconds": 0.09959900800095056,
+    "count": 6,
+    "reasons": {
+      "deadline_expired": 6
+    },
+    "queue_ms": {
+      "n": 6,
+      "first": 0.044789,
+      "median": 0.081182,
+      "max": 0.331311
+    },
+    "compute_ms": {
+      "n": 6,
+      "first": 6.259658,
+      "median": 6.217205,
+      "max": 7.506967
+    },
+    "reproject_ms": {
+      "n": 6,
+      "first": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "display_ms": {
+      "n": 6,
+      "first": 0.027921,
+      "median": 0.0286825,
+      "max": 0.038028
+    },
+    "deadline_wait_ms": {
+      "n": 6,
+      "first": 5.11592,
+      "median": 5.1005025,
+      "max": 5.883889
+    },
+    "rows": [
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "follow",
+        "reason": "deadline_expired",
+        "job": {
+          "status": "invalidated",
+          "queue_wait_ms": 0.044789,
+          "compute_ms": 6.259658
+        },
+        "display_ms": 0.027921,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": 5.11592,
+        "sha256": {
+          "rgb": "87dbf44dd6f5aa08fdf7e734fa6fa31c1cd9eb0eb16387de206710b486ff0496",
+          "depth": "e6d04fbadaffa99ee9ce54c5aa4e26f81e40dbec678c7bcc64b1b72b387b886e",
+          "support": "ff05588695b3493c61c6b3125698fcbb7ea5c65013aa679bd458bb8d41ae4610",
+          "confirmed_at_snapshot": "163e558ac31abb1d6f4e87cbd1c5a8e918f4eea460bbe964674182ec4f310602",
+          "dynamic": "8117d13b07f0b72af845023d521fa715ace0bba221e31ff228f66e755bea2f0a"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 1441,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 1032,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3935,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "side",
+        "reason": "deadline_expired",
+        "job": {
+          "status": "invalidated",
+          "queue_wait_ms": 0.085552,
+          "compute_ms": 6.383133
+        },
+        "display_ms": 0.033419,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": 5.100977,
+        "sha256": {
+          "rgb": "5d760c05932a107e16337740235cfe3e7f32683d844536cbc631e0ec58fea494",
+          "depth": "09cea35f90e5a04553c6913c8ad149a35323299b79d887e603314824d52c344a",
+          "support": "be0f93ed5b67fd4abe142ebde4c21911eac93a092eef49f10a1fb11b8432c3be",
+          "confirmed_at_snapshot": "3bdb05bdb2bf90f117e24393af58e11e8a4040e1e9be83c6582b00d9eb01e270",
+          "dynamic": "13acecb75f394fbe5dfa5fb22ced99ada8b48243239992519763600f054dde19"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2632,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 312,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4202,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000000000123",
+        "projection": "bev",
+        "reason": "deadline_expired",
+        "job": {
+          "status": "invalidated",
+          "queue_wait_ms": 0.331311,
+          "compute_ms": 6.077866
+        },
+        "display_ms": 0.026805,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": 5.100028,
+        "sha256": {
+          "rgb": "acfe33fc75caeeee452c1e09425b8d6c86cdf7c23a25f3f12e9f9d65266a4cd9",
+          "depth": "215113db78a5176c96236a2f826e4451ed490e9e54de55ea6d885bf64c862b8a",
+          "support": "08cdd0422abbbf74d8e56fa6587914cad33e576e45efcd7425df494003bd7750",
+          "confirmed_at_snapshot": "09637af4adfa2148cd4ca2c09251fd368016faad0976fb116b1ad39e5f699c8f",
+          "dynamic": "fb0a960d06021ecb5530da163e70c69aba84517db582e581af71fa4d81b125e4"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2112,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 281,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4876,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "follow",
+        "reason": "deadline_expired",
+        "job": {
+          "status": "invalidated",
+          "queue_wait_ms": 0.069672,
+          "compute_ms": 6.174752
+        },
+        "display_ms": 0.018049,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": 5.090969,
+        "sha256": {
+          "rgb": "22c8a8810390136e629deb5ea1dbb05d70f0f25ff3a8b5e024bf1d4f878cd923",
+          "depth": "d03fa2c2f651a9d6c4ed2986ecf6f161b7e61617a2fd2b251ab4ed710e5e8996",
+          "support": "467368964a605dd6e2531104f77075e3deac10c22464be135f35b9050a62f435",
+          "confirmed_at_snapshot": "0a696ac566a94d1136c81bfe06e0364a28b1c9db35ff43d156883d92b1880933",
+          "dynamic": "3100a83f118b336c11f608b0e265ef4125334303fcb314664266a3d2e63b5787"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 1504,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 1087,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3764,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "side",
+        "reason": "deadline_expired",
+        "job": {
+          "status": "invalidated",
+          "queue_wait_ms": 0.092329,
+          "compute_ms": 7.506967
+        },
+        "display_ms": 0.038028,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": 5.883889,
+        "sha256": {
+          "rgb": "9cc26cad271b2832ef60d81098b132ab81a174a29718b7ccce9a4fb7fb000a2d",
+          "depth": "78166a2081d0eb810920d54e7231216cd5e21c11f3a91caace76cb01aa8662c2",
+          "support": "9024e6c4433df3fcf564dfeb53de6594972f65fb76d00c8dbc60668ee414021e",
+          "confirmed_at_snapshot": "00acbfdd93f372e29b55ebb86309edef91b64111a6f1705409867c3b33e28898",
+          "dynamic": "e1caf67d986c97cd1433b1d441f3e2972ef336e553ddef53bdc6766dd0763d41"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2786,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 567,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 3680,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      },
+      {
+        "snapshot": "yard-run@1796100000125000130",
+        "projection": "bev",
+        "reason": "deadline_expired",
+        "job": {
+          "status": "invalidated",
+          "queue_wait_ms": 0.076812,
+          "compute_ms": 6.15001
+        },
+        "display_ms": 0.029444,
+        "reproject_ms": 0.0,
+        "deadline_wait_ms": 5.090847,
+        "sha256": {
+          "rgb": "96611741cf59896cccc0a095767ca074517e3b4b9574a2327a1957960fcf55fe",
+          "depth": "4e5b92b3aefec6fe52638324bd354a5f54a2643edd84298b207ba731f8d23870",
+          "support": "9a437bc5cee61cfd867358020a1ec2324ec798c8df0f07c686a6083e259f59e2",
+          "confirmed_at_snapshot": "d50fb9abc07cc1b72adef4df38aa233559e1dd3cd7938006ef5a88f8e9b4a015",
+          "dynamic": "e19053c27dcafe44a047d310230116e4fda7dc0292ec446230b936e686a2e7e6"
+        },
+        "regions": {
+          "occlusion_edge": {
+            "pixels": 2312,
+            "repair": 0,
+            "completion": 0
+          },
+          "static": {
+            "pixels": 651,
+            "repair": 0,
+            "completion": 0
+          },
+          "unknown": {
+            "pixels": 4249,
+            "repair": 0,
+            "completion": 0
+          },
+          "motion_undetermined": {
+            "pixels": 0,
+            "repair": 0,
+            "completion": 0
+          }
+        },
+        "b_repair": 0,
+        "b_completion": 0
+      }
+    ]
+  }
+}
