@@ -70,7 +70,7 @@ def prepare_redwood(archive_path, output):
                 path.write_bytes(archive.read(name))
                 names.append(name)
 
-    provenance = {"acquisition": "public_dataset", "container": "directory_sequence", "nature": "real"}
+    provenance = {"acquisition": "public_dataset", "container": "directory_sequence", "nature": "synthetic"}
     world = "redwood_odometry_flu"
     write_json(output / "capture.json", {
         "schema_version": "1.0", "scene_id": "redwood-indoor", "snapshot_id": "redwood-indoor-four",
@@ -88,7 +88,7 @@ def prepare_redwood(archive_path, output):
     write_json(output / "recording.json", {
         "format_version": "1.0", "recording": "Open3D SampleRedwoodRGBDImages", "capture_provenance": provenance,
         "data_class": "public indoor RGB-D", "source_url": REDWOOD_URL, "archive_sha256": REDWOOD_SHA256,
-        "archive_md5": REDWOOD_MD5, "sensor": "PrimeSense calibrated RGB-D, registered optical-Z depth in mm",
+        "archive_md5": REDWOOD_MD5, "sensor": "PrimeSense camera model and synthetic registered optical-Z depth in mm",
         "pose_source": "packaged camera-to-world odometry.log; ego origin defined at the camera center",
         "T_flu_redwood_odometry_world": RDF_TO_FLU,
         "schedule_hz": 10, "source_timestamp_basis": "assigned demo schedule; original exposure times unavailable",

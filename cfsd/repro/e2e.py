@@ -90,6 +90,24 @@ def detect_geometry(case, report):
     """D writes source.json last. Observe its staging output before atomic publish."""
     if "first_geometry" in report:
         return
+    output = case / "d"
+    candidates = [*output.glob("tmp*/result/s*/source.json"), *output.glob("build/s*/source.json")]
+    for file in sorted(candidates):
+        try:
+            source = read_json(file)
+            bundle = file.parent / "bundle"
+            if (source["static_points"] < 1 or not (bundle / "timeline.json").stat().st_size
+                    or not (bundle / "static.npz").stat().st_size):
+                continue
+        except (ValueError, KeyError, OSError):
+            continue
+        report["first_geometry"] = {
+            "monotonic_ns": str(time.monotonic_ns()), "snapshot_id": source["snapshot_id"],
+            "observed_until_ns": source["observed_until_ns"], "static_points": source["static_points"],
+            "publication_state": "staged" if file.parent.parent.name == "result" else "published",
+            "poll_interval_ms": 50,
+        }
+        return
 
 
 def detect_chunk(case, report):
@@ -112,24 +130,6 @@ def detect_chunk(case, report):
             "publication_state": "published and SPZ round-trip verified by D",
             "producer_elapsed_ms": event["elapsed_ms"], "poll_interval_ms": 50,
         }
-    output = case / "d"
-    candidates = [*output.glob("tmp*/result/s*/source.json"), *output.glob("build/s*/source.json")]
-    for file in sorted(candidates):
-        try:
-            source = read_json(file)
-            bundle = file.parent / "bundle"
-            if (source["static_points"] < 1 or not (bundle / "timeline.json").stat().st_size
-                    or not (bundle / "static.npz").stat().st_size):
-                continue
-        except (ValueError, KeyError, OSError):
-            continue
-        report["first_geometry"] = {
-            "monotonic_ns": str(time.monotonic_ns()), "snapshot_id": source["snapshot_id"],
-            "observed_until_ns": source["observed_until_ns"], "static_points": source["static_points"],
-            "publication_state": "staged" if file.parent.parent.name == "result" else "published",
-            "poll_interval_ms": 50,
-        }
-        return
 
 
 def viewer_args(case, artifact, *tail):
@@ -138,8 +138,8 @@ def viewer_args(case, artifact, *tail):
 
 
 @contextmanager
-def viewer_service(case, workspace, report, *, log_name="e_server.log"):
-    cmd = list(map(str, viewer_args(case, workspace / "a-package", "--port", "0")))
+def viewer_service(case, workspace, report, *, log_name="e_server.log", command=None):
+    cmd = list(map(str, command or viewer_args(case, workspace / "a-package", "--port", "0")))
     log = case / log_name
     spawn_start = str(time.monotonic_ns())
     with log.open("wb") as output, subprocess.Popen(
@@ -166,38 +166,50 @@ def viewer_service(case, workspace, report, *, log_name="e_server.log"):
             report["service_shutdown_code"] = child.returncode
 
 
-def run_case(args, case, seconds, repeat):
+def stage_capture(args, case, receipt, seconds):
+    with phase(receipt, "unpack_stage"):
+        with open_recording(args.recording) as access:
+            receipt["input"] = prefix(access, case / "capture", seconds, authorized_isaac=args.authorized_isaac)
+
+
+def normalize_capture(args, case, receipt):
+    capture, rig = case / "capture", case / "rig"
+    b = args.root / "peers/B"
+    py = [sys.executable, "-B", "-m", "cfsd.sensors"]
+    process(receipt, "b_sync", [*py, "build-recording", "--manifest", capture / "capture.json",
+            "--calibration", capture / "calibration.json", "--output", rig,
+            "--mode", args.admission, "--tolerance-ns", str(args.tolerance_ns)], b, case)
+    process(receipt, "b_validate", [*py, "validate-recording", "--data", rig], b, case)
+    receipt["admission"] = read_json(rig / "admission.json")
+    receipt["rig_observations_sha256"] = digest(rig / "observations.json")
+
+
+def run_case(args, case, seconds, repeat, *, stage_input=stage_capture):
     case.mkdir()
     out = {"schema_version": 1, "status": "failed", "error": None, "prefix_seconds": seconds,
            "repeat": repeat, "stages": {}, "case": case.name, "metrics_ms": {}}
     started = time.monotonic_ns()
     out["offline_start_ns"] = str(started)
     try:
-        with phase(out, "unpack_stage"):
-            with open_recording(args.recording) as access:
-                out["input"] = prefix(access, case / "capture", seconds, authorized_isaac=args.authorized_isaac)
+        stage_input(args, case, out, seconds)
         provenance = out["input"]["capture_provenance"] or {}
-        if (out["input"]["source"] == "synthetic" or provenance.get("nature") == "synthetic"
+        data_class = out["input"].get("source_descriptor", {}).get("data_class")
+        if data_class:
+            out["data_class"] = data_class
+        elif (out["input"]["source"] == "synthetic" or provenance.get("nature") == "synthetic"
                 or provenance.get("acquisition") == "procedural"):
             out["data_class"] = "synthetic regression"
         else:
             out["data_class"] = out["input"]["source"]
         py = [sys.executable, "-B", "-m"]
-        b = args.root / "peers/B"
         d = args.root / "peers/D"
-        capture = case / "capture"
         rig = case / "rig"
-        process(out, "b_sync", [*py, "cfsd.sensors", "build-recording", "--manifest", capture / "capture.json",
-                "--calibration", capture / "calibration.json", "--output", rig,
-                "--mode", args.admission, "--tolerance-ns", str(args.tolerance_ns)], b, case)
-        process(out, "b_validate", [*py, "cfsd.sensors", "validate-recording", "--data", rig], b, case)
-        out["admission"] = read_json(rig / "admission.json")
-        out["rig_observations_sha256"] = digest(rig / "observations.json")
+        normalize_capture(args, case, out)
         geometry = case / "d"
         if args.pipeline == "stream":
             process(out, "d_fusion", [*py, "cfsd.geometry.stream", rig / "observations.json", geometry,
                     "--camera", args.front_camera, "--voxel", str(args.voxel)],
-                    d, case, watch=lambda: detect_chunk(case, out))
+                    d, case, watch=lambda: detect_chunk(case, out), timeout=getattr(args, "budget_seconds", 180))
             events = [json.loads(line) for line in (geometry / "events.jsonl").read_text().splitlines()]
             complete = events[-1]
             if complete["event"] != "complete":

@@ -6,7 +6,7 @@ import unittest
 import zipfile
 
 from cfsd.repro.e2e import detect_chunk, phase
-from cfsd.repro.e2e_recording import open_recording, prefix
+from cfsd.repro.e2e_recording import open_recording, prefix, wall_clock
 
 
 class PrefixTests(unittest.TestCase):
@@ -89,3 +89,22 @@ class PrefixTests(unittest.TestCase):
         self.assertEqual(first["observed_until_ns"], "1001")
         self.assertGreaterEqual(int(first["monotonic_ns"]), int(result["stages"]["d"]["start_ns"]))
         self.assertLessEqual(int(first["monotonic_ns"]), int(result["stages"]["d"]["end_ns"]))
+
+    def test_episode_recorder_wall_clock_survives_staging(self):
+        entries = self.entries()
+        recorder = {"wall_clock_domain": "unix_epoch_ns", "started_wall_ns": "1799999999000000123",
+                    "finished_wall_ns": "1800000002000000123", "recording_complete": True,
+                    "wall_clock_basis": "injected synthetic recorder"}
+        meta = prefix(lambda path: io.BytesIO(entries[path]), self.path / "slice", 5,
+                      episode={"recording": recorder})
+        self.assertEqual(meta["capture_wall_duration_ns"], "3000000000")
+        self.assertEqual(meta["capture_wall_metadata"], "episode.recording")
+        self.assertEqual(meta["capture_wall_basis"], "injected synthetic recorder")
+        self.assertIsNone(meta["capture_wall_to_host_offset_ns"])
+
+    def test_absent_incomplete_or_reversed_recorder_intervals_stay_unknown(self):
+        domain = {"wall_clock_domain": "unix_epoch_ns", "started_wall_ns": "10"}
+        for recorder in ({}, domain, {**domain, "finished_wall_ns": "9"},
+                         {**domain, "finished_wall_ns": "12", "recording_complete": False}):
+            with self.subTest(recorder=recorder):
+                self.assertIsNone(wall_clock({}, recorder)["capture_wall_duration_ns"])

@@ -69,8 +69,16 @@ class Screencast:
 def labels(receipt):
     data = receipt["input"]
     if data["source"] == "synthetic" and data["recording"] == "diy-b-turn-occlusion":
-        return ("Procedural synthetic capture · 64×40 source",
+        width, height = data["resolutions"][0]
+        return (f"Procedural synthetic capture · {width}×{height} source",
                 "Depth: simulated registered optical Z · Pose: procedural ego trajectory")
+    descriptor = data.get("source_descriptor") or {}
+    if descriptor.get("data_class") == "public indoor RGB-D":
+        return ("Open3D Redwood · public synthetic indoor RGB-D · scheduled 10 Hz",
+                "Depth: registered optical Z in mm · Pose: published camera-to-world odometry")
+    if descriptor.get("data_class") == "synthetic ROS 2 protocol":
+        return ("Synthetic ROS 2 SQLite protocol fixture · not an Isaac recording",
+                "Depth: converted sensor rays to optical Z · Pose: synthetic ROS transform")
     provenance = data.get("capture_provenance") or {}
     return (f"Capture: {data['source']} · {data['clock_domain']}",
             f"Depth: {provenance.get('depth_source', 'unspecified')} · Pose: {provenance.get('pose_source', 'unspecified')}")
@@ -172,9 +180,10 @@ def record_sync(page, args, case, receipt, scene, result):
         page.locator("#play").evaluate("(button) => button.click()")
         wait_until(page, """() => {
             const replay = window.diySyncReplay.inspect();
-            return replay.playing && replay.current.index >= 3 && replay.current.original_decoded;
+            return replay.current.index >= 1 && replay.current.original_decoded;
         }""", timeout=25)
-        page.locator("#play").evaluate("(button) => button.click()")
+        if sync_state(page)["playing"]:
+            page.locator("#play").evaluate("(button) => button.click()")
         wait_until(page, "() => !window.diySyncReplay.inspect().playing", timeout=10)
         selected = sync_state(page)["current"]["index"]
         note("3. Paused after advancing original exposures")
@@ -280,8 +289,8 @@ def main():
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
     args = parser.parse_args()
-    if not re.fullmatch(r"[0-9]+s-[0-9]+", args.case):
-        parser.error("--case must be a benchmark case name like 30s-01")
+    if not re.fullmatch(r"(?:[0-9]+s|[a-z][a-z0-9-]*)-[0-9]+", args.case):
+        parser.error("--case must be a benchmark case name like 30s-01 or redwood-01")
     args.matrix = args.matrix.resolve()
     args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=False)
