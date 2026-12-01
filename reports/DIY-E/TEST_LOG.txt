@@ -1,0 +1,102 @@
+== Python 8 + Node 8 and JavaScript syntax ==
+test_a_sidecar_preserves_parent_and_uses_exact_nearest_object_source (test_catalog.CatalogTest.test_a_sidecar_preserves_parent_and_uses_exact_nearest_object_source) ... ok
+test_cutoff_guards_future_frame_and_reuse_across_cutoffs (test_catalog.CatalogTest.test_cutoff_guards_future_frame_and_reuse_across_cutoffs) ... ok
+test_d_index_joins_sources_and_keeps_published_id_and_projection (test_catalog.CatalogTest.test_d_index_joins_sources_and_keeps_published_id_and_projection) ... ok
+test_independent_clocks_and_front_capture_keep_exact_decimal_nanoseconds (test_catalog.CatalogTest.test_independent_clocks_and_front_capture_keep_exact_decimal_nanoseconds) ... ok
+test_legacy_bundle_stays_readable_and_has_unknown_clock_and_source (test_catalog.CatalogTest.test_legacy_bundle_stays_readable_and_has_unknown_clock_and_source) ... ok
+test_png_and_mp4_mask_and_unsupported_or_missing_degrade (test_catalog.CatalogTest.test_png_and_mp4_mask_and_unsupported_or_missing_degrade) ... ok
+test_traversal_and_symlink_rejected_and_upstream_extension_uses_pins (test_catalog.CatalogTest.test_traversal_and_symlink_rejected_and_upstream_extension_uses_pins) ... ok
+test_view_result_bridge_maps_legacy_clock_and_rejects_future_or_wrong_provenance (test_catalog.CatalogTest.test_view_result_bridge_maps_legacy_clock_and_rejects_future_or_wrong_provenance) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.041s
+
+OK
+✔ precision and clock mapping stay independent of receipt and completion clocks (1.72671ms)
+✔ empty cache remains empty offline, reconnect can confirm (8.400459ms)
+✔ disconnection preserves the screen, invalid cache is never shown and cached history is labeled (1.256999ms)
+✔ duplicate requests merge and completed stale preparations cannot activate (1.165642ms)
+✔ a response that finishes after disconnect and reconnect is still stale (0.508957ms)
+✔ timeout, loss and decoder failure keep the confirmed snapshot (0.796643ms)
+✔ pausing invalidates the in-flight frame and freezes the displayed time (0.970969ms)
+✔ draft uses the rendered snapshot and expires in thirty seconds (1.326365ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.751375
+
+== E fixture generation (original scripts) ==
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tests/web3d_synth.py /workspace/scratch/diy-e-run/acceptance/raw --scale 0.45 --frames 18
+static: 285,349 points
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tools/export_web3d.py /workspace/scratch/diy-e-run/acceptance/raw /workspace/scratch/diy-e-run/acceptance/web --obj-fps 12 --obj-max 7000 --max-static 60000 --max-mb 16
+static.spz: 60,000 of 285,349 splats (highest w), sigma=0.0827 (x1.48) -> 0.36 MB (6.0 B/splat)
+front: 18 photos, 0.39 MB
+objects: 18 files of 18 kept frames (obj-fps 12), total 0.61 MB, max 7,000 splats/frame
+timeline.json: 18 frames; export total 1.37 MB (0.4 s) -> /workspace/scratch/diy-e-run/acceptance/web
++ ffmpeg -v error -y -filter_threads 1 -loop 1 -framerate 10 -i /workspace/scratch/diy-e-run/acceptance/layer-samples/support.png -vf negate -t 1 -c:v libx264 -pix_fmt yuv420p -threads 1 /workspace/scratch/diy-e-run/acceptance/layer-samples/support.mp4
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tools/export_web3d.py /workspace/scratch/diy-e-run/acceptance/raw-cutoff-000 /workspace/scratch/diy-e-run/acceptance/cutoff-000 --obj-fps 12 --obj-max 7000 --max-static 60000 --max-mb 16
+static.spz: 51,505 of 51,505 splats (highest w), sigma=0.0560 (x1.00) -> 0.28 MB (5.4 B/splat)
+front: 1 photos, 0.02 MB
+objects: 1 files of 1 kept frames (obj-fps 12), total 0.03 MB, max 7,000 splats/frame
+timeline.json: 1 frames; export total 0.33 MB (0.1 s) -> /workspace/scratch/diy-e-run/acceptance/cutoff-000
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tools/export_web3d.py /workspace/scratch/diy-e-run/acceptance/raw-cutoff-009 /workspace/scratch/diy-e-run/acceptance/cutoff-009 --obj-fps 12 --obj-max 7000 --max-static 60000 --max-mb 16
+static.spz: 60,000 of 61,924 splats (highest w), sigma=0.0564 (x1.01) -> 0.32 MB (5.4 B/splat)
+front: 1 photos, 0.02 MB
+objects: 1 files of 1 kept frames (obj-fps 12), total 0.03 MB, max 7,000 splats/frame
+timeline.json: 1 frames; export total 0.38 MB (0.1 s) -> /workspace/scratch/diy-e-run/acceptance/cutoff-009
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 tools/export_web3d.py /workspace/scratch/diy-e-run/acceptance/raw-cutoff-017 /workspace/scratch/diy-e-run/acceptance/cutoff-017 --obj-fps 12 --obj-max 7000 --max-static 60000 --max-mb 16
+static.spz: 60,000 of 72,434 splats (highest w), sigma=0.0587 (x1.05) -> 0.33 MB (5.5 B/splat)
+front: 1 photos, 0.02 MB
+objects: 1 files of 1 kept frames (obj-fps 12), total 0.03 MB, max 7,000 splats/frame
+timeline.json: 1 frames; export total 0.39 MB (0.1 s) -> /workspace/scratch/diy-e-run/acceptance/cutoff-017
+Wrote /workspace/scratch/diy-e-run/acceptance/library.json
+
+== B validation and D build/export ==
+{"schema_version": "1.0", "scene_id": "diy-multi", "snapshot_id": "fixture-1", "source": "synthetic", "request_id": "side", "view_type": "side", "backend": "geometry", "status": "ready", "content_kind": "geometry_reconstruction", "freshness": "historical", "generated": false, "source_frames": [{"frame_id": "offset-left-0", "camera_id": "offset-left", "observed_until_ns": "1799999998993000123"}, {"frame_id": "front-wide-0", "camera_id": "front-wide", "observed_until_ns": "1799999999000000123"}, {"frame_id": "offset-left-1", "camera_id": "offset-left", "observed_until_ns": "1799999999093000124"}, {"frame_id": "front-wide-1", "camera_id": "front-wide", "observed_until_ns": "1799999999100000124"}], "observation_clock_domain": "synthetic_rig_ns", "observed_until_ns": "1799999999100000124", "completion_clock_domain": "unix_epoch_ns", "completed_at_ns": "1796119261542823984", "error": null, "timings_ms": {"load_backproject": 11.874539, "project_zbuffer": 0.385211, "write_assets": 0.504712, "wall": 13.764742, "cpu": 13.752646}, "rgb_path": "rgb.png", "video_path": null, "depth_path": "depth.npy", "observed_masks": {"polarity": "white_is_observed", "frames": [{"frame_index": 0, "presentation_time_ns": "0", "path": "masks/000000.png"}]}, "depth_unit": "m", "depth_invalid_value": 0}
+static.spz: 1 of 1 splats (highest w), sigma=0.0225 (x1.00) -> 0.00 MB (54.0 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.00 MB (0.0 s) -> /workspace/scratch/diy-e-run/d-from-b/tmpc55ud37k/result/s00000
+static.spz: 2 of 2 splats (highest w), sigma=0.0225 (x1.00) -> 0.00 MB (32.0 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.00 MB (0.0 s) -> /workspace/scratch/diy-e-run/d-from-b/tmpc55ud37k/result/s00001
+static.spz: 3 of 3 splats (highest w), sigma=0.0225 (x1.00) -> 0.00 MB (23.0 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.00 MB (0.0 s) -> /workspace/scratch/diy-e-run/d-from-b/tmpc55ud37k/result/s00002
+static.spz: 4 of 4 splats (highest w), sigma=0.0225 (x1.00) -> 0.00 MB (17.8 B/splat)
+front: 1 photos, 0.00 MB
+objects: 1 files of 1 kept frames (obj-fps 10), total 0.00 MB, max 0 splats/frame
+timeline.json: 1 frames; export total 0.00 MB (0.1 s) -> /workspace/scratch/diy-e-run/d-from-b/tmpc55ud37k/result/s00003
+
+== Chromium with local dependencies and A/B/D artifacts ==
+Software renderer {"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","webgl":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","staticSplats":60000,"dynamicObject":"objects/f00000.spz","carGlb":false}
+Camera eyes {"follow":[-9.989218736765682,7.999999999999997,2.2231407947794324],"side":[-0.5735040218752259,4.5,11.832735812666261],"top":[9.982821475553727,46,1.3759632708097618]}
+Mask and timeout {"pngUnknownPixel":0,"video":{"width":320,"height":180,"pixel":255},"timeout":"2108.2 ms"}
+Cutoff bundles {"firstSplats":51505,"secondSplats":60000}
+Chromium PASS: empty cache, 3D presets, original, PNG/MP4 masks, AI toggle, duplicate/reorder, timeout, offline history, draft, pause, cutoff isolation
+A published producer → E PASS {"parent":"955feae4d32c38e9c2f3c165f08e7224aed45e4493d5b06f062199f9e24df864","renderedFrames":12,"staticSplats":128558,"rawFrameNs":"250000000","nearestDynamicFrame":"f00004","geometryFrameNs":"333333333"}
+D published artifacts PASS {"first":"yard-run@1796100000000000123","second":"yard-run@1796100000125000130","staticSplats":[5860,9824],"t":"0.1250 s","clock":"fixture_capture_ns","age":"unknown"}
+B → D → E published artifacts PASS {"snapshot":"fixture-1","staticSplats":4,"observed":"1799999999100000124 ns · synthetic_rig_ns","completed":"1796119261542823984 ns · unix_epoch_ns","mask":"侧视投影 · 图片掩码 · 白色为已观测"}
+Original HTML pinned local import mirror {"errors":[],"nStatic":60000,"frames":16,"t":0.4501000000000004,"objSwaps":5}
+
+== Chromium direct CDN (exit 1) ==
+Original HTML request failures [["https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/geometries/RoundedBoxGeometry.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/KTX2Loader.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/environments/RoomEnvironment.js","net::ERR_CERT_AUTHORITY_INVALID"],["https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.min.js","net::ERR_CERT_AUTHORITY_INVALID"]]
+page.waitForFunction: Timeout 15000ms exceeded.
+    at checkUpstream (/workspace/scratch/diy-e/cfsd/viewer/tests/browser.cjs:251:16)
+    at async main (/workspace/scratch/diy-e/cfsd/viewer/tests/browser.cjs:328:5) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+== Protected Challenger snapshot ==
+OK: 251 listed files checked, 0 problems
+
+== A no-horizontal-overflow regression check ==
+A published producer → E PASS {"parent":"955feae4d32c38e9c2f3c165f08e7224aed45e4493d5b06f062199f9e24df864","renderedFrames":12,"staticSplats":128558,"rawFrameNs":"250000000","nearestDynamicFrame":"f00004","geometryFrameNs":"333333333"}
+/workspace/scratch/diy-e-run/verification-screens/12-a-export.png: PNG image data, 1000 x 753, 8-bit/color RGB, non-interlaced
