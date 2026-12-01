@@ -70,6 +70,7 @@ def adapt(folder, source, kind, sequence, temp):
         undetermined = mask_image(paths["undetermined"])
         if undetermined.shape != support.shape or np.any(undetermined > support):
             raise ValueError("invalid undetermined-motion mask")
+        reliable = reliable and not undetermined.any()
         shutil.copyfile(paths["undetermined"], temp/"undetermined.png")
     depth = np.load(paths["depth"], allow_pickle=False)
     if depth.shape != support.shape or not np.isfinite(depth).all() or not np.array_equal(depth > 0, support > 0) or (depth < 0).any():
@@ -85,6 +86,11 @@ def adapt(folder, source, kind, sequence, temp):
     shift = np.array([[1, 0, -.5], [0, 1, -.5], [0, 0, 1]])
     pose = np.linalg.inv(np.asarray(view["T_world_camera"], dtype=float))
     t = read_json(folder/"bundle/timeline.json")["frames"][-1]["t"]
+    origin = ns(source["origin_ns"])
+    current = set(source["current_frames"])
+    if not any(abs(t - (ns(f["rgb_ns"])-origin)*1e-9) < 1e-8
+               for f in source["source_frames"] if f["frame_id"] in current):
+        raise ValueError("relative time does not match any current exposure")
     data = dict(scene_id=source["scene_id"], snapshot_id=source["snapshot_id"],
                 frame_id=f"{kind}-{sequence}", source_frame_ids=[f["frame_id"] for f in source["source_frames"]],
                 clock_domain=source["clock_domain"], source=source["source"], f_enhancer="off",
