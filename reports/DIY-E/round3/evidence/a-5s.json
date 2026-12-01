@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "error": null,
+  "prefix_seconds": 5,
+  "repeat": 1,
+  "stages": {
+    "unpack_stage": {
+      "start_ns": "22159262305667",
+      "exit_code": 0,
+      "end_ns": "22159348232740",
+      "elapsed_ms": 85.927
+    },
+    "b_sync": {
+      "start_ns": "22159348281207",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "build-recording",
+        "--manifest",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/capture/capture.json",
+        "--calibration",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/capture/calibration.json",
+        "--output",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/rig",
+        "--mode",
+        "multi-required",
+        "--tolerance-ns",
+        "20000000"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r3/a-e2e-5s/peers/B",
+      "log": "b_sync.log",
+      "end_ns": "22160084963343",
+      "elapsed_ms": 736.682
+    },
+    "b_validate": {
+      "start_ns": "22160085018023",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "validate-recording",
+        "--data",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/rig"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r3/a-e2e-5s/peers/B",
+      "log": "b_validate.log",
+      "end_ns": "22160563070493",
+      "elapsed_ms": 478.052
+    },
+    "d_fusion": {
+      "start_ns": "22160563892497",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.geometry",
+        "build",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/rig/observations.json",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/d/build",
+        "--front-camera",
+        "front",
+        "--require-sync",
+        "--key-every",
+        "100",
+        "--voxel",
+        "0.12",
+        "--conservative"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r3/a-e2e-5s/peers/D",
+      "log": "d_fusion.log",
+      "end_ns": "22161821822695",
+      "elapsed_ms": 1257.93
+    },
+    "d_export": {
+      "start_ns": "22161821899460",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.geometry",
+        "export",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/d/build",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/d/web"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r3/a-e2e-5s/peers/D",
+      "log": "d_export.log",
+      "end_ns": "22162325499915",
+      "elapsed_ms": 503.6
+    },
+    "e_catalog": {
+      "start_ns": "22162326877465",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/a-package",
+        "--offline",
+        "--inspect"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r3/a-e2e-5s/peers/E",
+      "log": "catalog.json",
+      "end_ns": "22162453557609",
+      "elapsed_ms": 126.68
+    },
+    "e_start": {
+      "start_ns": "22162453879862",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/a-package",
+        "--offline",
+        "--port",
+        "0"
+      ],
+      "log": "e_server.log",
+      "end_ns": "22162581294287",
+      "elapsed_ms": 127.414
+    },
+    "e_browser": {
+      "start_ns": "22162581344219",
+      "exit_code": 0,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "cfsd.repro.e2e_browser",
+        "--origin",
+        "http://127.0.0.1:44075/",
+        "--case",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01",
+        "--out",
+        "/workspace/scratch/diy-e-r3/a-e2e-5s/05s-01/browser.json",
+        "--chromium",
+        "/usr/bin/chromium",
+        "--viewport",
+        "1120",
+        "785",
+        "--dpr",
+        "0.35"
+      ],
+      "cwd": "/workspace/scratch/diy-e-r3/ref-A-checkout",
+      "log": "e_browser.log",
+      "end_ns": "22170891443518",
+      "elapsed_ms": 8310.099
+    }
+  },
+  "case": "05s-01",
+  "metrics_ms": {
+    "unpack_stage_ms": 85.927,
+    "b_sync_ms": 736.682,
+    "fusion_ms": 1257.93,
+    "export_ms": 503.6,
+    "viewer_start_ms": 127.414,
+    "first_geometry_from_fusion_ms": 253.578,
+    "first_viewer_frame_ms": 4598.727,
+    "offline_to_first_viewer_frame_ms": 10107.042,
+    "camera_switch_ms": 1066.192,
+    "offline_to_switch_complete_ms": 11176.419
+  },
+  "offline_start_ns": "22159262295702",
+  "input": {
+    "scene_id": "diy-b-turn-occlusion",
+    "source": "synthetic",
+    "source_snapshot_id": "diy-b-turn-occlusion-full",
+    "capture_provenance": {
+      "acquisition": "procedural",
+      "container": "directory_sequence",
+      "nature": "synthetic"
+    },
+    "clock_domain": "diy_b_synthetic_sensor_ns",
+    "recording": "diy-b-turn-occlusion",
+    "recording_format": "2.0",
+    "original_checksums_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad",
+    "original_capture_sha256": "946994f2b19c72543145f22648227f544e35116b1579005abac193338c6d861b",
+    "prefix_sha256": "1cac5b0438aeab4cb7ab477dfcfaec29a0ced562c56d3581a9c91ee1f1d317ff",
+    "source_frames_total": 593,
+    "prefix_seconds": 5,
+    "source_nominal_duration_ns": "30000000000",
+    "capture_wall_duration_ns": null,
+    "source_variant": "full",
+    "seed": 42002,
+    "window_origin_ns": "1799999999000000123",
+    "prefix_cutoff_ns": "1800000004000000122",
+    "earliest_exposure_ns": "1799999999000000123",
+    "latest_exposure_ns": "1800000003907000123",
+    "exposure_span_ns": "4907000000",
+    "camera_counts": {
+      "front": 50,
+      "left": 50
+    },
+    "file_count": 202,
+    "resolutions": [
+      [
+        64,
+        40
+      ]
+    ]
+  },
+  "data_class": "synthetic regression",
+  "admission": {
+    "schema_version": "2.0",
+    "mode": "multi-required",
+    "published": true,
+    "capture_provenance": {
+      "acquisition": "procedural",
+      "container": "directory_sequence",
+      "nature": "synthetic",
+      "basis": "explicit"
+    },
+    "input_sha256": "1cac5b0438aeab4cb7ab477dfcfaec29a0ced562c56d3581a9c91ee1f1d317ff",
+    "readable_camera_ids": [
+      "front",
+      "left"
+    ],
+    "missing_camera_ids": [],
+    "multi_camera_synchronized": true,
+    "geometry_available": true,
+    "exact_groups": 50,
+    "tolerance_ns": "20000000",
+    "native_loader": {
+      "master_groups": 50,
+      "comparable_multicamera_groups": 50,
+      "exact_only": 0,
+      "native_only": 0
+    },
+    "skew_candidates": {
+      "left": {
+        "count": 50,
+        "min_ns": "7000000",
+        "p50_nearest_rank_ns": "7000000",
+        "p95_nearest_rank_ns": "7000000",
+        "max_ns": "7000000",
+        "histogram": {
+          "7000000": 50
+        }
+      }
+    },
+    "rejection_reasons": {}
+  },
+  "rig_observations_sha256": "5454a8fac7e66c5cfbf7980967dbdc5d71ba990b980893ab1729baf1ae9825f0",
+  "first_geometry": {
+    "monotonic_ns": "22160817470761",
+    "snapshot_id": "diy-b-turn-occlusion-full-prefix-5s@1799999999007000123",
+    "observed_until_ns": "1799999999007000123",
+    "static_points": 3612,
+    "publication_state": "staged",
+    "poll_interval_ms": 50
+  },
+  "index": "d/web/index.json",
+  "index_sha256": "91c16d8419a3f3d98076bfa01c49d395f9fd23bb6689ad903ba134649f0f6267",
+  "snapshots": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full-prefix-5s@1799999999007000123",
+      "observation_cutoff_ns": "1799999999007000123",
+      "path": "s00000",
+      "static_points": 3612,
+      "dynamic_points": 0,
+      "observed_until_ns": "1799999999007000123"
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full-prefix-5s@1800000003907000123",
+      "observation_cutoff_ns": "1800000003907000123",
+      "path": "s00049",
+      "static_points": 16856,
+      "dynamic_points": 0,
+      "observed_until_ns": "1800000003907000123"
+    }
+  ],
+  "catalog_sha256": "e17f06ab68f9dc2c6053236b8a9d2bcce93f1e700afadc8a4e037014193ac6a2",
+  "service_shutdown_code": -15,
+  "offline_end_ns": "22170894751078",
+  "browser": {
+    "status": "passed",
+    "error": null,
+    "clock": "same host time.monotonic_ns",
+    "viewport_px": [
+      1120,
+      785
+    ],
+    "dpr": 0.35,
+    "external_requests": [],
+    "request_failures": [],
+    "errors": [],
+    "chrome_start_ns": "22162744404628",
+    "chromium": "156.0.8078.79",
+    "navigate_ns": "22164770611229",
+    "document_ns": "22164958010607",
+    "first_frame_ns": "22169369337977",
+    "geometry": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "staticSplats": 3612,
+      "activeSplats": 3612,
+      "frames": 7,
+      "object": null,
+      "camera": "tesla",
+      "eye": [
+        -12,
+        8,
+        1.2246467991473533e-15
+      ],
+      "t": 0,
+      "errors": [],
+      "carGlb": false
+    },
+    "canvas_px": [
+      268,
+      173
+    ],
+    "switch_start_ns": "22169372522079",
+    "switch_presented_ns": "22170438714299",
+    "side": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "staticSplats": 3612,
+      "activeSplats": 3612,
+      "frames": 18,
+      "object": null,
+      "camera": "side",
+      "eye": [
+        -3,
+        4.5,
+        10
+      ],
+      "t": 0,
+      "errors": [],
+      "carGlb": false
+    },
+    "original": {
+      "camera_id": "front",
+      "frame_id": "front-0000",
+      "exposure_ns": "1799999999000000123",
+      "clock_domain": "diy_b_synthetic_sensor_ns",
+      "rgb_sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995",
+      "display_rgba_sha256": "1c98ac129d3c9acc141eddca4b0951ae8a098c5524c3fd6f4a1c5caddb412862",
+      "label": "front-0000 · 1799999999000000123 ns"
+    }
+  }
+}

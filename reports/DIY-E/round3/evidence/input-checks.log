@@ -1,0 +1,33 @@
+B 原始录包逐文件校验
+1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad  SHA256SUMS
+
+固定输入与索引 SHA-256
+f378d0db699de14f0b9896af99d100ab507b98dc73a0ec0c5543a5465ff8a452  full-admitted/snapshot.json
+86c4ae33c0d854c3d6fc85e09af301f6b1a8bafb32ad2d9fd139dcf674726402  full-admitted/rig.json
+39540dec787597f0d1cedd3d3622f7d8760442fc4ccb77c0773344b9c5b2a480  full-admitted/sync_groups.json
+fe544283f27ee38e4f091393d1de2777edf60649100242cf240872b75d97f6fc  ref-D/reports/DIY-D/round2/common-full/web/index.json
+78511f4687dc7604162d3ba5abb82ab5ed86021d65b2931b8aa6a866da107493  a-demo/package_manifest.json
+4a254ced3bc1354e17efd8df1b8be67fab7d47cbb86a57a859996f6d283012bb  d-first/reports/DIY-D/round3/first/web/index.json
+661bee10cd9c821f256fa8fe09f4b2637a5ff50a729c7e1fede3534a8254a608  d-first/reports/DIY-D/round3/first/web/s00000/static.spz
+b02878f79f80252e6453c81dd863e677a3f881dcf0388f22d3dd586100a9cae3  d-first/reports/DIY-D/round3/first/events.jsonl
+046453698e123b79372d89fef4371663ee3bb05bdde21391264a50c6a3e5270c  d-stream/full.zip
+c56033b4c270c78c12d8d9ce37579f7eb093eedfcea2aeb08886858f179e99bd  d-stream/full-files.sha256
+0c135f41edc75418caa2a94d94ede70ac1a595c3248893f0fa0f9a3b7192e718  d-stream/scene/web/index.json
+d55374b18bf87788ea693b5488361e3f1bbf2dcc57b002cd40503bbd30538d48  b-first/first-5s-rig.zip
+7fcdc6687f0609ef1e1f7b5625b18d289f52fcfc62dcf4306281c7caa835571b  b-first/rig/SHA256SUMS
+
+D 整段及 B 首批目录校验
+852 ../full-files.sha256
+161 SHA256SUMS
+
+A 离线包校验
+{"status": "ready", "missing": [], "hash_mismatches": [], "untracked": [], "error": null}
+
+冻结原项目文件校验
+OK: 251 listed files checked, 0 problems
+
+同批原片像素比较（RGBA SHA-256）
+full-admitted front 0 (64, 40) 1c98ac129d3c9acc141eddca4b0951ae8a098c5524c3fd6f4a1c5caddb412862
+first-input front 0 (64, 40) 1c98ac129d3c9acc141eddca4b0951ae8a098c5524c3fd6f4a1c5caddb412862
+rig front 0 (64, 40) 1c98ac129d3c9acc141eddca4b0951ae8a098c5524c3fd6f4a1c5caddb412862
+full-admitted left 126 (64, 40) 5ad1ad95bd93c7d20be08d56604eac7f6e2846b91d2f460b1cb0bbcfcb8bd93f
