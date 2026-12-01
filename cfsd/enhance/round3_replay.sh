@@ -33,3 +33,14 @@ timed first_export python -m cfsd.enhance.d_export "$first" "$w/first-c"
 timed first_reference env PYTHONPATH="$w/B" python -m cfsd.enhance.synthetic_reference "$w/full" "$first/index.json" "$w/first-reference"
 timed first_evaluate python -m cfsd.enhance.heldout "$w/first-c" "$first" "$w/full" "$w/first-reference" "$w/first-comparison"
 timed summarize python -m cfsd.enhance.visibility_summary "$c" "$w/eval-only" "$w/comparison" "$w/mock" "$w/summary.json"
+timed negative python -m cfsd.enhance.tests.heldout_negative "$c" "$d/build" "$w/full" "$w/eval-only" "$w/negative.json"
+d_full=4ad0eb2d528f57125785a9fcdfec70d8d25d2090
+extract "$d_full" "$w/D-full" reports/DIY-D/round3/full.zip reports/DIY-D/round3/full-files.sha256
+archive="$w/D-full/reports/DIY-D/round3"
+unzip -q "$archive/full.zip" -d "$w/single-front"
+(cd "$w/single-front" && sha256sum -c "$archive/full-files.sha256" --status)
+front="$w/single-front/build"
+timed front_export python -m cfsd.enhance.d_export "$front" "$w/front-geometry"
+timed front_reference env PYTHONPATH="$w/B" python -m cfsd.enhance.synthetic_reference "$w/full" "$front/index.json" "$w/front-reference"
+timed front_evaluate python -m cfsd.enhance.heldout "$w/front-geometry" "$front" "$w/full" "$w/front-reference" "$w/front-comparison"
+timed front_review env PYTHONPATH="$w/E" python -m cfsd.enhance.evaluation_review "$w/single-front" "$w/admitted" "$w/front-geometry" "$w/front-reference" "$w/front-comparison" "$w/front-review"

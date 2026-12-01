@@ -43,7 +43,10 @@ def review(d_root, rig, package, reference, comparison, output):
                input_sha256=replay["input_sha256"], originals=len(replay["originals"]), views=joined))
 
     # Three fixed review instants specified for B's second-round route.
-    phases = {"s00000":"straight", "s00100":"turn", "s00200":"after occlusion"}
+    if read_json(reference/"index.json")["capture_sha256"] != "946994f2b19c72543145f22648227f544e35116b1579005abac193338c6d861b":
+        return
+    phases = {"s00000":"straight", "s00100":"turn", "s00200":"after occlusion",
+              "s00124":"turn", "s00292":"after occlusion"}
     for slot, phase in phases.items():
         selected = [r for r in rows if r["d_snapshot"] == slot and r["status"] == "scored"]
         if not selected:

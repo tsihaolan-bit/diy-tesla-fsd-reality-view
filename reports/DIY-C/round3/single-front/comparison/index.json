@@ -1,0 +1,2509 @@
+{
+  "schema": "diy-c-comparison/1",
+  "enhancement": "off",
+  "source": "synthetic",
+  "capture_sha256": "946994f2b19c72543145f22648227f544e35116b1579005abac193338c6d861b",
+  "evaluation_index_sha256": "7c2baa55703c20bf47f965861f2c748bc1425bbdbcc63def51625d2def87beaf",
+  "package_index_sha256": "8e78fe980ae40bf4206a1ad6ed6b091b90ebdcf8a31624ff285d530dd4252b34",
+  "views": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "view": "follow",
+      "cutoff_ns": "1799999999000000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 1,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0000",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995"
+        }
+      ],
+      "d_snapshot": "s00000",
+      "layers": {
+        "geometry": {
+          "path": "s00000/follow/geometry.json",
+          "sha256": "da631dbadbb7c0922b13016fb2bafbfa8204d27afd7054189490aeaa8a4fa803"
+        },
+        "rgb": {
+          "path": "s00000/follow/geometry.png",
+          "sha256": "653c0f48b2c2679d2a5e675f5bc17a9a653764a717d055ccb7abab803e1a6ef4"
+        },
+        "depth": {
+          "path": "s00000/follow/depth.npy",
+          "sha256": "1ccde41c86be53424ec7f66e635eaef978e80afa1775e0491bfbf1fccb978399"
+        },
+        "support": {
+          "path": "s00000/follow/support.png",
+          "sha256": "dd88c7e5d94159595baedcfe9ec0118dacfee17b163f7691e25395ee655cb35d"
+        },
+        "confirmed": {
+          "path": "s00000/follow/confirmed.png",
+          "sha256": "dd88c7e5d94159595baedcfe9ec0118dacfee17b163f7691e25395ee655cb35d"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-00-follow",
+        "rgb": "00-follow-rgb.png",
+        "depth": "00-follow-z.npy",
+        "state": "00-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 517,
+          "abstained": 2043,
+          "coverage": 0.201953125,
+          "known_surface": 1813,
+          "intersection": 348,
+          "surface_coverage": 0.19194704908990623,
+          "missing_surface": 1465,
+          "known_empty": 747,
+          "false_surface": 6,
+          "beyond_empty_range": 163,
+          "truth_unknown": 0,
+          "median_m": 0.028317928314208984,
+          "p95_m": 0.1806730747222899,
+          "boundary": {
+            "reference": 749,
+            "intersection": 94,
+            "median_m": 0.02876138687133789,
+            "p95_m": 0.6174620151519751
+          },
+          "rgb_mae_8bit": 5.519157088122606
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 216,
+          "abstained": 2344,
+          "coverage": 0.084375,
+          "known_surface": 1813,
+          "intersection": 135,
+          "surface_coverage": 0.07446221731936017,
+          "missing_surface": 1678,
+          "known_empty": 747,
+          "false_surface": 2,
+          "beyond_empty_range": 79,
+          "truth_unknown": 0,
+          "median_m": 0.02273845672607422,
+          "p95_m": 0.04463405609130859,
+          "boundary": {
+            "reference": 749,
+            "intersection": 12,
+            "median_m": 0.018729448318481445,
+            "p95_m": 0.05138530731201172
+          },
+          "rgb_mae_8bit": 5.555555555555555
+        }
+      },
+      "newly_revealed": null,
+      "dropped_witness": {
+        "x": 57,
+        "y": 18,
+        "predicted_m": 7.593761920928955,
+        "truth_m": 13.00100040435791,
+        "error_m": 5.407238483428955
+      },
+      "evaluation_layers": {
+        "unknown": "v000-unknown.png",
+        "interior": "v000-interior.png",
+        "boundary": "v000-boundary.png",
+        "false_surface": "v000-false_surface.png",
+        "abstained_by_interior": "v000-abstained_by_interior.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "view": "side",
+      "cutoff_ns": "1799999999000000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 1,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0000",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995"
+        }
+      ],
+      "d_snapshot": "s00000",
+      "layers": {
+        "geometry": {
+          "path": "s00000/side/geometry.json",
+          "sha256": "63b52a4afe489e2717360091e5139852f440fa927afe69cb04768a322a51fe88"
+        },
+        "rgb": {
+          "path": "s00000/side/geometry.png",
+          "sha256": "d9c0dcd234356e55907337c2040def6b26d3afe3e9ac3164ad61f35677d24723"
+        },
+        "depth": {
+          "path": "s00000/side/depth.npy",
+          "sha256": "d1593a2311a25b34652922142e2e38ed90fbf387e20090014a038ffb46e53fd9"
+        },
+        "support": {
+          "path": "s00000/side/support.png",
+          "sha256": "310d8211fcbff575e6288521d119f6f239f18b45f8144f32c41e00bea54e16be"
+        },
+        "confirmed": {
+          "path": "s00000/side/confirmed.png",
+          "sha256": "310d8211fcbff575e6288521d119f6f239f18b45f8144f32c41e00bea54e16be"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-00-side",
+        "rgb": "00-side-rgb.png",
+        "depth": "00-side-z.npy",
+        "state": "00-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 200,
+          "abstained": 2360,
+          "coverage": 0.078125,
+          "known_surface": 2304,
+          "intersection": 192,
+          "surface_coverage": 0.08333333333333333,
+          "missing_surface": 2112,
+          "known_empty": 256,
+          "false_surface": 8,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.02755451202392578,
+          "p95_m": 2.2509900093078565,
+          "boundary": {
+            "reference": 727,
+            "intersection": 57,
+            "median_m": 0.09471893310546875,
+            "p95_m": 2.546992874145508
+          },
+          "rgb_mae_8bit": 7.605902777777778
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 36,
+          "abstained": 2524,
+          "coverage": 0.0140625,
+          "known_surface": 2304,
+          "intersection": 36,
+          "surface_coverage": 0.015625,
+          "missing_surface": 2268,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.010762214660644531,
+          "p95_m": 0.027668476104736328,
+          "boundary": {
+            "reference": 727,
+            "intersection": 2,
+            "median_m": 0.013222694396972656,
+            "p95_m": 0.015382194519042968
+          },
+          "rgb_mae_8bit": 4.0
+        }
+      },
+      "newly_revealed": null,
+      "dropped_witness": {
+        "x": 1,
+        "y": 15,
+        "predicted_m": 7.502505302429199,
+        "truth_m": 3.997000217437744,
+        "error_m": 3.505505084991455
+      },
+      "evaluation_layers": {
+        "unknown": "v001-unknown.png",
+        "interior": "v001-interior.png",
+        "boundary": "v001-boundary.png",
+        "false_surface": "v001-false_surface.png",
+        "abstained_by_interior": "v001-abstained_by_interior.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999000000123",
+      "view": "bev",
+      "cutoff_ns": "1799999999000000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 1,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0000",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "11306534d2c1d8988217e3c47ab0e6566447f11f9f8d1134ecdbd626a8cda995"
+        }
+      ],
+      "d_snapshot": "s00000",
+      "layers": {
+        "geometry": {
+          "path": "s00000/bev/geometry.json",
+          "sha256": "a852870de1859746f53a04350065772ea94ed38bece74e5909fb7e315a728f23"
+        },
+        "rgb": {
+          "path": "s00000/bev/geometry.png",
+          "sha256": "a8e6c8fc71b14ea86144bfb4ec26af199e2cb0ce800ff01e2fee5b972ca615cd"
+        },
+        "depth": {
+          "path": "s00000/bev/depth.npy",
+          "sha256": "2eab7bfec7a646b27645d47889996a780b44e3554aca105a702c6fd8990802a2"
+        },
+        "support": {
+          "path": "s00000/bev/support.png",
+          "sha256": "9f154211a90cf01ec58281501393478517b44686ad77422ca8a5fd9bfd34d117"
+        },
+        "confirmed": {
+          "path": "s00000/bev/confirmed.png",
+          "sha256": "9f154211a90cf01ec58281501393478517b44686ad77422ca8a5fd9bfd34d117"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-00-bev",
+        "rgb": "00-bev-rgb.png",
+        "depth": "00-bev-z.npy",
+        "state": "00-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 328,
+          "abstained": 2232,
+          "coverage": 0.128125,
+          "known_surface": 2560,
+          "intersection": 328,
+          "surface_coverage": 0.128125,
+          "missing_surface": 2232,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 7.05718994140625e-05,
+          "p95_m": 0.10677623748779297,
+          "boundary": {
+            "reference": 336,
+            "intersection": 28,
+            "median_m": 0.09410238265991211,
+            "p95_m": 1.9377171993255613
+          },
+          "rgb_mae_8bit": 3.0955284552845526
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 69,
+          "abstained": 2491,
+          "coverage": 0.026953125,
+          "known_surface": 2560,
+          "intersection": 69,
+          "surface_coverage": 0.026953125,
+          "missing_surface": 2491,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.000102996826171875,
+          "p95_m": 0.00014400482177734375,
+          "boundary": {
+            "reference": 336,
+            "intersection": 0,
+            "median_m": null,
+            "p95_m": null
+          },
+          "rgb_mae_8bit": 0.12560386473429952
+        }
+      },
+      "newly_revealed": null,
+      "dropped_witness": {
+        "x": 33,
+        "y": 16,
+        "predicted_m": 9.901326179504395,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.098674774169922
+      },
+      "evaluation_layers": {
+        "unknown": "v002-unknown.png",
+        "interior": "v002-interior.png",
+        "boundary": "v002-boundary.png",
+        "false_surface": "v002-false_surface.png",
+        "abstained_by_interior": "v002-abstained_by_interior.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000003900000123",
+      "view": "follow",
+      "cutoff_ns": "1800000003900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 50,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0049",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "b7c5adc24595afc00547b67ee720eac40ccfe6c8d14e811b8e45aa0b8504a3a1"
+        }
+      ],
+      "d_snapshot": "s00049",
+      "layers": {
+        "geometry": {
+          "path": "s00001/follow/geometry.json",
+          "sha256": "75f5a31c39c9c7ca493d2b6fa355c00ee6afb702412394b3c1b97e0233c3a81f"
+        },
+        "rgb": {
+          "path": "s00001/follow/geometry.png",
+          "sha256": "8c3d7d968bdb975e2c41a91d9bccd55dbce0298c0f0102d4d529a10f70c36fd4"
+        },
+        "depth": {
+          "path": "s00001/follow/depth.npy",
+          "sha256": "3370120490105c1056a72601f36f06bd836965d2afba20c980264dabd3cf046e"
+        },
+        "support": {
+          "path": "s00001/follow/support.png",
+          "sha256": "0556d564edb4e2672f9bfc68f3729fb1da40adbd2b6a10be3113c7d7ac723b3e"
+        },
+        "confirmed": {
+          "path": "s00001/follow/confirmed.png",
+          "sha256": "d7118db2bb34b790713580dd9611b1b90691d9a88456b45d10dfbc2e26e5d894"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-01-follow",
+        "rgb": "01-follow-rgb.png",
+        "depth": "01-follow-z.npy",
+        "state": "01-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 559,
+          "abstained": 2001,
+          "coverage": 0.218359375,
+          "known_surface": 1819,
+          "intersection": 376,
+          "surface_coverage": 0.20670698185816383,
+          "missing_surface": 1443,
+          "known_empty": 741,
+          "false_surface": 11,
+          "beyond_empty_range": 172,
+          "truth_unknown": 0,
+          "median_m": 0.03601884841918945,
+          "p95_m": 2.8046932220458984,
+          "boundary": {
+            "reference": 757,
+            "intersection": 136,
+            "median_m": 0.0377659797668457,
+            "p95_m": 6.137243151664734
+          },
+          "rgb_mae_8bit": 9.868794326241135
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 241,
+          "abstained": 2319,
+          "coverage": 0.094140625,
+          "known_surface": 1819,
+          "intersection": 152,
+          "surface_coverage": 0.08356239692138538,
+          "missing_surface": 1667,
+          "known_empty": 741,
+          "false_surface": 5,
+          "beyond_empty_range": 84,
+          "truth_unknown": 0,
+          "median_m": 0.029081344604492188,
+          "p95_m": 3.3156710624694816,
+          "boundary": {
+            "reference": 757,
+            "intersection": 32,
+            "median_m": 0.05645275115966797,
+            "p95_m": 6.712415361404418
+          },
+          "rgb_mae_8bit": 11.725877192982455
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1799999999000000123",
+        "pixels": 29,
+        "supported": 27,
+        "median_m": 3.378617286682129,
+        "p95_m": 7.320843744277954
+      },
+      "dropped_witness": {
+        "x": 55,
+        "y": 17,
+        "predicted_m": 7.677422046661377,
+        "truth_m": 15.130001068115234,
+        "error_m": 7.452579021453857
+      },
+      "evaluation_layers": {
+        "unknown": "v003-unknown.png",
+        "interior": "v003-interior.png",
+        "boundary": "v003-boundary.png",
+        "false_surface": "v003-false_surface.png",
+        "abstained_by_interior": "v003-abstained_by_interior.png",
+        "revealed": "v003-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000003900000123",
+      "view": "side",
+      "cutoff_ns": "1800000003900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 50,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0049",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "b7c5adc24595afc00547b67ee720eac40ccfe6c8d14e811b8e45aa0b8504a3a1"
+        }
+      ],
+      "d_snapshot": "s00049",
+      "layers": {
+        "geometry": {
+          "path": "s00001/side/geometry.json",
+          "sha256": "f305ffa2d5eb4886bfdfd12d76a1cd9f6f10657eae6711ef38b54f8bf014170c"
+        },
+        "rgb": {
+          "path": "s00001/side/geometry.png",
+          "sha256": "cad406e10fd6c8823f2b9c3b92bd0f24949088f05a856cf9891c1c5bf2057d6c"
+        },
+        "depth": {
+          "path": "s00001/side/depth.npy",
+          "sha256": "5b83b8969f4b256f63f9c5cbc48442e2e0b43a86a04956ac81de82da0e9d9e06"
+        },
+        "support": {
+          "path": "s00001/side/support.png",
+          "sha256": "6b45d2ed12f75a361afc9e1970f1301b237b000c28ae2f918e3faac1bb2cc345"
+        },
+        "confirmed": {
+          "path": "s00001/side/confirmed.png",
+          "sha256": "b64759102569a90cfa03e73f2a2f746d1a891ab1b412fbbf91b7f61cd052a672"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-01-side",
+        "rgb": "01-side-rgb.png",
+        "depth": "01-side-z.npy",
+        "state": "01-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 492,
+          "abstained": 2068,
+          "coverage": 0.1921875,
+          "known_surface": 2304,
+          "intersection": 463,
+          "surface_coverage": 0.2009548611111111,
+          "missing_surface": 1841,
+          "known_empty": 256,
+          "false_surface": 29,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.12253141403198242,
+          "p95_m": 1.734837579727173,
+          "boundary": {
+            "reference": 727,
+            "intersection": 140,
+            "median_m": 0.15604424476623535,
+            "p95_m": 6.194474530220032
+          },
+          "rgb_mae_8bit": 9.57451403887689
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 112,
+          "abstained": 2448,
+          "coverage": 0.04375,
+          "known_surface": 2304,
+          "intersection": 112,
+          "surface_coverage": 0.04861111111111111,
+          "missing_surface": 2192,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.035086631774902344,
+          "p95_m": 1.597011113166809,
+          "boundary": {
+            "reference": 727,
+            "intersection": 25,
+            "median_m": 0.014714241027832031,
+            "p95_m": 1.4351702690124513
+          },
+          "rgb_mae_8bit": 5.827380952380953
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1799999999000000123",
+        "pixels": 0,
+        "supported": 0,
+        "median_m": null,
+        "p95_m": null
+      },
+      "dropped_witness": {
+        "x": 18,
+        "y": 10,
+        "predicted_m": 5.446224212646484,
+        "truth_m": 11.7160005569458,
+        "error_m": 6.269776344299316
+      },
+      "evaluation_layers": {
+        "unknown": "v004-unknown.png",
+        "interior": "v004-interior.png",
+        "boundary": "v004-boundary.png",
+        "false_surface": "v004-false_surface.png",
+        "abstained_by_interior": "v004-abstained_by_interior.png",
+        "revealed": "v004-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000003900000123",
+      "view": "bev",
+      "cutoff_ns": "1800000003900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 50,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0049",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "b7c5adc24595afc00547b67ee720eac40ccfe6c8d14e811b8e45aa0b8504a3a1"
+        }
+      ],
+      "d_snapshot": "s00049",
+      "layers": {
+        "geometry": {
+          "path": "s00001/bev/geometry.json",
+          "sha256": "97f38f838d079e2a7afd11e7c8133745f48d7bf4e59307c423cd8352554be0ad"
+        },
+        "rgb": {
+          "path": "s00001/bev/geometry.png",
+          "sha256": "ecc6b6830ab378aedc97ed20e0d06ceedab0cee01adfdc341942b15fd051d9d8"
+        },
+        "depth": {
+          "path": "s00001/bev/depth.npy",
+          "sha256": "cfb4feeed5de20444fc1c1d0d8cde0cc65051db35fdd6883950f55e65de92c73"
+        },
+        "support": {
+          "path": "s00001/bev/support.png",
+          "sha256": "b4a4c5ebd979638bfb27ced7473c00e1003be5a012bafc4b587bd1bb9c117a45"
+        },
+        "confirmed": {
+          "path": "s00001/bev/confirmed.png",
+          "sha256": "b927df813ef8858ebc0c6c4f9e82c7e20d6677f7751d89fed847ac069e9fb480"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-01-bev",
+        "rgb": "01-bev-rgb.png",
+        "depth": "01-bev-z.npy",
+        "state": "01-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 841,
+          "abstained": 1719,
+          "coverage": 0.328515625,
+          "known_surface": 2560,
+          "intersection": 841,
+          "surface_coverage": 0.328515625,
+          "missing_surface": 1719,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 5.14984130859375e-05,
+          "p95_m": 0.04362297058105469,
+          "boundary": {
+            "reference": 330,
+            "intersection": 40,
+            "median_m": 0.24466991424560547,
+            "p95_m": 2.074429512023926
+          },
+          "rgb_mae_8bit": 2.850178359096314
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 549,
+          "abstained": 2011,
+          "coverage": 0.214453125,
+          "known_surface": 2560,
+          "intersection": 549,
+          "surface_coverage": 0.214453125,
+          "missing_surface": 2011,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 5.14984130859375e-05,
+          "p95_m": 0.00011348724365234375,
+          "boundary": {
+            "reference": 330,
+            "intersection": 0,
+            "median_m": null,
+            "p95_m": null
+          },
+          "rgb_mae_8bit": 1.0752884031572554
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1799999999000000123",
+        "pixels": 6,
+        "supported": 4,
+        "median_m": 1.9331693649291992,
+        "p95_m": 1.9353588581085206
+      },
+      "dropped_witness": {
+        "x": 33,
+        "y": 10,
+        "predicted_m": 9.92557144165039,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.074429512023926
+      },
+      "evaluation_layers": {
+        "unknown": "v005-unknown.png",
+        "interior": "v005-interior.png",
+        "boundary": "v005-boundary.png",
+        "false_surface": "v005-false_surface.png",
+        "abstained_by_interior": "v005-abstained_by_interior.png",
+        "revealed": "v005-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011400000123",
+      "view": "follow",
+      "cutoff_ns": "1800000011400000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 125,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0124",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "eaf2cd120f7cf0294115da84bf04423e6ddeeea4cfa14cf26d478869a1b36ff6"
+        }
+      ],
+      "d_snapshot": "s00124",
+      "layers": {
+        "geometry": {
+          "path": "s00002/follow/geometry.json",
+          "sha256": "3ab7af41e69ad6c02659ce082a0f4001d9ec5453c8f14d3135d7b871e2d9c706"
+        },
+        "rgb": {
+          "path": "s00002/follow/geometry.png",
+          "sha256": "3ecf860970e398d7cfb48f52f46bce32e2f12a762738c522f03e8056105ca72c"
+        },
+        "depth": {
+          "path": "s00002/follow/depth.npy",
+          "sha256": "7769ddb6ef808a8a36c49b5c85466aedaf73edfb5fbe16e54cd809691f08caac"
+        },
+        "support": {
+          "path": "s00002/follow/support.png",
+          "sha256": "72892e10f2a1f034003d69d9b95e505123d6ece5821b62a1c9a30302d46ae453"
+        },
+        "confirmed": {
+          "path": "s00002/follow/confirmed.png",
+          "sha256": "7a119edebcd38aac382c6f308deb82a488d1ed3dcaf013efa205d09f7c8ade56"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-02-follow",
+        "rgb": "02-follow-rgb.png",
+        "depth": "02-follow-z.npy",
+        "state": "02-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 679,
+          "abstained": 1881,
+          "coverage": 0.265234375,
+          "known_surface": 1823,
+          "intersection": 498,
+          "surface_coverage": 0.27317608337904553,
+          "missing_surface": 1325,
+          "known_empty": 737,
+          "false_surface": 36,
+          "beyond_empty_range": 145,
+          "truth_unknown": 0,
+          "median_m": 0.11146926879882812,
+          "p95_m": 6.182008361816405,
+          "boundary": {
+            "reference": 757,
+            "intersection": 281,
+            "median_m": 1.9319829940795898,
+            "p95_m": 7.240333557128906
+          },
+          "rgb_mae_8bit": 29.390896921017404
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 327,
+          "abstained": 2233,
+          "coverage": 0.127734375,
+          "known_surface": 1823,
+          "intersection": 240,
+          "surface_coverage": 0.13165112452002195,
+          "missing_surface": 1583,
+          "known_empty": 737,
+          "false_surface": 15,
+          "beyond_empty_range": 72,
+          "truth_unknown": 0,
+          "median_m": 2.0418272018432617,
+          "p95_m": 7.205743741989135,
+          "boundary": {
+            "reference": 757,
+            "intersection": 154,
+            "median_m": 3.503847599029541,
+            "p95_m": 7.335212588310242
+          },
+          "rgb_mae_8bit": 42.78194444444444
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000003900000123",
+        "pixels": 65,
+        "supported": 56,
+        "median_m": 3.9839329719543457,
+        "p95_m": 7.729626893997192
+      },
+      "dropped_witness": {
+        "x": 53,
+        "y": 17,
+        "predicted_m": 7.761568546295166,
+        "truth_m": 15.964000701904297,
+        "error_m": 8.202432632446289
+      },
+      "evaluation_layers": {
+        "unknown": "v006-unknown.png",
+        "interior": "v006-interior.png",
+        "boundary": "v006-boundary.png",
+        "false_surface": "v006-false_surface.png",
+        "abstained_by_interior": "v006-abstained_by_interior.png",
+        "revealed": "v006-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011400000123",
+      "view": "side",
+      "cutoff_ns": "1800000011400000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 125,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0124",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "eaf2cd120f7cf0294115da84bf04423e6ddeeea4cfa14cf26d478869a1b36ff6"
+        }
+      ],
+      "d_snapshot": "s00124",
+      "layers": {
+        "geometry": {
+          "path": "s00002/side/geometry.json",
+          "sha256": "b5063fa5a1f202c230e1ba277cd002c531a0a9095c8854a0375b3a57bfb31ce5"
+        },
+        "rgb": {
+          "path": "s00002/side/geometry.png",
+          "sha256": "0d188bf6faf0726de24dc83a09a7179739d3e37ea17a38f470e4e054ce5f9808"
+        },
+        "depth": {
+          "path": "s00002/side/depth.npy",
+          "sha256": "d33103b0a6030fbd4cb5394445f4974a082253a25c25aaec71d17b78922496a3"
+        },
+        "support": {
+          "path": "s00002/side/support.png",
+          "sha256": "e56d2176b09e917f0b0187236e0e2e820ce5768dd10f0a06955c7babfc096dd5"
+        },
+        "confirmed": {
+          "path": "s00002/side/confirmed.png",
+          "sha256": "efe4ba1a841fa64232eb498f82a680fa73132d003695a5c5c8f1c020922a8777"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-02-side",
+        "rgb": "02-side-rgb.png",
+        "depth": "02-side-z.npy",
+        "state": "02-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 578,
+          "abstained": 1982,
+          "coverage": 0.22578125,
+          "known_surface": 2304,
+          "intersection": 548,
+          "surface_coverage": 0.2378472222222222,
+          "missing_surface": 1756,
+          "known_empty": 256,
+          "false_surface": 30,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.12136435508728027,
+          "p95_m": 3.464218974113463,
+          "boundary": {
+            "reference": 722,
+            "intersection": 159,
+            "median_m": 0.22776079177856445,
+            "p95_m": 6.244840288162232
+          },
+          "rgb_mae_8bit": 10.769464720194646
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 174,
+          "abstained": 2386,
+          "coverage": 0.06796875,
+          "known_surface": 2304,
+          "intersection": 174,
+          "surface_coverage": 0.07552083333333333,
+          "missing_surface": 2130,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.029614925384521484,
+          "p95_m": 1.5969976425170898,
+          "boundary": {
+            "reference": 722,
+            "intersection": 38,
+            "median_m": 0.014690876007080078,
+            "p95_m": 2.2612844944000168
+          },
+          "rgb_mae_8bit": 6.385057471264368
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000003900000123",
+        "pixels": 3,
+        "supported": 0,
+        "median_m": null,
+        "p95_m": null
+      },
+      "dropped_witness": {
+        "x": 6,
+        "y": 14,
+        "predicted_m": 11.763596534729004,
+        "truth_m": 4.003000259399414,
+        "error_m": 7.76059627532959
+      },
+      "evaluation_layers": {
+        "unknown": "v007-unknown.png",
+        "interior": "v007-interior.png",
+        "boundary": "v007-boundary.png",
+        "false_surface": "v007-false_surface.png",
+        "abstained_by_interior": "v007-abstained_by_interior.png",
+        "revealed": "v007-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011400000123",
+      "view": "bev",
+      "cutoff_ns": "1800000011400000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 125,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0124",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "eaf2cd120f7cf0294115da84bf04423e6ddeeea4cfa14cf26d478869a1b36ff6"
+        }
+      ],
+      "d_snapshot": "s00124",
+      "layers": {
+        "geometry": {
+          "path": "s00002/bev/geometry.json",
+          "sha256": "605746e1d5d0e704b602259c336eee375d579f77c2381776abf43ab0b10f3460"
+        },
+        "rgb": {
+          "path": "s00002/bev/geometry.png",
+          "sha256": "aeeb0b5a3f664b34891bf458a2e9d4b505f283ef605f229eb76e7b3c1cebf0b1"
+        },
+        "depth": {
+          "path": "s00002/bev/depth.npy",
+          "sha256": "3f0e2b559dab0d9ea84370c9904e34f7a6ddb2eed5978988938a4052b319682f"
+        },
+        "support": {
+          "path": "s00002/bev/support.png",
+          "sha256": "268b5b26e4643a832d405e47d73ec5f52fc5693021d34ab8a2a7aa96c79ee5ef"
+        },
+        "confirmed": {
+          "path": "s00002/bev/confirmed.png",
+          "sha256": "3633378bab7e7b4aef091ab1211f95a75817b0f9ddb8d22ef097ac01b363fe71"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-02-bev",
+        "rgb": "02-bev-rgb.png",
+        "depth": "02-bev-z.npy",
+        "state": "02-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 920,
+          "abstained": 1640,
+          "coverage": 0.359375,
+          "known_surface": 2560,
+          "intersection": 920,
+          "surface_coverage": 0.359375,
+          "missing_surface": 1640,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 7.724761962890625e-05,
+          "p95_m": 1.8634010791778561,
+          "boundary": {
+            "reference": 321,
+            "intersection": 39,
+            "median_m": 0.21461963653564453,
+            "p95_m": 2.07127161026001
+          },
+          "rgb_mae_8bit": 6.247101449275363
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 541,
+          "abstained": 2019,
+          "coverage": 0.211328125,
+          "known_surface": 2560,
+          "intersection": 541,
+          "surface_coverage": 0.211328125,
+          "missing_surface": 2019,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 7.724761962890625e-05,
+          "p95_m": 0.00011348724365234375,
+          "boundary": {
+            "reference": 321,
+            "intersection": 0,
+            "median_m": null,
+            "p95_m": null
+          },
+          "rgb_mae_8bit": 2.2433764633394944
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000003900000123",
+        "pixels": 23,
+        "supported": 16,
+        "median_m": 1.9335670471191406,
+        "p95_m": 1.9453272819519043
+      },
+      "dropped_witness": {
+        "x": 33,
+        "y": 12,
+        "predicted_m": 9.92551326751709,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.0744876861572266
+      },
+      "evaluation_layers": {
+        "unknown": "v008-unknown.png",
+        "interior": "v008-interior.png",
+        "boundary": "v008-boundary.png",
+        "false_surface": "v008-false_surface.png",
+        "abstained_by_interior": "v008-abstained_by_interior.png",
+        "revealed": "v008-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012600000123",
+      "view": "follow",
+      "cutoff_ns": "1800000012600000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 130,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0136",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "3c8b7e5851d7d0a166273d86fdc93e91e99d78e14fff75c3782b5ffe371e2fbf"
+        }
+      ],
+      "d_snapshot": "s00129",
+      "layers": {
+        "geometry": {
+          "path": "s00003/follow/geometry.json",
+          "sha256": "290768643450ac33268a4fd7e163f344c4cf2c7eeb950a127718b474818c51b7"
+        },
+        "rgb": {
+          "path": "s00003/follow/geometry.png",
+          "sha256": "dda309e27b48e16285cc4de730f91d3d323965997e680f6b2771563d65b57117"
+        },
+        "depth": {
+          "path": "s00003/follow/depth.npy",
+          "sha256": "b1de95f054dfaa13f867fa8d546dcc157c136a98058946f5b7454bfb13d3c516"
+        },
+        "support": {
+          "path": "s00003/follow/support.png",
+          "sha256": "7af7baf25ba92d557bc9f5d6217c34e7c08c9dbfab054182e1e4a1f46cc8e6ad"
+        },
+        "confirmed": {
+          "path": "s00003/follow/confirmed.png",
+          "sha256": "5a14ff0f57627961d8efe1f5558f9be3fa36002316137611b7cda7e67a37354b"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-03-follow",
+        "rgb": "03-follow-rgb.png",
+        "depth": "03-follow-z.npy",
+        "state": "03-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 687,
+          "abstained": 1873,
+          "coverage": 0.268359375,
+          "known_surface": 1817,
+          "intersection": 500,
+          "surface_coverage": 0.275178866263071,
+          "missing_surface": 1317,
+          "known_empty": 743,
+          "false_surface": 43,
+          "beyond_empty_range": 144,
+          "truth_unknown": 0,
+          "median_m": 0.13657331466674805,
+          "p95_m": 6.239146208763122,
+          "boundary": {
+            "reference": 765,
+            "intersection": 268,
+            "median_m": 2.225698947906494,
+            "p95_m": 7.255526399612426
+          },
+          "rgb_mae_8bit": 30.279999999999998
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 326,
+          "abstained": 2234,
+          "coverage": 0.12734375,
+          "known_surface": 1817,
+          "intersection": 235,
+          "surface_coverage": 0.12933406714364337,
+          "missing_surface": 1582,
+          "known_empty": 743,
+          "false_surface": 19,
+          "beyond_empty_range": 72,
+          "truth_unknown": 0,
+          "median_m": 2.496786117553711,
+          "p95_m": 7.214846324920654,
+          "boundary": {
+            "reference": 765,
+            "intersection": 158,
+            "median_m": 3.676034450531006,
+            "p95_m": 7.3290170431137085
+          },
+          "rgb_mae_8bit": 46.53049645390072
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000011400000123",
+        "pixels": 17,
+        "supported": 13,
+        "median_m": 3.3356714248657227,
+        "p95_m": 6.781978416442871
+      },
+      "dropped_witness": {
+        "x": 53,
+        "y": 17,
+        "predicted_m": 7.761568546295166,
+        "truth_m": 15.964000701904297,
+        "error_m": 8.202432632446289
+      },
+      "evaluation_layers": {
+        "unknown": "v009-unknown.png",
+        "interior": "v009-interior.png",
+        "boundary": "v009-boundary.png",
+        "false_surface": "v009-false_surface.png",
+        "abstained_by_interior": "v009-abstained_by_interior.png",
+        "revealed": "v009-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012600000123",
+      "view": "side",
+      "cutoff_ns": "1800000012600000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 130,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0136",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "3c8b7e5851d7d0a166273d86fdc93e91e99d78e14fff75c3782b5ffe371e2fbf"
+        }
+      ],
+      "d_snapshot": "s00129",
+      "layers": {
+        "geometry": {
+          "path": "s00003/side/geometry.json",
+          "sha256": "c88608d827f54ec26a13d1bf25cbf94861febac68d0f9dedc7b6e613164a46aa"
+        },
+        "rgb": {
+          "path": "s00003/side/geometry.png",
+          "sha256": "6abdd95d2df7eb3ff8ba8e405755c1458e0271c4d389b2e3cd34a5496ba90837"
+        },
+        "depth": {
+          "path": "s00003/side/depth.npy",
+          "sha256": "4672102ecc50b565f7c5ac686b0cfa77f0f501b33f0626974d3a18e7c05a6b52"
+        },
+        "support": {
+          "path": "s00003/side/support.png",
+          "sha256": "5e2fcbba53d850e508aac46364c4687bb47cb6d63bb7ee7dc2fd73adb6e4e60e"
+        },
+        "confirmed": {
+          "path": "s00003/side/confirmed.png",
+          "sha256": "e262117e4259238f6a7b2e33e53160f1d12bf6681ead16cc3fdebb470da7bf93"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-03-side",
+        "rgb": "03-side-rgb.png",
+        "depth": "03-side-z.npy",
+        "state": "03-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 567,
+          "abstained": 1993,
+          "coverage": 0.221484375,
+          "known_surface": 2304,
+          "intersection": 537,
+          "surface_coverage": 0.23307291666666666,
+          "missing_surface": 1767,
+          "known_empty": 256,
+          "false_surface": 30,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.14575481414794922,
+          "p95_m": 3.9948043823242183,
+          "boundary": {
+            "reference": 719,
+            "intersection": 153,
+            "median_m": 0.30854082107543945,
+            "p95_m": 6.252709102630615
+          },
+          "rgb_mae_8bit": 11.003724394785847
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 174,
+          "abstained": 2386,
+          "coverage": 0.06796875,
+          "known_surface": 2304,
+          "intersection": 174,
+          "surface_coverage": 0.07552083333333333,
+          "missing_surface": 2130,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.029614925384521484,
+          "p95_m": 1.5969976425170898,
+          "boundary": {
+            "reference": 719,
+            "intersection": 38,
+            "median_m": 0.014690876007080078,
+            "p95_m": 2.2612844944000168
+          },
+          "rgb_mae_8bit": 6.385057471264368
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000011400000123",
+        "pixels": 4,
+        "supported": 1,
+        "median_m": 5.132483959197998,
+        "p95_m": 5.132483959197998
+      },
+      "dropped_witness": {
+        "x": 6,
+        "y": 14,
+        "predicted_m": 11.763596534729004,
+        "truth_m": 4.003000259399414,
+        "error_m": 7.76059627532959
+      },
+      "evaluation_layers": {
+        "unknown": "v010-unknown.png",
+        "interior": "v010-interior.png",
+        "boundary": "v010-boundary.png",
+        "false_surface": "v010-false_surface.png",
+        "abstained_by_interior": "v010-abstained_by_interior.png",
+        "revealed": "v010-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012600000123",
+      "view": "bev",
+      "cutoff_ns": "1800000012600000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 130,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0136",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "3c8b7e5851d7d0a166273d86fdc93e91e99d78e14fff75c3782b5ffe371e2fbf"
+        }
+      ],
+      "d_snapshot": "s00129",
+      "layers": {
+        "geometry": {
+          "path": "s00003/bev/geometry.json",
+          "sha256": "dabcf4d692e2b094bd03da1404b3d071c114a829780d1900df36f9f3e863c5a9"
+        },
+        "rgb": {
+          "path": "s00003/bev/geometry.png",
+          "sha256": "4b6ca3511891adb297d5d18fa99b740b113376b33ae10556e2c50d1a9bafb028"
+        },
+        "depth": {
+          "path": "s00003/bev/depth.npy",
+          "sha256": "2b5cc652008fab1a0b7586527c5b850443f233e544f11043925556646b72f3be"
+        },
+        "support": {
+          "path": "s00003/bev/support.png",
+          "sha256": "f2d7a458bbf931051b4af95d99b8e06d97f479a59846c0e90e19dbb8e485ac50"
+        },
+        "confirmed": {
+          "path": "s00003/bev/confirmed.png",
+          "sha256": "e1af4cdd3f3a7e686f328cc4d280be8bf6e9b1fec9dc215213929edf1570314f"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-03-bev",
+        "rgb": "03-bev-rgb.png",
+        "depth": "03-bev-z.npy",
+        "state": "03-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 951,
+          "abstained": 1609,
+          "coverage": 0.371484375,
+          "known_surface": 2560,
+          "intersection": 951,
+          "surface_coverage": 0.371484375,
+          "missing_surface": 1609,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 7.724761962890625e-05,
+          "p95_m": 1.8619194030761719,
+          "boundary": {
+            "reference": 319,
+            "intersection": 38,
+            "median_m": 0.22768068313598633,
+            "p95_m": 2.071294832229614
+          },
+          "rgb_mae_8bit": 6.540133193130038
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 522,
+          "abstained": 2038,
+          "coverage": 0.20390625,
+          "known_surface": 2560,
+          "intersection": 522,
+          "surface_coverage": 0.20390625,
+          "missing_surface": 2038,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 7.724761962890625e-05,
+          "p95_m": 0.00011711120605468746,
+          "boundary": {
+            "reference": 319,
+            "intersection": 0,
+            "median_m": null,
+            "p95_m": null
+          },
+          "rgb_mae_8bit": 2.3020434227330777
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000011400000123",
+        "pixels": 6,
+        "supported": 3,
+        "median_m": 1.8606948852539062,
+        "p95_m": 1.9317214965820313
+      },
+      "dropped_witness": {
+        "x": 33,
+        "y": 12,
+        "predicted_m": 9.92551326751709,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.0744876861572266
+      },
+      "evaluation_layers": {
+        "unknown": "v011-unknown.png",
+        "interior": "v011-interior.png",
+        "boundary": "v011-boundary.png",
+        "false_surface": "v011-false_surface.png",
+        "abstained_by_interior": "v011-abstained_by_interior.png",
+        "revealed": "v011-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000016900000123",
+      "view": "follow",
+      "cutoff_ns": "1800000016900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 173,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0179",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "7deac738f447d084f2bdaceddbdd998238406a88ff30bd3710e5bdadaacb2ce9"
+        }
+      ],
+      "d_snapshot": "s00172",
+      "layers": {
+        "geometry": {
+          "path": "s00004/follow/geometry.json",
+          "sha256": "53b9f3a87e9f9f303a8bed3e635e82dcd5e5ff9024f93b64f8552bdaa9b15d35"
+        },
+        "rgb": {
+          "path": "s00004/follow/geometry.png",
+          "sha256": "cc9ca592b8a51f815c9b5926ce326514076f79e5e4c748b0fc6b1fe0695e89e5"
+        },
+        "depth": {
+          "path": "s00004/follow/depth.npy",
+          "sha256": "b1c26150b78601f213f1f960770f395ac79a480b290d8360093fdd42aac80068"
+        },
+        "support": {
+          "path": "s00004/follow/support.png",
+          "sha256": "644777cc84486de71633bc0d235ca6e7d7dc1f99eb8029c77d8535a3398c4311"
+        },
+        "confirmed": {
+          "path": "s00004/follow/confirmed.png",
+          "sha256": "d1b29fe5e8b90f96392f7b13db4d03f14f0481c6546e1f2c66add4f7581ffad1"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-04-follow",
+        "rgb": "04-follow-rgb.png",
+        "depth": "04-follow-z.npy",
+        "state": "04-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 697,
+          "abstained": 1863,
+          "coverage": 0.272265625,
+          "known_surface": 1811,
+          "intersection": 502,
+          "surface_coverage": 0.2771949199337383,
+          "missing_surface": 1309,
+          "known_empty": 749,
+          "false_surface": 51,
+          "beyond_empty_range": 144,
+          "truth_unknown": 0,
+          "median_m": 1.0935192108154297,
+          "p95_m": 6.280143094062805,
+          "boundary": {
+            "reference": 762,
+            "intersection": 288,
+            "median_m": 2.5111680030822754,
+            "p95_m": 7.227589941024779
+          },
+          "rgb_mae_8bit": 36.69721115537848
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 345,
+          "abstained": 2215,
+          "coverage": 0.134765625,
+          "known_surface": 1811,
+          "intersection": 248,
+          "surface_coverage": 0.13694091662065158,
+          "missing_surface": 1563,
+          "known_empty": 749,
+          "false_surface": 25,
+          "beyond_empty_range": 72,
+          "truth_unknown": 0,
+          "median_m": 2.881868839263916,
+          "p95_m": 7.191882562637328,
+          "boundary": {
+            "reference": 762,
+            "intersection": 186,
+            "median_m": 3.4565858840942383,
+            "p95_m": 7.287743330001831
+          },
+          "rgb_mae_8bit": 53.57930107526882
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000012600000123",
+        "pixels": 56,
+        "supported": 41,
+        "median_m": 2.36322021484375,
+        "p95_m": 6.609806060791016
+      },
+      "dropped_witness": {
+        "x": 53,
+        "y": 17,
+        "predicted_m": 7.761568546295166,
+        "truth_m": 15.964000701904297,
+        "error_m": 8.202432632446289
+      },
+      "evaluation_layers": {
+        "unknown": "v012-unknown.png",
+        "interior": "v012-interior.png",
+        "boundary": "v012-boundary.png",
+        "false_surface": "v012-false_surface.png",
+        "abstained_by_interior": "v012-abstained_by_interior.png",
+        "revealed": "v012-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000016900000123",
+      "view": "side",
+      "cutoff_ns": "1800000016900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 173,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0179",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "7deac738f447d084f2bdaceddbdd998238406a88ff30bd3710e5bdadaacb2ce9"
+        }
+      ],
+      "d_snapshot": "s00172",
+      "layers": {
+        "geometry": {
+          "path": "s00004/side/geometry.json",
+          "sha256": "8e631f6a0944e7ddb44b35afe27385c509632726f4c7f2fab618ca2edab129c9"
+        },
+        "rgb": {
+          "path": "s00004/side/geometry.png",
+          "sha256": "28f13c62bcb56b5eb545ca9ab33877406b0fcf4794da1cfae52dff5b32b83914"
+        },
+        "depth": {
+          "path": "s00004/side/depth.npy",
+          "sha256": "2a1c2545c36e1c9f1966c0ee3f874ca80690b596922e141063707408c8ca5906"
+        },
+        "support": {
+          "path": "s00004/side/support.png",
+          "sha256": "5973f6b646d25425daecbfbd862c8f399b191073bd336c0e76ae86060b8b7fcd"
+        },
+        "confirmed": {
+          "path": "s00004/side/confirmed.png",
+          "sha256": "347f7897e38aae9d89dff9d8eff4facf00142fa2a1d4895a74cab2fc0f140bf5"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-04-side",
+        "rgb": "04-side-rgb.png",
+        "depth": "04-side-z.npy",
+        "state": "04-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 572,
+          "abstained": 1988,
+          "coverage": 0.2234375,
+          "known_surface": 2304,
+          "intersection": 542,
+          "surface_coverage": 0.23524305555555555,
+          "missing_surface": 1762,
+          "known_empty": 256,
+          "false_surface": 30,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.173506498336792,
+          "p95_m": 1.936461353301985,
+          "boundary": {
+            "reference": 713,
+            "intersection": 142,
+            "median_m": 0.30215907096862793,
+            "p95_m": 6.240903282165527
+          },
+          "rgb_mae_8bit": 10.503075030750306
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 153,
+          "abstained": 2407,
+          "coverage": 0.059765625,
+          "known_surface": 2304,
+          "intersection": 153,
+          "surface_coverage": 0.06640625,
+          "missing_surface": 2151,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.02807331085205078,
+          "p95_m": 1.5808419227600097,
+          "boundary": {
+            "reference": 713,
+            "intersection": 35,
+            "median_m": 0.01446533203125,
+            "p95_m": 1.435518455505371
+          },
+          "rgb_mae_8bit": 4.747276688453159
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000012600000123",
+        "pixels": 13,
+        "supported": 2,
+        "median_m": 6.874540567398071,
+        "p95_m": 6.892778086662292
+      },
+      "dropped_witness": {
+        "x": 6,
+        "y": 14,
+        "predicted_m": 11.763596534729004,
+        "truth_m": 4.003000259399414,
+        "error_m": 7.76059627532959
+      },
+      "evaluation_layers": {
+        "unknown": "v013-unknown.png",
+        "interior": "v013-interior.png",
+        "boundary": "v013-boundary.png",
+        "false_surface": "v013-false_surface.png",
+        "abstained_by_interior": "v013-abstained_by_interior.png",
+        "revealed": "v013-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000016900000123",
+      "view": "bev",
+      "cutoff_ns": "1800000016900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 173,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0179",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "7deac738f447d084f2bdaceddbdd998238406a88ff30bd3710e5bdadaacb2ce9"
+        }
+      ],
+      "d_snapshot": "s00172",
+      "layers": {
+        "geometry": {
+          "path": "s00004/bev/geometry.json",
+          "sha256": "522e937d35b78ee411ccd5142d76c49465cc56d8432f530180ecd305cffacc17"
+        },
+        "rgb": {
+          "path": "s00004/bev/geometry.png",
+          "sha256": "f4be79d565773d996e19141b3d01d3577056c607e1ff8f0e75299ef16e3cb0ad"
+        },
+        "depth": {
+          "path": "s00004/bev/depth.npy",
+          "sha256": "77c24d6b4825cb1d8fb240e3a9f5cf72db935baed8af78cceb2c18aba8ab4bf9"
+        },
+        "support": {
+          "path": "s00004/bev/support.png",
+          "sha256": "b92ab5a79575bd8046240489fe31b3b39a096f44c3068ac2a1dfa86e64d24760"
+        },
+        "confirmed": {
+          "path": "s00004/bev/confirmed.png",
+          "sha256": "1aa20f746a18a1bbc68f586b2db28718d35592167a436d235fbd8c0b0c2379de"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-04-bev",
+        "rgb": "04-bev-rgb.png",
+        "depth": "04-bev-z.npy",
+        "state": "04-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 978,
+          "abstained": 1582,
+          "coverage": 0.38203125,
+          "known_surface": 2560,
+          "intersection": 978,
+          "surface_coverage": 0.38203125,
+          "missing_surface": 1582,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 8.106231689453125e-05,
+          "p95_m": 1.8889236927032462,
+          "boundary": {
+            "reference": 314,
+            "intersection": 39,
+            "median_m": 0.2471170425415039,
+            "p95_m": 2.069200325012207
+          },
+          "rgb_mae_8bit": 8.939331970006815
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 526,
+          "abstained": 2034,
+          "coverage": 0.20546875,
+          "known_surface": 2560,
+          "intersection": 526,
+          "surface_coverage": 0.20546875,
+          "missing_surface": 2034,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 8.0108642578125e-05,
+          "p95_m": 0.00012302398681640625,
+          "boundary": {
+            "reference": 314,
+            "intersection": 0,
+            "median_m": null,
+            "p95_m": null
+          },
+          "rgb_mae_8bit": 4.229404309252217
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000012600000123",
+        "pixels": 15,
+        "supported": 15,
+        "median_m": 1.8121337890625,
+        "p95_m": 1.8750253677368163
+      },
+      "dropped_witness": {
+        "x": 33,
+        "y": 11,
+        "predicted_m": 9.926826477050781,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.073174476623535
+      },
+      "evaluation_layers": {
+        "unknown": "v014-unknown.png",
+        "interior": "v014-interior.png",
+        "boundary": "v014-boundary.png",
+        "false_surface": "v014-false_surface.png",
+        "abstained_by_interior": "v014-abstained_by_interior.png",
+        "revealed": "v014-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000017200000123",
+      "view": "follow",
+      "cutoff_ns": "1800000017200000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 176,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0182",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "25e6be9000bfe284e4a2b1549698292067f1175fd8b1816cc91647a14e7001b4"
+        }
+      ],
+      "d_snapshot": "s00175",
+      "layers": {
+        "geometry": {
+          "path": "s00005/follow/geometry.json",
+          "sha256": "f1402f146b86bd1bb17fc652e30064d50e4cedf2f074c8dffbcf17c2551c1399"
+        },
+        "rgb": {
+          "path": "s00005/follow/geometry.png",
+          "sha256": "d35c1abfc20e1dc56058c37007377d7fb22af6fe1e1d3b680a0421ba7c078473"
+        },
+        "depth": {
+          "path": "s00005/follow/depth.npy",
+          "sha256": "fd313688c9afbf5a377ac4d9ecd991c41cf9cce5903ed15934b16fa494c377c3"
+        },
+        "support": {
+          "path": "s00005/follow/support.png",
+          "sha256": "644777cc84486de71633bc0d235ca6e7d7dc1f99eb8029c77d8535a3398c4311"
+        },
+        "confirmed": {
+          "path": "s00005/follow/confirmed.png",
+          "sha256": "278e512861ad802cef67459e459a5e8deb801895a5185f86354465ac488e6257"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-05-follow",
+        "rgb": "05-follow-rgb.png",
+        "depth": "05-follow-z.npy",
+        "state": "05-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 697,
+          "abstained": 1863,
+          "coverage": 0.272265625,
+          "known_surface": 1811,
+          "intersection": 502,
+          "surface_coverage": 0.2771949199337383,
+          "missing_surface": 1309,
+          "known_empty": 749,
+          "false_surface": 51,
+          "beyond_empty_range": 144,
+          "truth_unknown": 0,
+          "median_m": 1.0935192108154297,
+          "p95_m": 6.280143094062805,
+          "boundary": {
+            "reference": 762,
+            "intersection": 295,
+            "median_m": 2.4447317123413086,
+            "p95_m": 7.2148463249206545
+          },
+          "rgb_mae_8bit": 38.20783532536521
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 345,
+          "abstained": 2215,
+          "coverage": 0.134765625,
+          "known_surface": 1811,
+          "intersection": 248,
+          "surface_coverage": 0.13694091662065158,
+          "missing_surface": 1563,
+          "known_empty": 749,
+          "false_surface": 25,
+          "beyond_empty_range": 72,
+          "truth_unknown": 0,
+          "median_m": 2.881868839263916,
+          "p95_m": 7.191882562637328,
+          "boundary": {
+            "reference": 762,
+            "intersection": 186,
+            "median_m": 3.4565858840942383,
+            "p95_m": 7.287743330001831
+          },
+          "rgb_mae_8bit": 53.627688172043015
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000016900000123",
+        "pixels": 1,
+        "supported": 0,
+        "median_m": null,
+        "p95_m": null
+      },
+      "dropped_witness": {
+        "x": 53,
+        "y": 17,
+        "predicted_m": 7.761568546295166,
+        "truth_m": 15.964000701904297,
+        "error_m": 8.202432632446289
+      },
+      "evaluation_layers": {
+        "unknown": "v015-unknown.png",
+        "interior": "v015-interior.png",
+        "boundary": "v015-boundary.png",
+        "false_surface": "v015-false_surface.png",
+        "abstained_by_interior": "v015-abstained_by_interior.png",
+        "revealed": "v015-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000017200000123",
+      "view": "side",
+      "cutoff_ns": "1800000017200000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 176,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0182",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "25e6be9000bfe284e4a2b1549698292067f1175fd8b1816cc91647a14e7001b4"
+        }
+      ],
+      "d_snapshot": "s00175",
+      "layers": {
+        "geometry": {
+          "path": "s00005/side/geometry.json",
+          "sha256": "431f78714982a4d62f722385d7c10b32b1f1fcf40539920940e88fa6c9477d23"
+        },
+        "rgb": {
+          "path": "s00005/side/geometry.png",
+          "sha256": "5c86bcb281841f34fcdc7a1c0531b664235497c7019754b5a987b93133792cd5"
+        },
+        "depth": {
+          "path": "s00005/side/depth.npy",
+          "sha256": "a2c420a7023ea0ec9fe5f490ea190b93fbc37e8fa62e5838f56f1423c1db0423"
+        },
+        "support": {
+          "path": "s00005/side/support.png",
+          "sha256": "01adbd7a8d52d99d8e40f328df4d3d2713b65eca66b8613271bfaf86be7f063b"
+        },
+        "confirmed": {
+          "path": "s00005/side/confirmed.png",
+          "sha256": "baaaaee45a720338ed0bcff6def708339ca2ff896687a83cf13b604d9d46e7d0"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-05-side",
+        "rgb": "05-side-rgb.png",
+        "depth": "05-side-z.npy",
+        "state": "05-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 572,
+          "abstained": 1988,
+          "coverage": 0.2234375,
+          "known_surface": 2304,
+          "intersection": 542,
+          "surface_coverage": 0.23524305555555555,
+          "missing_surface": 1762,
+          "known_empty": 256,
+          "false_surface": 30,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.17744755744934082,
+          "p95_m": 1.6885387897491453,
+          "boundary": {
+            "reference": 709,
+            "intersection": 142,
+            "median_m": 0.26907777786254883,
+            "p95_m": 6.215026450157165
+          },
+          "rgb_mae_8bit": 10.34009840098401
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 154,
+          "abstained": 2406,
+          "coverage": 0.06015625,
+          "known_surface": 2304,
+          "intersection": 154,
+          "surface_coverage": 0.06684027777777778,
+          "missing_surface": 2150,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.02810192108154297,
+          "p95_m": 1.580793833732605,
+          "boundary": {
+            "reference": 709,
+            "intersection": 35,
+            "median_m": 0.01446533203125,
+            "p95_m": 1.435518455505371
+          },
+          "rgb_mae_8bit": 4.632034632034633
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000016900000123",
+        "pixels": 5,
+        "supported": 0,
+        "median_m": null,
+        "p95_m": null
+      },
+      "dropped_witness": {
+        "x": 6,
+        "y": 14,
+        "predicted_m": 11.763596534729004,
+        "truth_m": 4.003000259399414,
+        "error_m": 7.76059627532959
+      },
+      "evaluation_layers": {
+        "unknown": "v016-unknown.png",
+        "interior": "v016-interior.png",
+        "boundary": "v016-boundary.png",
+        "false_surface": "v016-false_surface.png",
+        "abstained_by_interior": "v016-abstained_by_interior.png",
+        "revealed": "v016-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000017200000123",
+      "view": "bev",
+      "cutoff_ns": "1800000017200000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 176,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0182",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "25e6be9000bfe284e4a2b1549698292067f1175fd8b1816cc91647a14e7001b4"
+        }
+      ],
+      "d_snapshot": "s00175",
+      "layers": {
+        "geometry": {
+          "path": "s00005/bev/geometry.json",
+          "sha256": "0de6b13dfff2111d77a3b6a6f89679d991ad07deec99a7d4aa6d6ca2ede89d3e"
+        },
+        "rgb": {
+          "path": "s00005/bev/geometry.png",
+          "sha256": "c2f22b114c61cec476c55a34da84d51914af12f09787d637f39d0fed48518fe1"
+        },
+        "depth": {
+          "path": "s00005/bev/depth.npy",
+          "sha256": "f2d78519bddf0a2c11014861a660b25fc46a57e8ed2eee3bb1392947ce9febeb"
+        },
+        "support": {
+          "path": "s00005/bev/support.png",
+          "sha256": "4e481a6f82dc111beb89393617bced45b1afd209749c8aa3116e1035409595a0"
+        },
+        "confirmed": {
+          "path": "s00005/bev/confirmed.png",
+          "sha256": "3a52ef4ee8cc3f75eaf7813de78ad420eae184ea7a444d2c0ab897a9b64cde39"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-05-bev",
+        "rgb": "05-bev-rgb.png",
+        "depth": "05-bev-z.npy",
+        "state": "05-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 982,
+          "abstained": 1578,
+          "coverage": 0.38359375,
+          "known_surface": 2560,
+          "intersection": 982,
+          "surface_coverage": 0.38359375,
+          "missing_surface": 1578,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 8.0108642578125e-05,
+          "p95_m": 1.868029928207397,
+          "boundary": {
+            "reference": 317,
+            "intersection": 36,
+            "median_m": 0.24526453018188477,
+            "p95_m": 2.0693774223327637
+          },
+          "rgb_mae_8bit": 8.676849966055668
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 534,
+          "abstained": 2026,
+          "coverage": 0.20859375,
+          "known_surface": 2560,
+          "intersection": 534,
+          "surface_coverage": 0.20859375,
+          "missing_surface": 2026,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 8.0108642578125e-05,
+          "p95_m": 0.00012302398681640625,
+          "boundary": {
+            "reference": 317,
+            "intersection": 2,
+            "median_m": 1.6613202095031738,
+            "p95_m": 1.7006937503814696
+          },
+          "rgb_mae_8bit": 4.433208489388265
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000016900000123",
+        "pixels": 0,
+        "supported": 0,
+        "median_m": null,
+        "p95_m": null
+      },
+      "dropped_witness": {
+        "x": 33,
+        "y": 11,
+        "predicted_m": 9.926826477050781,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.073174476623535
+      },
+      "evaluation_layers": {
+        "unknown": "v017-unknown.png",
+        "interior": "v017-interior.png",
+        "boundary": "v017-boundary.png",
+        "false_surface": "v017-false_surface.png",
+        "abstained_by_interior": "v017-abstained_by_interior.png",
+        "revealed": "v017-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028900000123",
+      "view": "follow",
+      "cutoff_ns": "1800000028900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 293,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0299",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "85f53238f54c58a17d7c687f1c4e7eba6b959977830375d709a8a020f0cf939f"
+        }
+      ],
+      "d_snapshot": "s00292",
+      "layers": {
+        "geometry": {
+          "path": "s00006/follow/geometry.json",
+          "sha256": "c65c6a03f3d27d52b416ec45e6c04fda04128b4e3a5494600f3ab14f037f0759"
+        },
+        "rgb": {
+          "path": "s00006/follow/geometry.png",
+          "sha256": "89850eced66f162d0610895237ed9f9204fe47e316b8908fc0b9d0961ec29403"
+        },
+        "depth": {
+          "path": "s00006/follow/depth.npy",
+          "sha256": "5d8dec7470db04dfcdde470f574ddc8559eabdb866f91e1a2b565ffea728b8b6"
+        },
+        "support": {
+          "path": "s00006/follow/support.png",
+          "sha256": "6b7a25b6abc1ec79a7785885295bb2c6321fd4fe51205373ac5fb81ee24356bf"
+        },
+        "confirmed": {
+          "path": "s00006/follow/confirmed.png",
+          "sha256": "1f22acec9cc7250bcb3201475bd3de79fa22687ae4e9fc8ed9ebd089d086bc06"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-follow",
+        "frame_id": "eval-06-follow",
+        "rgb": "06-follow-rgb.png",
+        "depth": "06-follow-z.npy",
+        "state": "06-follow-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 731,
+          "abstained": 1829,
+          "coverage": 0.285546875,
+          "known_surface": 1818,
+          "intersection": 540,
+          "surface_coverage": 0.297029702970297,
+          "missing_surface": 1278,
+          "known_empty": 742,
+          "false_surface": 50,
+          "beyond_empty_range": 141,
+          "truth_unknown": 0,
+          "median_m": 1.3379368782043457,
+          "p95_m": 6.246605587005614,
+          "boundary": {
+            "reference": 782,
+            "intersection": 311,
+            "median_m": 2.5843677520751953,
+            "p95_m": 7.186722278594971
+          },
+          "rgb_mae_8bit": 38.6820987654321
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 353,
+          "abstained": 2207,
+          "coverage": 0.137890625,
+          "known_surface": 1818,
+          "intersection": 257,
+          "surface_coverage": 0.14136413641364137,
+          "missing_surface": 1561,
+          "known_empty": 742,
+          "false_surface": 26,
+          "beyond_empty_range": 70,
+          "truth_unknown": 0,
+          "median_m": 2.9124021530151367,
+          "p95_m": 7.1764017105102536,
+          "boundary": {
+            "reference": 782,
+            "intersection": 183,
+            "median_m": 3.7516136169433594,
+            "p95_m": 7.292550563812256
+          },
+          "rgb_mae_8bit": 54.7289234760052
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000017200000123",
+        "pixels": 55,
+        "supported": 30,
+        "median_m": 1.9527716636657715,
+        "p95_m": 6.034123420715332
+      },
+      "dropped_witness": {
+        "x": 53,
+        "y": 17,
+        "predicted_m": 7.761568546295166,
+        "truth_m": 15.964000701904297,
+        "error_m": 8.202432632446289
+      },
+      "evaluation_layers": {
+        "unknown": "v018-unknown.png",
+        "interior": "v018-interior.png",
+        "boundary": "v018-boundary.png",
+        "false_surface": "v018-false_surface.png",
+        "abstained_by_interior": "v018-abstained_by_interior.png",
+        "revealed": "v018-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028900000123",
+      "view": "side",
+      "cutoff_ns": "1800000028900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 293,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0299",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "85f53238f54c58a17d7c687f1c4e7eba6b959977830375d709a8a020f0cf939f"
+        }
+      ],
+      "d_snapshot": "s00292",
+      "layers": {
+        "geometry": {
+          "path": "s00006/side/geometry.json",
+          "sha256": "cbd809c310f19cc33266ccb4935e3865d583b463f2ae333e2c3e929af89e633f"
+        },
+        "rgb": {
+          "path": "s00006/side/geometry.png",
+          "sha256": "77eb4f5b901745724bcf335ddc160dd856c986e395df45a62caa6802ed03b8dd"
+        },
+        "depth": {
+          "path": "s00006/side/depth.npy",
+          "sha256": "82cd9b95bc6fc370f6360f9c5ca17c7391354780a180f80a55593c81dddf2758"
+        },
+        "support": {
+          "path": "s00006/side/support.png",
+          "sha256": "53ec3c59ab3500966c23bd2b484e265497803a2a45f060f6258d8aef32b524bb"
+        },
+        "confirmed": {
+          "path": "s00006/side/confirmed.png",
+          "sha256": "0d4478e4b02ff94a82415293dc2867e0fcb404a2a6d1201a131807c6cee67e5b"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-side",
+        "frame_id": "eval-06-side",
+        "rgb": "06-side-rgb.png",
+        "depth": "06-side-z.npy",
+        "state": "06-side-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 556,
+          "abstained": 2004,
+          "coverage": 0.2171875,
+          "known_surface": 2304,
+          "intersection": 526,
+          "surface_coverage": 0.2282986111111111,
+          "missing_surface": 1778,
+          "known_empty": 256,
+          "false_surface": 30,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.12629222869873047,
+          "p95_m": 1.993942677974701,
+          "boundary": {
+            "reference": 715,
+            "intersection": 147,
+            "median_m": 0.30945730209350586,
+            "p95_m": 6.2089280605316155
+          },
+          "rgb_mae_8bit": 13.934093789607095
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 152,
+          "abstained": 2408,
+          "coverage": 0.059375,
+          "known_surface": 2304,
+          "intersection": 152,
+          "surface_coverage": 0.06597222222222222,
+          "missing_surface": 2152,
+          "known_empty": 256,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 0.027519702911376953,
+          "p95_m": 1.5808900117874145,
+          "boundary": {
+            "reference": 715,
+            "intersection": 36,
+            "median_m": 0.01456308364868164,
+            "p95_m": 1.431704819202423
+          },
+          "rgb_mae_8bit": 4.631578947368421
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000017200000123",
+        "pixels": 21,
+        "supported": 1,
+        "median_m": 7.18942403793335,
+        "p95_m": 7.18942403793335
+      },
+      "dropped_witness": {
+        "x": 6,
+        "y": 14,
+        "predicted_m": 11.763596534729004,
+        "truth_m": 4.003000259399414,
+        "error_m": 7.76059627532959
+      },
+      "evaluation_layers": {
+        "unknown": "v019-unknown.png",
+        "interior": "v019-interior.png",
+        "boundary": "v019-boundary.png",
+        "false_surface": "v019-false_surface.png",
+        "abstained_by_interior": "v019-abstained_by_interior.png",
+        "revealed": "v019-revealed.png"
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028900000123",
+      "view": "bev",
+      "cutoff_ns": "1800000028900000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "mapping_cameras": [
+        "front"
+      ],
+      "fusion_frames": 293,
+      "originals": [
+        {
+          "camera_id": "front",
+          "frame_id": "front-0299",
+          "available": true,
+          "path": "originals/c00.png",
+          "sha256": "85f53238f54c58a17d7c687f1c4e7eba6b959977830375d709a8a020f0cf939f"
+        }
+      ],
+      "d_snapshot": "s00292",
+      "layers": {
+        "geometry": {
+          "path": "s00006/bev/geometry.json",
+          "sha256": "d0d4a3bd64563b01fd8c5e2c589c7bc92b8521a831d7fc5bee66f3dc4459acae"
+        },
+        "rgb": {
+          "path": "s00006/bev/geometry.png",
+          "sha256": "d8302c57ec780a439ab22c85aaac513903b797fc3e57c9ff04d1db423a05e0a1"
+        },
+        "depth": {
+          "path": "s00006/bev/depth.npy",
+          "sha256": "796b6aad149e03da827d52dd0e9ed28b0bfd515709a4381cde78f8e206b5d233"
+        },
+        "support": {
+          "path": "s00006/bev/support.png",
+          "sha256": "876c1075198dfe2aeaff6f81ead25127ce6077ceb3b00310922f847882ddfad2"
+        },
+        "confirmed": {
+          "path": "s00006/bev/confirmed.png",
+          "sha256": "5b12fefd9509d6df522eb450190e0ac86a42a992fd5d0ada5d7ac8c271657a67"
+        }
+      },
+      "status": "scored",
+      "reference": {
+        "camera_id": "eval-bev",
+        "frame_id": "eval-06-bev",
+        "rgb": "06-bev-rgb.png",
+        "depth": "06-bev-z.npy",
+        "state": "06-bev-state.png"
+      },
+      "metrics": {
+        "all_support": {
+          "pixels": 2560,
+          "reported": 1136,
+          "abstained": 1424,
+          "coverage": 0.44375,
+          "known_surface": 2560,
+          "intersection": 1136,
+          "surface_coverage": 0.44375,
+          "missing_surface": 1424,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 8.678436279296875e-05,
+          "p95_m": 1.8302655220031738,
+          "boundary": {
+            "reference": 293,
+            "intersection": 33,
+            "median_m": 0.15789794921875,
+            "p95_m": 2.0695545196533205
+          },
+          "rgb_mae_8bit": 9.028169014084506
+        },
+        "interior": {
+          "pixels": 2560,
+          "reported": 699,
+          "abstained": 1861,
+          "coverage": 0.273046875,
+          "known_surface": 2560,
+          "intersection": 699,
+          "surface_coverage": 0.273046875,
+          "missing_surface": 1861,
+          "known_empty": 0,
+          "false_surface": 0,
+          "beyond_empty_range": 0,
+          "truth_unknown": 0,
+          "median_m": 8.392333984375e-05,
+          "p95_m": 0.00012302398681640625,
+          "boundary": {
+            "reference": 293,
+            "intersection": 0,
+            "median_m": null,
+            "p95_m": null
+          },
+          "rgb_mae_8bit": 4.19933237958989
+        }
+      },
+      "newly_revealed": {
+        "previous_snapshot": "diy-b-turn-occlusion-full@1800000017200000123",
+        "pixels": 15,
+        "supported": 13,
+        "median_m": 1.7012577056884766,
+        "p95_m": 1.7289039611816406
+      },
+      "dropped_witness": {
+        "x": 33,
+        "y": 11,
+        "predicted_m": 9.926826477050781,
+        "truth_m": 12.000000953674316,
+        "error_m": 2.073174476623535
+      },
+      "evaluation_layers": {
+        "unknown": "v020-unknown.png",
+        "interior": "v020-interior.png",
+        "boundary": "v020-boundary.png",
+        "false_surface": "v020-false_surface.png",
+        "abstained_by_interior": "v020-abstained_by_interior.png",
+        "revealed": "v020-revealed.png"
+      }
+    }
+  ]
+}

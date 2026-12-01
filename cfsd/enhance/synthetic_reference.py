@@ -18,6 +18,11 @@ def render(recording, snapshots, output):
     if (record["seed"], record["variant"], record["recording"], digest(recording / "SHA256SUMS")) != (
             b.SEED, "full", b.NAME, "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad"):
         raise ValueError("this analytic renderer applies only to B's pinned synthetic full sequence")
+    manifest = {name: sha for sha, name in (line.split(maxsplit=1) for line in
+                                             (recording / "SHA256SUMS").read_text().splitlines())}
+    for name in ("capture.json", "recording.json"):
+        if digest(recording / name) != manifest[name]:
+            raise ValueError(f"synthetic recipe metadata changed: {name}")
     if output.exists() or output.resolve().is_relative_to(recording.resolve()):
         raise ValueError("use a new evaluation-only directory outside the recording")
     objects = b._objects(b.SEED)

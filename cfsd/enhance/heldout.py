@@ -100,6 +100,11 @@ def compare(package, build, recording, evaluation, output):
     if len(refs) != len(truth["views"]):
         raise ValueError("duplicate evaluation grid")
     ledger = {f["frame_id"]: f for f in cap["frames"]}
+    if len(ledger) != len(cap["frames"]):
+        raise ValueError("duplicate mapping exposure")
+    if truth["source"] == "isaac" and not all(isinstance(truth.get(k), str) and truth[k].strip()
+                                               for k in ("bag_sha256", "isaac_version", "provenance")):
+        raise ValueError("Isaac evaluation requires bag identity, version and provenance")
     cameras = set(read_json(recording / "calibration.json")["camera_order"])
     if (any(r["camera_id"] in cameras or r["frame_id"] in ledger for r in refs.values())
             or any(f["camera_id"] not in cameras for f in ledger.values())):
@@ -136,7 +141,8 @@ def compare(package, build, recording, evaluation, output):
             originals = [dict(camera_id=f["camera_id"], frame_id=f["frame_id"], available=f["available"],
                               path=f["path"], sha256=f.get("sha256")) for f in src["originals"]]
             item = dict(snapshot_id=sid, view=kind, cutoff_ns=row["cutoff_ns"], clock=row["clock"],
-                        mapping_cameras=sorted(cameras), fusion_frames=len(ids), originals=originals,
+                        mapping_cameras=sorted({f["camera_id"] for f in src["source_frames"]}),
+                        fusion_frames=len(ids), originals=originals,
                         d_snapshot=snap["path"], layers=row["layers"], status="qualitative")
             results.append(item)
             reason = aligned(row, ref, truth, src, g, pred.shape)
