@@ -134,7 +134,7 @@ def private_pages(work):
         label = (
             "实际道路 · 激光反射强度 · 无同步 RGB"
             if folder == "road-score"
-            else "室内短基线 · 配准 RGB-D · 里程计位姿"
+            else "Augmented ICL-NUIM 渲染室内样例 · 配准 RGB-D · 里程计位姿"
         )
         page(dest, title, [dict(name=title, source=label, layers=files)])
 

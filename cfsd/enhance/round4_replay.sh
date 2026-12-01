@@ -29,19 +29,22 @@ PY
 }
 extract 23bee7a80ff6e35a035eb8e0d43dc34d2b79660e "$w/B2" cfsd/sensors rv
 extract bc5b21b94b1dcf8b485353845413906d14172e02 "$w/B3" cfsd/sensors rv
-extract 198efd3f635885899b799ca370535829a9cd9f1e "$w/B4" cfsd/sensors rv
+extract 3c2353bb67bbac948759522b62a7aa6044884ce1 "$w/B4" cfsd/sensors rv
 extract da100b3c4061b4b0243e6bc591fb2bfeae9fbf01 "$w/B-native" cfsd/sensors rv
 extract 5fa74a304acedd5af5ceb2c9d0309c741d079e75 "$w/D4" cfsd/geometry rv tools/export_web3d.py
 extract 685d9c4a5a62f5afe32a7f6100243125cf38eb51 "$w/D-published" cfsd/geometry rv tools/export_web3d.py reports/DIY-D/round4/dual-30.zip
 extract 1c03868fcab345db8121c1737a2211e72ec7505f "$w/E4" cfsd/viewer viewer
+extract 49e3e865990d17ca057ccd5c7923146bf4f9a1a3 "$w/D-end" cfsd/geometry rv tools/export_web3d.py reports/DIY-D/round4/live-dual-30.zip
+extract 9def0aef4e82a1ec6a926d1908b94a0f238b7208 "$w/E-end" cfsd/viewer viewer
+unzip -q "$w/D-end/reports/DIY-D/round4/live-dual-30.zip" -d "$w/official-native"
 unzip -q "$w/D-published/reports/DIY-D/round4/dual-30.zip" -d "$w/published"
 if [[ $# -gt 1 ]]; then cp "$2" "$w/redwood.zip"; else
     curl -fLsS --retry 2 https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip -o "$w/redwood.zip"
 fi
 measure indoor_early env PYTHONPATH="$w/D4" python -m cfsd.enhance.redwood_four "$w/redwood.zip" "$w/early"
 measure indoor_B env PYTHONPATH="$w/B4" python -m cfsd.sensors.public_capture redwood --output "$w/b-redwood" --archive "$w/redwood.zip"
-measure indoor_D env PYTHONPATH="$w/D-published" python -m cfsd.geometry.session_replay "$w/b-redwood/rig" "$w/redwood-live" --voxel .025 --every 1
-measure indoor_C env PYTHONPATH="$w/D-published" python -m cfsd.enhance.score_snapshot "$w/redwood-live/build/s00003" "$w/b-redwood/evaluation/reference.json" "$w/indoor-final"
+measure indoor_D env PYTHONPATH="$w/D-end" python -m cfsd.geometry.session_replay "$w/b-redwood/rig" "$w/redwood-live" --voxel .025 --every 1
+measure indoor_C env PYTHONPATH="$w/D-end" python -m cfsd.enhance.score_snapshot "$w/redwood-live/build/s00003" "$w/b-redwood/evaluation/reference.json" "$w/indoor-final"
 
 # Get only the five public data blobs used below, with a private optional Arrow dependency.
 road_sha=b7321d1f71f6ce0ecdd151f4f2b648338c191edd
@@ -98,3 +101,22 @@ done
 measure browser python -m cfsd.enhance.round4_browser "http://127.0.0.1:$port" "$w/official-mock" "$w/viewer" "$w/browser"
 measure crosscheck python -m cfsd.enhance.round4_checks "$w"
 measure tests python -m unittest discover -s cfsd/enhance/tests -v
+
+measure kitti env PYTHONPATH="$w/D-end:$w/B4" python -m cfsd.geometry.tests.kitti_probe "$w/kitti"
+measure formal_products python -m cfsd.enhance.round4_public "$w"
+kill "$server"
+wait "$server" || true
+trap - EXIT
+node_tools=${C4_PLAYWRIGHT_NODE:-"$w/playwright/node_modules"}
+if [[ -z ${C4_PLAYWRIGHT_NODE:-} ]]; then
+    npm install --prefix "$w/playwright" --cache "$w/npm-cache" --ignore-scripts --no-audit --no-fund playwright@1.59.1
+fi
+PYTHONPATH="$w/E-end" python -m cfsd.viewer.serve --offline --live-export "$w/dual-0.12/session" --c-review "$w/viewer" --b-capture "$w/admitted" --deps "$deps" --port "$port" >"$w/live-server.log" 2>&1 &
+server=$!
+trap 'kill "$server" 2>/dev/null || true' EXIT
+for try in {1..100}; do
+    kill -0 "$server" || { cat "$w/live-server.log"; exit 1; }
+    if curl -fsS "http://127.0.0.1:$port/live.json" -o /dev/null 2>/dev/null; then break; fi
+    sleep .1
+done
+measure e_live_review env NODE_PATH="$node_tools" DIY_R4_CASE=review DIY_R4_URL="http://127.0.0.1:$port" DIY_R4_OUT="$w/e-direct" node "$w/E-end/cfsd/viewer/tests/round4.cjs"
