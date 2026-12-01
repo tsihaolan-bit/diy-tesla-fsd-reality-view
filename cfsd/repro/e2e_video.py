@@ -59,8 +59,10 @@ class Screencast:
         with log.open("wb") as output:
             subprocess.run([
                 ffmpeg, "-hide_banner", "-nostdin", "-f", "concat", "-safe", "1", "-i", str(manifest),
-                "-vf", "fps=24", "-threads", "2", "-c:v", "libx264", "-preset", "fast",
-                "-crf", "22", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(target),
+                "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p,fps=24",
+                "-threads", "2", "-c:v", "libx264", "-preset", "fast",
+                "-crf", "22", "-pix_fmt", "yuv420p", "-color_range", "tv",
+                "-movflags", "+faststart", str(target),
             ], check=True, stdout=output, stderr=subprocess.STDOUT, timeout=100)
 
 
@@ -226,7 +228,8 @@ def record(args, result):
         raise ValueError("Rendered MP4 failed format validation")
     result.update(status="passed", video_sha256=digest(target), source_status=receipt["input"]["source"],
                   frames_captured=len(camera.frames), duration_s=media["format"]["duration"],
-                  codec=stream["codec_name"], size=[stream["width"], stream["height"]], fps=stream["avg_frame_rate"])
+                  codec=stream["codec_name"], size=[stream["width"], stream["height"]],
+                  fps=stream["avg_frame_rate"], frames_encoded=int(stream["nb_frames"]))
 
 
 def record_observer(page, args, case, receipt, scene, rows, result):
