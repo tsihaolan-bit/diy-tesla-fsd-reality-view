@@ -1,0 +1,38 @@
+{
+  "schema_version": "3.0",
+  "scene_id": "personal-isaac-route",
+  "snapshot_id": "episode-01",
+  "source": "isaac",
+  "world_frame": "odom",
+  "world_axes": "flu",
+  "ego_frame": "base_link",
+  "clock_topic": "/clock",
+  "clock_domain": "isaac_sim_ns",
+  "primary_camera_id": "front",
+  "nominal_hz": 10,
+  "nominal_size": [640, 480],
+  "pose": {
+    "mode": "tf",
+    "topic": "/tf",
+    "static_topic": "/tf_static",
+    "max_age_ns": "50000000"
+  },
+  "cameras": {
+    "front": {
+      "usage": "mapping",
+      "orientation": "front",
+      "optical_frame": "front_camera_optical_frame",
+      "tf_camera_axes": "rdf",
+      "rgb_topic": "/front/rgb/image_rect",
+      "info_topic": "/front/rgb/camera_info",
+      "intrinsics": "K",
+      "depth": {
+        "topic": "/front/depth/image_rect",
+        "frame_id": "front_camera_optical_frame",
+        "unit": "m",
+        "quantity": "optical_z",
+        "max_skew_ns": "20000000"
+      }
+    }
+  }
+}
