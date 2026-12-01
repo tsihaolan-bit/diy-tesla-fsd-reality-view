@@ -1,0 +1,620 @@
+{
+  "schema": "diy-c-visibility/1",
+  "scene": "diy-b-turn-occlusion",
+  "enhancement": "off",
+  "package_index_sha256": "1e6043f05f91f793e1a0f3cad74953378b4c24e86cedd888c89dc86eb8684dfd",
+  "views": [
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "follow",
+      "d_snapshot": "s00000",
+      "cutoff_ns": "1799999999007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 603,
+      "coverage": 0.235546875,
+      "unknown": 1957,
+      "confirmed": 603,
+      "layers": {
+        "geometry": {
+          "path": "s00000/follow/geometry.json",
+          "sha256": "85afe7785e5d33ece5cab91adf5908a94e899a34ace3d1aa7aa027669e294e3f"
+        },
+        "rgb": {
+          "path": "s00000/follow/geometry.png",
+          "sha256": "e1b631a397577637b4fa1562cd22cf83157f801b5ed2983419bfcdeb5f16a913"
+        },
+        "depth": {
+          "path": "s00000/follow/depth.npy",
+          "sha256": "47129a646fd28bfd986ba2649be6e322ad683c718d911e6ef72ededb4a6f07d2"
+        },
+        "support": {
+          "path": "s00000/follow/support.png",
+          "sha256": "d20b202834ac0008f30b7203c1e4ccbd1faf905195d811e23064752bed39c2a0"
+        },
+        "confirmed": {
+          "path": "s00000/follow/confirmed.png",
+          "sha256": "d20b202834ac0008f30b7203c1e4ccbd1faf905195d811e23064752bed39c2a0"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "side",
+      "d_snapshot": "s00000",
+      "cutoff_ns": "1799999999007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 199,
+      "coverage": 0.077734375,
+      "unknown": 2361,
+      "confirmed": 199,
+      "layers": {
+        "geometry": {
+          "path": "s00000/side/geometry.json",
+          "sha256": "e5faf0c9dd4d576fd5a29c35f27dbd212931684963492b2ce48bcfd52a58ffc8"
+        },
+        "rgb": {
+          "path": "s00000/side/geometry.png",
+          "sha256": "051c408558a50a430b71521ab99cdc914e14de7f54d0cad4eb38ba293c3e955d"
+        },
+        "depth": {
+          "path": "s00000/side/depth.npy",
+          "sha256": "c7b5dbaa6a25056aa3eba5ac209417463c2d44c5343720df30f8572657b46840"
+        },
+        "support": {
+          "path": "s00000/side/support.png",
+          "sha256": "c38cb8e02bda7c2917011313370a826c528eca25ef50d790f5944faca0c39de5"
+        },
+        "confirmed": {
+          "path": "s00000/side/confirmed.png",
+          "sha256": "c38cb8e02bda7c2917011313370a826c528eca25ef50d790f5944faca0c39de5"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1799999999007000123",
+      "view": "bev",
+      "d_snapshot": "s00000",
+      "cutoff_ns": "1799999999007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 549,
+      "coverage": 0.214453125,
+      "unknown": 2011,
+      "confirmed": 549,
+      "layers": {
+        "geometry": {
+          "path": "s00000/bev/geometry.json",
+          "sha256": "cf5a4de3e93841ab70a6dc583a2297d93c5d25c2edaf7f25add29473706125e5"
+        },
+        "rgb": {
+          "path": "s00000/bev/geometry.png",
+          "sha256": "82568d0a48132d51a8ad3c1ead4fb4f0b5dc92dc2490707e2111a3ef34e4246e"
+        },
+        "depth": {
+          "path": "s00000/bev/depth.npy",
+          "sha256": "b8259599224e3728c596770119d9bc0877ad5735bd0141c0b5cf2a13bc787b43"
+        },
+        "support": {
+          "path": "s00000/bev/support.png",
+          "sha256": "2c13580fde10de10c4d29bc051f37c057d8cf1db28702bf5df85f65a60e61a20"
+        },
+        "confirmed": {
+          "path": "s00000/bev/confirmed.png",
+          "sha256": "2c13580fde10de10c4d29bc051f37c057d8cf1db28702bf5df85f65a60e61a20"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "follow",
+      "d_snapshot": "s00100",
+      "cutoff_ns": "1800000009007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 715,
+      "coverage": 0.279296875,
+      "unknown": 1845,
+      "confirmed": 299,
+      "layers": {
+        "geometry": {
+          "path": "s00001/follow/geometry.json",
+          "sha256": "f636a1b114f4261dbaf828d6f72ef0161cc924f09468a940ec88329843b26e80"
+        },
+        "rgb": {
+          "path": "s00001/follow/geometry.png",
+          "sha256": "f2ce6ccdf73a57335044bb69687616d21caf1c8bb778b02b46b78dc457854c79"
+        },
+        "depth": {
+          "path": "s00001/follow/depth.npy",
+          "sha256": "4d3a92432b5af25b580228a031057538f39d62da91518de6032696bb8fdbcce4"
+        },
+        "support": {
+          "path": "s00001/follow/support.png",
+          "sha256": "4bc4ab4c3fea06c132d78ccef587576e4564839fc41f31c4cdfca8669a7060d4"
+        },
+        "confirmed": {
+          "path": "s00001/follow/confirmed.png",
+          "sha256": "b65f3df7034890a0d6ca44a6a15388442aea6b5bd30cbeee89c0c1b89fa39d52"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "side",
+      "d_snapshot": "s00100",
+      "cutoff_ns": "1800000009007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 556,
+      "coverage": 0.2171875,
+      "unknown": 2004,
+      "confirmed": 165,
+      "layers": {
+        "geometry": {
+          "path": "s00001/side/geometry.json",
+          "sha256": "8506841446e42fcef9a9ba7b2c0f7f120de742fe155cad4cda152c00a32a6776"
+        },
+        "rgb": {
+          "path": "s00001/side/geometry.png",
+          "sha256": "bcfa9183253bfc3d7f7f08f58e94ef76c7cc6a1e446d5c9f13de7b389acaedff"
+        },
+        "depth": {
+          "path": "s00001/side/depth.npy",
+          "sha256": "a3f257d9ee0ef51137a6d6f613e70f88893490e7293ca71fe37ad65f7307baa8"
+        },
+        "support": {
+          "path": "s00001/side/support.png",
+          "sha256": "579c8a7e5993d0d6b143eef839862b8ea3c6d1dc67ed09de10eaa80376f915ff"
+        },
+        "confirmed": {
+          "path": "s00001/side/confirmed.png",
+          "sha256": "0e2648e5b02a20a5e750f5867eafd462016a1f88f9741c22f39caa7c482205dc"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000009007000123",
+      "view": "bev",
+      "d_snapshot": "s00100",
+      "cutoff_ns": "1800000009007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 1528,
+      "coverage": 0.596875,
+      "unknown": 1032,
+      "confirmed": 484,
+      "layers": {
+        "geometry": {
+          "path": "s00001/bev/geometry.json",
+          "sha256": "bb365caf5cd3030378fcaa1b41057a928d2988f4219563a7f33f0e310abd6b7e"
+        },
+        "rgb": {
+          "path": "s00001/bev/geometry.png",
+          "sha256": "5edb200f7ade9e548fa8c5cdaab60a9d9225675ffbe2f6476a5aefee6bd1a312"
+        },
+        "depth": {
+          "path": "s00001/bev/depth.npy",
+          "sha256": "dd5afbbf72f8ca0c733091d037063295a31684919174b017c0956ace9c143890"
+        },
+        "support": {
+          "path": "s00001/bev/support.png",
+          "sha256": "073cde9ec629d70afc2269e3495caf9a1bb15db7cbf2193ed9e9de547b756aa8"
+        },
+        "confirmed": {
+          "path": "s00001/bev/confirmed.png",
+          "sha256": "9f3158ded448869a0d3fdc765b2345baf9754bd3c67b29df663c672c0399285e"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "follow",
+      "d_snapshot": "s00125",
+      "cutoff_ns": "1800000011507000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 747,
+      "coverage": 0.291796875,
+      "unknown": 1813,
+      "confirmed": 69,
+      "layers": {
+        "geometry": {
+          "path": "s00002/follow/geometry.json",
+          "sha256": "fc6273f107556c833e1dbc1bd376762715975c22d7addff7f1e4136a97f805be"
+        },
+        "rgb": {
+          "path": "s00002/follow/geometry.png",
+          "sha256": "b2955dd5f55e79b85bdef5d39f52d632e5fe0c052def2ec8d5894c1e166d67d2"
+        },
+        "depth": {
+          "path": "s00002/follow/depth.npy",
+          "sha256": "ded72f95db5879a4be3d242fbb29cbdcddaedcfd4c6cd9f1ad64fbc80ce0acc2"
+        },
+        "support": {
+          "path": "s00002/follow/support.png",
+          "sha256": "d86cef0ea1cb10f0a15ff045d39647f0f776f44f0d55b5b56f5578517e5fc29c"
+        },
+        "confirmed": {
+          "path": "s00002/follow/confirmed.png",
+          "sha256": "b89ac61a2cae52dfa5790f76345b51161b058a42f0f78c5199de5cfb01736101"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "side",
+      "d_snapshot": "s00125",
+      "cutoff_ns": "1800000011507000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 568,
+      "coverage": 0.221875,
+      "unknown": 1992,
+      "confirmed": 41,
+      "layers": {
+        "geometry": {
+          "path": "s00002/side/geometry.json",
+          "sha256": "6c19127aa20eae87a113e9c6a9474aaae8c386039ab42168778d59d7e76464e2"
+        },
+        "rgb": {
+          "path": "s00002/side/geometry.png",
+          "sha256": "fd48198d2e87a0d851d4cfac249f6a9b1daa9e194f3fde8248320e9d908525f1"
+        },
+        "depth": {
+          "path": "s00002/side/depth.npy",
+          "sha256": "6f0cac670bacbc1f56acaf8a44cb3475374ab03a82798093c8d0043c084308f8"
+        },
+        "support": {
+          "path": "s00002/side/support.png",
+          "sha256": "5ef8c95d38e21421d0130cfa9d145a31a1deeee2463fab8e9b95fed0e6924196"
+        },
+        "confirmed": {
+          "path": "s00002/side/confirmed.png",
+          "sha256": "c061df8ae2f9f4adb5a116e4ee4fe887bbdf0fd50add69d1233bae76c342bd21"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "view": "bev",
+      "d_snapshot": "s00125",
+      "cutoff_ns": "1800000011507000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 1529,
+      "coverage": 0.597265625,
+      "unknown": 1031,
+      "confirmed": 282,
+      "layers": {
+        "geometry": {
+          "path": "s00002/bev/geometry.json",
+          "sha256": "c4399f75c61db6d0b8a37ea33ff004b4b8d517aa70f729dc97e9829eb7a50ee9"
+        },
+        "rgb": {
+          "path": "s00002/bev/geometry.png",
+          "sha256": "5886a3d8d48d7c9365b96563e32107360991f0ba65b98c7eec6635e43ee8a63f"
+        },
+        "depth": {
+          "path": "s00002/bev/depth.npy",
+          "sha256": "f61fafbbc273a905151f619edca382ae85924c68f60477d198008a2c912669bb"
+        },
+        "support": {
+          "path": "s00002/bev/support.png",
+          "sha256": "61daf976a32247f909a759a24838a5cbbc3bcfde2a45a42e188295957f575d9c"
+        },
+        "confirmed": {
+          "path": "s00002/bev/confirmed.png",
+          "sha256": "202bf506341b2a3723074c0740d9ab1d676bcadf2aab34fedff675a8df79d73d"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "follow",
+      "d_snapshot": "s00132",
+      "cutoff_ns": "1800000012207000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 747,
+      "coverage": 0.291796875,
+      "unknown": 1813,
+      "confirmed": 177,
+      "layers": {
+        "geometry": {
+          "path": "s00003/follow/geometry.json",
+          "sha256": "3954d60a15cb6a7afc22f55dae772d845dcbbc27a1170d9a6924d6577186278e"
+        },
+        "rgb": {
+          "path": "s00003/follow/geometry.png",
+          "sha256": "25a420d6af4d1786765a0b14f3114ef80053194cb564a76f5b8aa678b718f2c6"
+        },
+        "depth": {
+          "path": "s00003/follow/depth.npy",
+          "sha256": "15cf54e78d153a1edfba66eaa41ed7a6361621953c4a5deb73704c9bd13a7306"
+        },
+        "support": {
+          "path": "s00003/follow/support.png",
+          "sha256": "39e993e83f6ea94a195ba8324b494a80b89e4f46e2b5b85bb8bd10cd912937f1"
+        },
+        "confirmed": {
+          "path": "s00003/follow/confirmed.png",
+          "sha256": "842737de45f86fb4e071de78ed3b82db9892436dc53151f0ae0863cb8642836a"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "side",
+      "d_snapshot": "s00132",
+      "cutoff_ns": "1800000012207000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 563,
+      "coverage": 0.219921875,
+      "unknown": 1997,
+      "confirmed": 78,
+      "layers": {
+        "geometry": {
+          "path": "s00003/side/geometry.json",
+          "sha256": "eb92d870fe31ea1a6e2d8638bbc9e66c2599bf379a5383b614aabb8bf82f1a11"
+        },
+        "rgb": {
+          "path": "s00003/side/geometry.png",
+          "sha256": "6ad29dec7c5ad8e4411482f4d37112e3700ad87ffb762db64f49a94bf5f25750"
+        },
+        "depth": {
+          "path": "s00003/side/depth.npy",
+          "sha256": "be036813af170e46a49521330602baaaab46131b1b8dc28476af360e9d92f418"
+        },
+        "support": {
+          "path": "s00003/side/support.png",
+          "sha256": "fe71e63ec3070da79c60a4fac5d0b519083919cca688303eb4bf874de96b98c9"
+        },
+        "confirmed": {
+          "path": "s00003/side/confirmed.png",
+          "sha256": "a81c9883a0dcccf93eccbb6972b3e65c7962c371dd232d5a614ad38f0e1b330d"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000012207000123",
+      "view": "bev",
+      "d_snapshot": "s00132",
+      "cutoff_ns": "1800000012207000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 1535,
+      "coverage": 0.599609375,
+      "unknown": 1025,
+      "confirmed": 423,
+      "layers": {
+        "geometry": {
+          "path": "s00003/bev/geometry.json",
+          "sha256": "86a8e5a4beac0d9cd4b48fe13e3206e9d38aeb595b2451a968ede7295b4374db"
+        },
+        "rgb": {
+          "path": "s00003/bev/geometry.png",
+          "sha256": "c40b4b906ac4719e3ebecd4ef357c1db950c85501522f902a09c3b567eea887c"
+        },
+        "depth": {
+          "path": "s00003/bev/depth.npy",
+          "sha256": "43d9a91ec5c2e0b62fe6ec0de8cd57c7b103169c695850369313216450bd619e"
+        },
+        "support": {
+          "path": "s00003/bev/support.png",
+          "sha256": "50e0e8e87307cdaa8f6c6301a24eec60f2e1b0ef68bbe61c9dcf3efb55cd444c"
+        },
+        "confirmed": {
+          "path": "s00003/bev/confirmed.png",
+          "sha256": "a7c3217511eca6ef2cd4025f64f93a5c74584cbc75ac7ac60dc11d516cfd9097"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "follow",
+      "d_snapshot": "s00200",
+      "cutoff_ns": "1800000019007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 757,
+      "coverage": 0.295703125,
+      "unknown": 1803,
+      "confirmed": 6,
+      "layers": {
+        "geometry": {
+          "path": "s00004/follow/geometry.json",
+          "sha256": "1cd88b1467ff0a61118caa997b5bdcac850f56fd62007315ab4d62c636e5ad25"
+        },
+        "rgb": {
+          "path": "s00004/follow/geometry.png",
+          "sha256": "500dbf42cb4de64d371a84df8a391280607832daf9b7a517af9d6d6dd0ca2c12"
+        },
+        "depth": {
+          "path": "s00004/follow/depth.npy",
+          "sha256": "592b3f677f80fa0f5fe178373d521e3ccd58ce04b4d9f24ee9d7feffd4d710b6"
+        },
+        "support": {
+          "path": "s00004/follow/support.png",
+          "sha256": "0adf57b64c21c55a7389fb42f94e291e085faefff0c66c03052c26376e282a72"
+        },
+        "confirmed": {
+          "path": "s00004/follow/confirmed.png",
+          "sha256": "9944b503d884cc8ba4c2224efb075710e9fc7152574cbef94d000a33ab5f3e1d"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "side",
+      "d_snapshot": "s00200",
+      "cutoff_ns": "1800000019007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 542,
+      "coverage": 0.21171875,
+      "unknown": 2018,
+      "confirmed": 43,
+      "layers": {
+        "geometry": {
+          "path": "s00004/side/geometry.json",
+          "sha256": "55bbc65f2f086bc5035de43fe297c208cc1b921344434c6ec3269de2e6aedbe9"
+        },
+        "rgb": {
+          "path": "s00004/side/geometry.png",
+          "sha256": "e436643e535dc287f950454d9d588b68ac98fe87ac3d0d3b56096796c454049f"
+        },
+        "depth": {
+          "path": "s00004/side/depth.npy",
+          "sha256": "b2fc068ee55dea85f01ca99995d6ee4e5a45d8214b14cafbbf9f7f48afdb52ea"
+        },
+        "support": {
+          "path": "s00004/side/support.png",
+          "sha256": "539e1b9d7e771b1c1629ab1963455c597748a3afcc56f34ae89effc29cad7dd7"
+        },
+        "confirmed": {
+          "path": "s00004/side/confirmed.png",
+          "sha256": "fe07990923c5cae935fe44771f0a8415734857b3ae84b47e63328d027c3b5e1d"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000019007000123",
+      "view": "bev",
+      "d_snapshot": "s00200",
+      "cutoff_ns": "1800000019007000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 1557,
+      "coverage": 0.608203125,
+      "unknown": 1003,
+      "confirmed": 369,
+      "layers": {
+        "geometry": {
+          "path": "s00004/bev/geometry.json",
+          "sha256": "946d4b117ef7a513640b14cbe7772a8abae86db8661c7938b198e7694981d425"
+        },
+        "rgb": {
+          "path": "s00004/bev/geometry.png",
+          "sha256": "86babf1ea03e4ac6ecdeb212ab1118e55cb5f5c9f94298d05f800922eb17dfb0"
+        },
+        "depth": {
+          "path": "s00004/bev/depth.npy",
+          "sha256": "2276b6f8ac5b2698dd754d966ffcc9e9440650a0ebed7023bd65184be2ef8783"
+        },
+        "support": {
+          "path": "s00004/bev/support.png",
+          "sha256": "c6ddf5e2bbb2338b5a804e7885c3add1d7094a33d96b65bd2f8bf90ee63132c0"
+        },
+        "confirmed": {
+          "path": "s00004/bev/confirmed.png",
+          "sha256": "d7f2fc1236d5ccf03fcea83b0c27f9f3d0e86d49fe8dd9d359e6984d2f125d96"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "follow",
+      "d_snapshot": "s00299",
+      "cutoff_ns": "1800000028907000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 761,
+      "coverage": 0.297265625,
+      "unknown": 1799,
+      "confirmed": 32,
+      "layers": {
+        "geometry": {
+          "path": "s00005/follow/geometry.json",
+          "sha256": "e192bd609f5978cdc7316ef1c7d3f1115431067e2947a3209d106ea1b1a79e5e"
+        },
+        "rgb": {
+          "path": "s00005/follow/geometry.png",
+          "sha256": "039197151f99b2b14233d7b479eb4f246182c888303b4a92714ea5c7c6c98b0a"
+        },
+        "depth": {
+          "path": "s00005/follow/depth.npy",
+          "sha256": "276817363f378ae9f63966db70cd5b72476e578c1b8e1ae5f14d282728372da3"
+        },
+        "support": {
+          "path": "s00005/follow/support.png",
+          "sha256": "6beb565485613146dd5063c7e0402ea89c34a64bfcaa37bf5b6eee0a8871af45"
+        },
+        "confirmed": {
+          "path": "s00005/follow/confirmed.png",
+          "sha256": "7d6d3258c9e09822f09efb3be48ff68b2136e7cb52829d382d23557103fc90ea"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "side",
+      "d_snapshot": "s00299",
+      "cutoff_ns": "1800000028907000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 531,
+      "coverage": 0.207421875,
+      "unknown": 2029,
+      "confirmed": 0,
+      "layers": {
+        "geometry": {
+          "path": "s00005/side/geometry.json",
+          "sha256": "7788c711afccb65d409b6854978184e12e89fcf648b1fbdf3a74e3b717377656"
+        },
+        "rgb": {
+          "path": "s00005/side/geometry.png",
+          "sha256": "e7da00ad8f444903bba87c84be0bf1ca472feb1dac4b5271238c1abe4caa65ea"
+        },
+        "depth": {
+          "path": "s00005/side/depth.npy",
+          "sha256": "64a0b17315c4128899162640f53c736112c1f737d6d2d7f60c9ef4c24a7d4c10"
+        },
+        "support": {
+          "path": "s00005/side/support.png",
+          "sha256": "f4578fe1327e0e578f3559778b1c8888af2843e33ada915d19cd9eca9847971d"
+        },
+        "confirmed": {
+          "path": "s00005/side/confirmed.png",
+          "sha256": "0d4478e4b02ff94a82415293dc2867e0fcb404a2a6d1201a131807c6cee67e5b"
+        }
+      }
+    },
+    {
+      "snapshot_id": "diy-b-turn-occlusion-full@1800000028907000123",
+      "view": "bev",
+      "d_snapshot": "s00299",
+      "cutoff_ns": "1800000028907000123",
+      "clock": "diy_b_synthetic_sensor_ns",
+      "pixels": 2560,
+      "supported": 1571,
+      "coverage": 0.613671875,
+      "unknown": 989,
+      "confirmed": 205,
+      "layers": {
+        "geometry": {
+          "path": "s00005/bev/geometry.json",
+          "sha256": "0535760361c96d953c2afbed489ea55cad9b3fe099eb80db7d25baab4b759eaa"
+        },
+        "rgb": {
+          "path": "s00005/bev/geometry.png",
+          "sha256": "de28c8f83db175097ab97dea6d4fdc31148b24709a5cfe08cf9c102e3a3a7266"
+        },
+        "depth": {
+          "path": "s00005/bev/depth.npy",
+          "sha256": "829999e9d5e47a5fa63d581b703ec1bbee63f746c150703506ece0f3cdf3604c"
+        },
+        "support": {
+          "path": "s00005/bev/support.png",
+          "sha256": "a22372a9a6c75081ca657d9d18d46344b1deb05179f62ec56697bf60b9f3ed3e"
+        },
+        "confirmed": {
+          "path": "s00005/bev/confirmed.png",
+          "sha256": "6b4d60199495346f1ac349f2d861857f41f4df11db7f5938f196bde93316e9f7"
+        }
+      }
+    }
+  ]
+}
