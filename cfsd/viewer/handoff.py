@@ -42,6 +42,10 @@ def read_capture(folder, read_json, relative, timestamp):
         "source": source_info(capture["source"], capture.get("source_descriptor") or capture.get("source_profile")
                               or capture.get("capture_provenance")),
         "input_sha256": capture.get("input_sha256"),
+        "snapshot_id": capture.get("snapshot_id"),
+        "time_origin_ns": capture.get("time_origin_ns"),
+        "clock_mapping": capture.get("clock_mapping"),
+        "recording": capture.get("capture_provenance"),
         "source_world_frame": capture["source_world_frame"],
         "T_flu_source_world": capture["T_flu_source_world"],
         "translation_origin_m": capture["translation_origin_m"],

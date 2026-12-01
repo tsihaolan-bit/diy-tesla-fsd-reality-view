@@ -1,0 +1,66 @@
+"""Join a normalized sensor index and bounded geometry by observation cutoff."""
+
+
+def synchronized_replay(capture, snapshots, groups, media, root, ns):
+    scene_id, domain = capture["identity"]
+    exposures = capture["frames"]
+    buckets = {}
+    assigned = set()
+
+    def add(cutoff, frame_ids):
+        members = buckets.setdefault(cutoff, {})
+        for frame_id in frame_ids:
+            camera = exposures[frame_id]["camera_id"]
+            if camera in members or frame_id in assigned:
+                raise ValueError("Duplicate B exposure in synchronized replay")
+            members[camera] = frame_id
+            assigned.add(frame_id)
+
+    if groups is not None:
+        if (groups["scene_id"], groups["observation_clock_domain"], groups.get("input_sha256"),
+                groups.get("snapshot_id")) != (scene_id, domain, capture["input_sha256"], capture["snapshot_id"]):
+            raise ValueError("B synchronization index belongs to another recording")
+        for group in groups["groups"]:
+            cutoff = int(ns(group["available_at_ns"]))
+            member_ids = []
+            for camera, item in group["members"].items():
+                frame = exposures[item["frame_id"]]
+                if (frame["camera_id"] != camera or frame["rgb_ns"] != ns(item["timestamp_ns"])
+                        or frame["rig_index"] != item["rig_index"] or int(frame["rgb_ns"]) > cutoff):
+                    raise ValueError("B synchronization group does not match its exposures")
+                member_ids.append(item["frame_id"])
+            add(cutoff, member_ids)
+    for frame_id, frame in exposures.items():
+        if frame_id not in assigned:
+            add(int(frame["rgb_ns"]), [frame_id])
+
+    # A published D cutoff is eligible only after its own observation boundary.
+    geometry = {}
+    for item in snapshots:
+        cutoff = item["cutoff"]
+        if cutoff["clock_domain"] != domain or int(item["observed"]["ns"]) > int(cutoff["ns"]):
+            raise ValueError("D geometry cannot be joined to the B observation clock")
+        geometry[int(cutoff["ns"])] = item["snapshot_id"]
+        buckets.setdefault(int(cutoff["ns"]), {})
+
+    originals = {}
+    for frame_id, frame in exposures.items():
+        descriptor = media(root, {"path": frame["file"]})
+        originals[frame_id] = {
+            "camera_id": frame["camera_id"], "frame_id": frame_id,
+            "captured_at_ns": frame["rgb_ns"], "media": descriptor,
+        }
+    recent = None
+    ticks = []
+    for cutoff, members in sorted(buckets.items()):
+        recent = geometry.get(cutoff, recent)
+        ticks.append({"cutoff_ns": str(cutoff), "originals": members, "geometry_id": recent})
+
+    return {
+        "schema_version": "1.0", "clock_domain": domain, "recording_id": capture["snapshot_id"],
+        "input_sha256": capture["input_sha256"], "source": capture["source"],
+        "recording": capture["recording"], "clock_mapping": capture["clock_mapping"],
+        "time_origin_ns": capture["time_origin_ns"], "grouped": groups is not None,
+        "cameras": list(capture["cameras"].values()), "primary_camera_id": capture["primary_camera_id"],
+        "originals": originals, "ticks": ticks,
+    }

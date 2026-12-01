@@ -154,6 +154,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.file(upstream)
             elif path in {"/", "/observer.mjs", "/state.mjs", "/style.css"}:
                 self.file(STATIC / ("index.html" if path == "/" else path[1:]))
+            elif path in {"/sync", "/sync/", "/sync.mjs", "/sync.css"}:
+                self.file(STATIC / ("sync.html" if path.rstrip("/") == "/sync" else path[1:]))
             elif match := re.fullmatch(r"/bundles/(\d+)/(.+)", path):
                 self.file(self.library.bundle_assets[int(match[1])][match[2]])
             elif match := re.fullmatch(r"/layers/(\d+)", path):

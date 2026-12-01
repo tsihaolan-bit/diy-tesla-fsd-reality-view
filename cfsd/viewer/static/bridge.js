@@ -80,10 +80,40 @@ function selectCamera(name) {
 if (qs.get("scope") === "cutoff") pathOn = false;
 const gl = renderer.getContext();
 const rendererDebug = gl.getExtension("WEBGL_debug_renderer_info");
+
+// Compare the displayed framebuffer with the same view without Spark. A decoded
+// file, a render call, or Spark's padded active count alone cannot prove pixels.
+function probeGeometry() {
+  if (!dbg.ready || tween || !spark.visible || !spark.activeSplats || gl.isContextLost()) return null;
+  const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+  if (!width || !height) return null;
+  const without = new Uint8Array(width * height * 4);
+  const withGeometry = new Uint8Array(without.length);
+  try {
+    spark.visible = false;
+    renderer.render(scene, camera);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, without);
+  } finally {
+    spark.visible = true;
+    renderer.render(scene, camera);
+  }
+  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, withGeometry);
+  let changed = 0;
+  for (let offset = 0; offset < without.length; offset += 4) {
+    if (Math.abs(without[offset] - withGeometry[offset]) > 1 ||
+        Math.abs(without[offset + 1] - withGeometry[offset + 1]) > 1 ||
+        Math.abs(without[offset + 2] - withGeometry[offset + 2]) > 1) changed++;
+  }
+  if (!changed) return null;
+  return { changed_pixels: changed, width, height, static_splats: dbg.nStatic,
+    eye: camera.position.toArray(), camera: dbg.observerCamera,
+    renderer: rendererDebug ? gl.getParameter(rendererDebug.UNMASKED_RENDERER_WEBGL) : null };
+}
+
 window.diyObserverBridge = {
   ready: () => dbg.ready,
   error: () => $("msg").classList.contains("err") ? $("msgText").textContent : null,
-  prepareFrame, preparedFrame, activateFrame, selectCamera,
+  prepareFrame, preparedFrame, activateFrame, selectCamera, probeGeometry,
   setRendering(enabled) {
     if (enabled) requestDraw();
     renderer.setAnimationLoop(enabled ? observerFrame : null);

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>DIY Reality View · 同步回放</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/sync.css">
+  <script type="module" src="/sync.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="/">DIY Reality View</a>
+    <h1>同步回放</h1>
+    <button id="connection" type="button" disabled>模拟断链</button>
+  </header>
+  <main>
+    <p id="source"></p>
+    <div class="layout">
+      <section aria-labelledby="geometry-heading">
+        <h2 id="geometry-heading">重建几何</h2>
+        <div id="geometry" class="viewport"><p id="geometry-message">等待几何</p></div>
+        <div class="controls" aria-label="生成视角">
+          <button type="button" data-view="follow" aria-pressed="true">跟随</button>
+          <button type="button" data-view="side" aria-pressed="false">侧视</button>
+        </div>
+        <dl>
+          <div><dt>视角</dt><dd id="view">跟随 · 生成视角（几何）</dd></div>
+          <div><dt>几何观测截止</dt><dd id="geometry-cutoff">—</dd></div>
+          <div><dt>距回放截止</dt><dd id="geometry-age">未知</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="original-heading">
+        <h2 id="original-heading">传感器原片</h2>
+        <div id="original" class="viewport"><p id="original-message">等待原片</p></div>
+        <div class="controls">
+          <label for="camera">传感器</label><select id="camera" disabled></select>
+        </div>
+        <dl>
+          <div><dt>曝光时间</dt><dd id="captured">—</dd></div>
+          <div><dt>帧 ID</dt><dd id="frame-id">—</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section class="timeline" aria-label="回放时间轴">
+      <div class="controls">
+        <button type="button" id="play" aria-pressed="false" disabled>播放</button>
+        <button type="button" id="previous" aria-label="上一刻" disabled>‹</button>
+        <input id="timeline" aria-label="回放截止" type="range" min="0" max="0" value="0" disabled>
+        <button type="button" id="next" aria-label="下一刻" disabled>›</button>
+      </div>
+      <dl>
+        <div><dt>回放截止</dt><dd id="selected">—</dd></div>
+        <div><dt>时钟域</dt><dd id="domain">—</dd></div>
+      </dl>
+      <p id="status" role="status">正在读取本地索引</p>
+    </section>
+  </main>
+</body>
+</html>

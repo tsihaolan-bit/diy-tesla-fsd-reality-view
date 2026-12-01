@@ -8,6 +8,7 @@ import re
 from .handoff import check_exposures, d_coordinates, originals, read_capture
 from .enhancement import read_index
 from .recording import source_info
+from .sync import synchronized_replay
 
 MEDIA = {
     "jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
@@ -151,6 +152,7 @@ def d_scene(root, capture=None):
             "snapshot_id": source["snapshot_id"], "bundle": bundle,
             "frame_index": len(timeline["frames"]) - 1, "clock_domain": domain,
             "observed_until_ns": observed, "source_frames": frames,
+            "observation_cutoff_ns": cutoff,
             "camera_photos": camera_photos,
             "layers": {"geometry": {"masks": projected}},
         })
@@ -246,6 +248,10 @@ class Library:
         root = d_export.resolve()
         capture = read_capture(b_capture.resolve(), read_json, relative, ns) if b_capture else None
         scene = self.scene(root, d_scene(root, capture))
+        if capture:
+            groups_path = relative(b_capture.resolve(), "sync_groups.json")
+            groups = read_json(groups_path) if groups_path.is_file() else None
+            scene["sensor_replay"] = synchronized_replay(capture, scene["snapshots"], groups, self.media, root, ns)
         if c_results:
             scene_id, results = read_index(c_results.resolve(), relative(root, "build"), read_json, relative)
             if scene_id != scene["scene_id"]:
@@ -507,6 +513,8 @@ class Library:
                 "snapshot_id": sid, "bundle": bundle, "frame_index": index,
                 "parent_snapshot_id": snapshot_id(record["parent_snapshot_id"]) if record.get("parent_snapshot_id") else None,
                 "t": frame["t"], "observed": observed, "received": received,
+                **({"cutoff": stamp(record["observation_cutoff_ns"], record["clock_domain"])}
+                   if "observation_cutoff_ns" in record else {}),
                 "source_frames": source_frames, "completed": completion(record),
                 "front": front,
                 "front_captured": front_captured, "layers": layers,
