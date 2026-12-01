@@ -13,3 +13,7 @@
 上一轮复核（成果 `f7abdefdb0f62c83252b9c1f98ac3263e2da1582`）：B→D→E 及 F 对真实 SPZ 导出的 CPU 读回已复验。上轮末帧侧视深度 P95 为 1.7201 m（配对 2448 像素），侧相机有时被填入 front/current.jpg，两条接口的地图原点含义不同。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/2bcadff231f926f9115e174669411c3bf2deee85/tasks/TASK.md)
 
 调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
+
+## 第三轮 · Isaac 个人测试
+
+本轮复核的成果 SHA 为 `696c745d8536f4e2acfe5d058cdc5f60ca7f05fb`。6 份场景已读回；保守侧视覆盖明显下降。 [上轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/19405c870b55dd3cab1aa013e68db89bb63d1e8f/tasks/TASK.md)。 已发布 v3.0，待领取。
