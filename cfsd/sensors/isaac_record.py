@@ -35,6 +35,9 @@ def read_config(path):
             require(depth["quantity"] in {"optical_z", "ray_range"} and depth["unit"] in {"m", "mm"},
                     "Declare registered depth quantity and units")
     require(config["pose"]["mode"] in {"tf", "pose_stamped"}, "Expected tf or pose_stamped")
+    if config["source"] == "isaac":
+        require(config["pose"].get("source") in {"simulator_ground_truth", "simulated_odometry"},
+                "Declare whether Isaac pose uses simulator ground truth or simulated odometry")
     return config
 
 
@@ -82,7 +85,7 @@ def record(config_path, output, version, wall_seconds):
     started = time_ns()
     print("Recording locally. End with Ctrl+C, or wait for the requested wall-clock window.", flush=True)
     with (output / "recorder.log").open("wb") as log:
-        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:
             process.wait(timeout=wall_seconds)
         except (KeyboardInterrupt, subprocess.TimeoutExpired):

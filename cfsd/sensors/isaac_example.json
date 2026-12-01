@@ -13,6 +13,7 @@
   "nominal_size": [640, 480],
   "pose": {
     "mode": "tf",
+    "source": "simulator_ground_truth",
     "topic": "/tf",
     "static_topic": "/tf_static",
     "max_age_ns": "50000000"
@@ -29,6 +30,7 @@
       "depth": {
         "topic": "/front/depth/image_rect",
         "frame_id": "front_camera_optical_frame",
+        "source": "simulated_rendered_sensor",
         "unit": "m",
         "quantity": "optical_z",
         "max_skew_ns": "20000000"

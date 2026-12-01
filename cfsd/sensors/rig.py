@@ -43,7 +43,10 @@ def _coordinate_setup(document, calibration):
     require(profile == RIG_PROFILE or pixel_center == PIXEL_CENTRES[profile],
             "Source pixel center conflicts with legacy profile")
     provenance = calibration["provenance"]
-    require(provenance == ("synthetic_fixture" if document["source"] == "synthetic" else "measured"),
+    allowed_provenance = {"synthetic_fixture"} if document["source"] == "synthetic" else {"measured"}
+    if document["source"] == "isaac":
+        allowed_provenance.add("simulation_calibration")
+    require(provenance in allowed_provenance,
             "Calibration provenance conflicts with capture source; measured extrinsics are required")
     cameras = calibration["cameras"]
     require(isinstance(cameras, dict) and bool(cameras), "Explicit calibrated camera rig is required")

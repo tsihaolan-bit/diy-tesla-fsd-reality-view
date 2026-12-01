@@ -85,3 +85,7 @@ python -m cfsd.sensors validate-c-view --view /path/to/DIY-C/sample/view.json
 ## 第二轮录制入口
 
 [第二轮目录序列、同步准入与离线 ROS 2 bag](ROUND2.md) · [共同录制及哈希](../../reports/DIY-B/round2/HANDOFF.md)
+
+## 第三轮 Isaac 入口
+
+[个人 ROS 2 录制、目录及 bag 离线转换](ROUND3.md) · [首批交接](../../reports/DIY-B/round3/HANDOFF.md)

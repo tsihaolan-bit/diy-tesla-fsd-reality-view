@@ -40,3 +40,18 @@ python -m cfsd.sensors validate-recording --data "$work/rig"
 ```
 
 预期原版 loader 读出 53 张合成曝光、23 个组。短片内容 SHA-256（`SHA256SUMS` 文件）为 `f1296f5d5c302b0a68b8bc3d146de9f52828d12a476970de5a1ac919a3019da9`。D 可先消费 `$work/rig/observations.json`；第三轮转换器和单路批次补测继续追加。
+
+## D 可直接消费的 5 秒首批
+
+[下载 front-only Rig ZIP](first-5s-rig.zip)，包含 50 个单相机批次及两份可核对的启动入口。ZIP 的 SHA-256 是 `d55374b18bf87788ea693b5488361e3f1bbf2dcc57b002cd40503bbd30538d48`，Rig 目录的 `SHA256SUMS` 文件哈希是 `7fcdc6687f0609ef1e1f7b5625b18d289f52fcfc62dcf4306281c7caa835571b`。来源为第二轮程序合成整段，输入清单 SHA-256 为 `1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad`。同一配置的原始 left 原片及内外参由转换器另写评测目录，首批 ZIP 只封装前相机 Rig。
+
+```bash
+work=$(mktemp -d)
+unzip -q reports/DIY-B/round3/first-5s-rig.zip -d "$work"
+(cd "$work/rig" && sha256sum -c SHA256SUMS --status)
+python -B -m cfsd.sensors validate-recording --data "$work/rig"
+PYTHONPATH="$DIY_D_CHECKOUT:$PWD" python -B -m cfsd.geometry.stream \
+  "$work/rig/observations.json" "$work/d" --first-only
+```
+
+本机已用 D 固定 SHA `ebb94d5e79329c910cc65648a30dcd8efd1c0d37` 复跑，首块 `front-0000` 含 1,690 个静态点，D 发出 `first_chunk_ready`。E 固定 SHA `c10743b4388245658ba8ce3064288d090a29bca8` 的离线入口读取同一 Rig 和该 D 缓存，首帧只有 front 原片。真实录包到位时使用 [第三轮转换说明](../../../cfsd/sensors/ROUND3.md)，格式同为 D 可读 Rig。
