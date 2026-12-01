@@ -1,6 +1,7 @@
 """Exercise the unchanged viewer in Chromium using a CPU WebGL2 renderer."""
 
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -64,7 +65,16 @@ def install_cdn_route(page, mode, cache, result):
 
 
 def screenshot(page, out, name, result):
-    pixels = page.screenshot(path=out / name, timeout=45000)
+    # Let the CPU compositor drain before asking Chromium for its rendered pixels.
+    page.evaluate("window.__diyCapturePause()")
+    session = page.context.new_cdp_session(page)
+    try:
+        capture = session.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
+        pixels = base64.b64decode(capture["data"])
+    finally:
+        session.detach()
+        page.evaluate("window.__diyCaptureResume()")
+    (out / name).write_bytes(pixels)
     result["screenshots"][name] = hashlib.sha256(pixels).hexdigest()
     return Image.open(io.BytesIO(pixels)).convert("RGB")
 
@@ -119,8 +129,10 @@ def exercise(page, args, result):
         return
 
     page.wait_for_function(
-        "window.__fsd?.ready && window.__fsd.objSwaps > 0 && window.__fsd.spark.activeSplats > 0"
+        "expected => window.__fsd?.ready && window.__fsd.objSwaps > 0"
+        " && window.__fsd.spark.activeSplats >= expected"
         " && document.querySelector('#frontImg').naturalWidth === 640",
+        arg=args.expected_static,
         timeout=args.ready_timeout_ms,
     )
     if args.original_car:
@@ -209,6 +221,23 @@ def main():
             ])
             result["chromium"] = browser.version
             page = browser.new_page(viewport={"width": 1024, "height": 672}, device_scale_factor=1)
+            page.add_init_script("""(() => {
+                const schedule = requestAnimationFrame.bind(window);
+                const pending = [];
+                let paused = false;
+                window.requestAnimationFrame = callback => schedule(time => {
+                    if (paused) pending.push(callback);
+                    else callback(time);
+                });
+                window.__diyCapturePause = () => new Promise(resolve => schedule(() => {
+                    paused = true;
+                    resolve();
+                }));
+                window.__diyCaptureResume = () => {
+                    paused = false;
+                    for (const callback of pending.splice(0)) schedule(callback);
+                };
+            })();""")
             page.on("console", lambda m: result["console"].append({"level": m.type, "text": m.text}))
             page.on("pageerror", lambda exc: result["page_errors"].append(str(exc)))
             page.on("requestfailed", lambda r: result["requests_failed"].append({"url": r.url, "error": r.failure}))
