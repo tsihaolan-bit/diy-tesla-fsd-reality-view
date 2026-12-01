@@ -18,7 +18,7 @@ RIG_PROFILE = "diy"
 PIXEL_CENTRES = {"legacy-b": "half_integer", "legacy-d": "integer"}
 FLU_FROM_RDF = np.array([[0, 0, 1, 0], [-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 0, 1]])
 AXES = {"flu": np.eye(4), "rdf": FLU_FROM_RDF}
-SOURCE_TYPES = {"synthetic", "isaac", "rosbag", "waymo"}
+SOURCE_TYPES = {"synthetic", "isaac", "rosbag", "waymo", "public_dataset"}
 VIEWS = {"follow", "side", "bev"}
 
 
@@ -46,6 +46,8 @@ def _coordinate_setup(document, calibration):
     allowed_provenance = {"synthetic_fixture"} if document["source"] == "synthetic" else {"measured"}
     if document["source"] == "isaac":
         allowed_provenance.add("simulation_calibration")
+    if document["source"] == "public_dataset":
+        allowed_provenance.add("dataset_calibration")
     require(provenance in allowed_provenance,
             "Calibration provenance conflicts with capture source; measured extrinsics are required")
     cameras = calibration["cameras"]

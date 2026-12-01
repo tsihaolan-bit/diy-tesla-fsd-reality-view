@@ -18,7 +18,7 @@ from .validate import validate_capture
 
 DEFAULT_TOL_NS = 20_000_000
 ACQUISITION = {"procedural", "simulation", "hardware", "public_dataset", "unknown"}
-CONTAINER = {"directory_sequence", "rosbag", "rosbag2_sqlite3", "rosbag2_mcap", "unknown"}
+CONTAINER = {"directory_sequence", "redwood_rgbd_zip", "rosbag", "rosbag2_sqlite3", "rosbag2_mcap", "unknown"}
 NATURE = {"synthetic", "real", "unknown"}
 ORIENTATION = {"front", "left", "right", "rear", "unknown"}
 
@@ -30,6 +30,7 @@ def provenance_for(document):
         "isaac": ("simulation", "unknown", "synthetic"),
         "rosbag": ("unknown", "rosbag", "unknown"),
         "waymo": ("public_dataset", "unknown", "real"),
+        "public_dataset": ("public_dataset", "unknown", "real"),
     }
     source = document["source"]
     acquisition, container, nature = defaults[source]
@@ -215,7 +216,7 @@ def coordinate_report(root, known_point=None):
     root = Path(root)
     snapshot = read_json(root / "snapshot.json")
     scene = load_rig(root)
-    rotation = np.asarray(snapshot["T_flu_source_world"])
+    rotation = np.asarray(snapshot["T_flu_source_world"], dtype=float)
     origin = np.asarray(snapshot["translation_origin_m"])
     local_from_source = rotation.copy()
     local_from_source[:3, 3] -= origin
