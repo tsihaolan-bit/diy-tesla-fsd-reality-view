@@ -7,3 +7,9 @@
 原交付 Python 6 项、Node 10 项和 Chromium 场景已复验。复用异步请求、快照缓存、乱序丢弃、断连状态和模拟链路测试。旧媒体读取只接收图片遮罩，A 输出视频遮罩，且完成时钟键与 B 不同。 [旧实现](https://github.com/tsihaolan-bit/Challenger_localVLM/tree/81ef396808d1e64e6da3e4cce1fd95c9b4fa211f/nvs/demo) · [旧结果与原始证据](https://github.com/tsihaolan-bit/Challenger_localVLM/blob/81ef396808d1e64e6da3e4cce1fd95c9b4fa211f/reports/NVS-E/RESULT.md)
 
 首版全文保存在本分支首次任务提交的 `tasks/TASK.md`。查看任一旧版可使用 `git log --follow -- tasks/TASK.md` 和 `git show <任务提交>:tasks/TASK.md`。后续发布在本分支追加提交和历史行，保留旧提交；验收结论记录所审成果 SHA。
+
+## v2.0 · DIY-P0-E-002 · 多相机历史回放台、弱网交互与可选增强图层
+
+上一轮复核（成果 `e3e72fd1588686847143d99f2f678becc3eddbb4`）：浏览器弱网、B→D→E 合成回放已复验。左相机帧有两次标成前视；rosbag/isaac/waymo 来源在入口被拒绝；两种入口的地图原点不一致。 [v1.0 原任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/2ad207249aecc1189b1880ecd098b1598db38548/tasks/TASK.md)
+
+调整依据：负责人要求扩大第二轮工程量，转向双相机整段回放与跨组验收。v2.0 为本分支的新正式任务，状态为已发布、待领取，验收结论待交付后记录。
