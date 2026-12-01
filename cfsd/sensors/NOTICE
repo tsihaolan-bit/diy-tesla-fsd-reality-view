@@ -1,0 +1,14 @@
+DIY Reality View sensor rig adapter, Agent B (DIY-P0-B-001).
+
+Native rig format and load_rig: FaceNinja, DIY Tesla FSD Reality View,
+Apache License 2.0, DIY fork commit f85a15bfb09632c1699358f60fde584cc8795bbe.
+The adapter calls the original code without editing it. See the root LICENSE,
+NOTICE and LICENSES.md.
+
+Prior calibration, fixture and geometric validation work referenced from
+tsihaolan-bit/Challenger_localVLM, Agent B commit
+bc3be80510dbdc7de5f8258ca005e6766d3e54e9. Legacy D helper code is invoked
+from its own source snapshot in tests. DIY-D and DIY-C interoperability targets
+are documented in reports/DIY-B/RESULT.md. Those sources and sample files are not
+vendored. Module-generated inputs are synthetic. No external scenes, model weights
+or ego-car geometry are included.
