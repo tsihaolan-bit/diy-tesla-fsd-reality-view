@@ -32,7 +32,16 @@ def check(raw, capture, d_export, replay):
     reference = np.array(fixture["source_world_point_m"])
     error = float(np.linalg.norm(recovered - reference))
     assert error <= 1e-6
-    exact = lambda p: file_digest(p.open("rb"), "sha256").hexdigest()
+    for plain, rich in zip(standalone["snapshots"], direct["snapshots"], strict=True):
+        assert (plain["snapshot_id"], plain["observed"], plain["source_frames"]) == (
+            rich["snapshot_id"], rich["observed"], rich["source_frames"])
+        keys = ("camera_id", "frame_id", "role", "direction", "captured")
+        for a, b in zip(plain["cameras"], rich["cameras"], strict=True):
+            assert all(a[key] == b[key] for key in keys)
+
+    def exact(path):
+        with path.open("rb") as data:
+            return file_digest(data, "sha256").hexdigest()
     return {"known_frame": fixture["frame_id"], "point_local_m": local[:3].tolist(),
             "source_world_m": recovered.tolist(), "error_m": error,
             "coordinates": direct["coordinates"],

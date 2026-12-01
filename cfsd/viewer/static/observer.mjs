@@ -534,6 +534,7 @@ function sessionRecord() {
   const snapshot = state.current?.snapshot;
   return {
     schema_version: "2.0", scene_id: scene?.scene_id, source: scene?.source_profile,
+    input_sha256: scene?.input_sha256 ?? null,
     coordinates: scene?.coordinates ?? null, snapshot_id: snapshot?.snapshot_id ?? null,
     cutoff: visibleObservation(snapshot), data_age_ms: dataAge(), view: camera, layer: mode,
     camera_id: mode === "original" ? originalPhoto(snapshot)?.camera_id ?? null : null,

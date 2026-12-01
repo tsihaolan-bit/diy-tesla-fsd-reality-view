@@ -156,6 +156,7 @@ def d_scene(root, capture=None):
         })
     return {"scene_id": scene_id, "title": f"D 几何 · {scene_id}", "source": provenance["legacy_source"] if provenance else source_type,
             "source_profile": provenance, "coordinates": coordinates,
+            "input_sha256": capture.get("input_sha256") if capture else index.get("input_sha256"),
             "primary_camera_id": capture["primary_camera_id"] if capture else (index.get("primary_camera_id") or source.get("front_camera_id")),
             "scope": "cutoff", "map_frame": f"{scene_id}_local_flu",
             "map_origin_m": (coordinates["source_origin_m"] or coordinates["d_origin_in_input_m"]) if coordinates else None,
@@ -420,6 +421,10 @@ class Library:
         }
         if isinstance(spec.get("coordinates"), dict):
             scene["coordinates"] = spec["coordinates"]
+        if (input_hash := spec.get("input_sha256")) is not None:
+            if not isinstance(input_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", input_hash):
+                raise ValueError("Invalid recording SHA-256")
+            scene["input_sha256"] = input_hash
         if spec.get("primary_camera_id"):
             scene["primary_camera_id"] = token(spec["primary_camera_id"])
         if scene["map_frame"] is not None:

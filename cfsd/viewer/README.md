@@ -1,5 +1,7 @@
 # DIY Reality View 异步观察台
 
+第二轮使用 `--library` v2.0 或 `--d-export` 配合 `--b-capture`、`--c-results`。两种入口共用同一记录校验。浏览器可按真实相机和曝光切换原片，回放 C 的分类对照，按视频 PTS 检查 B 的掩码，并导出会话 JSON。使用 `--offline` 时选 `--deps` 或 A 的 `--a-package`，先校验本地依赖再启动。命令和实物证据见 [第二轮交接](../../reports/DIY-E/round2/HANDOFF.md) 和 [第二轮验收](../../reports/DIY-E/round2/RESULT.md)。
+
 Agent E 的独立浏览器入口。运行时从固定基线读取 `viewer/viewer3d.html`，为其注入快照准备与确认接口，并复用原版 Three.js r180、Spark 2.4.0、第三人称、侧视、鸟瞰及 OrbitControls。观察台使用原版 `timeline.json` 的相对秒、位姿和文件索引。未修改原版文件，合成演示使用原版代码生成的白色几何占位车。
 
 ## CPU 启动

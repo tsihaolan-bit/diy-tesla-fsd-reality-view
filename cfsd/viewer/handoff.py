@@ -39,7 +39,9 @@ def read_capture(folder, read_json, relative, timestamp):
         }
     return {
         "identity": (capture["scene_id"], capture["observation_clock_domain"]),
-        "source": source_info(capture["source"], capture.get("source_descriptor") or capture.get("source_profile")),
+        "source": source_info(capture["source"], capture.get("source_descriptor") or capture.get("source_profile")
+                              or capture.get("capture_provenance")),
+        "input_sha256": capture.get("input_sha256"),
         "source_world_frame": capture["source_world_frame"],
         "T_flu_source_world": capture["T_flu_source_world"],
         "translation_origin_m": capture["translation_origin_m"],

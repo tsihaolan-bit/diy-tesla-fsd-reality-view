@@ -76,6 +76,10 @@ async function testFull(browser) {
       assert.deepEqual(scene.coordinates.source_origin_m, [1012.5, -75, 21]);
       assert.equal(scene.coordinates.source_world_frame, "survey_demo_flu");
       assert.equal(scene.source_profile.nature, "synthetic");
+      if (process.env.DIY_R2_INPUT_SHA) {
+        assert.equal(scene.source_profile.container, "directory_sequence");
+        assert.equal(scene.input_sha256, process.env.DIY_R2_INPUT_SHA);
+      }
       await stateIs(page, { current: snapshots[0].snapshot_id, status: "ready" });
 
       for (const i of [0, 2, 5]) {
@@ -158,6 +162,7 @@ async function testFull(browser) {
       if (out) await download.saveAs(join(out, "session.json"));
       const session = await page.evaluate(() => window.diyObserver.session());
       assert.equal(session.data_age_ms, null);
+      if (process.env.DIY_R2_INPUT_SHA) assert.equal(session.input_sha256, process.env.DIY_R2_INPUT_SHA);
       assert.ok(session.caches.renderers <= session.caches.limits.renderers);
       assert.ok(session.caches.media <= session.caches.limits.media);
       assert.ok(session.caches.snapshots <= session.caches.limits.snapshots);
@@ -248,6 +253,7 @@ async function testA(browser) {
 }
 
 async function main() {
+  assert.ok(Object.values(urls).some(Boolean), "Set at least one DIY_R2_* replay URL");
   if (out) await mkdir(out, { recursive: true });
   const browser = await chromium.launch({
     executablePath: process.env.DIY_CHROMIUM || "/usr/bin/chromium", headless: true,

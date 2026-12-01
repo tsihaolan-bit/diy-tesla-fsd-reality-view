@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -22,6 +23,22 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(packaged["container"], "mcap")
         with self.assertRaises(ValueError):
             source_info("synthetic", {"nature": "real"})
+
+    def test_protocol_only_inputs_pass_the_original_library_entry(self):
+        with TemporaryDirectory() as path:
+            root = Path(path)
+            (root / "scene").mkdir()
+            pose = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+            (root / "scene/timeline.json").write_text(json.dumps({"frames": [{"t": 0, "T_we": pose}]}))
+            for tag in ("rosbag", "isaac", "waymo"):
+                manifest = root / "library.json"
+                manifest.write_text(json.dumps({"schema_version": "0.1", "scenes": [{
+                    "title": "protocol only", "scene_id": "protocol", "scope": "offline_full_sequence",
+                    "source": tag, "snapshots": [{"snapshot_id": "only", "bundle": "scene", "frame_index": 0}],
+                }]}))
+                scene = Library(manifest=manifest).scenes[0]
+                self.assertEqual(scene["source"], tag)
+                self.assertIsNone(scene["snapshots"][0]["front"])
 
     def test_source_space_is_inverse_rotation_plus_both_origins(self):
         flu = [[0, -1, 0, 2], [1, 0, 0, 3], [0, 0, 1, 4], [0, 0, 0, 1]]
