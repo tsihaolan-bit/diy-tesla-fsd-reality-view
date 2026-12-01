@@ -6,7 +6,8 @@ from .heldout import boundary, quantiles
 
 
 def evaluate(pred, rgb, observed, original, output, tolerance=.05):
-    if (pred.shape != observed.shape or rgb.shape != original.shape or rgb.shape != (*pred.shape, 3)
+    if ((rgb is None) != (original is None) or pred.shape != observed.shape
+            or (rgb is not None and (rgb.shape != original.shape or rgb.shape != (*pred.shape, 3)))
             or not np.isfinite(pred).all() or not np.isfinite(observed).all()
             or np.any(pred < 0) or np.any(observed < 0) or tolerance <= 0):
         raise ValueError("invalid registered optical-depth grids")
@@ -32,8 +33,9 @@ def evaluate(pred, rgb, observed, original, output, tolerance=.05):
     counts = {k: int(v.sum()) for k,v in masks.items()}
     for name, mask in masks.items():
         Image.fromarray(mask.astype('uint8')*255).save(output/f"{name}.png")
-    Image.fromarray(rgb).save(output/"geometry.png")
-    Image.fromarray(original).save(output/"reference.png")
+    if rgb is not None:
+        Image.fromarray(rgb).save(output/"geometry.png")
+        Image.fromarray(original).save(output/"reference.png")
     np.save(output/"predicted-z.npy", pred, allow_pickle=False)
     return dict(pixels=total, counts=counts, fractions={k:v/total for k,v in counts.items()},
                 intersection_over_valid_ref=float(common.sum()/ref.sum()) if ref.any() else None,

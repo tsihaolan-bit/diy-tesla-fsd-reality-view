@@ -1,0 +1,144 @@
+{
+  "snapshot": "redwood-rgbd-00000-00003@300000000",
+  "mapping_ids": [
+    "redwood-00000",
+    "redwood-00001",
+    "redwood-00002",
+    "redwood-00003"
+  ],
+  "cutoff_ns": "300000000",
+  "source": "public_dataset",
+  "reference_id": "redwood-00004",
+  "reference_time_ns": "400000000",
+  "K": [
+    [
+      525.0,
+      0.0,
+      319.5
+    ],
+    [
+      0.0,
+      525.0,
+      239.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_local_camera": [
+    [
+      -0.01714946988332995,
+      -0.04861397429528818,
+      0.9986704046811129,
+      -0.005410999999999999
+    ],
+    [
+      -0.9998528425943826,
+      0.000399720848247734,
+      -0.017150317174224515,
+      -0.0012400000000001299
+    ],
+    [
+      0.0004345556969847483,
+      -0.9988175617831618,
+      -0.04861367538960333,
+      0.09512999999999994
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "hash": {
+    "cloud": "4f8080fdeb7f8c4fa60cdd7b5de21cb90b0bbed544f54ee2522008ad3d500901",
+    "source": "db9f69eb8fe1955e7f9d40e1aa77df9e0da6c905c53754bfff1a37097e82b7b4",
+    "reference": "7c51f8a274b6b0ff8b06a5ba21f3a3adbc3ad97a749177015ef5c4530f8aefe9",
+    "rgb": "f32bc60e53da906355e57f879ffabc1195203de19964f3b6e1bd17d1ab14b4ec",
+    "depth": "b1dbfb18965ff45e6a927bef653181a4f3a7a99e6638d1190064c3f0dbc60f29"
+  },
+  "points": 16609,
+  "pixels": 307200,
+  "counts": {
+    "support": 15996,
+    "unknown": 291204,
+    "valid_reference": 269051,
+    "intersection": 15458,
+    "agreement": 14815,
+    "occluded": 383,
+    "foreground_conflict": 260,
+    "edge": 3215
+  },
+  "fractions": {
+    "support": 0.0520703125,
+    "unknown": 0.9479296875,
+    "valid_reference": 0.8758170572916667,
+    "intersection": 0.050319010416666664,
+    "agreement": 0.04822591145833333,
+    "occluded": 0.0012467447916666666,
+    "foreground_conflict": 0.0008463541666666667,
+    "edge": 0.010465494791666667
+  },
+  "intersection_over_valid_ref": 0.05745379128864044,
+  "axial_tolerance_m": 0.05,
+  "groups": {
+    "intersection": {
+      "pixels": 15458,
+      "median_m": 0.007418988227844148,
+      "p95_m": 0.03534872274398817,
+      "witness": {
+        "x": 61,
+        "y": 121,
+        "predicted_m": 2.6251072883605957,
+        "observed_m": 1.37
+      }
+    },
+    "surface_agreement": {
+      "pixels": 14815,
+      "median_m": 0.0070355072021484055,
+      "p95_m": 0.024909230232238663,
+      "witness": {
+        "x": 535,
+        "y": 377,
+        "predicted_m": 1.5552759170532227,
+        "observed_m": 1.605
+      }
+    },
+    "edge": {
+      "pixels": 420,
+      "median_m": 0.015792643547058227,
+      "p95_m": 1.1924339365959167,
+      "witness": {
+        "x": 57,
+        "y": 16,
+        "predicted_m": 1.3538028001785278,
+        "observed_m": 2.602
+      }
+    },
+    "occluded": {
+      "pixels": 383,
+      "median_m": 0.6093920974731446,
+      "p95_m": 1.1888563346862793,
+      "witness": {
+        "x": 61,
+        "y": 121,
+        "predicted_m": 2.6251072883605957,
+        "observed_m": 1.37
+      }
+    },
+    "foreground_conflict": {
+      "pixels": 260,
+      "median_m": 0.11516427803039564,
+      "p95_m": 1.1568377790451052,
+      "witness": {
+        "x": 57,
+        "y": 16,
+        "predicted_m": 1.3538028001785278,
+        "observed_m": 2.602
+      }
+    }
+  }
+}

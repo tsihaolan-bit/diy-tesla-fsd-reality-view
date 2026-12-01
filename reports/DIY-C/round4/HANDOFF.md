@@ -14,3 +14,7 @@ cmp "$w/review/score.json" reports/DIY-C/round4/indoor.json
 ```
 
 E 可从该目录直接读 mapping-00003.png、reference.png、geometry.png、support.png、unknown.png 和遮挡／前景冲突掩码。白色表示该属性成立。独立参考为 00004 号真实观测；投影的基本几何关闭增强。ZIP 按 SHA-256 校验，仅按白名单读取指定成员。数据与媒体留在本机。
+
+## 整段图层交接
+
+签出 C 分支后直接用浏览器打开 [viewer/index.html](viewer/index.html)。默认并排显示单前视／双相机的基础几何。下拉可切留出相机、两路可用来源、支持／未知、再次显露、残影候选、CPU mock 和修复／补全。各面板保留独立截止和几何年龄，E 可按 [layers.json](viewer/layers.json) 中的 snapshot 匹配。包中发布的图像全部来自可复跑的合成路线。Redwood 和道路只交评分和数据获取命令，本地运行同一入口生成自己的查看页。
