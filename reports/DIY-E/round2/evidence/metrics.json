@@ -1,0 +1,75 @@
+{
+  "viewport_px": [
+    1120,
+    785
+  ],
+  "dpr_cap": 0.35,
+  "browser_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "data_age_ms": null,
+  "request_outcomes": {
+    "ready": 15,
+    "stale": 4
+  },
+  "ready_samples": {
+    "uncached": {
+      "n": 10,
+      "milliseconds": {
+        "link_wait_ms": {
+          "min": 81.09999999962747,
+          "median": 1753.2999999998137,
+          "max": 2624.199999999255
+        },
+        "renderer_ready_ms": {
+          "min": 2830.0999999996275,
+          "median": 3913.5,
+          "max": 5816.700000001118
+        },
+        "prepare_ms": {
+          "min": 3040.199999999255,
+          "median": 4368.299999999814,
+          "max": 5868.89999999851
+        },
+        "total_ms": {
+          "min": 3275.5,
+          "median": 5944.100000000559,
+          "max": 8131.5
+        }
+      }
+    },
+    "snapshot": {
+      "n": 5,
+      "milliseconds": {
+        "link_wait_ms": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "renderer_ready_ms": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "prepare_ms": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "total_ms": {
+          "min": 1.900000000372529,
+          "median": 10.099999999627471,
+          "max": 2267.0999999996275
+        }
+      }
+    }
+  },
+  "cache_usage": {
+    "renderers": 2,
+    "snapshots": 6,
+    "media": 25,
+    "limits": {
+      "renderers": 2,
+      "snapshots": 12,
+      "media": 40
+    }
+  }
+}

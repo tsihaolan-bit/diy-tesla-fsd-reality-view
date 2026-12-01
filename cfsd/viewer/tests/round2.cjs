@@ -11,6 +11,7 @@ const urls = {
   completion: process.env.DIY_R2_COMPLETION,
   video: process.env.DIY_R2_VIDEO,
   a: process.env.DIY_R2_A,
+  aSensor: process.env.DIY_R2_A_SENSOR,
 };
 
 async function open(browser, url, query = "?dpr=.35") {
@@ -252,6 +253,29 @@ async function testA(browser) {
   }, "");
 }
 
+async function testASensor(browser) {
+  if (!urls.aSensor) return;
+  await withPage(browser, urls.aSensor, async (page, context) => {
+    const catalog = (await (await context.request.get(`${urls.aSensor}/library.json`)).json()).scenes[0];
+    assert.equal(catalog.snapshots.length, 6);
+    for (const i of [0, 2, 3, 5]) {
+      const snapshot = catalog.snapshots[i];
+      await jump(page, i);
+      await stateIs(page, { current: snapshot.snapshot_id });
+      await selectMode(page, "original");
+      const options = await page.locator("#original-camera option").evaluateAll((items) => items.map((item) => item.value));
+      assert.deepEqual(options, i === 2 ? ["left"] : ["front", "left"]);
+      await page.locator("#original-camera").selectOption("left");
+      await page.locator("#media-view img").waitFor();
+      const frame = snapshot.cameras.find((item) => item.camera_id === "left");
+      assert.equal(await text(page, "observed"), `${frame.captured.ns} ns · ${frame.captured.clock_domain}`);
+    }
+    await save(page, "06-a-sensor-replay.png");
+    console.log("A SENSOR WRAPPER", JSON.stringify({ inspected: [0, 2, 3, 5],
+      final: (await inspect(page)).current, clock: catalog.snapshots[5].observed.clock_domain }));
+  });
+}
+
 async function main() {
   assert.ok(Object.values(urls).some(Boolean), "Set at least one DIY_R2_* replay URL");
   if (out) await mkdir(out, { recursive: true });
@@ -266,6 +290,7 @@ async function main() {
     await testCompletion(browser);
     await testVideo(browser);
     await testA(browser);
+    await testASensor(browser);
     if (out) await writeFile(join(out, "checks.txt"), "Completed all explicitly configured entry points.\n");
   } finally { await browser.close(); }
 }

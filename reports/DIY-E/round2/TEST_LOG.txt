@@ -1,0 +1,64 @@
+== CPU protocol and state tests ==
+test_a_sidecar_preserves_parent_and_uses_exact_nearest_object_source (test_catalog.CatalogTest.test_a_sidecar_preserves_parent_and_uses_exact_nearest_object_source) ... ok
+test_cutoff_guards_future_frame_and_reuse_across_cutoffs (test_catalog.CatalogTest.test_cutoff_guards_future_frame_and_reuse_across_cutoffs) ... ok
+test_d_index_joins_sources_and_keeps_published_id_and_projection (test_catalog.CatalogTest.test_d_index_joins_sources_and_keeps_published_id_and_projection) ... ok
+test_independent_clocks_and_front_capture_keep_exact_decimal_nanoseconds (test_catalog.CatalogTest.test_independent_clocks_and_front_capture_keep_exact_decimal_nanoseconds) ... ok
+test_legacy_bundle_stays_readable_and_has_unknown_clock_and_source (test_catalog.CatalogTest.test_legacy_bundle_stays_readable_and_has_unknown_clock_and_source) ... ok
+test_png_and_mp4_mask_and_unsupported_or_missing_degrade (test_catalog.CatalogTest.test_png_and_mp4_mask_and_unsupported_or_missing_degrade) ... ok
+test_traversal_and_symlink_rejected_and_upstream_extension_uses_pins (test_catalog.CatalogTest.test_traversal_and_symlink_rejected_and_upstream_extension_uses_pins) ... ok
+test_view_result_bridge_maps_legacy_clock_and_rejects_future_or_wrong_provenance (test_catalog.CatalogTest.test_view_result_bridge_maps_legacy_clock_and_rejects_future_or_wrong_provenance) ... ok
+test_mask_pts_integrity (test_round2.ProtocolTests.test_mask_pts_integrity) ... ok
+test_ppm_pixels_with_whitespace_prefix_are_not_consumed_as_header (test_round2.ProtocolTests.test_ppm_pixels_with_whitespace_prefix_are_not_consumed_as_header) ... ok
+test_protocol_only_inputs_pass_the_original_library_entry (test_round2.ProtocolTests.test_protocol_only_inputs_pass_the_original_library_entry) ... ok
+test_source_space_is_inverse_rotation_plus_both_origins (test_round2.ProtocolTests.test_source_space_is_inverse_rotation_plus_both_origins) ... ok
+test_sources_describe_protocol_without_creating_a_capture (test_round2.ProtocolTests.test_sources_describe_protocol_without_creating_a_capture) ... ok
+test_video_ranges (test_round2.ProtocolTests.test_video_ranges) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.035s
+
+OK
+✔ precision and clock mapping stay independent of receipt and completion clocks (5.22039ms)
+✔ empty cache remains empty offline, reconnect can confirm (2.118048ms)
+✔ disconnection preserves the screen, invalid cache is never shown and cached history is labeled (1.251131ms)
+✔ duplicate requests merge and completed stale preparations cannot activate (2.306599ms)
+✔ a response that finishes after disconnect and reconnect is still stale (1.284058ms)
+✔ timeout, loss and decoder failure keep the confirmed snapshot (2.73251ms)
+✔ pausing invalidates the in-flight frame and freezes the displayed time (0.595115ms)
+✔ draft uses the rendered snapshot and expires in thirty seconds (2.597272ms)
+✔ media PTS selects the held mask and supports backwards seeking (2.871256ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.764193
+
+== Browser on B admitted sidecar, D published bundles and C actual layers ==
+FULL {"records":6,"lastT":29.9,"compared":[0,2,5],"cached":{"renderers":2,"snapshots":6,"media":25,"limits":{"renderers":2,"snapshots":12,"media":40}},"counts":{"scene":1,"layer":9,"snapshot":19,"original_camera":4,"view":4,"profile":1,"disconnected":1,"reconnected":1,"draft":1},"failures":0,"stale":4}
+SHORT GAP {"index":1,"camera":"left","snapshot":"diy-b-turn-occlusion-short@1800000011507000123"}
+C STARTER COMPLETION {"pixels":290,"renderer":5860}
+B MASK PTS {"indices":[0,2,1],"pixels":[255,255,0]}
+A OFFLINE ORIGINAL PACKAGE {"ready":true,"splats":55000,"errors":[]}
+
+== B full recording admission and native loader comparison ==
+{"schema_version": "2.0", "mode": "multi-required", "published": true, "capture_provenance": {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": true, "geometry_available": true, "exact_groups": 293, "tolerance_ns": "20000000", "native_loader": {"master_groups": 293, "comparable_multicamera_groups": 293, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 293, "min_ns": "7000000", "p50_nearest_rank_ns": "7000000", "p95_nearest_rank_ns": "7000000", "max_ns": "7000000", "histogram": {"7000000": 293}}}, "rejection_reasons": {}}
+{"scene_id": "diy-b-turn-occlusion", "snapshot_id": "diy-b-turn-occlusion-full", "frames": 593, "camera_order": ["front", "left"], "observed_until_ns": "1800000028907000123", "native_master_frames": 293, "native_scene_size": [64, 40], "exact_groups": 293, "input_sha256": "1bac593452fd60e8e10b9b8750275ff3eb09276ff0f737a7c122c64c8936b8ad", "contains_known_point": true}
+
+== B wrong synchronization, expected exit 2 ==
+{"schema_version": "2.0", "mode": "multi-required", "published": false, "capture_provenance": {"acquisition": "procedural", "container": "directory_sequence", "nature": "synthetic", "basis": "explicit"}, "input_sha256": "736932b09ed3f5fa60e1f3a061571a57e4ed74011145edd51a437e29a588e3ad", "readable_camera_ids": ["front", "left"], "missing_camera_ids": [], "multi_camera_synchronized": false, "geometry_available": true, "exact_groups": 0, "tolerance_ns": "20000000", "native_loader": {"master_groups": 0, "comparable_multicamera_groups": 0, "exact_only": 0, "native_only": 0}, "skew_candidates": {"left": {"count": 23, "min_ns": "33000000", "p50_nearest_rank_ns": "33000000", "p95_nearest_rank_ns": "33000000", "max_ns": "33000000", "histogram": {"33000000": 23}}}, "rejection_reasons": {"outside_strict_tolerance": 23}}
+admission exit=2
+
+== A sensor prepare and stored fixed stages ==
+{"status": "ready", "error": null, "snapshot_count": 6, "peers": {"B": "22defd75b53ae9251b6a07d4a6e7f05f394b2a16", "D": "dd92ce677cd34edb308c7ed59e9aa8e134f2f8a2", "E": "01674670aa52625bf58da309f7fecfa039cd1bb2"}, "steps": {"capture": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.sensors.capture_sequence", "--variant", "full", "--seed", "42002", "--output", "/workspace/scratch/diy-e-r2/a-sensor/tmp3szxkvr_/output"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/B", "log": "capture.log", "returncode": 0, "elapsed_ms": 4453.277}, "rig": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.sensors", "build-recording", "--manifest", "/workspace/scratch/diy-e-r2/a-sensor/capture/capture.json", "--calibration", "/workspace/scratch/diy-e-r2/a-sensor/capture/calibration.json", "--output", "/workspace/scratch/diy-e-r2/a-sensor/tmp5fxxa3cs/output"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/B", "log": "rig.log", "returncode": 0, "elapsed_ms": 4104.428}, "b_validate": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.sensors", "validate-recording", "--data", "/workspace/scratch/diy-e-r2/a-sensor/rig"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/B", "log": "b-validate.log", "returncode": 0, "elapsed_ms": 1521.874}, "build": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.geometry", "build", "/workspace/scratch/diy-e-r2/a-sensor/rig/observations.json", "/workspace/scratch/diy-e-r2/a-sensor/d/tmp1a4wug98/output", "--front-camera", "front", "--require-sync", "--key-every", "100", "--voxel", ".12", "--conservative"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/D", "log": "build.log", "returncode": 0, "elapsed_ms": 13958.376}, "web": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.geometry", "export", "/workspace/scratch/diy-e-r2/a-sensor/d/build", "/workspace/scratch/diy-e-r2/a-sensor/d/tmphtrvxaq4/output"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/D", "log": "web.log", "returncode": 0, "elapsed_ms": 2638.83}, "e_inspect": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.viewer.serve", "--d-export", "/workspace/scratch/diy-e-r2/a-sensor/d", "--b-capture", "/workspace/scratch/diy-e-r2/a-sensor/rig", "--a-package", "/workspace/scratch/diy-e-r2/a-sensor/a-package", "--offline", "--inspect"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/E", "log": "catalog.json", "returncode": 0, "elapsed_ms": 266.696}}}
+
+== A offline verify ==
+{"status": "ready", "error": null, "snapshot_count": 6, "peers": {"B": "22defd75b53ae9251b6a07d4a6e7f05f394b2a16", "D": "dd92ce677cd34edb308c7ed59e9aa8e134f2f8a2", "E": "01674670aa52625bf58da309f7fecfa039cd1bb2"}, "steps": {"capture": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.sensors.capture_sequence", "--variant", "full", "--seed", "42002", "--output", "/workspace/scratch/diy-e-r2/a-sensor/tmp3szxkvr_/output"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/B", "log": "capture.log", "returncode": 0, "elapsed_ms": 4453.277}, "rig": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.sensors", "build-recording", "--manifest", "/workspace/scratch/diy-e-r2/a-sensor/capture/capture.json", "--calibration", "/workspace/scratch/diy-e-r2/a-sensor/capture/calibration.json", "--output", "/workspace/scratch/diy-e-r2/a-sensor/tmp5fxxa3cs/output"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/B", "log": "rig.log", "returncode": 0, "elapsed_ms": 4104.428}, "b_validate": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.sensors", "validate-recording", "--data", "/workspace/scratch/diy-e-r2/a-sensor/rig"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/B", "log": "b-validate.log", "returncode": 0, "elapsed_ms": 1521.874}, "build": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.geometry", "build", "/workspace/scratch/diy-e-r2/a-sensor/rig/observations.json", "/workspace/scratch/diy-e-r2/a-sensor/d/tmp1a4wug98/output", "--front-camera", "front", "--require-sync", "--key-every", "100", "--voxel", ".12", "--conservative"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/D", "log": "build.log", "returncode": 0, "elapsed_ms": 13958.376}, "web": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.geometry", "export", "/workspace/scratch/diy-e-r2/a-sensor/d/build", "/workspace/scratch/diy-e-r2/a-sensor/d/tmphtrvxaq4/output"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/D", "log": "web.log", "returncode": 0, "elapsed_ms": 2638.83}, "e_inspect": {"argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3", "-B", "-m", "cfsd.viewer.serve", "--d-export", "/workspace/scratch/diy-e-r2/a-sensor/d", "--b-capture", "/workspace/scratch/diy-e-r2/a-sensor/rig", "--a-package", "/workspace/scratch/diy-e-r2/a-sensor/a-package", "--offline", "--inspect"], "cwd": "/workspace/scratch/diy-e-r2/a-sensor/peers/E", "log": "catalog.json", "returncode": 0, "elapsed_ms": 266.696}}}
+
+== A sensor wrapper Chromium check ==
+A SENSOR WRAPPER {"inspected":[0,2,3,5],"final":"diy-b-turn-occlusion-full@1800000028907000123","clock":"diy_b_synthetic_sensor_ns"}
+
+== Prior frozen code verification ==
+OK: 251 listed files checked, 0 problems
