@@ -1,0 +1,455 @@
+{
+  "valid": {
+    "stdout": [
+      {
+        "case": "valid",
+        "pose_mode": "tf",
+        "source": "synthetic",
+        "ros_messages": 43,
+        "last_exposure_sim_ns": "1307000123"
+      },
+      {
+        "scene_id": "isaac-ros-synthetic-protocol",
+        "snapshot_id": "valid-tf-5s",
+        "source": "synthetic",
+        "input_sha256": "cd699994150a1e3d000dad555bf407091d0260ef571fc8a69d48136647873520",
+        "package_manifest_sha256": "e8c2d7edc6dc4516aa915432afb688463249deeac6b1e474146cd44b39cdfb6b",
+        "dur_s": 5,
+        "mapping_batches": 4,
+        "geometry_available": true,
+        "mapping_cameras": [
+          "front"
+        ],
+        "evaluation_cameras": [
+          "left"
+        ],
+        "observations": "rig/observations.json"
+      },
+      {
+        "verified": true,
+        "source": "synthetic",
+        "package_manifest_sha256": "e8c2d7edc6dc4516aa915432afb688463249deeac6b1e474146cd44b39cdfb6b",
+        "mapping_batches": 4,
+        "mapping_cameras": [
+          "front"
+        ],
+        "evaluation_cameras": [
+          "left"
+        ],
+        "observation_resource": "rig/observations.json"
+      }
+    ],
+    "stderr": [],
+    "recording": {
+      "schema_version": "3.0",
+      "source": "synthetic",
+      "recording_complete": true,
+      "started_wall_ns": "1799999999000000123",
+      "finished_wall_ns": "1800000002000000123",
+      "wall_clock_domain": "unix_epoch_ns",
+      "wall_clock_basis": "injected fixture timestamps, not actual capture time",
+      "source_notes": "Round 2 synthetic pixels, ROS 2 protocol only",
+      "configuration_sha256": "cd677ce831d0afba20cc5414e9eda20464abaadc6c166fb1ae5fc33c6ffee410"
+    },
+    "pose_input": "synthetic_reference_pose",
+    "depth_input": {
+      "front": "ray_range",
+      "left": "optical_z"
+    },
+    "capture_diagnostics": {
+      "message_counts": {
+        "/clock": 9,
+        "/front/info": 4,
+        "/front/rgb": 4,
+        "/tf": 8,
+        "/tf_static": 2,
+        "/front/depth": 4,
+        "/left/info": 4,
+        "/left/rgb": 4,
+        "/left/depth": 4
+      },
+      "unmapped_topic_counts": {},
+      "missing_topics": [],
+      "duplicates_by_topic": {},
+      "out_of_order_by_topic": {},
+      "topic_types": {
+        "/clock": "rosgraph_msgs/msg/Clock",
+        "/tf": "tf2_msgs/msg/TFMessage",
+        "/tf_static": "tf2_msgs/msg/TFMessage",
+        "/front/rgb": "sensor_msgs/msg/Image",
+        "/front/info": "sensor_msgs/msg/CameraInfo",
+        "/front/depth": "sensor_msgs/msg/Image",
+        "/left/rgb": "sensor_msgs/msg/Image",
+        "/left/info": "sensor_msgs/msg/CameraInfo",
+        "/left/depth": "sensor_msgs/msg/Image"
+      },
+      "camera_counts": {
+        "front": {
+          "paired_depth": 4,
+          "retained_rgb": 4
+        },
+        "left": {
+          "paired_depth": 4,
+          "retained_rgb": 4
+        }
+      },
+      "dropped_rgb": [],
+      "simulation_clock": {
+        "messages": 9,
+        "first_ns": "1000000123",
+        "last_ns": "1307000123",
+        "equal_consecutive_ticks": 1,
+        "large_receipt_gaps": [
+          {
+            "previous_receipt_ns": "1799999999000000123",
+            "receipt_ns": "1799999999400000123",
+            "wall_gap_ns": "400000000",
+            "sim_advance_ns": "0"
+          },
+          {
+            "previous_receipt_ns": "1799999999400000123",
+            "receipt_ns": "1799999999707000123",
+            "wall_gap_ns": "307000000",
+            "sim_advance_ns": "7000000"
+          }
+        ],
+        "pause_candidate_gap_ns": "250000000",
+        "policy": "nondecreasing simulation clock; any backward reset rejects the episode"
+      }
+    },
+    "cadence": {
+      "observed": {
+        "front": {
+          "retained_rgb": 4,
+          "median_interval_ns": "100000000",
+          "median_hz": 10.0,
+          "capture_gaps": [],
+          "estimated_missing_slots_within_retained_interval": 0
+        }
+      },
+      "evaluation": {
+        "left": {
+          "retained_rgb": 4,
+          "median_interval_ns": "100000000",
+          "median_hz": 10.0,
+          "capture_gaps": [],
+          "estimated_missing_slots_within_retained_interval": 0
+        }
+      }
+    }
+  },
+  "missing-front": {
+    "stdout": [
+      {
+        "case": "missing-front",
+        "pose_mode": "tf",
+        "source": "synthetic",
+        "ros_messages": 40,
+        "last_exposure_sim_ns": "1307000123"
+      },
+      {
+        "scene_id": "isaac-ros-synthetic-protocol",
+        "snapshot_id": "missing-front-tf-5s",
+        "source": "synthetic",
+        "input_sha256": "22513a97e85d8febdcaf7809a75fb0476b391a5a57bef0348827d253d96f6549",
+        "package_manifest_sha256": "5e3e010c231cd5eda72a26315d8938f7c148c9cbe207e603efa03cea0fd01315",
+        "dur_s": 5,
+        "mapping_batches": 3,
+        "geometry_available": true,
+        "mapping_cameras": [
+          "front"
+        ],
+        "evaluation_cameras": [
+          "left"
+        ],
+        "observations": "rig/observations.json"
+      },
+      {
+        "verified": true,
+        "source": "synthetic",
+        "package_manifest_sha256": "5e3e010c231cd5eda72a26315d8938f7c148c9cbe207e603efa03cea0fd01315",
+        "mapping_batches": 3,
+        "mapping_cameras": [
+          "front"
+        ],
+        "evaluation_cameras": [
+          "left"
+        ],
+        "observation_resource": "rig/observations.json"
+      }
+    ],
+    "stderr": [],
+    "recording": {
+      "schema_version": "3.0",
+      "source": "synthetic",
+      "recording_complete": true,
+      "started_wall_ns": "1799999999000000123",
+      "finished_wall_ns": "1800000002000000123",
+      "wall_clock_domain": "unix_epoch_ns",
+      "wall_clock_basis": "injected fixture timestamps, not actual capture time",
+      "source_notes": "Round 2 synthetic pixels, ROS 2 protocol only",
+      "configuration_sha256": "78c7b84e1d2fb711cc635891c86feb7023dc79e6e113cf8429a72d20a1b35bfc"
+    },
+    "pose_input": "synthetic_reference_pose",
+    "depth_input": {
+      "front": "ray_range",
+      "left": "optical_z"
+    },
+    "capture_diagnostics": {
+      "message_counts": {
+        "/clock": 9,
+        "/front/info": 3,
+        "/front/rgb": 3,
+        "/tf": 8,
+        "/tf_static": 2,
+        "/front/depth": 3,
+        "/left/info": 4,
+        "/left/rgb": 4,
+        "/left/depth": 4
+      },
+      "unmapped_topic_counts": {},
+      "missing_topics": [],
+      "duplicates_by_topic": {},
+      "out_of_order_by_topic": {},
+      "topic_types": {
+        "/clock": "rosgraph_msgs/msg/Clock",
+        "/tf": "tf2_msgs/msg/TFMessage",
+        "/tf_static": "tf2_msgs/msg/TFMessage",
+        "/front/rgb": "sensor_msgs/msg/Image",
+        "/front/info": "sensor_msgs/msg/CameraInfo",
+        "/front/depth": "sensor_msgs/msg/Image",
+        "/left/rgb": "sensor_msgs/msg/Image",
+        "/left/info": "sensor_msgs/msg/CameraInfo",
+        "/left/depth": "sensor_msgs/msg/Image"
+      },
+      "camera_counts": {
+        "front": {
+          "paired_depth": 3,
+          "retained_rgb": 3
+        },
+        "left": {
+          "paired_depth": 4,
+          "retained_rgb": 4
+        }
+      },
+      "dropped_rgb": [],
+      "simulation_clock": {
+        "messages": 9,
+        "first_ns": "1000000123",
+        "last_ns": "1307000123",
+        "equal_consecutive_ticks": 1,
+        "large_receipt_gaps": [
+          {
+            "previous_receipt_ns": "1799999999000000123",
+            "receipt_ns": "1799999999400000123",
+            "wall_gap_ns": "400000000",
+            "sim_advance_ns": "0"
+          },
+          {
+            "previous_receipt_ns": "1799999999400000123",
+            "receipt_ns": "1799999999707000123",
+            "wall_gap_ns": "307000000",
+            "sim_advance_ns": "7000000"
+          }
+        ],
+        "pause_candidate_gap_ns": "250000000",
+        "policy": "nondecreasing simulation clock; any backward reset rejects the episode"
+      }
+    },
+    "cadence": {
+      "observed": {
+        "front": {
+          "retained_rgb": 3,
+          "median_interval_ns": "100000000",
+          "median_hz": 10.0,
+          "capture_gaps": [
+            {
+              "before_ns": "1000000123",
+              "after_ns": "1200000123",
+              "gap_ns": "200000000",
+              "estimated_missing_slots": 1
+            }
+          ],
+          "estimated_missing_slots_within_retained_interval": 1
+        }
+      },
+      "evaluation": {
+        "left": {
+          "retained_rgb": 4,
+          "median_interval_ns": "100000000",
+          "median_hz": 10.0,
+          "capture_gaps": [],
+          "estimated_missing_slots_within_retained_interval": 0
+        }
+      }
+    }
+  },
+  "late-depth": {
+    "stdout": [
+      {
+        "case": "late-depth",
+        "pose_mode": "tf",
+        "source": "synthetic",
+        "ros_messages": 43,
+        "last_exposure_sim_ns": "1307000123"
+      },
+      {
+        "scene_id": "isaac-ros-synthetic-protocol",
+        "snapshot_id": "late-depth-tf-5s",
+        "source": "synthetic",
+        "input_sha256": "4efcfd2af1a34e783832cf42cff98c279e77e7a132ed44eff900bec7a512ab62",
+        "package_manifest_sha256": "e5d1012d8d13f6ec4c57ab48b926769aea7c68d36a71f0b968cd13c9db6859dd",
+        "dur_s": 5,
+        "mapping_batches": 4,
+        "geometry_available": true,
+        "mapping_cameras": [
+          "front"
+        ],
+        "evaluation_cameras": [
+          "left"
+        ],
+        "observations": "rig/observations.json"
+      },
+      {
+        "verified": true,
+        "source": "synthetic",
+        "package_manifest_sha256": "e5d1012d8d13f6ec4c57ab48b926769aea7c68d36a71f0b968cd13c9db6859dd",
+        "mapping_batches": 4,
+        "mapping_cameras": [
+          "front"
+        ],
+        "evaluation_cameras": [
+          "left"
+        ],
+        "observation_resource": "rig/observations.json"
+      }
+    ],
+    "stderr": [],
+    "recording": {
+      "schema_version": "3.0",
+      "source": "synthetic",
+      "recording_complete": true,
+      "started_wall_ns": "1799999999000000123",
+      "finished_wall_ns": "1800000002000000123",
+      "wall_clock_domain": "unix_epoch_ns",
+      "wall_clock_basis": "injected fixture timestamps, not actual capture time",
+      "source_notes": "Round 2 synthetic pixels, ROS 2 protocol only",
+      "configuration_sha256": "46bc8de9f9836ea548e80383edd36850974822d1a338fbe2d2f4c7ddd1a7ae86"
+    },
+    "pose_input": "synthetic_reference_pose",
+    "depth_input": {
+      "front": "ray_range",
+      "left": "optical_z"
+    },
+    "capture_diagnostics": {
+      "message_counts": {
+        "/clock": 9,
+        "/front/info": 4,
+        "/front/rgb": 4,
+        "/tf": 8,
+        "/tf_static": 2,
+        "/front/depth": 4,
+        "/left/info": 4,
+        "/left/rgb": 4,
+        "/left/depth": 4
+      },
+      "unmapped_topic_counts": {},
+      "missing_topics": [],
+      "duplicates_by_topic": {},
+      "out_of_order_by_topic": {},
+      "topic_types": {
+        "/clock": "rosgraph_msgs/msg/Clock",
+        "/tf": "tf2_msgs/msg/TFMessage",
+        "/tf_static": "tf2_msgs/msg/TFMessage",
+        "/front/rgb": "sensor_msgs/msg/Image",
+        "/front/info": "sensor_msgs/msg/CameraInfo",
+        "/front/depth": "sensor_msgs/msg/Image",
+        "/left/rgb": "sensor_msgs/msg/Image",
+        "/left/info": "sensor_msgs/msg/CameraInfo",
+        "/left/depth": "sensor_msgs/msg/Image"
+      },
+      "camera_counts": {
+        "front": {
+          "missing_or_skewed_depth": 1,
+          "retained_rgb": 4,
+          "paired_depth": 3
+        },
+        "left": {
+          "paired_depth": 4,
+          "retained_rgb": 4
+        }
+      },
+      "dropped_rgb": [],
+      "simulation_clock": {
+        "messages": 9,
+        "first_ns": "1000000123",
+        "last_ns": "1307000123",
+        "equal_consecutive_ticks": 1,
+        "large_receipt_gaps": [
+          {
+            "previous_receipt_ns": "1799999999000000123",
+            "receipt_ns": "1799999999400000123",
+            "wall_gap_ns": "400000000",
+            "sim_advance_ns": "0"
+          },
+          {
+            "previous_receipt_ns": "1799999999400000123",
+            "receipt_ns": "1799999999707000123",
+            "wall_gap_ns": "307000000",
+            "sim_advance_ns": "7000000"
+          }
+        ],
+        "pause_candidate_gap_ns": "250000000",
+        "policy": "nondecreasing simulation clock; any backward reset rejects the episode"
+      }
+    },
+    "cadence": {
+      "observed": {
+        "front": {
+          "retained_rgb": 4,
+          "median_interval_ns": "100000000",
+          "median_hz": 10.0,
+          "capture_gaps": [],
+          "estimated_missing_slots_within_retained_interval": 0
+        }
+      },
+      "evaluation": {
+        "left": {
+          "retained_rgb": 4,
+          "median_interval_ns": "100000000",
+          "median_hz": 10.0,
+          "capture_gaps": [],
+          "estimated_missing_slots_within_retained_interval": 0
+        }
+      }
+    }
+  },
+  "clock-reset": {
+    "stdout": [
+      {
+        "case": "clock-reset",
+        "pose_mode": "tf",
+        "source": "synthetic",
+        "ros_messages": 44,
+        "last_exposure_sim_ns": "1307000123"
+      }
+    ],
+    "stderr": [
+      "cfsd.sensors.isaac_convert: Source /clock reset: 1307000123 -> 1000000122 at receipt 1800000001000000123. Record a new episode."
+    ]
+  },
+  "bad-depth-unit": {
+    "stdout": [
+      {
+        "case": "bad-depth-unit",
+        "pose_mode": "tf",
+        "source": "synthetic",
+        "ros_messages": 43,
+        "last_exposure_sim_ns": "1307000123"
+      }
+    ],
+    "stderr": [
+      "cfsd.sensors.isaac_convert: Depth encoding and declared unit differ"
+    ]
+  }
+}

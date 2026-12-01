@@ -1,0 +1,28 @@
+{
+  "archive_sha256": "4f161ba04d81cbe628fc69dac20552749f1b255b0090fe51c766e5d02355937b",
+  "archive_md5": "43971c5f690c9cfc52dda8c96a0140ee",
+  "source": {
+    "archive_url": "https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip",
+    "archive_sha256": "4f161ba04d81cbe628fc69dac20552749f1b255b0090fe51c766e5d02355937b",
+    "official_md5": "43971c5f690c9cfc52dda8c96a0140ee",
+    "dataset": "Open3D SampleRedwoodRGBDImages",
+    "scene_kind": "indoor_public_synthetic_rgbd",
+    "sensor": "PrimeSense pinhole calibration for a rendered RGB-D sample from Augmented ICL-NUIM living-room1",
+    "pose": "odometry.log camera-to-world in metres; no inversion on ingestion",
+    "clock": {
+      "kind": "arranged_demo_timeline",
+      "period_ns": "100000000",
+      "source_capture_time": null
+    },
+    "colour_depth_pairing": "rgbd.match",
+    "data_license_status": "archive has no media license; share commands and checksums only",
+    "reference_axes": "ego is the camera-centred FLU reference for the native Rig, no vehicle model/extrinsic"
+  },
+  "observed_frames": 4,
+  "single_camera_batches": 4,
+  "evaluation_frames": 1,
+  "observed_sha256": "b322fb913d1df545d1ce80cf4002eabcaaadb30cb44960cfb0f5a90e3223baf6",
+  "evaluation_sha256": "61ff2cb68e319b87a0368fd74704ed3fa9ecb451191e9c48faa4d05ac29c1428",
+  "rig_sha256": "57f31465b8c713f7880d7a9e979d62ebc89f9347ead7a71ed3c1616c13247831",
+  "observations": "rig/observations.json"
+}

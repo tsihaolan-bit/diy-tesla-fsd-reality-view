@@ -1,13 +1,28 @@
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import resource
-import sys
 import time
 import numpy as np
 from cfsd.geometry.session import apply
+from viewer_input import ViewerInput
 
-feed, target = map(Path, sys.argv[1:])
+parser = argparse.ArgumentParser(description="Verify arriving B chunks and commit eligible D packets")
+parser.add_argument("feed", type=Path)
+parser.add_argument("target", type=Path)
+parser.add_argument("--viewer-input", type=Path)
+args = parser.parse_args()
+feed, target = args.feed, args.target
+viewer = ViewerInput(args.viewer_input) if args.viewer_input else None
+
+
+def commit(packet):
+    if viewer:
+        viewer.ingest(packet)
+    return apply(target, packet)
+
+
 first_snapshot = None
 received = offset = retries = duplicate = 0
 pending = {}
@@ -53,7 +68,7 @@ while True:
                     else:
                         raise RuntimeError("D committed a future packet")
                     continue
-                result = apply(target, packet)
+                result = commit(packet) if num not in statuses else apply(target, packet)
                 if num in statuses:
                     assert result["status"] == "duplicate"
                     duplicate += 1
@@ -63,7 +78,7 @@ while True:
                     first_snapshot = (time.monotonic_ns() - int(json.loads((feed / "feed.json").read_bytes())["replay_start_monotonic_ns"]))/1e6
                 while len(statuses) in pending:
                     num = len(statuses)
-                    statuses[num] = apply(target, pending.pop(num))
+                    statuses[num] = commit(pending.pop(num))
             offset = f.tell()
     if (feed/"complete.json").exists() and received == json.loads((feed/"complete.json").read_bytes())["delivery_count"]:
         break

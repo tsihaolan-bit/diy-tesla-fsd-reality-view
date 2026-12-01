@@ -1,0 +1,712 @@
+{
+  "live-full": {
+    "producer": {
+      "case": "normal",
+      "delivery_count": 300,
+      "source_slots": 300,
+      "rate": 1.0,
+      "source_index_sha256": "51cda24d6318fbd17dbc1557b3dd63450fd48525e03ede4312f2504306d71034",
+      "receipts_sha256": "393c3d76e6ef6aee7672873d74ef1de379a04800181f328a46f01f1c275b2b77",
+      "elapsed_monotonic_ns": "30000568201"
+    },
+    "d": {
+      "received": 300,
+      "applied": 300,
+      "retries": 0,
+      "duplicate": 0,
+      "elapsed_until_first_d_ms": 214.592153,
+      "publisher_late_p50_ms": 2.1476405,
+      "publisher_late_p95_ms": 5.4932919,
+      "publisher_late_max_ms": 10.271646,
+      "peak_rss_kib": 49896,
+      "latest": {
+        "sequence": 299,
+        "cutoff_ns": "1800000028907000123",
+        "snapshot": {
+          "path": "s00299",
+          "observation_cutoff_ns": "1800000028907000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-full@1800000028907000123"
+        },
+        "has_snapshot": true,
+        "sampled": 5105,
+        "valid_measurements": 5105,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 31757,
+        "fusion_ms": 25.805173001572257,
+        "peak_rss_kib": 49896,
+        "coverage": {
+          "follow": 0.297265625
+        },
+        "signature": "4c31f3029a773fed6ea6b52984e8ea0eeb35b6054c504ba225c86aa383d3c184",
+        "fingerprint": "c1f768e58a666665d6689cadec956ba81dcfe3c1a73edd21a611d87a2495d1c1",
+        "rows": [
+          {
+            "frame_id": "front-0299",
+            "camera_id": "front",
+            "rgb_ns": "1800000028900000123",
+            "first_ns": "1800000028900000123",
+            "last_ns": "1800000028900000123",
+            "points": 2560,
+            "valid_measurements": 2560,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0299.png",
+                "sha256": "55c50f12fbd0ef3ebb3d10dc73e6a5e51b43395fd26adc72eebce393055bca64",
+                "capture_ns": "1800000028900000123"
+              },
+              "depth": {
+                "path": "depth/front-0299.png",
+                "sha256": "84434745c6c75a9c1051edb8ddda586327c384171ee398d72845874338d19485",
+                "capture_ns": "1800000028900000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0299",
+            "camera_id": "left",
+            "rgb_ns": "1800000028907000123",
+            "first_ns": "1800000028907000123",
+            "last_ns": "1800000028907000123",
+            "points": 2545,
+            "valid_measurements": 2545,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0299.png",
+                "sha256": "04d2c94bf04f79eb7fcaed2c0aab165826ec32f6e2c768fac5bde8b82f8616fa",
+                "capture_ns": "1800000028907000123"
+              },
+              "depth": {
+                "path": "depth/left-0299.png",
+                "sha256": "41685d5975f3df1cd5deca39ae2f9ceb600168a306f17c7ffcce2ff26ae6523c",
+                "capture_ns": "1800000028907000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000028900000123",
+          "observed_until_ns": "1800000028907000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00299-c00.png",
+              "frame_id": "front-0299",
+              "timestamp_ns": "1800000028900000123",
+              "sha256": "55c50f12fbd0ef3ebb3d10dc73e6a5e51b43395fd26adc72eebce393055bca64",
+              "T_world_camera": [
+                [
+                  0.819152044289,
+                  0.0,
+                  0.573576436351,
+                  8.883467039993034
+                ],
+                [
+                  -0.573576436351,
+                  0.0,
+                  0.819152044289,
+                  5.289533624358949
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.567999999999984
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.838999999999999
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00299-c01.png",
+              "frame_id": "left-0299",
+              "timestamp_ns": "1800000028907000123",
+              "sha256": "04d2c94bf04f79eb7fcaed2c0aab165826ec32f6e2c768fac5bde8b82f8616fa",
+              "T_world_camera": [
+                [
+                  0.857167300702466,
+                  0.0,
+                  -0.5150380749102929,
+                  8.292676809351201
+                ],
+                [
+                  0.5150380749102929,
+                  0.0,
+                  0.857167300702466,
+                  5.108278168470726
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.56953999999996
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.841170000000005
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0299",
+              "camera_id": "front",
+              "timestamp_ns": "1800000028900000123",
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.567999999999984
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.838999999999999
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.819152044289,
+                  0.0,
+                  0.573576436351,
+                  8.883467039993034
+                ],
+                [
+                  -0.573576436351,
+                  0.0,
+                  0.819152044289,
+                  5.289533624358949
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0299",
+              "camera_id": "left",
+              "timestamp_ns": "1800000028907000123",
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.56953999999996
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.841170000000005
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.857167300702466,
+                  0.0,
+                  -0.5150380749102929,
+                  8.292676809351201
+                ],
+                [
+                  0.5150380749102929,
+                  0.0,
+                  0.857167300702466,
+                  5.108278168470726
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "be7136e643d6fa2ea3e336abe90e6f8b6a410ceffadd942c3f4c9a0d9333d761"
+    },
+    "e_before_b": {
+      "status": "waiting",
+      "scene": null,
+      "revision": 0,
+      "final_snapshot_id": null,
+      "discarded": 0
+    },
+    "e_after_d": {
+      "status": "live",
+      "revision": 48,
+      "sequence": 299,
+      "cutoff_ns": "1800000028907000123",
+      "final_snapshot_id": "synthetic-r4-64x40-front-side-full@1800000028907000123",
+      "received_unix_ms": 1796140706787,
+      "discarded": 0,
+      "snapshot_count": 7,
+      "observed_rgb_count": 600
+    }
+  },
+  "repro-final": {
+    "producer": {
+      "case": "normal",
+      "delivery_count": 300,
+      "source_slots": 300,
+      "rate": 1.0,
+      "source_index_sha256": "51cda24d6318fbd17dbc1557b3dd63450fd48525e03ede4312f2504306d71034",
+      "receipts_sha256": "873f96db2b8bc8dae10c22c5702020ae656124099f6a64d7797e62ec02abf4c2",
+      "elapsed_monotonic_ns": "30000637521"
+    },
+    "d": {
+      "received": 300,
+      "applied": 300,
+      "retries": 0,
+      "duplicate": 0,
+      "elapsed_until_first_d_ms": 176.49341,
+      "publisher_late_p50_ms": 2.188342,
+      "publisher_late_p95_ms": 5.999419800000002,
+      "publisher_late_max_ms": 33.093972,
+      "peak_rss_kib": 47680,
+      "latest": {
+        "sequence": 299,
+        "cutoff_ns": "1800000028907000123",
+        "snapshot": {
+          "path": "s00299",
+          "observation_cutoff_ns": "1800000028907000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-full@1800000028907000123"
+        },
+        "has_snapshot": true,
+        "sampled": 5105,
+        "valid_measurements": 5105,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 31757,
+        "fusion_ms": 24.98721599840792,
+        "peak_rss_kib": 47680,
+        "coverage": {
+          "follow": 0.297265625
+        },
+        "signature": "4c31f3029a773fed6ea6b52984e8ea0eeb35b6054c504ba225c86aa383d3c184",
+        "fingerprint": "c1f768e58a666665d6689cadec956ba81dcfe3c1a73edd21a611d87a2495d1c1",
+        "rows": [
+          {
+            "frame_id": "front-0299",
+            "camera_id": "front",
+            "rgb_ns": "1800000028900000123",
+            "first_ns": "1800000028900000123",
+            "last_ns": "1800000028900000123",
+            "points": 2560,
+            "valid_measurements": 2560,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0299.png",
+                "sha256": "55c50f12fbd0ef3ebb3d10dc73e6a5e51b43395fd26adc72eebce393055bca64",
+                "capture_ns": "1800000028900000123"
+              },
+              "depth": {
+                "path": "depth/front-0299.png",
+                "sha256": "84434745c6c75a9c1051edb8ddda586327c384171ee398d72845874338d19485",
+                "capture_ns": "1800000028900000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0299",
+            "camera_id": "left",
+            "rgb_ns": "1800000028907000123",
+            "first_ns": "1800000028907000123",
+            "last_ns": "1800000028907000123",
+            "points": 2545,
+            "valid_measurements": 2545,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0299.png",
+                "sha256": "04d2c94bf04f79eb7fcaed2c0aab165826ec32f6e2c768fac5bde8b82f8616fa",
+                "capture_ns": "1800000028907000123"
+              },
+              "depth": {
+                "path": "depth/left-0299.png",
+                "sha256": "41685d5975f3df1cd5deca39ae2f9ceb600168a306f17c7ffcce2ff26ae6523c",
+                "capture_ns": "1800000028907000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000028900000123",
+          "observed_until_ns": "1800000028907000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00299-c00.png",
+              "frame_id": "front-0299",
+              "timestamp_ns": "1800000028900000123",
+              "sha256": "55c50f12fbd0ef3ebb3d10dc73e6a5e51b43395fd26adc72eebce393055bca64",
+              "T_world_camera": [
+                [
+                  0.819152044289,
+                  0.0,
+                  0.573576436351,
+                  8.883467039993034
+                ],
+                [
+                  -0.573576436351,
+                  0.0,
+                  0.819152044289,
+                  5.289533624358949
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.567999999999984
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.838999999999999
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00299-c01.png",
+              "frame_id": "left-0299",
+              "timestamp_ns": "1800000028907000123",
+              "sha256": "04d2c94bf04f79eb7fcaed2c0aab165826ec32f6e2c768fac5bde8b82f8616fa",
+              "T_world_camera": [
+                [
+                  0.857167300702466,
+                  0.0,
+                  -0.5150380749102929,
+                  8.292676809351201
+                ],
+                [
+                  0.5150380749102929,
+                  0.0,
+                  0.857167300702466,
+                  5.108278168470726
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.56953999999996
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.841170000000005
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0299",
+              "camera_id": "front",
+              "timestamp_ns": "1800000028900000123",
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.567999999999984
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.838999999999999
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.819152044289,
+                  0.0,
+                  0.573576436351,
+                  8.883467039993034
+                ],
+                [
+                  -0.573576436351,
+                  0.0,
+                  0.819152044289,
+                  5.289533624358949
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0299",
+              "camera_id": "left",
+              "timestamp_ns": "1800000028907000123",
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.56953999999996
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.841170000000005
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.857167300702466,
+                  0.0,
+                  -0.5150380749102929,
+                  8.292676809351201
+                ],
+                [
+                  0.5150380749102929,
+                  0.0,
+                  0.857167300702466,
+                  5.108278168470726
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "be7136e643d6fa2ea3e336abe90e6f8b6a410ceffadd942c3f4c9a0d9333d761"
+    },
+    "e_before_b": {
+      "status": "waiting",
+      "scene": null,
+      "revision": 0,
+      "final_snapshot_id": null,
+      "discarded": 0
+    },
+    "e_after_d": {
+      "status": "live",
+      "revision": 46,
+      "sequence": 299,
+      "cutoff_ns": "1800000028907000123",
+      "final_snapshot_id": "synthetic-r4-64x40-front-side-full@1800000028907000123",
+      "received_unix_ms": 1796140784718,
+      "discarded": 0,
+      "snapshot_count": 7,
+      "observed_rgb_count": 600
+    }
+  }
+}

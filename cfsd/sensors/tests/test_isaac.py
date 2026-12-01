@@ -151,5 +151,20 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(record["mapping_batches"], 4)
 
 
+    @unittest.skipUnless(importlib.util.find_spec("rosbags"), "optional ROS bag package required")
+    def test_sqlite_dropped_front_preserves_wall_clock_and_reports_cadence_gap(self):
+        bag, output = self.root / "missing-front", self.root / "converted-missing"
+        self.assertEqual(generate_protocol(self.full, bag, case="missing-front")["ros_messages"], 40)
+        convert(bag, output, source_format="bag", seconds=5)
+        self.assertEqual(verify_episode(output)["mapping_batches"], 3)
+        episode = read_json(output / "episode.json")
+        clock = episode["recording"]
+        self.assertEqual(clock["wall_clock_domain"], "unix_epoch_ns")
+        self.assertEqual(int(clock["finished_wall_ns"]) - int(clock["started_wall_ns"]), 3_000_000_000)
+        cadence = episode["cadence"]["observed"]["front"]
+        self.assertEqual(cadence["estimated_missing_slots_within_retained_interval"], 1)
+        self.assertEqual(cadence["capture_gaps"][0]["gap_ns"], "200000000")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,99 @@
+{
+  "map_frames": [
+    "redwood-00000",
+    "redwood-00001",
+    "redwood-00002",
+    "redwood-00003"
+  ],
+  "map_cutoff_ns": "300000000",
+  "voxel_points": 16609,
+  "reference": "redwood-00004",
+  "reference_ns": "400000000",
+  "sha256": {
+    "SHA256SUMS": "61ff2cb68e319b87a0368fd74704ed3fa9ecb451191e9c48faa4d05ac29c1428",
+    "reference.json": "d2bf8b573ecf51a8be3aebf0aaa2ec50abd527f03a9a683eb487111e690bfd9f",
+    "00004.jpg": "f32bc60e53da906355e57f879ffabc1195203de19964f3b6e1bd17d1ab14b4ec",
+    "00004.png": "b1dbfb18965ff45e6a927bef653181a4f3a7a99e6638d1190064c3f0dbc60f29",
+    "static.npz": "4f8080fdeb7f8c4fa60cdd7b5de21cb90b0bbed544f54ee2522008ad3d500901"
+  },
+  "pixels": 307200,
+  "counts": {
+    "support": 15996,
+    "unknown": 291204,
+    "valid_reference": 269051,
+    "intersection": 15458,
+    "agreement": 14815,
+    "occluded": 383,
+    "foreground_conflict": 260,
+    "edge": 3215
+  },
+  "fractions": {
+    "support": 0.0520703125,
+    "unknown": 0.9479296875,
+    "valid_reference": 0.8758170572916667,
+    "intersection": 0.050319010416666664,
+    "agreement": 0.04822591145833333,
+    "occluded": 0.0012467447916666666,
+    "foreground_conflict": 0.0008463541666666667,
+    "edge": 0.010465494791666667
+  },
+  "intersection_over_valid_ref": 0.05745379128864044,
+  "axial_tolerance_m": 0.05,
+  "groups": {
+    "intersection": {
+      "pixels": 15458,
+      "median_m": 0.00741898822784437,
+      "p95_m": 0.03534872274398817,
+      "witness": {
+        "x": 61,
+        "y": 121,
+        "predicted_m": 2.6251072883605957,
+        "observed_m": 1.37
+      }
+    },
+    "surface_agreement": {
+      "pixels": 14815,
+      "median_m": 0.0070355072021484055,
+      "p95_m": 0.024909230232238663,
+      "witness": {
+        "x": 535,
+        "y": 377,
+        "predicted_m": 1.5552759170532227,
+        "observed_m": 1.605
+      }
+    },
+    "edge": {
+      "pixels": 420,
+      "median_m": 0.015792643547058005,
+      "p95_m": 1.1924339365959167,
+      "witness": {
+        "x": 57,
+        "y": 16,
+        "predicted_m": 1.3538028001785278,
+        "observed_m": 2.602
+      }
+    },
+    "occluded": {
+      "pixels": 383,
+      "median_m": 0.6093920974731446,
+      "p95_m": 1.1888563346862793,
+      "witness": {
+        "x": 61,
+        "y": 121,
+        "predicted_m": 2.6251072883605957,
+        "observed_m": 1.37
+      }
+    },
+    "foreground_conflict": {
+      "pixels": 260,
+      "median_m": 0.11516427803039542,
+      "p95_m": 1.1568377790451052,
+      "witness": {
+        "x": 57,
+        "y": 16,
+        "predicted_m": 1.3538028001785278,
+        "observed_m": 2.602
+      }
+    }
+  }
+}

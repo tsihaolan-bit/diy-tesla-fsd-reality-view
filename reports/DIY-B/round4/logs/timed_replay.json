@@ -1,0 +1,2215 @@
+{
+  "timed-full64": {
+    "producer": {
+      "case": "normal",
+      "delivery_count": 300,
+      "source_slots": 300,
+      "rate": 1.0,
+      "source_index_sha256": "51cda24d6318fbd17dbc1557b3dd63450fd48525e03ede4312f2504306d71034",
+      "receipts_sha256": "6fe488020d30c9269a8292b00d413c39a8bb0a5faaf66e746f5fc57b9ed54cc3",
+      "elapsed_monotonic_ns": "30000664643"
+    },
+    "consumer": {
+      "received": 300,
+      "applied": 300,
+      "retries": 0,
+      "duplicate": 0,
+      "elapsed_until_first_d_ms": 178.553997,
+      "publisher_late_p50_ms": 2.341488,
+      "publisher_late_p95_ms": 3.6991944500000016,
+      "publisher_late_max_ms": 40.359065,
+      "peak_rss_kib": 46636,
+      "latest": {
+        "sequence": 299,
+        "cutoff_ns": "1800000028907000123",
+        "snapshot": {
+          "path": "s00299",
+          "observation_cutoff_ns": "1800000028907000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-full@1800000028907000123"
+        },
+        "has_snapshot": true,
+        "sampled": 5105,
+        "valid_measurements": 5105,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 31757,
+        "fusion_ms": 25.79521100051352,
+        "peak_rss_kib": 46636,
+        "coverage": {
+          "follow": 0.297265625
+        },
+        "signature": "4c31f3029a773fed6ea6b52984e8ea0eeb35b6054c504ba225c86aa383d3c184",
+        "fingerprint": "c1f768e58a666665d6689cadec956ba81dcfe3c1a73edd21a611d87a2495d1c1",
+        "rows": [
+          {
+            "frame_id": "front-0299",
+            "camera_id": "front",
+            "rgb_ns": "1800000028900000123",
+            "first_ns": "1800000028900000123",
+            "last_ns": "1800000028900000123",
+            "points": 2560,
+            "valid_measurements": 2560,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0299.png",
+                "sha256": "55c50f12fbd0ef3ebb3d10dc73e6a5e51b43395fd26adc72eebce393055bca64",
+                "capture_ns": "1800000028900000123"
+              },
+              "depth": {
+                "path": "depth/front-0299.png",
+                "sha256": "84434745c6c75a9c1051edb8ddda586327c384171ee398d72845874338d19485",
+                "capture_ns": "1800000028900000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0299",
+            "camera_id": "left",
+            "rgb_ns": "1800000028907000123",
+            "first_ns": "1800000028907000123",
+            "last_ns": "1800000028907000123",
+            "points": 2545,
+            "valid_measurements": 2545,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0299.png",
+                "sha256": "04d2c94bf04f79eb7fcaed2c0aab165826ec32f6e2c768fac5bde8b82f8616fa",
+                "capture_ns": "1800000028907000123"
+              },
+              "depth": {
+                "path": "depth/left-0299.png",
+                "sha256": "41685d5975f3df1cd5deca39ae2f9ceb600168a306f17c7ffcce2ff26ae6523c",
+                "capture_ns": "1800000028907000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000028900000123",
+          "observed_until_ns": "1800000028907000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00299-c00.png",
+              "frame_id": "front-0299",
+              "timestamp_ns": "1800000028900000123",
+              "sha256": "55c50f12fbd0ef3ebb3d10dc73e6a5e51b43395fd26adc72eebce393055bca64",
+              "T_world_camera": [
+                [
+                  0.819152044289,
+                  0.0,
+                  0.573576436351,
+                  8.883467039993034
+                ],
+                [
+                  -0.573576436351,
+                  0.0,
+                  0.819152044289,
+                  5.289533624358949
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.567999999999984
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.838999999999999
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00299-c01.png",
+              "frame_id": "left-0299",
+              "timestamp_ns": "1800000028907000123",
+              "sha256": "04d2c94bf04f79eb7fcaed2c0aab165826ec32f6e2c768fac5bde8b82f8616fa",
+              "T_world_camera": [
+                [
+                  0.857167300702466,
+                  0.0,
+                  -0.5150380749102929,
+                  8.292676809351201
+                ],
+                [
+                  0.5150380749102929,
+                  0.0,
+                  0.857167300702466,
+                  5.108278168470726
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.56953999999996
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.841170000000005
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0299",
+              "camera_id": "front",
+              "timestamp_ns": "1800000028900000123",
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.567999999999984
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.838999999999999
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.819152044289,
+                  0.0,
+                  0.573576436351,
+                  8.883467039993034
+                ],
+                [
+                  -0.573576436351,
+                  0.0,
+                  0.819152044289,
+                  5.289533624358949
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0299",
+              "camera_id": "left",
+              "timestamp_ns": "1800000028907000123",
+              "T_we": [
+                [
+                  0.573576436351,
+                  -0.819152044289,
+                  0.0,
+                  8.56953999999996
+                ],
+                [
+                  0.819152044289,
+                  0.573576436351,
+                  0.0,
+                  4.841170000000005
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.857167300702466,
+                  0.0,
+                  -0.5150380749102929,
+                  8.292676809351201
+                ],
+                [
+                  0.5150380749102929,
+                  0.0,
+                  0.857167300702466,
+                  5.108278168470726
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "be7136e643d6fa2ea3e336abe90e6f8b6a410ceffadd942c3f4c9a0d9333d761"
+    },
+    "selected_raw_receipts": [
+      {
+        "path": "chunk-000000/chunk.json",
+        "chunk_sha256": "eb61d27b4fc6e42227b47b83b28d57e230947ddcf03e45c55c2baaeff3020742",
+        "capture_sequence": 0,
+        "delivery_sequence": 0,
+        "capture_ready_ns": "1799999999007000123",
+        "scheduled_monotonic_ns": "25139485161920",
+        "received_monotonic_ns": "25139487572526",
+        "received_wall_ns": "1796140338416450389"
+      },
+      {
+        "path": "chunk-000005/chunk.json",
+        "chunk_sha256": "d87f5d071c4671ec933dd42b71e4381a4c4b90436ae29a43e7281c76a16421cc",
+        "capture_sequence": 5,
+        "delivery_sequence": 5,
+        "capture_ready_ns": "1799999999507000123",
+        "scheduled_monotonic_ns": "25139985161920",
+        "received_monotonic_ns": "25139988976263",
+        "received_wall_ns": "1796140338917853955"
+      },
+      {
+        "path": "chunk-000007/chunk.json",
+        "chunk_sha256": "79cbe7ce523ec57a499f0b75050e4fd16e4fb97b61f41ccf3aad09e33532fb0b",
+        "capture_sequence": 7,
+        "delivery_sequence": 7,
+        "capture_ready_ns": "1799999999707000123",
+        "scheduled_monotonic_ns": "25140185161920",
+        "received_monotonic_ns": "25140187416825",
+        "received_wall_ns": "1796140339116294457"
+      },
+      {
+        "path": "chunk-000008/chunk.json",
+        "chunk_sha256": "79d5b67632b1d31dae579d63af6c79f9a4d66cc3f1ba3a692c841b78e080ad94",
+        "capture_sequence": 8,
+        "delivery_sequence": 8,
+        "capture_ready_ns": "1799999999807000123",
+        "scheduled_monotonic_ns": "25140285161920",
+        "received_monotonic_ns": "25140287384405",
+        "received_wall_ns": "1796140339216261986"
+      },
+      {
+        "path": "chunk-000009/chunk.json",
+        "chunk_sha256": "968ebe6dde549138f01bd738b5c6f23f65c0b1a3e5b0a80e466b1db482f542b5",
+        "capture_sequence": 9,
+        "delivery_sequence": 9,
+        "capture_ready_ns": "1799999999907000123",
+        "scheduled_monotonic_ns": "25140385161920",
+        "received_monotonic_ns": "25140387362670",
+        "received_wall_ns": "1796140339316240442"
+      },
+      {
+        "path": "chunk-000010/chunk.json",
+        "chunk_sha256": "44388ff5d4be6caf11ca7d30be77c8c9e2157be32c6510720c382c8f7c34c9f7",
+        "capture_sequence": 10,
+        "delivery_sequence": 10,
+        "capture_ready_ns": "1800000000007000123",
+        "scheduled_monotonic_ns": "25140485161920",
+        "received_monotonic_ns": "25140487346574",
+        "received_wall_ns": "1796140339416224326"
+      },
+      {
+        "path": "chunk-000011/chunk.json",
+        "chunk_sha256": "f8547d9064b3be159b50b09418d97313be3a9f478d1fc4226ff5f69764f9d2b2",
+        "capture_sequence": 11,
+        "delivery_sequence": 11,
+        "capture_ready_ns": "1800000000107000123",
+        "scheduled_monotonic_ns": "25140585161920",
+        "received_monotonic_ns": "25140588533071",
+        "received_wall_ns": "1796140339517410562"
+      },
+      {
+        "path": "chunk-000012/chunk.json",
+        "chunk_sha256": "8f686a6ca2cc6f2c0b2822660b07b3d2160a08246d266e5179f66637de3ae6c7",
+        "capture_sequence": 12,
+        "delivery_sequence": 12,
+        "capture_ready_ns": "1800000000207000123",
+        "scheduled_monotonic_ns": "25140685161920",
+        "received_monotonic_ns": "25140687595935",
+        "received_wall_ns": "1796140339616473547"
+      },
+      {
+        "path": "chunk-000013/chunk.json",
+        "chunk_sha256": "cc9a7bb045b29bda5734577439b68e662cb0878bb86b5b5dd42f05f1d95434a8",
+        "capture_sequence": 13,
+        "delivery_sequence": 13,
+        "capture_ready_ns": "1800000000307000123",
+        "scheduled_monotonic_ns": "25140785161920",
+        "received_monotonic_ns": "25140787512477",
+        "received_wall_ns": "1796140339716390209"
+      },
+      {
+        "path": "chunk-000299/chunk.json",
+        "chunk_sha256": "18aa020ee1caf3875f6b578747e987274da8e06cea1a85a469e728edb4c8ff6c",
+        "capture_sequence": 299,
+        "delivery_sequence": 299,
+        "capture_ready_ns": "1800000028907000123",
+        "scheduled_monotonic_ns": "25169385161920",
+        "received_monotonic_ns": "25169388197105",
+        "received_wall_ns": "1796140368317074707"
+      }
+    ],
+    "primary_missing_capture_sequences": [],
+    "largest_receipt_gap_ms": 136.500862
+  },
+  "normal": {
+    "producer": {
+      "case": "normal",
+      "delivery_count": 30,
+      "source_slots": 30,
+      "rate": 1.0,
+      "source_index_sha256": "191b5efccfcfc4c22e04c710e973bdd4ef05086526da506fd8e5334113c9bc5b",
+      "receipts_sha256": "59c96607895b532f8a54406f2cc99fd9a803cbabda25e3289c86a84b612c21be",
+      "elapsed_monotonic_ns": "3000475810"
+    },
+    "consumer": {
+      "received": 30,
+      "applied": 30,
+      "retries": 0,
+      "duplicate": 0,
+      "elapsed_until_first_d_ms": 308.860727,
+      "publisher_late_p50_ms": 2.0429905,
+      "publisher_late_p95_ms": 20.08358234999996,
+      "publisher_late_max_ms": 27.283906,
+      "peak_rss_kib": 31772,
+      "latest": {
+        "sequence": 29,
+        "cutoff_ns": "1800000013407000123",
+        "snapshot": {
+          "path": "s00029",
+          "observation_cutoff_ns": "1800000013407000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-short@1800000013407000123"
+        },
+        "has_snapshot": true,
+        "sampled": 4626,
+        "valid_measurements": 4626,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 11613,
+        "fusion_ms": 19.751022999116685,
+        "peak_rss_kib": 31772,
+        "coverage": {
+          "follow": 0.178125
+        },
+        "signature": "ba243399f87819e7b866ca924273c466c38316e87b2acb5f586e7fe8ff041711",
+        "fingerprint": "21cc2533ee9276d8db3f7453a51cf2218cc198816ecddabddcda5de2ec655a2d",
+        "rows": [
+          {
+            "frame_id": "front-0144",
+            "camera_id": "front",
+            "rgb_ns": "1800000013400000123",
+            "first_ns": "1800000013400000123",
+            "last_ns": "1800000013400000123",
+            "points": 2409,
+            "valid_measurements": 2409,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0144.png",
+                "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+                "capture_ns": "1800000013400000123"
+              },
+              "depth": {
+                "path": "depth/front-0144.png",
+                "sha256": "2ab9f1c4d17eecb05d8cee098b20b9774a7faa642f7da2507cedf2fcb9b017c8",
+                "capture_ns": "1800000013400000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0144",
+            "camera_id": "left",
+            "rgb_ns": "1800000013407000123",
+            "first_ns": "1800000013407000123",
+            "last_ns": "1800000013407000123",
+            "points": 2217,
+            "valid_measurements": 2217,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0144.png",
+                "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+                "capture_ns": "1800000013407000123"
+              },
+              "depth": {
+                "path": "depth/left-0144.png",
+                "sha256": "31e6ea8979eadd5a50dcdcd2cda0245810e7aa321c8bddfac8baaeeb12161519",
+                "capture_ns": "1800000013407000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ns": "1800000013407000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00029-c00.png",
+              "frame_id": "front-0144",
+              "timestamp_ns": "1800000013400000123",
+              "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00029-c01.png",
+              "frame_id": "left-0144",
+              "timestamp_ns": "1800000013407000123",
+              "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0144",
+              "camera_id": "front",
+              "timestamp_ns": "1800000013400000123",
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0144",
+              "camera_id": "left",
+              "timestamp_ns": "1800000013407000123",
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "1d2bf3be459c1d115183de715b7a1f70eb8bbdbdef4ec806e7e006f7d3355056"
+    },
+    "selected_raw_receipts": [
+      {
+        "path": "chunk-000000/chunk.json",
+        "chunk_sha256": "df7d84d032439c02efb704199284813abf08cb1f9a6ee03e96443e573f29a283",
+        "capture_sequence": 0,
+        "delivery_sequence": 0,
+        "capture_ready_ns": "1800000010507000123",
+        "scheduled_monotonic_ns": "25206722819296",
+        "received_monotonic_ns": "25206724928704",
+        "received_wall_ns": "1796140405653806406"
+      },
+      {
+        "path": "chunk-000005/chunk.json",
+        "chunk_sha256": "79244ea16e7c0368c529d461c695b41078427ca317bf904ee0007b026560802f",
+        "capture_sequence": 5,
+        "delivery_sequence": 5,
+        "capture_ready_ns": "1800000011007000123",
+        "scheduled_monotonic_ns": "25207222819296",
+        "received_monotonic_ns": "25207225482671",
+        "received_wall_ns": "1796140406154360303"
+      },
+      {
+        "path": "chunk-000007/chunk.json",
+        "chunk_sha256": "ac53160e5e77570c521469a53280a19218ae7b18b57556d8d4aefbbc69626352",
+        "capture_sequence": 7,
+        "delivery_sequence": 7,
+        "capture_ready_ns": "1800000011207000123",
+        "scheduled_monotonic_ns": "25207422819296",
+        "received_monotonic_ns": "25207425481866",
+        "received_wall_ns": "1796140406354359498"
+      },
+      {
+        "path": "chunk-000008/chunk.json",
+        "chunk_sha256": "148a600aa38ec5d60ad889ad229d6460710f343a63f0aacd8432001b3bf2fb41",
+        "capture_sequence": 8,
+        "delivery_sequence": 8,
+        "capture_ready_ns": "1800000011307000123",
+        "scheduled_monotonic_ns": "25207522819296",
+        "received_monotonic_ns": "25207524963211",
+        "received_wall_ns": "1796140406453840833"
+      },
+      {
+        "path": "chunk-000009/chunk.json",
+        "chunk_sha256": "5c5110e3d799d8e03faaac6a816a1a7061185fbbd194ac243a0015cca979beac",
+        "capture_sequence": 9,
+        "delivery_sequence": 9,
+        "capture_ready_ns": "1800000011407000123",
+        "scheduled_monotonic_ns": "25207622819296",
+        "received_monotonic_ns": "25207624804224",
+        "received_wall_ns": "1796140406553681866"
+      },
+      {
+        "path": "chunk-000010/chunk.json",
+        "chunk_sha256": "5401918bb3841eece39b6c6f5136b1c968460f3eb387ea0864615be78ca4eeb9",
+        "capture_sequence": 10,
+        "delivery_sequence": 10,
+        "capture_ready_ns": "1800000011507000123",
+        "scheduled_monotonic_ns": "25207722819296",
+        "received_monotonic_ns": "25207724826040",
+        "received_wall_ns": "1796140406653703651"
+      },
+      {
+        "path": "chunk-000011/chunk.json",
+        "chunk_sha256": "c01e68fd5de0572b7b17103708c7ad758d910f7dc06dc3c8d8ab89682fedff8b",
+        "capture_sequence": 11,
+        "delivery_sequence": 11,
+        "capture_ready_ns": "1800000011607000123",
+        "scheduled_monotonic_ns": "25207822819296",
+        "received_monotonic_ns": "25207824699371",
+        "received_wall_ns": "1796140406753576943"
+      },
+      {
+        "path": "chunk-000012/chunk.json",
+        "chunk_sha256": "a5896f7b72c1b0bc29cdf342df76fa6cb8cb7c9e9ba16991501e35a9aa63349b",
+        "capture_sequence": 12,
+        "delivery_sequence": 12,
+        "capture_ready_ns": "1800000011707000123",
+        "scheduled_monotonic_ns": "25207922819296",
+        "received_monotonic_ns": "25207924758679",
+        "received_wall_ns": "1796140406853636341"
+      },
+      {
+        "path": "chunk-000013/chunk.json",
+        "chunk_sha256": "53c752a00cf5dae4381e8a60099f1d6d2aa503001f658915d2844635c9644874",
+        "capture_sequence": 13,
+        "delivery_sequence": 13,
+        "capture_ready_ns": "1800000011807000123",
+        "scheduled_monotonic_ns": "25208022819296",
+        "received_monotonic_ns": "25208024643228",
+        "received_wall_ns": "1796140406953520910"
+      },
+      {
+        "path": "chunk-000029/chunk.json",
+        "chunk_sha256": "0640e37f2128f12f100288d552fd2e6c77287fd8469f5e519ec249f7ef2f7eaa",
+        "capture_sequence": 29,
+        "delivery_sequence": 29,
+        "capture_ready_ns": "1800000013407000123",
+        "scheduled_monotonic_ns": "25209622819296",
+        "received_monotonic_ns": "25209624823398",
+        "received_wall_ns": "1796140408553700910"
+      }
+    ],
+    "primary_missing_capture_sequences": [],
+    "largest_receipt_gap_ms": 125.174498
+  },
+  "missing-front": {
+    "producer": {
+      "case": "missing-front",
+      "delivery_count": 30,
+      "source_slots": 30,
+      "rate": 1.0,
+      "source_index_sha256": "191b5efccfcfc4c22e04c710e973bdd4ef05086526da506fd8e5334113c9bc5b",
+      "receipts_sha256": "00d756f08dce86f4d2063cd7201887e31de227ecdffb685574d31ffc46e6ab93",
+      "elapsed_monotonic_ns": "3002610830"
+    },
+    "consumer": {
+      "received": 30,
+      "applied": 30,
+      "retries": 0,
+      "duplicate": 0,
+      "elapsed_until_first_d_ms": 221.797624,
+      "publisher_late_p50_ms": 1.9635615,
+      "publisher_late_p95_ms": 5.219905249999998,
+      "publisher_late_max_ms": 6.286669,
+      "peak_rss_kib": 31932,
+      "latest": {
+        "sequence": 29,
+        "cutoff_ns": "1800000013407000123",
+        "snapshot": {
+          "path": "s00029",
+          "observation_cutoff_ns": "1800000013407000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-short@1800000013407000123"
+        },
+        "has_snapshot": true,
+        "sampled": 4626,
+        "valid_measurements": 4626,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 11154,
+        "fusion_ms": 14.507623000099557,
+        "peak_rss_kib": 31548,
+        "coverage": {
+          "follow": 0.179296875
+        },
+        "signature": "ba243399f87819e7b866ca924273c466c38316e87b2acb5f586e7fe8ff041711",
+        "fingerprint": "21cc2533ee9276d8db3f7453a51cf2218cc198816ecddabddcda5de2ec655a2d",
+        "rows": [
+          {
+            "frame_id": "front-0144",
+            "camera_id": "front",
+            "rgb_ns": "1800000013400000123",
+            "first_ns": "1800000013400000123",
+            "last_ns": "1800000013400000123",
+            "points": 2409,
+            "valid_measurements": 2409,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0144.png",
+                "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+                "capture_ns": "1800000013400000123"
+              },
+              "depth": {
+                "path": "depth/front-0144.png",
+                "sha256": "2ab9f1c4d17eecb05d8cee098b20b9774a7faa642f7da2507cedf2fcb9b017c8",
+                "capture_ns": "1800000013400000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0144",
+            "camera_id": "left",
+            "rgb_ns": "1800000013407000123",
+            "first_ns": "1800000013407000123",
+            "last_ns": "1800000013407000123",
+            "points": 2217,
+            "valid_measurements": 2217,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0144.png",
+                "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+                "capture_ns": "1800000013407000123"
+              },
+              "depth": {
+                "path": "depth/left-0144.png",
+                "sha256": "31e6ea8979eadd5a50dcdcd2cda0245810e7aa321c8bddfac8baaeeb12161519",
+                "capture_ns": "1800000013407000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ns": "1800000013407000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00029-c00.png",
+              "frame_id": "front-0144",
+              "timestamp_ns": "1800000013400000123",
+              "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00029-c01.png",
+              "frame_id": "left-0144",
+              "timestamp_ns": "1800000013407000123",
+              "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0144",
+              "camera_id": "front",
+              "timestamp_ns": "1800000013400000123",
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0144",
+              "camera_id": "left",
+              "timestamp_ns": "1800000013407000123",
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "1d2bf3be459c1d115183de715b7a1f70eb8bbdbdef4ec806e7e006f7d3355056"
+    },
+    "selected_raw_receipts": [
+      {
+        "path": "chunk-000000/chunk.json",
+        "chunk_sha256": "df7d84d032439c02efb704199284813abf08cb1f9a6ee03e96443e573f29a283",
+        "capture_sequence": 0,
+        "delivery_sequence": 0,
+        "capture_ready_ns": "1800000010507000123",
+        "scheduled_monotonic_ns": "25206708652778",
+        "received_monotonic_ns": "25206710781886",
+        "received_wall_ns": "1796140405639659708"
+      },
+      {
+        "path": "chunk-000005/chunk.json",
+        "chunk_sha256": "79244ea16e7c0368c529d461c695b41078427ca317bf904ee0007b026560802f",
+        "capture_sequence": 5,
+        "delivery_sequence": 5,
+        "capture_ready_ns": "1800000011007000123",
+        "scheduled_monotonic_ns": "25207208652778",
+        "received_monotonic_ns": "25207210626217",
+        "received_wall_ns": "1796140406139503898"
+      },
+      {
+        "path": "chunk-000007/chunk.json",
+        "chunk_sha256": "ac53160e5e77570c521469a53280a19218ae7b18b57556d8d4aefbbc69626352",
+        "capture_sequence": 7,
+        "delivery_sequence": 7,
+        "capture_ready_ns": "1800000011207000123",
+        "scheduled_monotonic_ns": "25207408652778",
+        "received_monotonic_ns": "25207410534133",
+        "received_wall_ns": "1796140406339411845"
+      },
+      {
+        "path": "chunk-000008/chunk.json",
+        "chunk_sha256": "e4a95957dbb326472eb32408a8cb81e0050a591b02dc88f3eb4966ae78db1c63",
+        "capture_sequence": 8,
+        "delivery_sequence": 8,
+        "capture_ready_ns": "1800000011307000123",
+        "scheduled_monotonic_ns": "25207508652778",
+        "received_monotonic_ns": "25207510565088",
+        "received_wall_ns": "1796140406439442770"
+      },
+      {
+        "path": "chunk-000009/chunk.json",
+        "chunk_sha256": "462f5b878dbbeb8f2dc45d70ee5d8c89e072bbe3d58b84da0895926b04a1e49e",
+        "capture_sequence": 9,
+        "delivery_sequence": 9,
+        "capture_ready_ns": "1800000011407000123",
+        "scheduled_monotonic_ns": "25207608652778",
+        "received_monotonic_ns": "25207610026398",
+        "received_wall_ns": "1796140406538903980"
+      },
+      {
+        "path": "chunk-000010/chunk.json",
+        "chunk_sha256": "286c1d2aad027430e709cc882485022571cd6cf1c1b3a5a5e9bddcf81891ea97",
+        "capture_sequence": 10,
+        "delivery_sequence": 10,
+        "capture_ready_ns": "1800000011507000123",
+        "scheduled_monotonic_ns": "25207708652778",
+        "received_monotonic_ns": "25207710675722",
+        "received_wall_ns": "1796140406639553314"
+      },
+      {
+        "path": "chunk-000011/chunk.json",
+        "chunk_sha256": "30fdb5be9a341891c5da8ffe9a18478c2b3ea98b463915bf709365a3a977c761",
+        "capture_sequence": 11,
+        "delivery_sequence": 11,
+        "capture_ready_ns": "1800000011607000123",
+        "scheduled_monotonic_ns": "25207808652778",
+        "received_monotonic_ns": "25207810682295",
+        "received_wall_ns": "1796140406739560047"
+      },
+      {
+        "path": "chunk-000012/chunk.json",
+        "chunk_sha256": "55ea9ef4335aa8bf10aa2783cf914ad506c024cb07f22346b6cd2644ec05b26c",
+        "capture_sequence": 12,
+        "delivery_sequence": 12,
+        "capture_ready_ns": "1800000011707000123",
+        "scheduled_monotonic_ns": "25207908652778",
+        "received_monotonic_ns": "25207910097054",
+        "received_wall_ns": "1796140406838974706"
+      },
+      {
+        "path": "chunk-000013/chunk.json",
+        "chunk_sha256": "80dcb9471d06b815dd44d40358b32a021a683ea282b78fb898d6e26b41f354eb",
+        "capture_sequence": 13,
+        "delivery_sequence": 13,
+        "capture_ready_ns": "1800000011807000123",
+        "scheduled_monotonic_ns": "25208008652778",
+        "received_monotonic_ns": "25208009975673",
+        "received_wall_ns": "1796140406938853375"
+      },
+      {
+        "path": "chunk-000029/chunk.json",
+        "chunk_sha256": "0640e37f2128f12f100288d552fd2e6c77287fd8469f5e519ec249f7ef2f7eaa",
+        "capture_sequence": 29,
+        "delivery_sequence": 29,
+        "capture_ready_ns": "1800000013407000123",
+        "scheduled_monotonic_ns": "25209608652778",
+        "received_monotonic_ns": "25209610420434",
+        "received_wall_ns": "1796140408539298076"
+      }
+    ],
+    "primary_missing_capture_sequences": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "largest_receipt_gap_ms": 102.896358
+  },
+  "pause-resume": {
+    "producer": {
+      "case": "pause-resume",
+      "delivery_count": 30,
+      "source_slots": 30,
+      "rate": 1.0,
+      "source_index_sha256": "191b5efccfcfc4c22e04c710e973bdd4ef05086526da506fd8e5334113c9bc5b",
+      "receipts_sha256": "dc958bb7d6a48db21264f787a910f203cf3c7de093ad19faa6a0e68882a4aae7",
+      "elapsed_monotonic_ns": "3400316892"
+    },
+    "consumer": {
+      "received": 30,
+      "applied": 30,
+      "retries": 0,
+      "duplicate": 0,
+      "elapsed_until_first_d_ms": 252.548191,
+      "publisher_late_p50_ms": 2.093499,
+      "publisher_late_p95_ms": 12.593339799999967,
+      "publisher_late_max_ms": 23.169881,
+      "peak_rss_kib": 31880,
+      "latest": {
+        "sequence": 29,
+        "cutoff_ns": "1800000013407000123",
+        "snapshot": {
+          "path": "s00029",
+          "observation_cutoff_ns": "1800000013407000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-short@1800000013407000123"
+        },
+        "has_snapshot": true,
+        "sampled": 4626,
+        "valid_measurements": 4626,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 11613,
+        "fusion_ms": 12.660783002502285,
+        "peak_rss_kib": 31880,
+        "coverage": {
+          "follow": 0.178125
+        },
+        "signature": "ba243399f87819e7b866ca924273c466c38316e87b2acb5f586e7fe8ff041711",
+        "fingerprint": "21cc2533ee9276d8db3f7453a51cf2218cc198816ecddabddcda5de2ec655a2d",
+        "rows": [
+          {
+            "frame_id": "front-0144",
+            "camera_id": "front",
+            "rgb_ns": "1800000013400000123",
+            "first_ns": "1800000013400000123",
+            "last_ns": "1800000013400000123",
+            "points": 2409,
+            "valid_measurements": 2409,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0144.png",
+                "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+                "capture_ns": "1800000013400000123"
+              },
+              "depth": {
+                "path": "depth/front-0144.png",
+                "sha256": "2ab9f1c4d17eecb05d8cee098b20b9774a7faa642f7da2507cedf2fcb9b017c8",
+                "capture_ns": "1800000013400000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0144",
+            "camera_id": "left",
+            "rgb_ns": "1800000013407000123",
+            "first_ns": "1800000013407000123",
+            "last_ns": "1800000013407000123",
+            "points": 2217,
+            "valid_measurements": 2217,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0144.png",
+                "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+                "capture_ns": "1800000013407000123"
+              },
+              "depth": {
+                "path": "depth/left-0144.png",
+                "sha256": "31e6ea8979eadd5a50dcdcd2cda0245810e7aa321c8bddfac8baaeeb12161519",
+                "capture_ns": "1800000013407000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ns": "1800000013407000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00029-c00.png",
+              "frame_id": "front-0144",
+              "timestamp_ns": "1800000013400000123",
+              "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00029-c01.png",
+              "frame_id": "left-0144",
+              "timestamp_ns": "1800000013407000123",
+              "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0144",
+              "camera_id": "front",
+              "timestamp_ns": "1800000013400000123",
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0144",
+              "camera_id": "left",
+              "timestamp_ns": "1800000013407000123",
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "1d2bf3be459c1d115183de715b7a1f70eb8bbdbdef4ec806e7e006f7d3355056"
+    },
+    "selected_raw_receipts": [
+      {
+        "path": "chunk-000000/chunk.json",
+        "chunk_sha256": "df7d84d032439c02efb704199284813abf08cb1f9a6ee03e96443e573f29a283",
+        "capture_sequence": 0,
+        "delivery_sequence": 0,
+        "capture_ready_ns": "1800000010507000123",
+        "scheduled_monotonic_ns": "25206731625977",
+        "received_monotonic_ns": "25206734030141",
+        "received_wall_ns": "1796140405662908324"
+      },
+      {
+        "path": "chunk-000005/chunk.json",
+        "chunk_sha256": "79244ea16e7c0368c529d461c695b41078427ca317bf904ee0007b026560802f",
+        "capture_sequence": 5,
+        "delivery_sequence": 5,
+        "capture_ready_ns": "1800000011007000123",
+        "scheduled_monotonic_ns": "25207231625977",
+        "received_monotonic_ns": "25207234687545",
+        "received_wall_ns": "1796140406163565437"
+      },
+      {
+        "path": "chunk-000007/chunk.json",
+        "chunk_sha256": "ac53160e5e77570c521469a53280a19218ae7b18b57556d8d4aefbbc69626352",
+        "capture_sequence": 7,
+        "delivery_sequence": 7,
+        "capture_ready_ns": "1800000011207000123",
+        "scheduled_monotonic_ns": "25207431625977",
+        "received_monotonic_ns": "25207433857837",
+        "received_wall_ns": "1796140406362735399"
+      },
+      {
+        "path": "chunk-000008/chunk.json",
+        "chunk_sha256": "148a600aa38ec5d60ad889ad229d6460710f343a63f0aacd8432001b3bf2fb41",
+        "capture_sequence": 8,
+        "delivery_sequence": 8,
+        "capture_ready_ns": "1800000011307000123",
+        "scheduled_monotonic_ns": "25207531625977",
+        "received_monotonic_ns": "25207533911411",
+        "received_wall_ns": "1796140406462789173"
+      },
+      {
+        "path": "chunk-000009/chunk.json",
+        "chunk_sha256": "5c5110e3d799d8e03faaac6a816a1a7061185fbbd194ac243a0015cca979beac",
+        "capture_sequence": 9,
+        "delivery_sequence": 9,
+        "capture_ready_ns": "1800000011407000123",
+        "scheduled_monotonic_ns": "25207631625977",
+        "received_monotonic_ns": "25207633774437",
+        "received_wall_ns": "1796140406562652129"
+      },
+      {
+        "path": "chunk-000010/chunk.json",
+        "chunk_sha256": "5401918bb3841eece39b6c6f5136b1c968460f3eb387ea0864615be78ca4eeb9",
+        "capture_sequence": 10,
+        "delivery_sequence": 10,
+        "capture_ready_ns": "1800000011507000123",
+        "scheduled_monotonic_ns": "25208131625977",
+        "received_monotonic_ns": "25208133517865",
+        "received_wall_ns": "1796140407062395547"
+      },
+      {
+        "path": "chunk-000011/chunk.json",
+        "chunk_sha256": "c01e68fd5de0572b7b17103708c7ad758d910f7dc06dc3c8d8ab89682fedff8b",
+        "capture_sequence": 11,
+        "delivery_sequence": 11,
+        "capture_ready_ns": "1800000011607000123",
+        "scheduled_monotonic_ns": "25208231625977",
+        "received_monotonic_ns": "25208233627830",
+        "received_wall_ns": "1796140407162505381"
+      },
+      {
+        "path": "chunk-000012/chunk.json",
+        "chunk_sha256": "a5896f7b72c1b0bc29cdf342df76fa6cb8cb7c9e9ba16991501e35a9aa63349b",
+        "capture_sequence": 12,
+        "delivery_sequence": 12,
+        "capture_ready_ns": "1800000011707000123",
+        "scheduled_monotonic_ns": "25208331625977",
+        "received_monotonic_ns": "25208333645159",
+        "received_wall_ns": "1796140407262522741"
+      },
+      {
+        "path": "chunk-000013/chunk.json",
+        "chunk_sha256": "53c752a00cf5dae4381e8a60099f1d6d2aa503001f658915d2844635c9644874",
+        "capture_sequence": 13,
+        "delivery_sequence": 13,
+        "capture_ready_ns": "1800000011807000123",
+        "scheduled_monotonic_ns": "25208431625977",
+        "received_monotonic_ns": "25208433795609",
+        "received_wall_ns": "1796140407362673311"
+      },
+      {
+        "path": "chunk-000029/chunk.json",
+        "chunk_sha256": "0640e37f2128f12f100288d552fd2e6c77287fd8469f5e519ec249f7ef2f7eaa",
+        "capture_sequence": 29,
+        "delivery_sequence": 29,
+        "capture_ready_ns": "1800000013407000123",
+        "scheduled_monotonic_ns": "25210031625977",
+        "received_monotonic_ns": "25210033725702",
+        "received_wall_ns": "1796140408962603354"
+      }
+    ],
+    "primary_missing_capture_sequences": [],
+    "largest_receipt_gap_ms": 499.743428
+  },
+  "network-faults": {
+    "producer": {
+      "case": "network-faults",
+      "delivery_count": 31,
+      "source_slots": 30,
+      "rate": 1.0,
+      "source_index_sha256": "191b5efccfcfc4c22e04c710e973bdd4ef05086526da506fd8e5334113c9bc5b",
+      "receipts_sha256": "57d321f8baadde61f04b2a6cc2c21dcd366eeeeed5c6c475a6cb96b76c1b8fa2",
+      "elapsed_monotonic_ns": "3000362970"
+    },
+    "consumer": {
+      "received": 31,
+      "applied": 30,
+      "retries": 2,
+      "duplicate": 1,
+      "elapsed_until_first_d_ms": 230.205319,
+      "publisher_late_p50_ms": 1.979226,
+      "publisher_late_p95_ms": 4.4880605,
+      "publisher_late_max_ms": 6.708489,
+      "peak_rss_kib": 31952,
+      "latest": {
+        "sequence": 29,
+        "cutoff_ns": "1800000013407000123",
+        "snapshot": {
+          "path": "s00029",
+          "observation_cutoff_ns": "1800000013407000123",
+          "snapshot_id": "synthetic-r4-64x40-front-side-short@1800000013407000123"
+        },
+        "has_snapshot": true,
+        "sampled": 4626,
+        "valid_measurements": 4626,
+        "discarded_samples": 0,
+        "evicted_voxels": 0,
+        "static_points": 11613,
+        "fusion_ms": 12.680824002018198,
+        "peak_rss_kib": 31952,
+        "coverage": {
+          "follow": 0.178125
+        },
+        "signature": "ba243399f87819e7b866ca924273c466c38316e87b2acb5f586e7fe8ff041711",
+        "fingerprint": "21cc2533ee9276d8db3f7453a51cf2218cc198816ecddabddcda5de2ec655a2d",
+        "rows": [
+          {
+            "frame_id": "front-0144",
+            "camera_id": "front",
+            "rgb_ns": "1800000013400000123",
+            "first_ns": "1800000013400000123",
+            "last_ns": "1800000013400000123",
+            "points": 2409,
+            "valid_measurements": 2409,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/front-0144.png",
+                "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+                "capture_ns": "1800000013400000123"
+              },
+              "depth": {
+                "path": "depth/front-0144.png",
+                "sha256": "2ab9f1c4d17eecb05d8cee098b20b9774a7faa642f7da2507cedf2fcb9b017c8",
+                "capture_ns": "1800000013400000123"
+              }
+            }
+          },
+          {
+            "frame_id": "left-0144",
+            "camera_id": "left",
+            "rgb_ns": "1800000013407000123",
+            "first_ns": "1800000013407000123",
+            "last_ns": "1800000013407000123",
+            "points": 2217,
+            "valid_measurements": 2217,
+            "depth_unit": "mm",
+            "dynamic_mask_supplied": false,
+            "resources": {
+              "rgb": {
+                "path": "rgb/left-0144.png",
+                "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+                "capture_ns": "1800000013407000123"
+              },
+              "depth": {
+                "path": "depth/left-0144.png",
+                "sha256": "31e6ea8979eadd5a50dcdcd2cda0245810e7aa321c8bddfac8baaeeb12161519",
+                "capture_ns": "1800000013407000123"
+              }
+            }
+          }
+        ],
+        "trajectory": {
+          "epoch_ns": "1800000013400000123",
+          "observed_until_ns": "1800000013407000123",
+          "originals": [
+            {
+              "camera_id": "front",
+              "direction": "front",
+              "available": true,
+              "path": "raw/g00029-c00.png",
+              "frame_id": "front-0144",
+              "timestamp_ns": "1800000013400000123",
+              "sha256": "c2594b5e7e9cdcffd7e82077b75f12a036dda19683ec262819149ac3f48f0cee",
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "camera_id": "left",
+              "direction": "left",
+              "available": true,
+              "path": "raw/g00029-c01.png",
+              "frame_id": "left-0144",
+              "timestamp_ns": "1800000013407000123",
+              "sha256": "5629a1fe9a1f38b27ca0ed1bae9dc0fa81e38d5d8e957151368d5c1a5be7e88c",
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "frame_id": "front-0144",
+              "camera_id": "front",
+              "timestamp_ns": "1800000013400000123",
+              "T_we": [
+                [
+                  0.868631514438,
+                  -0.495458668432,
+                  0.0,
+                  0.890502999999967
+                ],
+                [
+                  0.495458668432,
+                  0.868631514438,
+                  0.0,
+                  0.3344859999999983
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.495458668432,
+                  0.0,
+                  0.868631514438,
+                  1.368250332940867
+                ],
+                [
+                  -0.868631514438,
+                  0.0,
+                  0.495458668432,
+                  0.6069882676375983
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.24
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "frame_id": "left-0144",
+              "camera_id": "left",
+              "timestamp_ns": "1800000013407000123",
+              "T_we": [
+                [
+                  0.868298394036,
+                  -0.496042235011,
+                  0.0,
+                  0.8925161519999847
+                ],
+                [
+                  0.496042235011,
+                  0.868298394036,
+                  0.0,
+                  0.3355904750000036
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "T_world_camera": [
+                [
+                  0.99498860724259,
+                  0.0,
+                  -0.09998835661489602,
+                  0.7561180063379647
+                ],
+                [
+                  0.09998835661489601,
+                  0.0,
+                  0.99498860724259,
+                  0.6953063988343435
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0,
+                  1.19
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "d_first_spz_sha256": "1d2bf3be459c1d115183de715b7a1f70eb8bbdbdef4ec806e7e006f7d3355056"
+    },
+    "selected_raw_receipts": [
+      {
+        "path": "chunk-000000/chunk.json",
+        "chunk_sha256": "df7d84d032439c02efb704199284813abf08cb1f9a6ee03e96443e573f29a283",
+        "capture_sequence": 0,
+        "delivery_sequence": 0,
+        "capture_ready_ns": "1800000010507000123",
+        "scheduled_monotonic_ns": "25206773467781",
+        "received_monotonic_ns": "25206777968442",
+        "received_wall_ns": "1796140405706846455"
+      },
+      {
+        "path": "chunk-000005/chunk.json",
+        "chunk_sha256": "79244ea16e7c0368c529d461c695b41078427ca317bf904ee0007b026560802f",
+        "capture_sequence": 5,
+        "delivery_sequence": 5,
+        "capture_ready_ns": "1800000011007000123",
+        "scheduled_monotonic_ns": "25207343467781",
+        "received_monotonic_ns": "25207345636865",
+        "received_wall_ns": "1796140406274514427"
+      },
+      {
+        "path": "chunk-000007/chunk.json",
+        "chunk_sha256": "ac53160e5e77570c521469a53280a19218ae7b18b57556d8d4aefbbc69626352",
+        "capture_sequence": 7,
+        "delivery_sequence": 7,
+        "capture_ready_ns": "1800000011207000123",
+        "scheduled_monotonic_ns": "25207473467781",
+        "received_monotonic_ns": "25207475578063",
+        "received_wall_ns": "1796140406404455634"
+      },
+      {
+        "path": "chunk-000008/chunk.json",
+        "chunk_sha256": "148a600aa38ec5d60ad889ad229d6460710f343a63f0aacd8432001b3bf2fb41",
+        "capture_sequence": 8,
+        "delivery_sequence": 8,
+        "capture_ready_ns": "1800000011307000123",
+        "scheduled_monotonic_ns": "25207573467781",
+        "received_monotonic_ns": "25207575181286",
+        "received_wall_ns": "1796140406504058868"
+      },
+      {
+        "path": "chunk-000009/chunk.json",
+        "chunk_sha256": "3bbbdcfbcfed3473a961b07461e7da33ab9ebc93a22f6dd8e52a4342d0c2bde8",
+        "capture_sequence": 7,
+        "delivery_sequence": 9,
+        "capture_ready_ns": "1800000011207000123",
+        "scheduled_monotonic_ns": "25207633467781",
+        "received_monotonic_ns": "25207637735841",
+        "received_wall_ns": "1796140406566613373"
+      },
+      {
+        "path": "chunk-000010/chunk.json",
+        "chunk_sha256": "bda25a14025aa3a2aa2e48bbfb4b71b83a5f18a853fa60ec39e66b13ddf3c07c",
+        "capture_sequence": 9,
+        "delivery_sequence": 10,
+        "capture_ready_ns": "1800000011407000123",
+        "scheduled_monotonic_ns": "25207673467781",
+        "received_monotonic_ns": "25207677943241",
+        "received_wall_ns": "1796140406606820863"
+      },
+      {
+        "path": "chunk-000011/chunk.json",
+        "chunk_sha256": "c01e68fd5de0572b7b17103708c7ad758d910f7dc06dc3c8d8ab89682fedff8b",
+        "capture_sequence": 11,
+        "delivery_sequence": 11,
+        "capture_ready_ns": "1800000011607000123",
+        "scheduled_monotonic_ns": "25207873467781",
+        "received_monotonic_ns": "25207875195798",
+        "received_wall_ns": "1796140406804073320"
+      },
+      {
+        "path": "chunk-000012/chunk.json",
+        "chunk_sha256": "a5896f7b72c1b0bc29cdf342df76fa6cb8cb7c9e9ba16991501e35a9aa63349b",
+        "capture_sequence": 12,
+        "delivery_sequence": 12,
+        "capture_ready_ns": "1800000011707000123",
+        "scheduled_monotonic_ns": "25207973467781",
+        "received_monotonic_ns": "25207975244104",
+        "received_wall_ns": "1796140406904121686"
+      },
+      {
+        "path": "chunk-000013/chunk.json",
+        "chunk_sha256": "9620350c5351e797f4dfae84807a4aea6a7ccb663f3ca7814bcf1b6e043b419d",
+        "capture_sequence": 10,
+        "delivery_sequence": 13,
+        "capture_ready_ns": "1800000011507000123",
+        "scheduled_monotonic_ns": "25208003467781",
+        "received_monotonic_ns": "25208005582668",
+        "received_wall_ns": "1796140406934460230"
+      },
+      {
+        "path": "chunk-000030/chunk.json",
+        "chunk_sha256": "5726aac5c7275e8d7c32febc91ceca1ffa6fc2ef67bf961b28087d1b4f505aed",
+        "capture_sequence": 29,
+        "delivery_sequence": 30,
+        "capture_ready_ns": "1800000013407000123",
+        "scheduled_monotonic_ns": "25209673467781",
+        "received_monotonic_ns": "25209677559954",
+        "received_wall_ns": "1796140408606437736"
+      }
+    ],
+    "primary_missing_capture_sequences": [],
+    "largest_receipt_gap_ms": 197.252557
+  }
+}
