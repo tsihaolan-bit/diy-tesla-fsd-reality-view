@@ -25,3 +25,7 @@
 ## 第五轮 · 云端收尾与融合准备
 
 从第四轮已审成果 `10dd1d6e25afc84a4121699d2fb38f39aba9124f` 接续。v5.0 已发布，待领取。[上一轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/4963c754cd6d1f407b8a278818ab234ecd0b5af6/tasks/TASK.md)。
+
+## 第六轮 · 真实道路清晰度
+
+正式 v6.0，成果基线 `6713726fbb082ab544e92b2d177e1016c53b369d`。已发布，待领取。[上一轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/12001675e8883537cc345cc877f2fcb2b0e8cf63/tasks/TASK.md)。
