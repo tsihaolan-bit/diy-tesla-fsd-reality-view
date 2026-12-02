@@ -56,17 +56,28 @@ def exercise_history(page, report, anchor):
     if "history_operation" not in report:
         if elapsed < HISTORY_SOURCE_SECONDS * 1_000_000_000:
             return
-        before = sync_state(page)["current"]
-        if not before or not before["geometry_active"]:
-            raise ValueError("The fixed-time history action had no received geometry")
-        page.locator("#live-mode").evaluate("(b) => b.click()")
-        start, end, result = select_sync_side(page)
-        if result["geometry_id"] != before["geometry_id"] or page.evaluate("window.diySyncReplay.liveStatus().realtime"):
-            raise ValueError("Side projection changed history identity")
-        report["history_operation"] = {
-            "press_since_source_origin_ms": delta(anchor, start), "draw_since_source_origin_ms": delta(anchor, end),
-            "switch_ms": delta(start, end), "before": before, "side": result,
+        report["history_operation"] = history = {
+            "requested_source_ms": HISTORY_SOURCE_SECONDS * 1000,
         }
+        try:
+            page.locator("#timeline").evaluate("""slider => {
+                slider.value = 0; slider.dispatchEvent(new Event('input'));
+            }""")
+            wait_until(page, """() => {
+                const state = window.diySyncReplay.inspect().current;
+                return state?.index === 0 && state.geometry_active && state.original_decoded &&
+                       state.view === "follow" && !window.diySyncReplay.liveStatus().realtime;
+            }""", timeout=20)
+            before = sync_state(page)["current"]
+            start, end, result = select_sync_side(page)
+            if result["geometry_id"] != before["geometry_id"] or page.evaluate("window.diySyncReplay.liveStatus().realtime"):
+                raise ValueError("Side projection changed history identity")
+            history.update(press_since_source_origin_ms=delta(anchor, start),
+                           draw_since_source_origin_ms=delta(anchor, end),
+                           switch_ms=delta(start, end), before=before, side=result)
+        except Exception as error:
+            history["error"] = str(error)
+            history["viewer_events"] = page.evaluate("window.diySyncReplay.events().slice(-10)")
     elif elapsed >= RESUME_SOURCE_SECONDS * 1_000_000_000:
         history = report["history_operation"]
         if "resumed_host_ns" not in history:
@@ -210,8 +221,9 @@ def watched_session(args, case, report, page, origin, browser):
             page, case, sync_state(page)["current"], scene, b_frames, rig)
     if args.delay_ms is not None:
         report["latency"] = align_arrivals(arrivals, delivered, snapshots, args.delay_ms)
-        if "resumed_host_ns" not in report.get("history_operation", {}):
-            raise ValueError("The scripted side switch and resume were not observed during input")
+        operation = report.get("history_operation", {})
+        if "resumed_host_ns" not in operation or "side" not in operation:
+            raise ValueError("The scripted side switch and resume were not proven; see history_operation")
     if browser["external_requests"] or browser["request_failures"] or browser["errors"]:
         raise ValueError("Live Viewer recorded errors or unexpected network traffic")
 
