@@ -1,10 +1,18 @@
 # DIY-P0-C-006 · 独立验收优化后的几何与双模型接口
 
-正式 v6.1。唯一执行者 Agent C，任务分支 taskC，成果分支 exec/diy-c-enhance。开发与审核基线 `014d9a9b063cb2a74510349d4e2675f5ac27368c`。仅可写 `cfsd/enhance/` 与 `reports/DIY-C/round6/`，交付入口为该报告目录的 RESULT.md。
+正式 v6.2。唯一执行者 Agent C，任务分支 taskC，成果分支 exec/diy-c-enhance。开发与审核基线 `014d9a9b063cb2a74510349d4e2675f5ac27368c`。仅可写 `cfsd/enhance/` 与 `reports/DIY-C/round6/`，交付入口为该报告目录的 RESULT.md。
 
 ## 主线交付
 
 对 R5 与 D/E 候选使用同一批隔离留出帧和同一曝光截止，检查吞吐提升有无牺牲有效深度覆盖、误差、遮挡及侧视历史。区分最近单帧与历史地图，单列失败例和近远景。复检候选场景是否仍可被 StreetNVS、AnyView-DVS 官方 CPU 入口读取，固定目标相机、条件清单、掩码方向、输出身份及纯 DIY 回退，准备日后有权重/GPU时复验。
+
+## 公开真实片段复现
+
+对各新增片段按其传感器能力设置留出目标，记录覆盖、深度误差、侧视遮挡和时间前视检查。用相同口径比较同一片段前后的性能/画质，列出缺失观测与位姿限制。
+
+先在公开真实传感器记录上复现，再转个人机 Isaac 实测。继续并行推进原 30 秒机器人基线、0/2000 ms 延迟及末帧追平。已有工作直接接续。B 先交第一份可用片段，其余组按固定 SHA 消费。目标为在已有 KITTI 04 和 AZIMUT-3 之外，新增至少两个独立采集片段，优先两个不同道路场景，其中争取一段有转弯、遮挡或行人/车辆运动的 10–30 秒连续记录。先用可得短窗验证；达不到目标时报告实际时长、阻塞和替代样本。来自同次采集的不同裁切标为同一记录。KITTI 清晰度仍为附加项。
+首个可查候选为 KITTI Raw 的 2011_09_26_drive_0009_sync，固定镜像目录含四路相机和激光雷达各 51 帧、OXTS、各自时间戳和当天标定。先复核传感器文件和位姿的共有时段。第二条优先筛 nuScenes mini 的独立道路记录（如 scene-0061），也可选择许可与访问条件合适的其他道路片段。室外机器人备选为 IntRoLab 官方 stereo_outdoorA/B；先查实话题、标定、位姿来源以及是否需从双目求深度。不得把候选或两帧冒烟测试计作新片段复现。许可未明确授予分发时保留私有复跑命令与可公开的指标。
+[KITTI 固定镜像](https://github.com/aziz-hamadi/3D-scene-reconstruction-using-camera-Lidar-with-KITTI-dataset/tree/00bc059cab648642c9862d2070f3069460d6c45e/KITTI_SAMPLE/RAW/2011_09_26) · [nuScenes 场景定义](https://github.com/nutonomy/nuscenes-devkit/blob/master/python-sdk/nuscenes/utils/splits.py) · [IntRoLab 官方示例](https://github.com/introlab/rtabmap_ros/releases/tag/0.23.13)
 
 ## 附加目标
 
