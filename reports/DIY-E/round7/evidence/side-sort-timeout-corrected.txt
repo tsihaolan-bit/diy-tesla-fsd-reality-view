@@ -1,0 +1,16 @@
+node cfsd/viewer/tests/side_ghost.cjs --url http://127.0.0.1:18979 --lock "$V/c-lock.json" --maps "$MAPS04" --out "$V/after-04"
+single-0 kitti04-first51-current-vehicle@0 2048 bab3182f2e4161517a5b5560f544ff3533c184f209db8cd582f1c47d58b744c7
+single-1 kitti04-first51-current-vehicle@2604383000 2048 8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb
+single-2 kitti04-first51-current-vehicle@5207869000 2048 5d7f9bbda1ea12dcda79d407487413770bf85c407572648a74bae2c63cdacc14
+switch-0 kitti04-first51-current-vehicle@0 2048 bab3182f2e4161517a5b5560f544ff3533c184f209db8cd582f1c47d58b744c7
+switch-1 kitti04-first51-current-vehicle@2604383000 2048 8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb
+switch-2 kitti04-first51-current-vehicle@5207869000 2048 5d7f9bbda1ea12dcda79d407487413770bf85c407572648a74bae2c63cdacc14
+page.evaluate: Error: Side-view sort did not settle
+    at settle (http://127.0.0.1:18979/render/viewer3d.html?d=%2Fbundles%2F4&car=0&traffic=0&play=0&ground=0&scope=cutoff&view=tesla&dpr=1&quiet=1:962:49)
+    at async Object.auditSideView (http://127.0.0.1:18979/render/viewer3d.html?d=%2Fbundles%2F4&car=0&traffic=0&play=0&ground=0&scope=cutoff&view=tesla&dpr=1&quiet=1:966:5)
+    at async eval (eval at evaluate (:311:30), <anonymous>:3:23)
+    at async <anonymous>:337:30
+    at capture (/workspace/scratch/diy-e/cfsd/viewer/tests/side_ghost.cjs:98:35)
+    at async run (/workspace/scratch/diy-e/cfsd/viewer/tests/side_ghost.cjs:146:9) {
+  log: []
+}

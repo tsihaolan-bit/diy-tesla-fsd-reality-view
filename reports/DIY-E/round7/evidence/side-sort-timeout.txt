@@ -1,0 +1,15 @@
+node cfsd/viewer/tests/side_ghost.cjs --url http://127.0.0.1:18978 --lock "$V/c-lock.json" --out "$V/side-lock"
+single-0 kitti04-first51@0 12910 1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a
+single-1 kitti04-first51@2604383000 120000 60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685
+single-2 kitti04-first51@5207869000 120000 8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f
+switch-0 kitti04-first51@0 12910 1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a
+switch-1 kitti04-first51@2604383000 120000 60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685
+page.evaluate: Error: Side-view sort did not settle
+    at settle (http://127.0.0.1:18978/render/viewer3d.html?d=%2Fbundles%2F0&car=0&traffic=0&play=0&ground=0&scope=cutoff&view=tesla&dpr=1&resident=1&quiet=1:961:49)
+    at async Object.auditSideView (http://127.0.0.1:18978/render/viewer3d.html?d=%2Fbundles%2F0&car=0&traffic=0&play=0&ground=0&scope=cutoff&view=tesla&dpr=1&resident=1&quiet=1:965:5)
+    at async eval (eval at evaluate (:311:30), <anonymous>:3:23)
+    at async <anonymous>:337:30
+    at capture (/workspace/scratch/diy-e/cfsd/viewer/tests/side_ghost.cjs:91:35)
+    at async run (/workspace/scratch/diy-e/cfsd/viewer/tests/side_ghost.cjs:120:11) {
+  log: []
+}

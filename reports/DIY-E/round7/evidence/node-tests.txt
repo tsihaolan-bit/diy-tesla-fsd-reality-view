@@ -1,0 +1,17 @@
+✔ precision and clock mapping stay independent of receipt and completion clocks (8.518225ms)
+✔ empty cache remains empty offline, reconnect can confirm (4.879212ms)
+✔ disconnection preserves the screen, invalid cache is never shown and cached history is labeled (0.812625ms)
+✔ duplicate requests merge and completed stale preparations cannot activate (1.92236ms)
+✔ a response that finishes after disconnect and reconnect is still stale (1.861707ms)
+✔ timeout, loss and decoder failure keep the confirmed snapshot (2.374213ms)
+✔ pausing invalidates the in-flight frame and freezes the displayed time (0.476722ms)
+✔ draft uses the rendered snapshot and expires in thirty seconds (1.221742ms)
+✔ media PTS selects the held mask and supports backwards seeking (0.521363ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 246.001707

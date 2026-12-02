@@ -87,3 +87,28 @@ python3 -B -m cfsd.viewer.tests.side_compare "$V/r7-09-before" "$V/09-before-aft
 三行依次使用曝光 0、25、50。左列是当前前视源相机，中列与右列均从同一已锁定世界侧视、相同时间的实际 WebGL framebuffer 读回。对照图统一裁切，底层原图为 960×420。单独关闭当前物体层，修正后首、中、末分别改变 171、91、121 个侧视像素，确认该层实际画出。旧 SPZ 含有旧车位点，修正后在模型层关闭的纯 DIY 中就能观察到差别。[修正前后同机位画面](evidence/04-before-after.jpg)
 
 原始 04 的车体系侧视和 R6 Raw 0009 各跑三个独立页面，再在同一页面连续切首中末、暂停回看、重复中帧和恢复末帧。各 9 张读回的可见静态层均为 1，动态层均为 0，Spark 显示 UUID 对应当前快照。每个匹配读回的 RGB 差异像素均为零。[04 逐帧及节点记录](evidence/04-ego-audit.json) · [04 像素差](evidence/04-ego-pairs.json) · [R6 Raw 0009 像素差](evidence/0009-pairs.json) · [Raw 0009 同图切换画面](evidence/0009-pairs.jpg)
+
+中帧局部图将车尾深度候选的中位世界坐标投到锁定的 960×420 侧视图。琥珀色数字是历史源帧号，青色 25 是当前帧号。两图取完全相同的像素矩形 [318,185,543,240]，最近邻放大三倍，标线止于测量位置下方。外观度量采用未加标线的原始读回。[中帧车尾位置放大图](evidence/04-van-detail.png)
+
+
+## 录像时间与另一份切换实测
+
+E 对原第五轮 `preview.gif` 解码，9 张 RGBA 哈希两两不同，每张计划停留 650 ms。源帧 0、25、50 的采集时间单调增加，源图哈希均不同。本次 SPZ 浏览器读回不经过视频编码。G 原录像的 PTS、场景身份、SPZ 和相机矩阵尚未取得，个人机复验需同一源片段、相机和画布，逐帧对齐 PTS 后再比较。[解码结果](evidence/r5-gif.json)
+
+D 在 `fe2ed94e129497a0bca445f1fb86dced91586782` 发布另一轮固定 bundle 读回。在修正版世界侧视首次顺序切到末帧时，其画面与自身单载有 5,903/403,200 个 RGB 像素不同，恢复实时后为零。E 将 D 的切换 PNG 和本机单载逐像素复核，差异全部位于有几何的区域，1,017 个像素至少一通道相差超过 16。两个相机矩阵差低于 1e-12，双方的单载 PNG 哈希完全相同。D 该次也只有一份静态和一份动态 mesh。单次差色的具体来源仍需单独验证，不能归为车辆重复挂载。[D 的场景、节点、对照和命令](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/fe2ed94e129497a0bca445f1fb86dced91586782/reports/DIY-D/round7/side/REPLAY.md) · [D 实际图差](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/fe2ed94e129497a0bca445f1fb86dced91586782/reports/DIY-D/round7/side/comparison.json)
+
+Raw 0009 第七轮的两份导出均完成 9 次浏览器读回。每种加载方式与自身单载的画面逐像素相同。三个截止的修正静态 SPZ 与其原版静态 SPZ 均逐字节相同；前两个时刻无当前物体层，末帧新载入 62 个实测物体点。末帧修正前后相差 125 个 RGB 像素，104 个像素在单独关闭当前物体层后至少一通道改变超过 1。D 的同批点云核对中，末帧 139 个当前 ROI 测量位置从 0 到 139 个获得支持，背景仍为 8,661/17,581。该片段此预算的 121 个历史候选在旧图已为零命中。[E 双端实读哈希](evidence/0009-rebuilt-sha256.json) · [逐次像素](evidence/r7-0009-before-after.json) · [同机位对照图](evidence/r7-0009-before-after.jpg) · [D 源测量](evidence/D-0009-fixed.json)
+
+## 960×420 浏览器验收与失败轮次
+
+世界侧视在旧图和修正图各完成 9 次读回。同 SPZ、截止和姿态下，顺序切入首中末、回看、重复选择、恢复末帧的每通道最大差都为零。更换成 D 的修正图后，同机位的首中末有 122、3,513、3,945 个 RGB 像素改变。修正图的每次读回都只有一个可见 iframe、一个 Spark renderer、一份静态和一份当前物体 mesh。切换后的缓存最多两个 iframe，后台 iframe 隐藏并停绘。动态 mesh 的 2,048 是分配槽位，真实当前物体分别只有 365、347、394 点；三份物体 SPZ 的 HTTP 响应逐字节匹配。历史中帧和恢复末帧均校验对应源曝光、T_we、投影和相机世界矩阵。[旧图节点及响应](evidence/04-world-before-audit.json) · [修正图节点及响应](evidence/04-world-after-audit.json) · [匹配的像素及作图范围](evidence/04-before-after.json)
+
+高分辨率的软件浏览器并行运行期间，两次 30 秒的诊断排序等候返回 `Error: Side-view sort did not settle`。以 120 秒诊断时限复跑，上述两套完整测试均通过。这个时限只用于取证；真实用户可见的性能另见 RESULT，不用诊断的等待时间推算 FPS。D 的 bundle 驱动另一次在旧诊断时限下切到末帧与单载相同，随后回看也出现同一等待错误。[旧图失败命令和原错](evidence/side-sort-timeout.txt) · [修正图失败命令和原错](evidence/side-sort-timeout-corrected.txt) · [D 驱动原错](evidence/d-bundle-first-timeout.txt) · [D 的差色复算](evidence/D-switch-readback.json)
+
+将 D 的原始驱动固定到 `fe2ed94e129497a0bca445f1fb86dced91586782`、E 服务固定到 `bbdc45e3f3aa69bb1c9b721215f4af021bae5dbd` 后，以相同的 bundle 模式、完整九快照发布目录和 C 世界机位跑完六次读回。顺序末帧与新开末帧、恢复末帧与新开末帧、历史中帧与顺序中帧的 RGB 差异均为零。D 原报告中的一次差色仍保留为未闭合的间歇现象，E 未观察到重复可见节点。[E 复跑 D 原始驱动的六份读回](evidence/D-bundle-E-rerun.json)
+
+```bash
+git show fe2ed94e129497a0bca445f1fb86dced91586782:cfsd/geometry/tests/round71_side.cjs > "$V/d-fe2ed94-side.cjs"
+# NODE_PATH 可指向包含 playwright、pngjs 的私有依赖目录
+node "$V/d-fe2ed94-side.cjs" http://127.0.0.1:18979 "$V/d-repro-new" "$V/c-lock.json"
+```

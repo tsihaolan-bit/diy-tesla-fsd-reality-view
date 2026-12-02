@@ -1,0 +1,95 @@
+{
+  "models": [
+    {
+      "type": "generated_comparison_drawn",
+      "elapsed_ms": 15773,
+      "geometry_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "cutoff_ns": "1800000011507000123",
+      "target_time_ns": "1800000011507000123",
+      "target_frame_id": "heldout-side-0125",
+      "target_camera_id": "heldout-side",
+      "projection": "side",
+      "model": "streetnvs",
+      "model_mode": "protocol_mock",
+      "model_commit": "fd002eafa62589bd84d44f87e4fc8461fcec3354",
+      "source_frames": [
+        {
+          "camera_id": "left",
+          "frame_id": "left-0125",
+          "captured_at_ns": "1800000011507000123"
+        }
+      ],
+      "target_projection_sha256": "8f6b19a1232f76c3fe7d56209f4f4b59ef535e293b33bb40da976ad3ff834a55",
+      "assets": {
+        "original": "accfe89fb36921514d935767e049cacb72ba240e9f7cfa2f44c1d9c451cef9f2",
+        "diy": "fd48198d2e87a0d851d4cfac249f6a9b1daa9e194f3fde8248320e9d908525f1",
+        "generated": "7f34bef0c894779807245c4b1b3218b1f1e5d30cd21031762504b49822c35344",
+        "valid_mask": "5ef8c95d38e21421d0130cfa9d145a31a1deeee2463fab8e9b95fed0e6924196"
+      }
+    },
+    {
+      "type": "generated_comparison_drawn",
+      "elapsed_ms": 17279.099999999627,
+      "geometry_id": "diy-b-turn-occlusion-full@1800000011507000123",
+      "cutoff_ns": "1800000011507000123",
+      "target_time_ns": "1800000011507000123",
+      "target_frame_id": "heldout-side-0125",
+      "target_camera_id": "heldout-side",
+      "projection": "side",
+      "model": "anyview-dvs",
+      "model_mode": "protocol_mock",
+      "model_commit": "11b7189e81087017265a72777a409896ea9f4098",
+      "source_frames": [
+        {
+          "camera_id": "left",
+          "frame_id": "left-0125",
+          "captured_at_ns": "1800000011507000123"
+        }
+      ],
+      "target_projection_sha256": "8f6b19a1232f76c3fe7d56209f4f4b59ef535e293b33bb40da976ad3ff834a55",
+      "assets": {
+        "original": "accfe89fb36921514d935767e049cacb72ba240e9f7cfa2f44c1d9c451cef9f2",
+        "diy": "fd48198d2e87a0d851d4cfac249f6a9b1daa9e194f3fde8248320e9d908525f1",
+        "generated": "7f34bef0c894779807245c4b1b3218b1f1e5d30cd21031762504b49822c35344",
+        "valid_mask": "5ef8c95d38e21421d0130cfa9d145a31a1deeee2463fab8e9b95fed0e6924196"
+      }
+    }
+  ],
+  "timeout": {
+    "type": "generated_fallback",
+    "elapsed_ms": 19684.400000000373,
+    "geometry_id": "diy-b-turn-occlusion-full@1800000011507000123",
+    "cutoff_ns": "1800000011507000123",
+    "target_time_ns": "1800000011507000123",
+    "target_frame_id": "heldout-side-0125",
+    "target_camera_id": "heldout-side",
+    "projection": "side",
+    "model": "streetnvs",
+    "model_mode": "protocol_mock",
+    "model_commit": "fd002eafa62589bd84d44f87e4fc8461fcec3354",
+    "source_frames": [
+      {
+        "camera_id": "left",
+        "frame_id": "left-0125",
+        "captured_at_ns": "1800000011507000123"
+      }
+    ],
+    "target_projection_sha256": "8f6b19a1232f76c3fe7d56209f4f4b59ef535e293b33bb40da976ad3ff834a55",
+    "assets": {
+      "original": "accfe89fb36921514d935767e049cacb72ba240e9f7cfa2f44c1d9c451cef9f2",
+      "diy": "fd48198d2e87a0d851d4cfac249f6a9b1daa9e194f3fde8248320e9d908525f1",
+      "generated": "7f34bef0c894779807245c4b1b3218b1f1e5d30cd21031762504b49822c35344",
+      "valid_mask": "5ef8c95d38e21421d0130cfa9d145a31a1deeee2463fab8e9b95fed0e6924196"
+    },
+    "reason": "timeout"
+  },
+  "stale": {
+    "type": "generated_fallback",
+    "elapsed_ms": 25041.5,
+    "reason": "stale",
+    "geometry_id": "diy-b-turn-occlusion-full@1800000011507000123",
+    "model": "streetnvs"
+  },
+  "diyStillActive": true,
+  "errors": []
+}

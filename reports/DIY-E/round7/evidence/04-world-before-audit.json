@@ -1,0 +1,1278 @@
+{
+  "scene_id": "kitti-odometry-04",
+  "browser": "156.0.8078.79",
+  "pose": {
+    "eye": [
+      34,
+      -70,
+      15
+    ],
+    "target": [
+      48,
+      0,
+      0.2
+    ],
+    "basis": "world_flu"
+  },
+  "inputs": [
+    {
+      "object_file": null,
+      "object_splats": 0,
+      "object_sha256": null,
+      "snapshot": "kitti04-first51@0",
+      "bundle": 0,
+      "cutoff_ns": "0",
+      "source_id": "kitti04-000000",
+      "source_ns": "0",
+      "source_sha256": "49762026d09a509b226367b356f754e4812aeb83e3f60fb9dee8582a5a372731",
+      "spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "frame_index": 0,
+      "ego_pose": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "splats": 12910
+    },
+    {
+      "object_file": null,
+      "object_splats": 0,
+      "object_sha256": null,
+      "snapshot": "kitti04-first51@2604383000",
+      "bundle": 4,
+      "cutoff_ns": "2604383000",
+      "source_id": "kitti04-000025",
+      "source_ns": "2604383000",
+      "source_sha256": "f548c7ab3b93fd8890efd15ecd9b791b03313c599bee69bb4467de05aeb9a90e",
+      "spz_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "frame_index": 0,
+      "ego_pose": [
+        0.99999,
+        0.00356,
+        -0.00351,
+        33.7178,
+        -0.00357,
+        0.99999,
+        -0.00192,
+        -0.00831,
+        0.0035,
+        0.00193,
+        0.99999,
+        0.51224,
+        0,
+        0,
+        0,
+        1
+      ],
+      "splats": 120000
+    },
+    {
+      "object_file": null,
+      "object_splats": 0,
+      "object_sha256": null,
+      "snapshot": "kitti04-first51@5207869000",
+      "bundle": 8,
+      "cutoff_ns": "5207869000",
+      "source_id": "kitti04-000050",
+      "source_ns": "5207869000",
+      "source_sha256": "efba08adef27e8878655e86ef61ed51e617b4551f270b2af3dd507c7d7ebacc7",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+      "frame_index": 0,
+      "ego_pose": [
+        0.99999,
+        -0.00207,
+        0.00365,
+        69.11593,
+        0.00207,
+        1,
+        -0.00065,
+        0.01936,
+        -0.00365,
+        0.00066,
+        0.99999,
+        1.07607,
+        0,
+        0,
+        0,
+        1
+      ],
+      "splats": 120000
+    }
+  ],
+  "rows": [
+    {
+      "label": "single-0",
+      "input": 0,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@0",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "f5730850-a500-4d29-9c41-aed666b4d907",
+          "layer": "static",
+          "snapshot": "kitti04-first51@0",
+          "splats": 12910
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "f5730850-a500-4d29-9c41-aed666b4d907",
+          "snapshot": "kitti04-first51@0",
+          "count": 12910
+        }
+      ],
+      "renderers": [
+        "e89aa407-0241-4cd5-ad16-9441392b0fef"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "Mesh": 13,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          34,
+          14.99999999999999,
+          69.9999999999999
+        ],
+        "target": [
+          48,
+          0.2,
+          0
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        -3.469446951953614e-18,
+        0.1961161351381843,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377872013,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        14.99999999999999,
+        69.9999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 12910,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 0,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "0",
+        "geometry_id": "kitti04-first51@0",
+        "geometry_cutoff_ns": "0",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000000",
+        "captured_at_ns": "0",
+        "view": "follow",
+        "selected_elapsed_ms": 374.2999999988824,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a",
+      "spark_off_png_sha256": "7b2de76d71f75005a20caadaf71d546836c196904bfa19d9f4eb255129e6de77"
+    },
+    {
+      "label": "single-1",
+      "input": 1,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@2604383000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "8bb1fc94-b6e9-48f6-b3b8-97ab9915b490",
+          "layer": "static",
+          "snapshot": "kitti04-first51@2604383000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "8bb1fc94-b6e9-48f6-b3b8-97ab9915b490",
+          "snapshot": "kitti04-first51@2604383000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "6e18be66-9f28-4c06-97a3-c35786f15e82"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "Mesh": 13,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          0.5319561450407316,
+          14.999999999999991,
+          69.99023738033642
+        ],
+        "target": [
+          14.282079415605661,
+          0.2,
+          -0.059274466958111414
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        0,
+        0.19611613513818427,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.1920325137787201,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        14.999999999999991,
+        69.99999999999991,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        0.00356,
+        -0.00351,
+        33.7178,
+        -0.00357,
+        0.99999,
+        -0.00192,
+        -0.00831,
+        0.0035,
+        0.00193,
+        0.99999,
+        0.51224,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 0,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "2604383000",
+        "geometry_id": "kitti04-first51@2604383000",
+        "geometry_cutoff_ns": "2604383000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000025",
+        "captured_at_ns": "2604383000",
+        "view": "follow",
+        "selected_elapsed_ms": 494.5,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685",
+      "spark_off_png_sha256": "eff2d86e3fb41e74247d1acc69e71acafe567101335601b3a78890791f6366d5"
+    },
+    {
+      "label": "single-2",
+      "input": 2,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@5207869000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "eeb979c0-a01f-4e82-875b-9bcafc2056f9",
+          "layer": "static",
+          "snapshot": "kitti04-first51@5207869000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "eeb979c0-a01f-4e82-875b-9bcafc2056f9",
+          "snapshot": "kitti04-first51@5207869000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "ded6429b-c9ab-4b08-9809-73fcf47ad2d8"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "Mesh": 13,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          -35.26087933448291,
+          14.99999999999999,
+          69.94647741761928
+        ],
+        "target": [
+          -21.115924805897745,
+          0.2,
+          -0.02437552404669022
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        -3.469446951953614e-18,
+        0.1961161351381843,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377872013,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        14.99999999999999,
+        69.9999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        -0.00207,
+        0.00365,
+        69.11593,
+        0.00207,
+        1,
+        -0.00065,
+        0.01936,
+        -0.00365,
+        0.00066,
+        0.99999,
+        1.07607,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 0,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "5207869000",
+        "geometry_id": "kitti04-first51@5207869000",
+        "geometry_cutoff_ns": "5207869000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000050",
+        "captured_at_ns": "5207869000",
+        "view": "follow",
+        "selected_elapsed_ms": 390.19999999925494,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f",
+      "spark_off_png_sha256": "0c184389b26df85a3db142f7b69a433167acbe981ef6310b64ca674b102e4133"
+    },
+    {
+      "label": "switch-0",
+      "input": 0,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@0",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "9f87d628-677a-481d-a3ec-35a45853d79a",
+          "layer": "static",
+          "snapshot": "kitti04-first51@0",
+          "splats": 12910
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "9f87d628-677a-481d-a3ec-35a45853d79a",
+          "snapshot": "kitti04-first51@0",
+          "count": 12910
+        }
+      ],
+      "renderers": [
+        "8e850a45-c639-4017-90b5-ac9bb17fcb62"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "Mesh": 13,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          34,
+          14.99999999999999,
+          69.9999999999999
+        ],
+        "target": [
+          48,
+          0.2,
+          0
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        -3.469446951953614e-18,
+        0.1961161351381843,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377872013,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        14.99999999999999,
+        69.9999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 12910,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 0,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "0",
+        "geometry_id": "kitti04-first51@0",
+        "geometry_cutoff_ns": "0",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000000",
+        "captured_at_ns": "0",
+        "view": "follow",
+        "selected_elapsed_ms": 634.7000000011176,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a",
+      "spark_off_png_sha256": "7b2de76d71f75005a20caadaf71d546836c196904bfa19d9f4eb255129e6de77"
+    },
+    {
+      "label": "switch-1",
+      "input": 1,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@2604383000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "67fd3502-ad24-47d8-8bd4-34720247f862",
+          "layer": "static",
+          "snapshot": "kitti04-first51@2604383000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "67fd3502-ad24-47d8-8bd4-34720247f862",
+          "snapshot": "kitti04-first51@2604383000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "1bcf9106-7f3a-47f8-ab58-d963f4d1b82b"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Mesh": 13,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          0.5319561450407316,
+          14.999999999999991,
+          69.99023738033642
+        ],
+        "target": [
+          14.282079415605661,
+          0.2,
+          -0.059274466958111414
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        0,
+        0.19611613513818427,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.1920325137787201,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        14.999999999999991,
+        69.99999999999991,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        0.00356,
+        -0.00351,
+        33.7178,
+        -0.00357,
+        0.99999,
+        -0.00192,
+        -0.00831,
+        0.0035,
+        0.00193,
+        0.99999,
+        0.51224,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 1,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "2604383000",
+        "geometry_id": "kitti04-first51@2604383000",
+        "geometry_cutoff_ns": "2604383000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000025",
+        "captured_at_ns": "2604383000",
+        "view": "follow",
+        "selected_elapsed_ms": 22123.800000000745,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685",
+      "spark_off_png_sha256": "eff2d86e3fb41e74247d1acc69e71acafe567101335601b3a78890791f6366d5"
+    },
+    {
+      "label": "switch-2",
+      "input": 2,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@5207869000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "5284b1dd-4daa-4648-8a74-0b912e2aaa60",
+          "layer": "static",
+          "snapshot": "kitti04-first51@5207869000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "5284b1dd-4daa-4648-8a74-0b912e2aaa60",
+          "snapshot": "kitti04-first51@5207869000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "8e850a45-c639-4017-90b5-ac9bb17fcb62"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Mesh": 13,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          -35.26087933448291,
+          14.999999999999991,
+          69.94647741761929
+        ],
+        "target": [
+          -21.115924805897745,
+          0.2,
+          -0.02437552404669022
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        0,
+        0.19611613513818427,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.1920325137787201,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        14.999999999999991,
+        69.99999999999991,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        -0.00207,
+        0.00365,
+        69.11593,
+        0.00207,
+        1,
+        -0.00065,
+        0.01936,
+        -0.00365,
+        0.00066,
+        0.99999,
+        1.07607,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 2,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "5207869000",
+        "geometry_id": "kitti04-first51@5207869000",
+        "geometry_cutoff_ns": "5207869000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000050",
+        "captured_at_ns": "5207869000",
+        "view": "follow",
+        "selected_elapsed_ms": 125100.70000000112,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f",
+      "spark_off_png_sha256": "0c184389b26df85a3db142f7b69a433167acbe981ef6310b64ca674b102e4133"
+    },
+    {
+      "label": "history-1",
+      "input": 1,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@2604383000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "67fd3502-ad24-47d8-8bd4-34720247f862",
+          "layer": "static",
+          "snapshot": "kitti04-first51@2604383000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "67fd3502-ad24-47d8-8bd4-34720247f862",
+          "snapshot": "kitti04-first51@2604383000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "1bcf9106-7f3a-47f8-ab58-d963f4d1b82b"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Mesh": 13,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          0.5319561450407317,
+          14.999999999999998,
+          69.99023738033645
+        ],
+        "target": [
+          14.282079415605661,
+          0.2,
+          -0.059274466958111414
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        0,
+        0.19611613513818418,
+        0,
+        0.039812712961618535,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.19203251377872002,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        14.999999999999998,
+        69.99999999999994,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        0.00356,
+        -0.00351,
+        33.7178,
+        -0.00357,
+        0.99999,
+        -0.00192,
+        -0.00831,
+        0.0035,
+        0.00193,
+        0.99999,
+        0.51224,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 1,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "2604383000",
+        "geometry_id": "kitti04-first51@2604383000",
+        "geometry_cutoff_ns": "2604383000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000025",
+        "captured_at_ns": "2604383000",
+        "view": "follow",
+        "selected_elapsed_ms": 302679.7000000011,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685",
+      "spark_off_png_sha256": "eff2d86e3fb41e74247d1acc69e71acafe567101335601b3a78890791f6366d5"
+    },
+    {
+      "label": "repeat-1",
+      "input": 1,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@2604383000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "67fd3502-ad24-47d8-8bd4-34720247f862",
+          "layer": "static",
+          "snapshot": "kitti04-first51@2604383000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "67fd3502-ad24-47d8-8bd4-34720247f862",
+          "snapshot": "kitti04-first51@2604383000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "1bcf9106-7f3a-47f8-ab58-d963f4d1b82b"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Mesh": 13,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          0.5319561450407317,
+          15,
+          69.99023738033647
+        ],
+        "target": [
+          14.282079415605661,
+          0.2,
+          -0.059274466958111414
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        0,
+        0.19611613513818416,
+        0,
+        0.03981271296161852,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377872,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        15,
+        69.99999999999996,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        0.00356,
+        -0.00351,
+        33.7178,
+        -0.00357,
+        0.99999,
+        -0.00192,
+        -0.00831,
+        0.0035,
+        0.00193,
+        0.99999,
+        0.51224,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 1,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "2604383000",
+        "geometry_id": "kitti04-first51@2604383000",
+        "geometry_cutoff_ns": "2604383000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000025",
+        "captured_at_ns": "2604383000",
+        "view": "follow",
+        "selected_elapsed_ms": 386167.1000000015,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685",
+      "spark_off_png_sha256": "eff2d86e3fb41e74247d1acc69e71acafe567101335601b3a78890791f6366d5"
+    },
+    {
+      "label": "resume-2",
+      "input": 2,
+      "object_splats": 0,
+      "snapshot": "kitti04-first51@5207869000",
+      "frame_index": 0,
+      "width": 960,
+      "height": 420,
+      "mounted": [
+        {
+          "uuid": "5284b1dd-4daa-4648-8a74-0b912e2aaa60",
+          "layer": "static",
+          "snapshot": "kitti04-first51@5207869000",
+          "splats": 120000
+        }
+      ],
+      "mapping": [
+        {
+          "uuid": "5284b1dd-4daa-4648-8a74-0b912e2aaa60",
+          "snapshot": "kitti04-first51@5207869000",
+          "count": 120000
+        }
+      ],
+      "renderers": [
+        "8e850a45-c639-4017-90b5-ac9bb17fcb62"
+      ],
+      "visibleObjects": {
+        "Scene": 1,
+        "HemisphereLight": 1,
+        "DirectionalLight": 1,
+        "Group": 4,
+        "Mesh": 13,
+        "Object3D": 1
+      },
+      "local_pose": {
+        "eye": [
+          -35.26087933448291,
+          14.999999999999991,
+          69.94647741761929
+        ],
+        "target": [
+          -21.115924805897745,
+          0.2,
+          -0.02437552404669022
+        ]
+      },
+      "camera_world": [
+        0.9805806756909201,
+        0,
+        0.19611613513818427,
+        0,
+        0.03981271296161855,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.1920325137787201,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        14.999999999999991,
+        69.99999999999991,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "ego_pose": [
+        0.99999,
+        -0.00207,
+        0.00365,
+        69.11593,
+        0.00207,
+        1,
+        -0.00065,
+        0.01936,
+        -0.00365,
+        0.00066,
+        0.99999,
+        1.07607,
+        0,
+        0,
+        0,
+        1
+      ],
+      "active_splats": 120000,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "iframes": 1,
+      "active_iframes": 1,
+      "selected": {
+        "index": 2,
+        "clock_domain": "kitti_odometry_sequence_relative_ns",
+        "cutoff_ns": "5207869000",
+        "geometry_id": "kitti04-first51@5207869000",
+        "geometry_cutoff_ns": "5207869000",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "kitti04-000050",
+        "captured_at_ns": "5207869000",
+        "view": "follow",
+        "selected_elapsed_ms": 478006.30000000075,
+        "view_input_elapsed_ms": null,
+        "original_decoded": true,
+        "geometry_active": true
+      },
+      "png_sha256": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f",
+      "spark_off_png_sha256": "0c184389b26df85a3db142f7b69a433167acbe981ef6310b64ca674b102e4133"
+    }
+  ],
+  "trials": [
+    {
+      "start": 0,
+      "loads": [
+        {
+          "bundle": 0,
+          "sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405"
+        }
+      ],
+      "objectLoads": [],
+      "errors": []
+    },
+    {
+      "start": 1,
+      "loads": [
+        {
+          "bundle": 4,
+          "sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1"
+        }
+      ],
+      "objectLoads": [],
+      "errors": []
+    },
+    {
+      "start": 2,
+      "loads": [
+        {
+          "bundle": 8,
+          "sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+        }
+      ],
+      "objectLoads": [],
+      "errors": []
+    },
+    {
+      "start": null,
+      "loads": [
+        {
+          "bundle": 0,
+          "sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405"
+        },
+        {
+          "bundle": 4,
+          "sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1"
+        },
+        {
+          "bundle": 8,
+          "sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+        }
+      ],
+      "objectLoads": [],
+      "errors": []
+    }
+  ]
+}
