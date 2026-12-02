@@ -1,4 +1,5 @@
 """Render supported LiDAR returns on a common held-out AV2 road camera grid."""
+
 import argparse
 import numpy as np
 from PIL import Image, ImageDraw
@@ -20,17 +21,24 @@ def preview(scores, dest):
         valid = np.asarray(Image.open(scores / (mask + ".png"))) > 0
         # Max pool for display only. Scores retain native single-pixel support.
         h, w = (n // 4 * 4 for n in values.shape)
-        tile = np.where(valid, 64 + values.astype(float) * .75, 0)[:h, :w]
+        tile = np.where(valid, 64 + values.astype(float) * 0.75, 0)[:h, :w]
         small = tile.reshape(h // 4, 4, w // 4, 4).max(axis=(1, 3))
         im = Image.new("RGB", (w // 4, h // 4 + 44))
         im.paste(Image.fromarray(small.astype("uint8")).convert("RGB"), (0, 44))
         draw = ImageDraw.Draw(im)
         draw.text((6, 4), f"AV2 Pittsburgh | {name} | {time} ns", fill="white")
-        draw.text((6, 23), f"{int(valid.sum())} measured pixels | 4x4 display pooling", fill="white")
+        draw.text(
+            (6, 23),
+            f"{int(valid.sum())} measured pixels | 4x4 display pooling",
+            fill="white",
+        )
         images.append(im)
-    images[0].save(dest / "road.gif", save_all=True, append_images=images[1:],
-                   duration=850, loop=0)
-    write_json(dest / "metrics.json", dict(data, preview_sha256=digest(dest / "road.gif")))
+    images[0].save(
+        dest / "road.gif", save_all=True, append_images=images[1:], duration=850, loop=0
+    )
+    write_json(
+        dest / "metrics.json", dict(data, preview_sha256=digest(dest / "road.gif"))
+    )
 
 
 if __name__ == "__main__":
