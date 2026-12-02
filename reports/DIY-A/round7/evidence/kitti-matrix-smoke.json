@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "render_scope": "offline full-clip final maps",
+  "source_indexes": {
+    "observed": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "evaluation": "f5bae12c617ef7e9d64142a470ebad7d54cfba3fc9a8998f60bd7d78dd5cbdea"
+  },
+  "view_order": [
+    "r6-bundle",
+    "d7-bundle",
+    "r6-resident",
+    "d7-resident"
+  ],
+  "point_budget": 48000,
+  "resolution": [
+    1242,
+    375
+  ],
+  "capture_wall_seconds": 118.786,
+  "grid_and_encoding_wall_seconds": 24.72,
+  "source_indices": [
+    0,
+    25,
+    50
+  ],
+  "video_sha256": "d7383ba17cddcd6d1b81ba03baba16ebff9990e1de41e2266fd534e9839a0fc3",
+  "crops": [
+    {
+      "crop": "wall",
+      "frame_id": "kitti-0009-0000",
+      "bounds": [
+        44,
+        121,
+        309,
+        303
+      ],
+      "sha256": {
+        "original": "6daa42a05c2dc59fa4fe9fae0901a4d6705b4d9807322018ad3f52a366754436",
+        "r6-bundle": "9210a22a04ca2189bbea38ea318ff45c681da0c6a505ceb8cfa415eec6a47328",
+        "d7-bundle": "9210a22a04ca2189bbea38ea318ff45c681da0c6a505ceb8cfa415eec6a47328",
+        "r6-resident": "9210a22a04ca2189bbea38ea318ff45c681da0c6a505ceb8cfa415eec6a47328",
+        "d7-resident": "9210a22a04ca2189bbea38ea318ff45c681da0c6a505ceb8cfa415eec6a47328"
+      }
+    },
+    {
+      "crop": "approaching-car",
+      "frame_id": "kitti-0009-0050",
+      "bounds": [
+        450,
+        175,
+        552,
+        246
+      ],
+      "sha256": {
+        "original": "75bb8c1989918c274002ea14a75f506cef1f32c1ba24dd15ed0bb25456d4b9a9",
+        "r6-bundle": "744d9631953c01a9a37aa00540672a1c0c2991ec4c948da84f7d8a2ad43c38ce",
+        "d7-bundle": "744d9631953c01a9a37aa00540672a1c0c2991ec4c948da84f7d8a2ad43c38ce",
+        "r6-resident": "744d9631953c01a9a37aa00540672a1c0c2991ec4c948da84f7d8a2ad43c38ce",
+        "d7-resident": "744d9631953c01a9a37aa00540672a1c0c2991ec4c948da84f7d8a2ad43c38ce"
+      }
+    },
+    {
+      "crop": "road-edge",
+      "frame_id": "kitti-0009-0050",
+      "bounds": [
+        620,
+        214,
+        943,
+        346
+      ],
+      "sha256": {
+        "original": "c9fba05cf61ca37f340110d115e91378711d5a9431befa50623a57ae477d9907",
+        "r6-bundle": "f2961b3388a3c376a51d3c09b75733fe0bb953bee0311c5428576fe6aefdd200",
+        "d7-bundle": "f2961b3388a3c376a51d3c09b75733fe0bb953bee0311c5428576fe6aefdd200",
+        "r6-resident": "f2961b3388a3c376a51d3c09b75733fe0bb953bee0311c5428576fe6aefdd200",
+        "d7-resident": "801eece382ccb7b3a2208a341aec33a4cadf7b7faf247b9edcee723fb30d244f"
+      }
+    }
+  ],
+  "arms": {
+    "r6-bundle": {
+      "status": "passed",
+      "errors": [],
+      "request_failures": [],
+      "external_requests": [],
+      "map_sha256": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+      "requested_resident": false,
+      "chromium": "156.0.8078.79",
+      "service_shutdown_code": -15,
+      "controlled_draw_intervals_ms": {
+        "samples": 12,
+        "p50": 864.8000000007451,
+        "p95": 1471.7000000011176
+      }
+    },
+    "r6-resident": {
+      "status": "passed",
+      "errors": [],
+      "request_failures": [],
+      "external_requests": [],
+      "map_sha256": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+      "requested_resident": true,
+      "chromium": "156.0.8078.79",
+      "service_shutdown_code": -15,
+      "controlled_draw_intervals_ms": {
+        "samples": 12,
+        "p50": 865.9500000011176,
+        "p95": 1420.4000000003725
+      }
+    },
+    "d7-bundle": {
+      "status": "passed",
+      "errors": [],
+      "request_failures": [],
+      "external_requests": [],
+      "map_sha256": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+      "requested_resident": false,
+      "chromium": "156.0.8078.79",
+      "service_shutdown_code": -15,
+      "controlled_draw_intervals_ms": {
+        "samples": 12,
+        "p50": 1146.7500000009313,
+        "p95": 2989.0999999996275
+      }
+    },
+    "d7-resident": {
+      "status": "passed",
+      "errors": [],
+      "request_failures": [],
+      "external_requests": [],
+      "map_sha256": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+      "requested_resident": true,
+      "chromium": "156.0.8078.79",
+      "service_shutdown_code": -15,
+      "controlled_draw_intervals_ms": {
+        "samples": 12,
+        "p50": 1026.550000000745,
+        "p95": 3210.4000000003725
+      }
+    }
+  }
+}

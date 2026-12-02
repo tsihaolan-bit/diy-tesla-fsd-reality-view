@@ -1,0 +1,1494 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "error": null,
+  "case": "capture-01",
+  "prefix_seconds": null,
+  "repeat": 1,
+  "stages": {
+    "unpack_stage": {
+      "start_ns": "11210175900291",
+      "exit_code": 0,
+      "end_ns": "11211879827997",
+      "elapsed_ms": 1703.928
+    },
+    "b_sync": {
+      "start_ns": "11211879896390",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "build-recording",
+        "--manifest",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/capture/capture.json",
+        "--calibration",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/capture/calibration.json",
+        "--output",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/rig",
+        "--mode",
+        "diagnostic",
+        "--tolerance-ns",
+        "20000000"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round7/live-2000/peers/B",
+      "log": "b_sync.log",
+      "end_ns": "11269370108184",
+      "elapsed_ms": 57490.212
+    },
+    "b_validate": {
+      "start_ns": "11269370905059",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.sensors",
+        "validate-recording",
+        "--data",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/rig"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round7/live-2000/peers/B",
+      "log": "b_validate.log",
+      "end_ns": "11275260616107",
+      "elapsed_ms": 5889.711
+    },
+    "e_start": {
+      "start_ns": "11275279657017",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--offline",
+        "--port",
+        "0",
+        "--live-export",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-a-round7/live-2000/a-package",
+        "--final-cutoff-ns",
+        "1368730093379422240"
+      ],
+      "log": "e_live_server.log",
+      "end_ns": "11275458605194",
+      "elapsed_ms": 178.948
+    },
+    "d_live": {
+      "start_ns": "11279050350003",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "/workspace/scratch/diy-a-repro/cfsd/repro/demo_worker.py",
+        "--rig",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/rig",
+        "--inbox",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/packets",
+        "--session",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/d",
+        "--pace",
+        "source",
+        "--voxel",
+        "0.08",
+        "--samples",
+        "12000",
+        "--points",
+        "40000",
+        "--camera",
+        "front",
+        "--b-checkout",
+        "/workspace/scratch/diy-a-round7/live-2000/peers/B",
+        "--capture",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/capture",
+        "--fault",
+        "normal",
+        "--delay-ms",
+        "2000",
+        "--warm-export"
+      ],
+      "log": "d_live.log",
+      "cwd": "/workspace/scratch/diy-a-round7/live-2000/peers/D",
+      "end_ns": "11324940446332",
+      "elapsed_ms": 45890.096
+    },
+    "e_catchup": {
+      "start_ns": "11324951552944",
+      "exit_code": 0,
+      "end_ns": "11342344788234",
+      "elapsed_ms": 17393.235
+    },
+    "e_camera_switch": {
+      "start_ns": "11342344868465",
+      "exit_code": 0,
+      "end_ns": "11350778231161",
+      "elapsed_ms": 8433.363
+    },
+    "e_history": {
+      "start_ns": "11350792664340",
+      "exit_code": 0,
+      "end_ns": "11371630750799",
+      "elapsed_ms": 20838.086
+    },
+    "e_catalog": {
+      "start_ns": "11373199263220",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round7/live-2000/capture-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-a-round7/live-2000/a-package",
+        "--offline",
+        "--inspect"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round7/live-2000/peers/E",
+      "log": "catalog.json",
+      "end_ns": "11373427742562",
+      "elapsed_ms": 228.479
+    }
+  },
+  "metrics_ms": {
+    "first_geometry_from_fusion_ms": 3648.331,
+    "fusion_ms": 23753.992,
+    "d_stream_wall_ms": 45890.096,
+    "offline_to_complete_scene_ms": 114572.789,
+    "last_input_to_final_geometry_ms": 12232.135,
+    "offline_to_first_viewer_frame_ms": 82817.669,
+    "first_pixel_lead_over_last_input_ms": 19522.985,
+    "last_input_to_catchup_ms": 29794.557,
+    "camera_switch_ms": 6527.467,
+    "offline_to_final_interactive_ms": 138718.183,
+    "history_side_switch_ms": 2987.947712,
+    "unpack_stage_ms": 1703.928,
+    "b_sync_ms": 57490.212,
+    "e_start_ms": 178.948
+  },
+  "offline_start_ns": "11210175864754",
+  "input": {
+    "scene_id": "rtabmap-az3-indoor",
+    "source": "public_dataset",
+    "source_snapshot_id": "rtabmap-az3-60s-30s",
+    "capture_provenance": {
+      "acquisition": "public_dataset",
+      "container": "rosbag2_sqlite3",
+      "nature": "real"
+    },
+    "clock_domain": "rtabmap_original_ros_header_ns",
+    "recording": null,
+    "recording_format": "1.0",
+    "original_checksums_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+    "original_capture_sha256": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+    "prefix_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+    "source_frames_total": 198,
+    "prefix_seconds": null,
+    "source_nominal_duration_ns": null,
+    "capture_wall_duration_ns": null,
+    "capture_wall_metadata": null,
+    "capture_wall_clock_domain": null,
+    "capture_wall_basis": null,
+    "capture_wall_start_ns": null,
+    "capture_wall_end_ns": null,
+    "capture_wall_to_host_offset_ns": null,
+    "source_descriptor": {
+      "source_url": "https://github.com/introlab/rtabmap_ros/releases/download/0.23.13/demo_mapping_bag.zip",
+      "archive_sha256": "efed08b29c3196e095f5e54d1bb0020c25b7126b2cf5b6c52f4db79d9ac53b8b",
+      "source_scene": "indoor_mobile_robot",
+      "source_license": "official example for local reproduction; bag has no explicit media redistribution license",
+      "sensor": "registered OpenNI RGB-D with recorded CameraInfo; separate onboard 2D LaserScan not used",
+      "depth_source": "measured registered OpenNI optical Z: ROS 32FC1 inverse-depth PNG to uint16 mm",
+      "pose_source": "causal wheel odometry and recorded head TF chain in odom, not ground truth",
+      "robot": "IntRoLab AZIMUT-3 indoor demonstration"
+    },
+    "source_variant": null,
+    "seed": null,
+    "window_origin_ns": "1368730063392822853",
+    "prefix_cutoff_ns": "1368730093379422240",
+    "earliest_exposure_ns": "1368730063392822853",
+    "latest_exposure_ns": "1368730093379389460",
+    "exposure_span_ns": "29986566607",
+    "camera_counts": {
+      "front": 198
+    },
+    "file_count": 596,
+    "resolutions": [
+      [
+        640,
+        480
+      ]
+    ]
+  },
+  "admission_selection": "diagnostic",
+  "admission": {
+    "schema_version": "2.0",
+    "mode": "diagnostic",
+    "published": true,
+    "capture_provenance": {
+      "acquisition": "public_dataset",
+      "container": "rosbag2_sqlite3",
+      "nature": "real",
+      "basis": "explicit"
+    },
+    "input_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+    "readable_camera_ids": [
+      "front"
+    ],
+    "missing_camera_ids": [],
+    "multi_camera_synchronized": false,
+    "geometry_available": true,
+    "exact_groups": 0,
+    "tolerance_ns": "20000000",
+    "native_loader": {
+      "master_groups": 198,
+      "comparable_multicamera_groups": 0,
+      "exact_only": 0,
+      "native_only": 0
+    },
+    "skew_candidates": {},
+    "rejection_reasons": {}
+  },
+  "rig_observations_sha256": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+  "wait_screen_seen_ns": "11278985239265",
+  "e_adapter": "E native live session with Spark pixel checks",
+  "sampled_d_peak_rss_kib": 49736,
+  "browser_paint_events": [
+    {
+      "type": "geometry_first_paint",
+      "elapsed_ms": 14420,
+      "index": 1,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730063392850739",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "geometry_cutoff_ns": "1368730063392850739",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0000",
+      "captured_at_ns": "1368730063392822853",
+      "view": "follow",
+      "selected_elapsed_ms": 4370.5999999996275,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 4303.799999998882,
+        "http_headers_ms": 4360,
+        "http_parsed_ms": 4361.199999999255,
+        "cold_renderer": true,
+        "original_decoded_ms": 4442.9000000003725,
+        "frame_prepared_ms": 12152.400000000373,
+        "static_init_started_ms": 5545.5999999996275,
+        "static_decoded_ms": 6009.799999998882,
+        "renderer_started_ms": 4377.199999999255,
+        "renderer_ready_ms": 6011.0999999996275
+      },
+      "changed_pixels": 6598,
+      "width": 198,
+      "height": 123,
+      "static_splats": 4189,
+      "eye": [
+        0.08050104076876807,
+        0.34999999999999987,
+        0.6449958003236496
+      ],
+      "camera": "tesla",
+      "readback_ms": 1850,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999991,
+          0.3499999999999997,
+          0
+        ],
+        "target": [
+          1.4000000000000001,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 4364.9000000003725,
+      "host_observed_ns": "11292993533789"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 14421.5,
+      "index": 1,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730063392850739",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "geometry_cutoff_ns": "1368730063392850739",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0000",
+      "captured_at_ns": "1368730063392822853",
+      "view": "follow",
+      "selected_elapsed_ms": 4370.5999999996275,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 4303.799999998882,
+        "http_headers_ms": 4360,
+        "http_parsed_ms": 4361.199999999255,
+        "cold_renderer": true,
+        "original_decoded_ms": 4442.9000000003725,
+        "frame_prepared_ms": 12152.400000000373,
+        "static_init_started_ms": 5545.5999999996275,
+        "static_decoded_ms": 6009.799999998882,
+        "renderer_started_ms": 4377.199999999255,
+        "renderer_ready_ms": 6011.0999999996275
+      },
+      "changed_pixels": 6598,
+      "width": 198,
+      "height": 123,
+      "static_splats": 4189,
+      "eye": [
+        0.08050104076876807,
+        0.34999999999999987,
+        0.6449958003236496
+      ],
+      "camera": "tesla",
+      "readback_ms": 1850,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999991,
+          0.3499999999999997,
+          0
+        ],
+        "target": [
+          1.4000000000000001,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 4364.9000000003725,
+      "host_observed_ns": "11292994935916"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 26618.199999999255,
+      "index": 54,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730071483766425",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730070964096942",
+      "geometry_cutoff_ns": "1368730070964096942",
+      "geometry_age_ns": "519669483",
+      "sensor_id": "front",
+      "frame_id": "az3-0065",
+      "captured_at_ns": "1368730071483766425",
+      "view": "follow",
+      "selected_elapsed_ms": 14485.900000000373,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 14379.799999998882,
+        "http_headers_ms": 14484.799999998882,
+        "http_parsed_ms": 14485.799999998882,
+        "cold_renderer": true,
+        "original_decoded_ms": 14523.199999999255,
+        "frame_prepared_ms": 21841.699999999255,
+        "static_init_started_ms": 16020.699951171875,
+        "static_decoded_ms": 21580.099951172248,
+        "renderer_started_ms": 14487.799999998882,
+        "renderer_ready_ms": 21596
+      },
+      "changed_pixels": 23603,
+      "width": 198,
+      "height": 123,
+      "static_splats": 20748,
+      "eye": [
+        -0.2392071114245789,
+        0.3503099999999997,
+        -1.6672317559073329
+      ],
+      "camera": "tesla",
+      "readback_ms": 4343.4000000003725,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730070964096942",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999994,
+          0.3499999999999997,
+          0
+        ],
+        "target": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 14485.799999998882,
+      "host_observed_ns": "11305182412234"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 40670.59999999963,
+      "index": 126,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730082581008482",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730082581008482",
+      "geometry_cutoff_ns": "1368730082581008482",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0155",
+      "captured_at_ns": "1368730082581008482",
+      "view": "follow",
+      "selected_elapsed_ms": 28475.900000000373,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 28404.599999999627,
+        "http_headers_ms": 28474,
+        "http_parsed_ms": 28475.799999998882,
+        "cold_renderer": true,
+        "original_decoded_ms": 28533.099999999627,
+        "frame_prepared_ms": 29260,
+        "static_init_started_ms": 28964.800048828125,
+        "static_decoded_ms": 29215.800048828125,
+        "renderer_started_ms": 28494,
+        "renderer_ready_ms": 29244.400000000373
+      },
+      "changed_pixels": 24191,
+      "width": 198,
+      "height": 123,
+      "static_splats": 40000,
+      "eye": [
+        -0.6005120478088967,
+        0.35124999999999945,
+        -6.877429758201856
+      ],
+      "camera": "tesla",
+      "readback_ms": 5350.0999999996275,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730082581008482",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999982,
+          0.3499999999999995,
+          0
+        ],
+        "target": [
+          1.4000000000000004,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 28475.799999998882,
+      "host_observed_ns": "11319249691345"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 52533.59999999963,
+      "index": 172,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730089308659784",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730084380099826",
+      "geometry_cutoff_ns": "1368730084380099826",
+      "geometry_age_ns": "4928559958",
+      "sensor_id": "front",
+      "frame_id": "az3-0212",
+      "captured_at_ns": "1368730089308659784",
+      "view": "follow",
+      "selected_elapsed_ms": 40671.40000000037,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 31183.900000000373,
+        "http_headers_ms": 31249.5,
+        "http_parsed_ms": 31253.799999998882,
+        "cold_renderer": true,
+        "original_decoded_ms": 40820.40000000037,
+        "frame_prepared_ms": 45938.5,
+        "static_init_started_ms": 41250.29990234226,
+        "static_decoded_ms": 41487.39990234375,
+        "renderer_started_ms": 40723.09999999963,
+        "renderer_ready_ms": 41509
+      },
+      "changed_pixels": 24192,
+      "width": 198,
+      "height": 123,
+      "static_splats": 40000,
+      "eye": [
+        -0.6345161727685482,
+        0.35087999999999947,
+        -7.688142593053458
+      ],
+      "camera": "tesla",
+      "readback_ms": 6274.5999999996275,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730084380099826",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999977,
+          0.3499999999999995,
+          0
+        ],
+        "target": [
+          1.4000000000000008,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 31253.799999998882,
+      "host_observed_ns": "11331120936472"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 63726.29999999888,
+      "index": 201,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730093379422240",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "geometry_cutoff_ns": "1368730093379422240",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0246",
+      "captured_at_ns": "1368730093379389460",
+      "view": "follow",
+      "selected_elapsed_ms": 52534.40000000037,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 46561.90000000037,
+        "http_headers_ms": 46655.29999999888,
+        "http_parsed_ms": 46660.5,
+        "cold_renderer": true,
+        "original_decoded_ms": 52614.699999999255,
+        "frame_prepared_ms": 53407,
+        "static_init_started_ms": 53147.7999511715,
+        "static_decoded_ms": 53350.7999511715,
+        "renderer_started_ms": 52568,
+        "renderer_ready_ms": 53366.40000000037
+      },
+      "changed_pixels": 22638,
+      "width": 198,
+      "height": 123,
+      "static_splats": 40000,
+      "eye": [
+        -0.9466997435920914,
+        0.3512499999999993,
+        -11.728936767838663
+      ],
+      "camera": "tesla",
+      "readback_ms": 6038.200000001118,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999998,
+          0.3499999999999993,
+          -2.220446049250313e-16
+        ],
+        "target": [
+          1.3999999999999997,
+          -2.168404344971009e-19,
+          -2.220446049250313e-16
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 46660.59999999963,
+      "host_observed_ns": "11342311075684"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 70308.40000000037,
+      "index": 201,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730093379422240",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "geometry_cutoff_ns": "1368730093379422240",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0246",
+      "captured_at_ns": "1368730093379389460",
+      "view": "side",
+      "selected_elapsed_ms": 63966.199999999255,
+      "view_input_elapsed_ms": 63965.59999999963,
+      "stages": {
+        "request_started_ms": 46561.90000000037,
+        "http_headers_ms": 46655.29999999888,
+        "http_parsed_ms": 46660.5,
+        "cold_renderer": false,
+        "frame_prepared_ms": 63969.29999999888,
+        "original_decoded_ms": 63971.59999999963
+      },
+      "changed_pixels": 22938,
+      "width": 198,
+      "height": 123,
+      "static_splats": 40000,
+      "eye": [
+        0.19182362770752048,
+        0.40125,
+        -11.919369257200554
+      ],
+      "camera": "side",
+      "readback_ms": 4855.800000000745,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999996,
+          0.4,
+          1.1500000000000001
+        ],
+        "target": [
+          1.1999999999999993,
+          -2.168404344971009e-19,
+          2.220446049250313e-16
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 46660.59999999963,
+      "host_observed_ns": "11348868123395"
+    },
+    {
+      "type": "view_switch_drawn",
+      "elapsed_ms": 70308.90000000037,
+      "index": 201,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730093379422240",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "geometry_cutoff_ns": "1368730093379422240",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0246",
+      "captured_at_ns": "1368730093379389460",
+      "view": "side",
+      "selected_elapsed_ms": 63966.199999999255,
+      "view_input_elapsed_ms": 63965.59999999963,
+      "stages": {
+        "request_started_ms": 46561.90000000037,
+        "http_headers_ms": 46655.29999999888,
+        "http_parsed_ms": 46660.5,
+        "cold_renderer": false,
+        "frame_prepared_ms": 63969.29999999888,
+        "original_decoded_ms": 63971.59999999963
+      },
+      "changed_pixels": 22938,
+      "width": 198,
+      "height": 123,
+      "static_splats": 40000,
+      "eye": [
+        0.19182362770752048,
+        0.40125,
+        -11.919369257200554
+      ],
+      "camera": "side",
+      "readback_ms": 4855.800000000745,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999996,
+          0.4,
+          1.1500000000000001
+        ],
+        "target": [
+          1.1999999999999993,
+          -2.168404344971009e-19,
+          2.220446049250313e-16
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 46660.59999999963,
+      "host_observed_ns": "11348870328653"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 84030.59999999963,
+      "index": 1,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730063392850739",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "geometry_cutoff_ns": "1368730063392850739",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0000",
+      "captured_at_ns": "1368730063392822853",
+      "view": "side",
+      "selected_elapsed_ms": 81416.09999999963,
+      "view_input_elapsed_ms": 81415.90000000037,
+      "stages": {
+        "request_started_ms": 4303.799999998882,
+        "http_headers_ms": 4360,
+        "http_parsed_ms": 4361.199999999255,
+        "cold_renderer": false,
+        "frame_prepared_ms": 81639.09999999963,
+        "original_decoded_ms": 81657.90000000037
+      },
+      "changed_pixels": 7409,
+      "width": 198,
+      "height": 123,
+      "static_splats": 4189,
+      "eye": [
+        1.2092626812231064,
+        0.40000000000000013,
+        0.4033407589137292
+      ],
+      "camera": "side",
+      "readback_ms": 915.2999999988824,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "local_pose": {
+        "eye": [
+          -0.55,
+          0.40000000000000013,
+          1.1499999999999997
+        ],
+        "target": [
+          1.2,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 4364.9000000003725,
+      "host_observed_ns": "11362625838593"
+    },
+    {
+      "type": "view_switch_drawn",
+      "elapsed_ms": 84031.40000000037,
+      "index": 1,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730063392850739",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "geometry_cutoff_ns": "1368730063392850739",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0000",
+      "captured_at_ns": "1368730063392822853",
+      "view": "side",
+      "selected_elapsed_ms": 81416.09999999963,
+      "view_input_elapsed_ms": 81415.90000000037,
+      "stages": {
+        "request_started_ms": 4303.799999998882,
+        "http_headers_ms": 4360,
+        "http_parsed_ms": 4361.199999999255,
+        "cold_renderer": false,
+        "frame_prepared_ms": 81639.09999999963,
+        "original_decoded_ms": 81657.90000000037
+      },
+      "changed_pixels": 7409,
+      "width": 198,
+      "height": 123,
+      "static_splats": 4189,
+      "eye": [
+        1.2092626812231064,
+        0.40000000000000013,
+        0.4033407589137292
+      ],
+      "camera": "side",
+      "readback_ms": 915.2999999988824,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "local_pose": {
+        "eye": [
+          -0.55,
+          0.40000000000000013,
+          1.1499999999999997
+        ],
+        "target": [
+          1.2,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 4364.9000000003725,
+      "host_observed_ns": "11362629590741"
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 91128.59999999963,
+      "index": 201,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730093379422240",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "geometry_cutoff_ns": "1368730093379422240",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0246",
+      "captured_at_ns": "1368730093379389460",
+      "view": "side",
+      "selected_elapsed_ms": 86047.09999999963,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 46561.90000000037,
+        "http_headers_ms": 46655.29999999888,
+        "http_parsed_ms": 46660.5,
+        "cold_renderer": false,
+        "frame_prepared_ms": 86050.69999999925,
+        "original_decoded_ms": 86064.69999999925
+      },
+      "changed_pixels": 22937,
+      "width": 198,
+      "height": 123,
+      "static_splats": 40000,
+      "eye": [
+        0.19182362770752026,
+        0.40125,
+        -11.919369257200554
+      ],
+      "camera": "side",
+      "readback_ms": 2991.9000000003725,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999996,
+          0.4,
+          1.1499999999999997
+        ],
+        "target": [
+          1.1999999999999993,
+          -2.168404344971009e-19,
+          2.220446049250313e-16
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 46660.59999999963,
+      "host_observed_ns": "11369713101746"
+    }
+  ],
+  "first_geometry": {
+    "event": "applied",
+    "host_ns": "11282698680720",
+    "sequence": 0,
+    "cutoff_ns": "1368730063392850739",
+    "snapshot": {
+      "path": "s00000",
+      "observation_cutoff_ns": "1368730063392850739",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739"
+    },
+    "has_snapshot": true,
+    "sampled": 12000,
+    "valid_measurements": 225786,
+    "discarded_samples": 213786,
+    "evicted_voxels": 0,
+    "static_points": 4189,
+    "fusion_ms": 17.584307001015986,
+    "decode_backproject_ms": 95.87520599961863,
+    "build_export_ms": 75.06053100041754,
+    "snapshot_ms": 35.139286001140135,
+    "spz_web_ms": 39.919151000503916,
+    "index_ms": 0.28283199935685843,
+    "packed_voxel_keys": false,
+    "peak_rss_kib": 45280,
+    "coverage": {},
+    "wall_ms": 203.2948470005067,
+    "ready_unix_ns": "1796181021367543510",
+    "packet_arrival_ns": "11282477900523"
+  },
+  "last_input": {
+    "event": "arrival",
+    "host_ns": "11324233642299",
+    "sequence": 197,
+    "observation_cutoff_ns": "1368730093379422240",
+    "arrival_ns": "11312516519097",
+    "scheduled_host_ns": "11312514927797",
+    "queued": 1,
+    "source_frame_ids": [
+      "az3-0246"
+    ],
+    "primary_missing": false,
+    "sent_ns": "11310514927797",
+    "planned_receive_ns": "11312514927797",
+    "duplicate": false
+  },
+  "final_geometry": {
+    "event": "applied",
+    "host_ns": "11324748653986",
+    "sequence": 197,
+    "cutoff_ns": "1368730093379422240",
+    "snapshot": {
+      "path": "s00197",
+      "observation_cutoff_ns": "1368730093379422240",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240"
+    },
+    "has_snapshot": true,
+    "sampled": 12000,
+    "valid_measurements": 247545,
+    "discarded_samples": 235545,
+    "evicted_voxels": 17,
+    "static_points": 40000,
+    "fusion_ms": 128.769545999603,
+    "decode_backproject_ms": 68.85672200041881,
+    "build_export_ms": 187.81441200007976,
+    "snapshot_ms": 64.08103200010373,
+    "spz_web_ms": 123.73096299961617,
+    "index_ms": 59.53009699987888,
+    "packed_voxel_keys": false,
+    "peak_rss_kib": 49736,
+    "coverage": {},
+    "wall_ms": 506.3964999990276,
+    "ready_unix_ns": "1796181063409386209",
+    "packet_arrival_ns": "11312516519097"
+  },
+  "d_summary": {
+    "received_batches": 198,
+    "applied_batches": 198,
+    "duplicates": 0,
+    "out_of_order": 0,
+    "missing_primary": 0,
+    "snapshots": 7,
+    "queue_peak": 1,
+    "max_process_rss_kib": 49736,
+    "input_schedule_span_ms": 30038.619,
+    "direct_source_origin": "1368730063392850739",
+    "d_fusion_total_ms": 23753.992,
+    "discarded_samples": 43575447,
+    "evicted_voxels": 25072
+  },
+  "sender_origin_ns": "11280477277170",
+  "first_valid_pixels": {
+    "type": "geometry_first_paint",
+    "elapsed_ms": 14420,
+    "index": 1,
+    "clock_domain": "rtabmap_original_ros_header_ns",
+    "cutoff_ns": "1368730063392850739",
+    "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+    "geometry_cutoff_ns": "1368730063392850739",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "az3-0000",
+    "captured_at_ns": "1368730063392822853",
+    "view": "follow",
+    "selected_elapsed_ms": 4370.5999999996275,
+    "view_input_elapsed_ms": null,
+    "stages": {
+      "request_started_ms": 4303.799999998882,
+      "http_headers_ms": 4360,
+      "http_parsed_ms": 4361.199999999255,
+      "cold_renderer": true,
+      "original_decoded_ms": 4442.9000000003725,
+      "frame_prepared_ms": 12152.400000000373,
+      "static_init_started_ms": 5545.5999999996275,
+      "static_decoded_ms": 6009.799999998882,
+      "renderer_started_ms": 4377.199999999255,
+      "renderer_ready_ms": 6011.0999999996275
+    },
+    "changed_pixels": 6598,
+    "width": 198,
+    "height": 123,
+    "static_splats": 4189,
+    "eye": [
+      0.08050104076876807,
+      0.34999999999999987,
+      0.6449958003236496
+    ],
+    "camera": "tesla",
+    "readback_ms": 1850,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739",
+    "local_pose": {
+      "eye": [
+        -0.6499999999999991,
+        0.3499999999999997,
+        0
+      ],
+      "target": [
+        1.4000000000000001,
+        0,
+        0
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 4364.9000000003725,
+    "host_observed_ns": "11292993533789"
+  },
+  "final_valid_pixels": {
+    "type": "view_drawn",
+    "elapsed_ms": 63726.29999999888,
+    "index": 201,
+    "clock_domain": "rtabmap_original_ros_header_ns",
+    "cutoff_ns": "1368730093379422240",
+    "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "geometry_cutoff_ns": "1368730093379422240",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "az3-0246",
+    "captured_at_ns": "1368730093379389460",
+    "view": "follow",
+    "selected_elapsed_ms": 52534.40000000037,
+    "view_input_elapsed_ms": null,
+    "stages": {
+      "request_started_ms": 46561.90000000037,
+      "http_headers_ms": 46655.29999999888,
+      "http_parsed_ms": 46660.5,
+      "cold_renderer": true,
+      "original_decoded_ms": 52614.699999999255,
+      "frame_prepared_ms": 53407,
+      "static_init_started_ms": 53147.7999511715,
+      "static_decoded_ms": 53350.7999511715,
+      "renderer_started_ms": 52568,
+      "renderer_ready_ms": 53366.40000000037
+    },
+    "changed_pixels": 22638,
+    "width": 198,
+    "height": 123,
+    "static_splats": 40000,
+    "eye": [
+      -0.9466997435920914,
+      0.3512499999999993,
+      -11.728936767838663
+    ],
+    "camera": "tesla",
+    "readback_ms": 6038.200000001118,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "local_pose": {
+      "eye": [
+        -0.6499999999999998,
+        0.3499999999999993,
+        -2.220446049250313e-16
+      ],
+      "target": [
+        1.3999999999999997,
+        -2.168404344971009e-19,
+        -2.220446049250313e-16
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 46660.59999999963,
+    "host_observed_ns": "11342311075684"
+  },
+  "first_pixels_before_last_input": true,
+  "first_pixels_from_first_chunk": true,
+  "camera_switch": {
+    "type": "view_switch_drawn",
+    "elapsed_ms": 70308.90000000037,
+    "index": 201,
+    "clock_domain": "rtabmap_original_ros_header_ns",
+    "cutoff_ns": "1368730093379422240",
+    "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "geometry_cutoff_ns": "1368730093379422240",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "az3-0246",
+    "captured_at_ns": "1368730093379389460",
+    "view": "side",
+    "selected_elapsed_ms": 63966.199999999255,
+    "view_input_elapsed_ms": 63965.59999999963,
+    "stages": {
+      "request_started_ms": 46561.90000000037,
+      "http_headers_ms": 46655.29999999888,
+      "http_parsed_ms": 46660.5,
+      "cold_renderer": false,
+      "frame_prepared_ms": 63969.29999999888,
+      "original_decoded_ms": 63971.59999999963
+    },
+    "changed_pixels": 22938,
+    "width": 198,
+    "height": 123,
+    "static_splats": 40000,
+    "eye": [
+      0.19182362770752048,
+      0.40125,
+      -11.919369257200554
+    ],
+    "camera": "side",
+    "readback_ms": 4855.800000000745,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "local_pose": {
+      "eye": [
+        -0.5499999999999996,
+        0.4,
+        1.1500000000000001
+      ],
+      "target": [
+        1.1999999999999993,
+        -2.168404344971009e-19,
+        2.220446049250313e-16
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 46660.59999999963
+  },
+  "final_interaction_event": {
+    "type": "final_snapshot_interaction_ready",
+    "elapsed_ms": 70309.09999999963,
+    "index": 201,
+    "clock_domain": "rtabmap_original_ros_header_ns",
+    "cutoff_ns": "1368730093379422240",
+    "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "geometry_cutoff_ns": "1368730093379422240",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "az3-0246",
+    "captured_at_ns": "1368730093379389460",
+    "view": "side",
+    "selected_elapsed_ms": 63966.199999999255,
+    "view_input_elapsed_ms": 63965.59999999963,
+    "stages": {
+      "request_started_ms": 46561.90000000037,
+      "http_headers_ms": 46655.29999999888,
+      "http_parsed_ms": 46660.5,
+      "cold_renderer": false,
+      "frame_prepared_ms": 63969.29999999888,
+      "original_decoded_ms": 63971.59999999963
+    },
+    "changed_pixels": 22938,
+    "width": 198,
+    "height": 123,
+    "static_splats": 40000,
+    "eye": [
+      0.19182362770752048,
+      0.40125,
+      -11.919369257200554
+    ],
+    "camera": "side",
+    "readback_ms": 4855.800000000745,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "local_pose": {
+      "eye": [
+        -0.5499999999999996,
+        0.4,
+        1.1500000000000001
+      ],
+      "target": [
+        1.1999999999999993,
+        -2.168404344971009e-19,
+        2.220446049250313e-16
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 46660.59999999963
+  },
+  "e_live_status": {
+    "live": true,
+    "realtime": true,
+    "transport_lost": false,
+    "final_ready": true,
+    "renderer_cache": 2,
+    "event_cache": 28,
+    "discarded": 0,
+    "sequence": 197,
+    "latest_cutoff_ns": "1368730093379422240"
+  },
+  "verified_original": {
+    "camera_id": "front",
+    "frame_id": "az3-0246",
+    "exposure_ns": "1368730093379389460",
+    "clock_domain": "rtabmap_original_ros_header_ns",
+    "rgb_sha256": "70a9ff8186ada391e450badb33a11ed81838abf35bb5f3fe14010be209657acb",
+    "display_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+    "geometry_cutoff_ns": "1368730093379422240",
+    "replay_cutoff_ns": "1368730093379422240"
+  },
+  "latency": {
+    "added_delay_ms": 2000,
+    "sender_origin_ns": "11280477277170",
+    "source_origin_ns": "1368730063392850739",
+    "last_send_ns": "11310514927797",
+    "last_receive_ns": "11312516519097",
+    "sender_schedule_span_ms": 30037.651,
+    "transport_peak_in_flight": 15,
+    "transport_batch_count": 198,
+    "send_to_receive_all_batches": {
+      "samples": 198,
+      "median_ms": 2001.48,
+      "p95_ms": 2029.896,
+      "max_ms": 2100.682
+    },
+    "receive_to_draw_visible": {
+      "samples": 5,
+      "median_ms": 17552.003,
+      "p95_ms": 29794.557,
+      "max_ms": 29794.557
+    },
+    "send_to_draw_visible": {
+      "samples": 5,
+      "median_ms": 19558.514,
+      "p95_ms": 31796.148,
+      "max_ms": 31796.148
+    },
+    "first_draw_since_send_origin_ms": 12517.659,
+    "last_draw_since_send_origin_ms": 61833.799,
+    "tail_since_last_receive_ms": 29794.557,
+    "tail_since_last_send_ms": 31796.148,
+    "rendered": [
+      {
+        "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+        "batch_sequence": 0,
+        "source_frame_ids": [
+          "az3-0000"
+        ],
+        "displayed_rgb_id": "az3-0000",
+        "displayed_rgb_ns": "1368730063392822853",
+        "geometry_cutoff_ns": "1368730063392850739",
+        "sent_host_ns": "11280477277170",
+        "received_host_ns": "11282477900523",
+        "drawn_host_ns": "11292994935916",
+        "drawn_since_start_ms": 12517.659,
+        "geometry_source_relative_ms": 0.0,
+        "send_to_receive_ms": 2000.623,
+        "receive_to_draw_ms": 10517.035,
+        "send_to_draw_ms": 12517.659,
+        "source_head_minus_geometry_ms": 12424.587,
+        "changed_pixels": 6598,
+        "viewer_stages": {
+          "request_started_ms": 4303.799999998882,
+          "http_headers_ms": 4360,
+          "http_parsed_ms": 4361.199999999255,
+          "cold_renderer": true,
+          "original_decoded_ms": 4442.9000000003725,
+          "frame_prepared_ms": 12152.400000000373,
+          "static_init_started_ms": 5545.5999999996275,
+          "static_decoded_ms": 6009.799999998882,
+          "renderer_started_ms": 4377.199999999255,
+          "renderer_ready_ms": 6011.0999999996275
+        }
+      },
+      {
+        "geometry_id": "rtabmap-az3-60s-30s@1368730070964096942",
+        "batch_sequence": 49,
+        "source_frame_ids": [
+          "az3-0061"
+        ],
+        "displayed_rgb_id": "az3-0065",
+        "displayed_rgb_ns": "1368730071483766425",
+        "geometry_cutoff_ns": "1368730070964096942",
+        "sent_host_ns": "11288059029001",
+        "received_host_ns": "11290062760790",
+        "drawn_host_ns": "11305182412234",
+        "drawn_since_start_ms": 24705.135,
+        "geometry_source_relative_ms": 7571.246,
+        "send_to_receive_ms": 2003.732,
+        "receive_to_draw_ms": 15119.651,
+        "send_to_draw_ms": 17123.383,
+        "source_head_minus_geometry_ms": 17013.433,
+        "changed_pixels": 23603,
+        "viewer_stages": {
+          "request_started_ms": 14379.799999998882,
+          "http_headers_ms": 14484.799999998882,
+          "http_parsed_ms": 14485.799999998882,
+          "cold_renderer": true,
+          "original_decoded_ms": 14523.199999999255,
+          "frame_prepared_ms": 21841.699999999255,
+          "static_init_started_ms": 16020.699951171875,
+          "static_decoded_ms": 21580.099951172248,
+          "renderer_started_ms": 14487.799999998882,
+          "renderer_ready_ms": 21596
+        }
+      },
+      {
+        "geometry_id": "rtabmap-az3-60s-30s@1368730082581008482",
+        "batch_sequence": 124,
+        "source_frame_ids": [
+          "az3-0155"
+        ],
+        "displayed_rgb_id": "az3-0155",
+        "displayed_rgb_ns": "1368730082581008482",
+        "geometry_cutoff_ns": "1368730082581008482",
+        "sent_host_ns": "11299691177242",
+        "received_host_ns": "11301697687860",
+        "drawn_host_ns": "11319249691345",
+        "drawn_since_start_ms": 38772.414,
+        "geometry_source_relative_ms": 19188.158,
+        "send_to_receive_ms": 2006.511,
+        "receive_to_draw_ms": 17552.003,
+        "send_to_draw_ms": 19558.514,
+        "source_head_minus_geometry_ms": 10798.414,
+        "changed_pixels": 24191,
+        "viewer_stages": {
+          "request_started_ms": 28404.599999999627,
+          "http_headers_ms": 28474,
+          "http_parsed_ms": 28475.799999998882,
+          "cold_renderer": true,
+          "original_decoded_ms": 28533.099999999627,
+          "frame_prepared_ms": 29260,
+          "static_init_started_ms": 28964.800048828125,
+          "static_decoded_ms": 29215.800048828125,
+          "renderer_started_ms": 28494,
+          "renderer_ready_ms": 29244.400000000373
+        }
+      },
+      {
+        "geometry_id": "rtabmap-az3-60s-30s@1368730084380099826",
+        "batch_sequence": 136,
+        "source_frame_ids": [
+          "az3-0170"
+        ],
+        "displayed_rgb_id": "az3-0212",
+        "displayed_rgb_ns": "1368730089308659784",
+        "geometry_cutoff_ns": "1368730084380099826",
+        "sent_host_ns": "11301466705308",
+        "received_host_ns": "11303470662222",
+        "drawn_host_ns": "11331120936472",
+        "drawn_since_start_ms": 50643.659,
+        "geometry_source_relative_ms": 20987.249,
+        "send_to_receive_ms": 2003.957,
+        "receive_to_draw_ms": 27650.274,
+        "send_to_draw_ms": 29654.231,
+        "source_head_minus_geometry_ms": 8999.322,
+        "changed_pixels": 24192,
+        "viewer_stages": {
+          "request_started_ms": 31183.900000000373,
+          "http_headers_ms": 31249.5,
+          "http_parsed_ms": 31253.799999998882,
+          "cold_renderer": true,
+          "original_decoded_ms": 40820.40000000037,
+          "frame_prepared_ms": 45938.5,
+          "static_init_started_ms": 41250.29990234226,
+          "static_decoded_ms": 41487.39990234375,
+          "renderer_started_ms": 40723.09999999963,
+          "renderer_ready_ms": 41509
+        }
+      },
+      {
+        "geometry_id": "rtabmap-az3-60s-30s@1368730093379422240",
+        "batch_sequence": 197,
+        "source_frame_ids": [
+          "az3-0246"
+        ],
+        "displayed_rgb_id": "az3-0246",
+        "displayed_rgb_ns": "1368730093379389460",
+        "geometry_cutoff_ns": "1368730093379422240",
+        "sent_host_ns": "11310514927797",
+        "received_host_ns": "11312516519097",
+        "drawn_host_ns": "11342311075684",
+        "drawn_since_start_ms": 61833.799,
+        "geometry_source_relative_ms": 29986.572,
+        "send_to_receive_ms": 2001.591,
+        "receive_to_draw_ms": 29794.557,
+        "send_to_draw_ms": 31796.148,
+        "source_head_minus_geometry_ms": 0.0,
+        "changed_pixels": 22638,
+        "viewer_stages": {
+          "request_started_ms": 46561.90000000037,
+          "http_headers_ms": 46655.29999999888,
+          "http_parsed_ms": 46660.5,
+          "cold_renderer": true,
+          "original_decoded_ms": 52614.699999999255,
+          "frame_prepared_ms": 53407,
+          "static_init_started_ms": 53147.7999511715,
+          "static_decoded_ms": 53350.7999511715,
+          "renderer_started_ms": 52568,
+          "renderer_ready_ms": 53366.40000000037
+        }
+      }
+    ]
+  },
+  "history_operation": {
+    "phase": "after_input",
+    "pause_since_source_origin_ms": 72533.502,
+    "press_since_source_origin_ms": 79410.756,
+    "draw_since_source_origin_ms": 82398.849,
+    "resume_since_source_origin_ms": 84136.892,
+    "switch_ms": 2987.947712,
+    "resume_visible_since_source_origin_ms": 89237.763,
+    "side": {
+      "index": 1,
+      "clock_domain": "rtabmap_original_ros_header_ns",
+      "cutoff_ns": "1368730063392850739",
+      "geometry_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "geometry_cutoff_ns": "1368730063392850739",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "az3-0000",
+      "captured_at_ns": "1368730063392822853",
+      "view": "side",
+      "selected_elapsed_ms": 81416.09999999963,
+      "view_input_elapsed_ms": 81415.90000000037,
+      "original_decoded": true,
+      "geometry_active": true,
+      "changed_pixels": 7409,
+      "width": 198,
+      "height": 123,
+      "static_splats": 4189,
+      "eye": [
+        1.2092626812231064,
+        0.40000000000000013,
+        0.4033407589137292
+      ],
+      "camera": "side",
+      "readback_ms": 695.4000000003725,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendered_snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739",
+      "method": "spark_framebuffer_difference",
+      "elapsed_ms": 2987.947712
+    },
+    "held_rgb_frame_id": "az3-0000",
+    "returned_snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240"
+  },
+  "service_shutdown_code": -15,
+  "index": "d/web/index.json",
+  "index_sha256": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+  "snapshots": [
+    {
+      "path": "s00000",
+      "observation_cutoff_ns": "1368730063392850739",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730063392850739"
+    },
+    {
+      "path": "s00049",
+      "observation_cutoff_ns": "1368730070964096942",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730070964096942"
+    },
+    {
+      "path": "s00124",
+      "observation_cutoff_ns": "1368730082581008482",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730082581008482"
+    },
+    {
+      "path": "s00136",
+      "observation_cutoff_ns": "1368730084380099826",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730084380099826"
+    },
+    {
+      "path": "s00179",
+      "observation_cutoff_ns": "1368730090610098585",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730090610098585"
+    },
+    {
+      "path": "s00182",
+      "observation_cutoff_ns": "1368730091143725151",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730091143725151"
+    },
+    {
+      "path": "s00197",
+      "observation_cutoff_ns": "1368730093379422240",
+      "snapshot_id": "rtabmap-az3-60s-30s@1368730093379422240"
+    }
+  ],
+  "catalog_sha256": "bc6b15af33bf8af8d9866830988423947bc646e2a1c2d333b5abff548edbd7ba",
+  "offline_end_ns": "11373429671644",
+  "browser": {
+    "errors": [],
+    "external_requests": [],
+    "request_failures": [],
+    "chromium": "156.0.8078.79"
+  },
+  "partial_counts": {
+    "arrival": 198,
+    "applied": 198
+  },
+  "observed_d_peak_rss_kib": 49736,
+  "replay_file_count": 2300,
+  "replay_inventory_sha256": "de0817eb6475efc1ab467d12643e91dc398105f63c4f33cd6b7cdbe03b931cba"
+}

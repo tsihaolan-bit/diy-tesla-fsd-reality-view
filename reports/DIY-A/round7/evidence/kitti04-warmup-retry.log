@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 284, in <module>
+    main()
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 280, in main
+    run(args)
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 242, in run
+    event = draw_probe(page, args, record, f"single-{i}", split=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 147, in draw_probe
+    raise ValueError(f"Unexpected side geometry or vehicle at {label}: {info}")
+ValueError: Unexpected side geometry or vehicle at single-0: {'renderer': 'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'resident_meshes': 0, 'disposed_meshes': 0, 'webgl': 'WebGL 2.0 (OpenGL ES 3.0 Chromium)', 'staticSplats': 12910, 'activeSplats': 0, 'frames': 0, 'object': None, 'camera': None, 'eye': [-3, 3.4014397217004246, 10], 't': 0, 'snapshot': 'kitti04-first51@0', 'frame_index': 0, 'anchor': 'vehicle', 'startup_stages': {'static_init_started_ms': 5292, 'static_decoded_ms': 5392.200000001118}, 'errors': [], 'carGlb': False}

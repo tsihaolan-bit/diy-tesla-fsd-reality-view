@@ -1,0 +1,24 @@
+[libx264 @ 0x555e964123c0] height not divisible by 2 (2484x427)
+[vost#0:0/libx264 @ 0x555e96413f80] Error while opening encoder - maybe incorrect parameters such as bit_rate, rate, width or height.
+[vf#0:0 @ 0x555e96413580] Error sending frames to consumers: Generic error in an external library
+[vf#0:0 @ 0x555e96413580] Task finished with error code: -542398533 (Generic error in an external library)
+[vf#0:0 @ 0x555e96413580] Terminating thread with return code -542398533 (Generic error in an external library)
+[vost#0:0/libx264 @ 0x555e96413f80] Could not open encoder before EOF
+[vost#0:0/libx264 @ 0x555e96413f80] Task finished with error code: -22 (Invalid argument)
+[vost#0:0/libx264 @ 0x555e96413f80] Terminating thread with return code -22 (Invalid argument)
+[out#0/mp4 @ 0x555e96413180] Nothing was written into output file, because at least one of its streams received no packets.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 287, in <module>
+    main()
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 283, in main
+    run(args)
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 264, in run
+    status["movie"] = movie(args, records, status["events"])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/diy-a-repro/cfsd/repro/road_ghost.py", line 214, in movie
+    subprocess.run([*ffmpeg, "-framerate", "12", "-i", str(stages / "%04d.png"), "-c:v", "libx264",
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ffmpeg', '-nostdin', '-v', 'error', '-threads', '1', '-framerate', '12', '-i', '/workspace/scratch/diy-a-round7/ghost-0009-base/movie/%04d.png', '-c:v', 'libx264', '-threads', '1', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '/workspace/scratch/diy-a-round7/ghost-0009-base/side-regression.mp4']' returned non-zero exit status 187.
