@@ -48,29 +48,40 @@ def repair_current(old, bundle, base, dest, tl, obs, tmp, stage, audit):
     from export_web3d import encode_spz
 
     peak = 0
-    done = {}
+    motion = {
+        "coordinateFrame": "world_FLU",
+        "times": [f["t"] for f in tl["frames"]],
+        "types": worker.track["types"] if worker else {},
+        "tracks": [],
+        "frames": [[] for _ in tl["frames"]],
+    }
+    accepted_ids = set()
     for i, frame in enumerate(tl["frames"]):
         name = frame.get("objects")
-        if not name or name in done:
+        if not name:
             continue
         # The export may repeat the nearest object's name; use its true exposure.
         match = re.fullmatch(r"objects/f(\d+)\.spz", name)
         if not match:
             raise ValueError(f"Unexpected object path {name}")
         j = int(match[1])
+        if i != j:
+            # A nearest-exposure layer would keep a vehicle visible at its old pose.
+            frame["objects"] = None
+            continue
         item = Splat(base / name)
         keep, radii, report = clean(item, obs.evidence(item.xyz, [j]), False)
         point_count = int(keep.sum())
-        fused = 0
+        poses = []
         if worker and point_count:
-            xyz, color, radius, fused = worker.apply(
+            xyz, color, radius, poses = worker.apply_with_poses(
                 j,
                 tl["frames"][j]["t"],
                 item.xyz[keep],
                 item.rgb[keep],
                 radii[keep].max(1),
             )
-            if fused:
+            if poses:
                 (dest / name).write_bytes(
                     encode_spz(
                         xyz,
@@ -84,9 +95,10 @@ def repair_current(old, bundle, base, dest, tl, obs, tmp, stage, audit):
                     )
                 )
                 point_count = len(xyz)
-        if not fused:
+        if not poses:
             item.write(dest / name, keep, radii)
-        done[name] = point_count
+        motion["frames"][j] = poses
+        accepted_ids.update(row[0] for row in poses)
         peak = max(peak, point_count)
         audit["frames"].append(
             dict(
@@ -94,10 +106,21 @@ def repair_current(old, bundle, base, dest, tl, obs, tmp, stage, audit):
                 file=name,
                 exposure=j,
                 sha256=digest(dest / name),
-                tracked_instances=fused,
+                tracked_instances=len(poses),
                 output=point_count,
             )
         )
+    if not tl.get("tracks"):
+        if worker:
+            motion["tracks"] = [
+                spec for spec in worker.track["tracks"] if spec["id"] in accepted_ids
+            ]
+        # Native motion metadata only. The upstream Web Viewer uses tl.tracks to
+        # draw separate vehicle templates, which would duplicate our object SPZ.
+        name = "motion-tracks.json"
+        write(dest / name, motion)
+        tl["motionTracks"] = name
+        audit["motion_tracks_sha256"] = digest(dest / name)
     tl["obj_cap"] = peak
 
 
@@ -170,6 +193,8 @@ def repair(root, sky_map=None):
             if (
                 digest(scene / "static.spz") != result["static_spz_sha256"]
                 or digest(scene / "timeline.json") != result["timeline_sha256"]
+                or ("motion_tracks_sha256" in result and
+                    digest(scene / "motion-tracks.json") != result["motion_tracks_sha256"])
                 or any(
                     digest(scene / f["file"]) != f["sha256"] for f in result["frames"]
                 )

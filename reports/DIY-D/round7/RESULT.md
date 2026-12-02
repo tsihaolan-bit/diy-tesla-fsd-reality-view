@@ -1,3 +1,11 @@
+# D · 保覆盖地图的逐曝光车辆轨迹
+
+任务 `a90edf6`。主 F 在原有数据上用更新的 [Coverage-KITTI.cmd 下载包](coverage/KITTI-coverage.zip) 执行之前的同一条命令。独立输出的 `scene/timeline.json` 通过 `motionTracks` 指向 `motion-tracks.json`。E 可在绑定场景时直接使用。静态地图和 checkpoint 沿用原数据。
+
+轨迹文件沿用 DIY 的 `types/tracks/frames`。每个曝光的秒数见 `times[i]`，与时间线一一对应；每辆车用 `[id,x,y,z_bottom,yaw]` 表示，位置为世界 FLU 米制坐标中的底面中心，局部 X 沿车身长度，yaw 是绕世界 +Z 轴的弧度。导出器只记录当帧有观测支撑、通过连续性和唯一归属判断并实际用于物体层的 ID。未确认的车辆保留本帧点，姿态列表留空。原始序列缺当前物体层时清空该引用。网页模板车的 `tracks` 字段保持原语义。
+
+CPU 端已执行导出路径的小型运动序列，包含跟踪建立、曝光缺失、旧层重复引用和重新建立过程；本版 51 帧实际轨迹数量与 5070 Ti 效果以主 F 本机产物为准。
+
 # Agent D · 训练后画面缺失与严重拖影
 
 已从 F 的同机位实机录像复现 2.500 秒路面缺失，并交付直接复用 sky-fix 与第 1,500 步 checkpoint 的保覆盖导出。CPU 回归中 23,303 个静态点全部保留，2,815 点外观更新。修复后实机录制入口已随包提供。[下载可运行包](coverage/KITTI-coverage.zip) · [原片对照、复跑命令与未测项](coverage/RESULT.md)

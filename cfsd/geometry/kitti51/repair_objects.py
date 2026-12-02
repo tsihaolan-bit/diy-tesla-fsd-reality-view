@@ -25,6 +25,10 @@ class CurrentObjects:
         self.previous = {}
 
     def apply(self, frame, t, pts, colors, scale):
+        xyz, rgb, radius, poses = self.apply_with_poses(frame, t, pts, colors, scale)
+        return xyz, rgb, radius, len(poses)
+
+    def apply_with_poses(self, frame, t, pts, colors, scale):
         entries = self.track["frames"][frame]
         specs = {int(s["id"]): s for s in self.track["tracks"]}
         candidates = []
@@ -45,6 +49,7 @@ class CurrentObjects:
             dt = t - prev[0] if prev else 0.0
             continuous = (
                 prev is not None
+                and prev[4] == frame - 1
                 and 0 < dt <= 0.2
                 and count >= 12
                 and np.linalg.norm(center - prev[1]) < 20 * dt + 0.15
@@ -53,7 +58,7 @@ class CurrentObjects:
             )
             streak = prev[3] + 1 if continuous else 1
             if count >= 12:
-                self.previous[tid] = (t, center, yaw, streak)
+                self.previous[tid] = (t, center, yaw, streak, frame)
             hits[inside] += 1
             if streak >= 3:
                 candidates.append((tid, center, rot, (center - prev[1]) / dt, inside))
@@ -65,7 +70,7 @@ class CurrentObjects:
                 accepted.append((tid, center, rot, velocity, use))
                 current[use] = False
         if not accepted:
-            return pts, colors, scale, 0
+            return pts, colors, scale, []
 
         def tensor(a):
             return torch.as_tensor(np.asarray(a), dtype=torch.float32)
@@ -96,5 +101,5 @@ class CurrentObjects:
             np.concatenate((pts[current], at.xyz[visible].numpy())),
             np.concatenate((colors[current], at.rgb[visible].numpy())),
             np.concatenate((scale[current], at.radius[visible].numpy())),
-            len(ids),
+            [row for row in entries if str(row[0]) in ids],
         )
