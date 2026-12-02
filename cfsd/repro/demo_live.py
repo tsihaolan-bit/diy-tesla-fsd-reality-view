@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 from .__main__ import REPO, read_json, write_json
 from .e2e import delta, normalize_capture, phase, process, stop, viewer_args, viewer_service
 from .e2e_sync import rig_frames, select_sync_side, sync_event, sync_state, verify_sync_original
+from .latency_metrics import HISTORY_SOURCE_SECONDS, RESUME_SOURCE_SECONDS, align_arrivals, source_anchor
 from .offline import digest
 from .offline_browser import CHROMIUM_ARGS, attach, wait_until
 from .sensor_replay import ENV
@@ -47,7 +48,32 @@ def observer_command(args, case):
 
 
 def native_producer(args):
-    return args.sample == "synthetic" and (args.root / "peers/B/cfsd/sensors/timed_replay.py").is_file()
+    return (args.b_feed or args.sample == "synthetic") and (args.root / "peers/B/cfsd/sensors/timed_replay.py").is_file()
+
+
+def exercise_history(page, report, anchor):
+    elapsed = time.monotonic_ns() - anchor
+    if "history_operation" not in report:
+        if elapsed < HISTORY_SOURCE_SECONDS * 1_000_000_000:
+            return
+        before = sync_state(page)["current"]
+        if not before or not before["geometry_active"]:
+            raise ValueError("The fixed-time history action had no received geometry")
+        page.locator("#live-mode").evaluate("(b) => b.click()")
+        start, end, result = select_sync_side(page)
+        if result["geometry_id"] != before["geometry_id"] or page.evaluate("window.diySyncReplay.liveStatus().realtime"):
+            raise ValueError("Side projection changed history identity")
+        report["history_operation"] = {
+            "press_since_source_origin_ms": delta(anchor, start), "draw_since_source_origin_ms": delta(anchor, end),
+            "switch_ms": delta(start, end), "before": before, "side": result,
+        }
+    elif elapsed >= RESUME_SOURCE_SECONDS * 1_000_000_000:
+        history = report["history_operation"]
+        if "resumed_host_ns" not in history:
+            page.locator('[data-view="follow"]').evaluate("(b) => b.click()")
+            page.locator("#live-mode").evaluate("(b) => b.click()")
+            history["resumed_host_ns"] = str(time.monotonic_ns())
+            history["resume_since_source_origin_ms"] = delta(anchor, history["resumed_host_ns"])
 
 
 def watched_session(args, case, report, page, origin, browser):
@@ -77,10 +103,13 @@ def watched_session(args, case, report, page, origin, browser):
         if args.cameras:
             raise ValueError("Select cameras when generating the B source for native timed replay")
         cmd += ["--b-checkout", args.root / "peers/B", "--capture", case / "capture", "--fault", args.fault]
-    elif args.fault != "normal":
-        raise ValueError("Fault injection needs B's native synthetic timed replay")
+        if args.delay_ms is not None:
+            cmd += ["--delay-ms", args.delay_ms]
+    elif args.fault != "normal" or args.delay_ms is not None:
+        raise ValueError("Transport simulation needs B's native synthetic timed replay")
     cmd = list(map(str, cmd))
     path = case / "d_live.log"
+    anchor = None
     with phase(report, "d_live") as entry:
         entry.update(argv=cmd, log=path.name, cwd=str(args.root / "peers/D"))
         with path.open("wb") as output, subprocess.Popen(
@@ -94,6 +123,10 @@ def watched_session(args, case, report, page, origin, browser):
                     if time.monotonic() >= deadline:
                         entry["exit_code"] = 124
                         raise TimeoutError(f"D live exceeded {args.budget_seconds}s. See {path.name}")
+                    if args.delay_ms is not None:
+                        anchor = anchor or source_anchor(case)
+                        if anchor is not None:
+                            exercise_history(page, report, anchor)
                     page.wait_for_timeout(100)
                 entry["exit_code"] = child.returncode
                 if child.returncode:
@@ -175,6 +208,10 @@ def watched_session(args, case, report, page, origin, browser):
         b_frames, rig = rig_frames(case)
         report["verified_original"] = verify_sync_original(
             page, case, sync_state(page)["current"], scene, b_frames, rig)
+    if args.delay_ms is not None:
+        report["latency"] = align_arrivals(arrivals, delivered, snapshots, args.delay_ms)
+        if "resumed_host_ns" not in report.get("history_operation", {}):
+            raise ValueError("The scripted side switch and resume were not observed during input")
     if browser["external_requests"] or browser["request_failures"] or browser["errors"]:
         raise ValueError("Live Viewer recorded errors or unexpected network traffic")
 

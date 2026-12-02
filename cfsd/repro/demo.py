@@ -135,7 +135,7 @@ def run(args):
     settings = PROFILES[args.profile]
     args.voxel = args.voxel if args.voxel is not None else (.025 if args.sample == "redwood" else settings["voxel"])
     args.dpr = settings["dpr"]
-    args.viewport = settings["viewport"]
+    args.viewport = (1000, 700) if args.delay_ms is not None and args.record_operation else settings["viewport"]
     if args.root.is_relative_to(REPO) or args.root.is_relative_to(args.input) or args.root.is_relative_to(args.a_package):
         raise ValueError("Choose a fresh output outside the checkout and source directories")
     args.root.mkdir(parents=True)
@@ -152,7 +152,7 @@ def run(args):
         "peers": spec["peers"], "profile": args.profile, "settings": {
             "voxel": args.voxel, "dpr": args.dpr, "viewport": args.viewport, "pace": args.pace,
             "algorithm": args.algorithm, "budget_seconds": args.budget_seconds, "fault": args.fault,
-            "record_operation": args.record_operation,
+            "record_operation": args.record_operation, "added_delay_ms": args.delay_ms, "b_timed_feed": args.b_feed,
             "mapping_cameras": args.cameras, "d_sample_limit": args.sample_limit, "d_point_limit": args.point_limit,
         }, "a_package_sha256": digest(args.root / "a-package/package_manifest.json"),
     }
@@ -251,6 +251,8 @@ def main():
     run_cli.add_argument("--admission", choices=("auto", "diagnostic", "multi-required"), default="auto")
     run_cli.add_argument("--tolerance-ns", type=int, default=20_000_000)
     run_cli.add_argument("--authorized-isaac", action="store_true")
+    run_cli.add_argument("--b-feed", action="store_true", help="use pinned B timed replay for its real capture package")
+    run_cli.add_argument("--delay-ms", type=int, help="fixed sensor transport delay in the 1× synthetic comparison")
     run_cli.add_argument("--record-operation", action="store_true", help="capture a separate live operation run")
     replay_cli = commands.add_parser("replay")
     replay_cli.add_argument("--case", required=True)
@@ -263,6 +265,10 @@ def main():
     if args.operation == "run" and (min(args.seconds if args.seconds is not None else 1, args.repeats, args.budget_seconds, args.sample_limit, args.point_limit) < 1
             or args.tolerance_ns < 0 or (args.voxel is not None and args.voxel <= 0)):
         parser.error("Use a positive duration, budget, repeat count and voxel size")
+    if args.operation == "run" and args.delay_ms is not None and (
+            args.delay_ms < 0 or args.sample != "synthetic" or args.fault != "normal"
+            or args.algorithm != "live" or args.pace != "source" or args.seconds):
+        parser.error("Use the full 1× live synthetic replay and normal transport for a fixed-delay comparison")
     if args.operation == "run" and args.record_operation and (args.algorithm != "live" or args.repeats != 1):
         parser.error("Use a single separate live run for operation video")
     try:

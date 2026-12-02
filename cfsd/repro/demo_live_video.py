@@ -63,6 +63,10 @@ def record_live(page, case, report):
         stream, = probe["streams"]
         if stream["codec_name"] != "h264" or stream["pix_fmt"] != "yuv420p":
             raise ValueError("Live operation video is not the expected H.264 format")
+        if "latency" in report:
+            result["source_start_video_ms"] = (int(report["latency"]["sender_origin_ns"])
+                                               - int(camera.frames[0]["monotonic_ns"])) / 1e6
+            result["history_operation"] = report["history_operation"]
         result.update(status="passed", video_sha256=digest(target), frames_captured=len(camera.frames),
                       codec=stream["codec_name"], size=[stream["width"], stream["height"]],
                       fps=stream["avg_frame_rate"], duration_s=probe["format"]["duration"])

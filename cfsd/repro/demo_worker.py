@@ -24,9 +24,10 @@ def emit(event, **fields):
 
 def native_chunks(args, producer):
     receipts = args.inbox / "receipts.jsonl"
+
     while not receipts.is_file():
         if producer.poll() is not None:
-            raise ValueError("B ended before publishing the receipt log")
+            raise ValueError("Receiver ended before publishing the receipt log")
         time.sleep(.02)
     with receipts.open() as stream:
         while True:
@@ -36,7 +37,7 @@ def native_chunks(args, producer):
                 yield json.loads(line)
             elif producer.poll() is not None:
                 if line or producer.returncode:
-                    raise ValueError(f"B ended with incomplete input or exit {producer.returncode}")
+                    raise ValueError(f"Receiver ended with incomplete input or exit {producer.returncode}")
                 break
             else:
                 stream.seek(position)
@@ -47,6 +48,20 @@ def run_native(args):
     cmd = [sys.executable, "-B", "-m", "cfsd.sensors.timed_replay", "--input", str(args.capture),
            "--output", str(args.inbox), "--case", args.fault,
            "--rate", "1" if args.pace == "source" else "1000000"]
+    if args.delay_ms is not None:
+        cmd += ["--one-way-delay-ms", str(args.delay_ms)]
+    with args.inbox.with_name("b_feed.log").open("wb") as log, subprocess.Popen(
+        cmd, cwd=args.b_checkout, stdout=log, stderr=subprocess.STDOUT,
+    ) as producer:
+        try:
+            emit("producer_started", argv=cmd, log="b_feed.log")
+            consume_native(args, producer)
+        finally:
+            if producer.poll() is None:
+                producer.terminate()
+
+
+def consume_native(args, producer):
     out_of_order = {}
     expected = duplicates = delivered = 0
 
@@ -64,54 +79,47 @@ def run_native(args):
                 raise ValueError(f"D did not publish the expected sequence: {reply}")
             emit("applied", **reply, packet_arrival_ns=received)
 
-    with args.inbox.with_name("b_feed.log").open("wb") as log, subprocess.Popen(
-        cmd, cwd=args.b_checkout, stdout=log, stderr=subprocess.STDOUT,
-    ) as producer:
-        try:
-            emit("producer_started", argv=cmd, log="b_feed.log")
-            for receipt in native_chunks(args, producer):
-                source = (args.inbox / receipt["path"]).resolve()
-                if not source.is_relative_to(args.inbox.resolve()):
-                    raise ValueError("B receipt points outside its feed")
-                raw = source.read_bytes()
-                if hashlib.sha256(raw).hexdigest() != receipt["chunk_sha256"]:
-                    raise ValueError("B chunk receipt hash mismatch")
-                chunk = json.loads(raw)
-                received = receipt["received_monotonic_ns"]
-                emit("arrival", sequence=receipt["delivery_sequence"],
-                     observation_cutoff_ns=receipt["capture_ready_ns"], arrival_ns=received,
-                     scheduled_host_ns=receipt["scheduled_monotonic_ns"], queued=len(out_of_order) + 1,
-                     source_frame_ids=chunk["source_frame_ids"], primary_missing=chunk["primary_missing"],
-                     duplicate=chunk["duplicate"])
-                delivered += 1
-                if not chunk["d_geometry_packet"]:
-                    continue
-                path = (source.parent / chunk["d_geometry_packet"]).resolve()
-                if not path.is_relative_to(source.parent):
-                    raise ValueError("B geometry packet points outside its chunk")
-                packet = path.read_bytes()
-                if hashlib.sha256(packet).hexdigest() != chunk["assets_sha256"][chunk["d_geometry_packet"]]:
-                    raise ValueError("B geometry packet hash mismatch")
-                seq = json.loads(packet)["sequence"]
-                if seq > expected:
-                    if seq in out_of_order or len(out_of_order) >= QUEUE_LIMIT:
-                        raise ValueError("Exceeded the bounded out-of-order buffer")
-                    out_of_order[seq] = path, seq, received
-                    emit("buffered_out_of_order", sequence=seq, waiting_for=expected)
-                    continue
-                apply_one((path, seq, received))
-                if seq < expected:
-                    duplicates += 1
-                    continue
-                expected += 1
-                while expected in out_of_order:
-                    apply_one(out_of_order.pop(expected))
-                    expected += 1
-            if out_of_order or not expected:
-                raise ValueError("B ended with missing or empty D input")
-        finally:
-            if producer.poll() is None:
-                producer.terminate()
+    for receipt in native_chunks(args, producer):
+        source = (args.inbox / receipt["path"]).resolve()
+        if not source.is_relative_to(args.inbox.resolve()):
+            raise ValueError("B receipt points outside its feed")
+        raw = source.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != receipt["chunk_sha256"]:
+            raise ValueError("B chunk receipt hash mismatch")
+        chunk = json.loads(raw)
+        received = receipt["received_monotonic_ns"]
+        emit("arrival", sequence=receipt["delivery_sequence"],
+             observation_cutoff_ns=receipt["capture_ready_ns"], arrival_ns=received,
+             scheduled_host_ns=receipt["scheduled_monotonic_ns"], queued=len(out_of_order) + 1,
+             source_frame_ids=chunk["source_frame_ids"], primary_missing=chunk["primary_missing"],
+             sent_ns=receipt.get("sent_monotonic_ns"), planned_receive_ns=receipt.get("planned_arrival_monotonic_ns"),
+             duplicate=chunk["duplicate"])
+        delivered += 1
+        if not chunk["d_geometry_packet"]:
+            continue
+        path = (source.parent / chunk["d_geometry_packet"]).resolve()
+        if not path.is_relative_to(source.parent):
+            raise ValueError("B geometry packet points outside its chunk")
+        packet = path.read_bytes()
+        if hashlib.sha256(packet).hexdigest() != chunk["assets_sha256"][chunk["d_geometry_packet"]]:
+            raise ValueError("B geometry packet hash mismatch")
+        seq = json.loads(packet)["sequence"]
+        if seq > expected:
+            if seq in out_of_order or len(out_of_order) >= QUEUE_LIMIT:
+                raise ValueError("Exceeded the bounded out-of-order buffer")
+            out_of_order[seq] = path, seq, received
+            emit("buffered_out_of_order", sequence=seq, waiting_for=expected)
+            continue
+        apply_one((path, seq, received))
+        if seq < expected:
+            duplicates += 1
+            continue
+        expected += 1
+        while expected in out_of_order:
+            apply_one(out_of_order.pop(expected))
+            expected += 1
+    if out_of_order or not expected:
+        raise ValueError("B ended with missing or empty D input")
     emit("complete", processed_batches=expected, delivered_batches=delivered,
          duplicate_deliveries=duplicates, queue_limit=QUEUE_LIMIT)
 
@@ -194,5 +202,6 @@ if __name__ == "__main__":
     parser.add_argument("--b-checkout", type=Path)
     parser.add_argument("--capture", type=Path)
     parser.add_argument("--fault", default="normal")
+    parser.add_argument("--delay-ms", type=int)
     args = parser.parse_args()
     (run_native if args.b_checkout else run)(args)
