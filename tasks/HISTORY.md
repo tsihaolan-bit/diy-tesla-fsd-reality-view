@@ -61,3 +61,7 @@
 ### v7.4 · Windows 本机首测
 
 Windows RTX 5070 Ti 由 F 执行作者同场景 Way A 和 Way B，G 服务器暂缓。上次任务见 f311a3ea19a7747fc41f1606ef089fe0b694123b。
+
+### v7.5 · 从已有道路传感器建图并实测 DLSS
+
+取消作者演示回放任务，Windows F 直接建新图并比较 DLSS，G 暂缓。
