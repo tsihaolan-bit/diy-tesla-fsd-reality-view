@@ -58,7 +58,7 @@ def _input(source):
         stamp = int(row["timestamp_ns"])
         require(row["frame_id"] not in stamps, "Duplicate source frame ID")
         stamps[row["frame_id"]] = stamp
-        sensor_times = [int_ns(row[key], key) for key in ("depth_timestamp_ns", "lidar_timestamp_ns")
+        sensor_times = [int_ns(row[key], key) for key in ("depth_timestamp_ns", "lidar_timestamp_ns", "pose_timestamp_ns")
                         if row.get(key) is not None]
         ready = max(stamp, *sensor_times) if sensor_times else stamp
         group = index if grouping == "individual" else (stamp - first) // PERIOD_NS
