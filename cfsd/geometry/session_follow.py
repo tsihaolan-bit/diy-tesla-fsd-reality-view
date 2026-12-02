@@ -1,6 +1,8 @@
 """Consume B's live receipt log; scan only arrived chunks, with bounded reordering."""
 
 import argparse
+from contextlib import nullcontext
+from .export_worker import worker
 import json
 from pathlib import Path
 import time
@@ -9,7 +11,17 @@ from .session import apply, digest
 
 
 def follow(
-    feed, out, *, voxel=0.12, samples=400000, points=150000, window=32, packed=False
+    feed,
+    out,
+    *,
+    voxel=0.12,
+    samples=400000,
+    points=150000,
+    window=32,
+    packed=False,
+    exporter=None,
+    source_ready=False,
+    checkpoint_every=0,
 ):
     check(window > 0, "invalid reorder window")
     pending = {}
@@ -20,10 +32,25 @@ def follow(
     expected = read(latest)["sequence"] + 1 if latest.exists() else 0
     journal = feed / "receipts.jsonl"
 
-    def deliver(packet):
+    def deliver(packet, receipt):
         nonlocal expected, duplicates, first_ms
+        started = time.monotonic_ns()
         result = apply(
-            out, packet, voxel=voxel, samples=samples, points=points, packed=packed
+            out,
+            packet,
+            voxel=voxel,
+            samples=samples,
+            points=points,
+            packed=packed,
+            exporter=exporter,
+            checkpoint_every=checkpoint_every,
+            available_at_ns=receipt["capture_ready_ns"] if source_ready else None,
+        )
+        result.update(
+            started_monotonic_ns=str(started),
+            completed_monotonic_ns=str(time.monotonic_ns()),
+            received_monotonic_ns=receipt.get("received_monotonic_ns"),
+            source_frame_ids=receipt.get("source_frame_ids"),
         )
         seq = result["sequence"]
         if seq < expected:
@@ -71,16 +98,16 @@ def follow(
                             )
                             if seq in pending:
                                 check(
-                                    digest(path) == digest(pending[seq]),
+                                    digest(path) == digest(pending[seq][0]),
                                     "conflicting queued packet",
                                 )
-                            pending[seq] = path
+                            pending[seq] = (path, receipt)
                             deferred += 1
                             peak = max(peak, len(pending))
                         else:
-                            deliver(path)
+                            deliver(path, receipt)
                             while expected in pending:
-                                deliver(pending.pop(expected))
+                                deliver(*pending.pop(expected))
                     count += 1
                     offset += len(line)
         if (feed / "complete.json").exists() and count == read(feed / "complete.json")[
@@ -112,4 +139,13 @@ if __name__ == "__main__":
     p.add_argument("--points", type=int, default=150000)
     p.add_argument("--packed", action="store_true")
     p.add_argument("--window", type=int, default=32)
-    print(json.dumps(follow(**vars(p.parse_args()))))
+    p.add_argument("--warm-export", action="store_true")
+    p.add_argument(
+        "--source-ready",
+        action="store_true",
+        help="bind geometry cutoff to B sensor availability including odometry",
+    )
+    p.add_argument("--checkpoint-every", type=int, default=0)
+    args = vars(p.parse_args())
+    with worker() if args.pop("warm_export") else nullcontext() as exporter:
+        print(json.dumps(follow(**args, exporter=exporter)))

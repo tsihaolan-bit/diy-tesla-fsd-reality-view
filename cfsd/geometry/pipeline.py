@@ -73,6 +73,7 @@ def snapshot(
     context,
     seq,
     conservative=False,
+    fast_bundle=False,
 ):
     xyz, rgb, w = static
     latest, colors, dyn = current
@@ -80,7 +81,8 @@ def snapshot(
     bundle.mkdir(parents=True)
     # The upstream exporter requires at least one static point (percentile bounds).
     check(len(xyz) > 0, "snapshot has no static geometry for the upstream exporter")
-    np.savez_compressed(
+    save_bundle = np.savez if fast_bundle else np.savez_compressed
+    save_bundle(
         bundle / "static.npz",
         xyz=xyz.astype("f4"),
         rgb=rgb,
@@ -357,7 +359,7 @@ def build(
     )
 
 
-def export(build_dir, output):
+def export(build_dir, output, *, exporter=None):
     index = read(build_dir / "index.json")
     for entry in index["snapshots"]:
         name = entry["path"]
@@ -367,16 +369,19 @@ def export(build_dir, output):
         )
         src = build_dir / name
         dst = output / name
-        subprocess.run(
-            [
-                sys.executable,
-                str(EXPORTER),
-                str(src / "bundle"),
-                str(dst),
-                "--no-tracks",
-            ],
-            check=True,
-        )
+        if exporter is not None:
+            exporter(src / "bundle", dst)
+        else:
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(EXPORTER),
+                    str(src / "bundle"),
+                    str(dst),
+                    "--no-tracks",
+                ],
+                check=True,
+            )
         meta = read(src / "source.json")
         if (src / "originals").is_dir():
             shutil.copytree(src / "originals", dst / "originals")

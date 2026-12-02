@@ -221,12 +221,19 @@ def apply(
     pixels=1048576,
     max_batches=1200,
     packed=False,
+    exporter=None,
+    available_at_ns=None,
+    checkpoint_every=0,
 ):
     start = time.perf_counter()
     check(path.stat().st_size <= 1024 * 1024, "packet metadata exceeds 1 MiB")
     packet = read(path)
     check(packet["format"] == "diy-d-batch/1", "unsupported arrival")
     seq = packet["sequence"]
+    if checkpoint_every and seq % checkpoint_every == 0:
+        packet["keyframe"] = True
+    if available_at_ns is not None:
+        packet["available_at_ns"] = str(ns(available_at_ns))
     check(
         type(seq) is int and 0 <= seq < max_batches <= 10000,
         "session batch limit exceeded",
@@ -300,6 +307,10 @@ def apply(
                 "repeated exposure ID",
             )
         cut = max(b[2] for b in batch)
+        if "available_at_ns" in packet:
+            arrived = ns(packet["available_at_ns"])
+            check(arrived >= cut, "release predates a measurement")
+            cut = arrived
         check(
             not old or cut > int(old["cutoff_ns"]),
             "late batch crosses committed cutoff",
@@ -329,7 +340,7 @@ def apply(
                 :points
             ]
             static = tuple(v[keep] for v in static)
-        export_ms = 0.0
+        export_ms = snapshot_ms = spz_ms = index_ms = 0.0
         fuse_ms = 1000 * (time.perf_counter() - tick)
         key = f"s{seq:05d}"
         snap = None
@@ -423,6 +434,7 @@ def apply(
                     context,
                     seq,
                     header.get("projection_filter", "conservative") == "conservative",
+                    fast_bundle=exporter is not None,
                 )
                 if header.get("depth_sampling") == "sparse_lidar_zbuffer":
                     measured = {}
@@ -453,7 +465,14 @@ def apply(
                     meta["registered_measurements"] = measured
                     write(stage / "build" / key / "source.json", meta)
                 write(stage / "build/index.json", dict(index, snapshots=[snap]))
-                export(stage / "build", stage / "web")
+                snapshot_ms = (time.perf_counter() - export_start) * 1000
+                spz_start = time.perf_counter()
+                if exporter is None:
+                    export(stage / "build", stage / "web")
+                else:
+                    export(stage / "build", stage / "web", exporter=exporter)
+                spz_ms = (time.perf_counter() - spz_start) * 1000
+                index_start = time.perf_counter()
                 export_ms = (time.perf_counter() - export_start) * 1000
                 if "registered_measurements" in meta:
                     shutil.copytree(
@@ -472,6 +491,7 @@ def apply(
                     stage / "trajectory.json",
                     dict(context, groups=[h["trajectory"] for h in history] + [traj]),
                 )
+                index_ms = (time.perf_counter() - index_start) * 1000
             elif old:
                 for name in ("index.json", "trajectory.json"):
                     if (latest / name).exists():
@@ -489,6 +509,9 @@ def apply(
                 fusion_ms=fuse_ms,
                 decode_backproject_ms=decode_ms,
                 build_export_ms=export_ms,
+                snapshot_ms=snapshot_ms,
+                spz_web_ms=spz_ms,
+                index_ms=index_ms,
                 packed_voxel_keys=packed,
                 peak_rss_kib=usage.getrusage(usage.RUSAGE_SELF).ru_maxrss,
                 coverage={k: v["coverage"] for k, v in meta["views"].items()}
