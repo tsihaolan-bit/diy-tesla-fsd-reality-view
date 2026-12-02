@@ -1,5 +1,64 @@
 # KITTI Raw 0009 本机地图与原生显示
 
+## 追加修复：KITTI 0009 天空融色与正常速度回放
+
+旧片数据时间 2.5 秒，画面中央的大块白色遮住了远处的树和街边车辆。修正版在融合前分离天空，用双目、相邻曝光和激光约束保留的深度。相同机位上现在可以看到后方红车和建筑边缘。近处仍有成团的深色高斯，部分车身边缘也仍然发虚。
+
+| 实机视频 | 打开后看到的内容 |
+|---|---|
+| [修复前后并排，1 倍速](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@9769dc1ae1ffabd5c80075d0e68ffc107c5e0777/reports/DIY-F/round7/media/KITTI-0009-sky-repair-1x.mp4) · [2.5 秒原尺寸截图](media/KITTI-0009-sky-repair-2p5.jpg) | 左旧右新，同为 DLSS Quality。逐帧锁定旧片的相机、曝光序号和数据时间，2.033–2.967 秒，29 帧。 |
+| [修正版跟车至侧后，1 倍速](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@32babf564e6ededcee58f937fdbe7e747a438aa7/reports/DIY-F/round7/media/KITTI-0009-sky-follow-1x.mp4) | 从数据时间 0 至 5 秒，151 帧，跟随 E 的车姿，前三秒平滑转至 18° 侧后方。 |
+| [修正版关闭和开启 DLSS](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@32babf564e6ededcee58f937fdbe7e747a438aa7/reports/DIY-F/round7/media/KITTI-0009-sky-sr-toggle-1x.mp4) | 左原生 1280×720，右 SR Quality 853×480 → 1280×720，地图、车流、相机和时间相同。 |
+| [上轮三路原片，半速](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4) | 旧图的原生、双线性和 SR Quality。请按画面标示的数据时刻对齐。 |
+
+这些视频使用融合地图，优化步数为 0。新视频以 30 fps 播放实际渲染的相机轨迹采样，车辆观测约 9.67 Hz。未启用帧生成。场景来自 Geiger 等人的 KITTI Raw 2011_09_26_drive_0009_sync，按 CC BY-NC-SA 3.0 分享衍生画面。左、右彩色相机提供颜色，黑白双目辅助深度，Velodyne 提供实测距离，车辆位姿来自 OXTS。该组均为真实道路数据。[数据来源和许可](https://www.cvlibs.net/datasets/kitti/raw_data.php)
+
+### 5070 Ti Laptop 实测
+
+| 测量 | 原图 | 修正版 |
+|---|---:|---:|
+| 静态高斯数 | 1,480,766 | 1,135,488 |
+| 双彩色相机 102 次曝光中，投到语义天空且落在 1–35 m 的点中心像素数 | 1,802,355 | 157,835 |
+| 其余像素中投到 1–35 m 的像素数 | 17,276,211 | 15,850,998 |
+| 路面固定区域运动补偿后相邻帧亮度差，平均 / P95（0–255） | 16.25 / 91 | 10.22 / 39 |
+
+天空区域共 4,490,345 个像素。两张静态地图用同一组天空掩膜和标定回投。过滤后天空近景投影减少 91.2%，其余区域也损失了部分覆盖；未观测的方向保留空白。路面取原片共同的 28 对相邻帧，在区域 x=[100,620)、y=[510,625) 内对两组均通过前后向光流检查的 1,658,524 个像素对计算。这个数字衡量局部亮度稳定性。侧视真值、车尾拖影的独立定量测量、自由视角几何精度仍未取得。
+
+修正版相同的 29 帧中，原生 GPU 帧时间平均 19.30 ms（P50 19.13、P95 23.97），SR Quality 平均 12.82 ms（P50 12.92、P95 15.60）。NGX 日志记录了 SuperSampling Quality 创建成功和实际执行成功。此为两次短程实机采样，后台 CPU 构建及笔记本功耗未锁定。全跟车片的 SR GPU 时间平均 9.97 ms。黑色区域和近处团块在 SR 开关两侧仍可见。[输入、输出、视频哈希与测量](kitti-repair.json)
+
+### 本机打开与复跑
+
+双击 [Open-KITTI-0009-fixed.cmd](../../../cfsd/neural-graphics/Open-KITTI-0009-fixed.cmd) 在原数据时间 2.5 秒的位置打开修正地图，可用查看器相机自由探索。传入 `--mode native` 可关闭 SR。首次原版 GPU 融合从日志时间 14:14:12 至 14:14:36，约 24 秒，另用 19.8 秒导出；不含前置天空分割。地图位于 `f-private/kitti-v77/sky-fix/scene/static.spz`。静态地图与 51 次曝光的动态层分别保存。历史地图仍可独立打开。
+
+以下 PowerShell 命令在 F 工作区根目录执行。使用一个新输出目录重跑过滤、原版融合和回放，可保留现有版本。
+
+```powershell
+$old=(Resolve-Path f-private/kitti-v75).Path
+$w=(Resolve-Path f-private/kitti-v77).Path
+$src=(Resolve-Path agent-f/cfsd/neural-graphics).Path
+$p="$old/env/Scripts/python.exe"
+$fix="$w/sky-fix-rerun"
+$e="$w/E/cfsd/viewer/native"
+$exe="$old/sr-work/_bin/Release/vk_gaussian_splatting.exe"
+$env:HF_HOME="$old/hf"; $env:HF_HUB_OFFLINE='1'; $env:YOLO_CONFIG_DIR="$old/yolocfg"
+& $p -B "$src/kitti0009_sky_filter.py" $w "$old/diy" $fix
+& $p -B "$old/diy/run.py" rig --rig "$w/rig" --model S --depth-w 768 --max-depth 35 --device cuda --fuse-device cuda --memory fuse --voxel 0.08 --segment 1 --seg-model "$old/yolo11x-seg.pt" --static points --live none --views none --cache "$fix/cache" --bundle "$fix/bundle" --out "$fix/out"
+& $p -B "$old/diy/tools/export_web3d.py" "$fix/bundle" "$fix/scene"
+& $p -B "$e/bind.py" "$fix/scene" "$fix/native" --stage untrained
+& $p -B "$e/vk_sr/play.py" "$fix/scene" --prepare "$fix/drive"
+& $p -B "$src/kitti0009_srq.py" "$fix/native" "$fix/side" $exe --count 45 --reference "$w/compare51/frames.json" --mode native --mode srq
+& $p -B "$src/kitti0009_srq.py" "$fix/native" "$fix/follow" $exe --start 0 --count 151 --view follow-rear --mode srq
+& $p -B "$src/kitti0009_projection_audit.py" $w "$w/open-rv" $fix
+$ff="$w/encoding/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe"
+& $p -B "$src/kitti0009_repair_film.py" "$w/compare51" "$fix/side" "$fix/media" $ff
+& $p -B "$src/kitti0009_repair_film.py" "$fix/side" "$fix/side" "$fix/media" $ff --matching-window "$w/compare51/summary.json"
+& $ff -framerate 30 -i "$fix/follow/srq/f%03d_main.png" -frames:v 151 -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart "$fix/media/follow.mp4"
+```
+
+任务 `8b2f6bad2c6a6a740ca0791e8c00992372c3639a`，基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。实机输入来自 B `03164241e4050752f6aeb2712d595f750f1a6a5f`，E 原版回放、轨迹和场景绑定来自 `59030a322d48d2f2740fb458f00932419aac2e54`，D 的训练入口固定于 `1d9455a666cd8f69afa806aedda0dd48d6716611`。审计直接调用 Nicolai Nielsen 等维护的 Open Reality View 的 `change_detect.py::map_depth`，固定版本 `cc9fc1d8308c6a20b905f36d86b42f77a170573f`，本地未经修改，适用 PolyForm Noncommercial 1.0.0。[上游代码与署名](https://github.com/niconielsen32/open-reality-view/tree/cc9fc1d8308c6a20b905f36d86b42f77a170573f) · [许可](https://github.com/niconielsen32/open-reality-view/blob/cc9fc1d8308c6a20b905f36d86b42f77a170573f/LICENSE)
+
+## 上轮成果与原始记录
+
 **[播放已展示的三路实机视频](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4)** · [打开同机位原图](media/compare.png) · [从 GitHub 下载原视频](https://raw.githubusercontent.com/tsihaolan-bit/diy-tesla-fsd-reality-view/90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4)
 
 从左到右为原生、双线性放大、独立 DLSS Super Resolution Quality。每路输出 1280×720，后两路输入 853×480；并排视频含标签为 3840×768，15 fps 半速播放，地图训练 0 步。两份媒体与此前本机展示的 SHA256 一致。源数据为 Geiger 等人的 KITTI Raw 2011_09_26_drive_0009_sync，衍生画面按 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 分享。[KITTI 来源与署名](https://www.cvlibs.net/datasets/kitti/)

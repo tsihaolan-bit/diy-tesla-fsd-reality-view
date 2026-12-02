@@ -1,0 +1,93 @@
+{
+  "sky": {
+    "image_02": {
+      "mapped": 12251085,
+      "sky": 724646,
+      "boundary": 140993,
+      "unsupported": 1016712,
+      "kept": 10368734,
+      "bright_non_sky_kept": 266667
+    },
+    "image_03": {
+      "mapped": 11838967,
+      "sky": 729806,
+      "boundary": 134867,
+      "unsupported": 965871,
+      "kept": 10008423,
+      "bright_non_sky_kept": 290792
+    }
+  },
+  "projection": {
+    "before": {
+      "sky_pixels": 4490345,
+      "sky_with_near_geometry": 1802355,
+      "other_with_near_geometry": 17276211
+    },
+    "after": {
+      "sky_pixels": 4490345,
+      "sky_with_near_geometry": 157835,
+      "other_with_near_geometry": 15850998
+    },
+    "upstream_change_detect_sha256": "db32048712d87ed0ab821752a3b3a3d0242decd32c683b226be0d8a5ac3b7809"
+  },
+  "road": {
+    "crop_xyxy_exclusive": [
+      100,
+      510,
+      620,
+      625
+    ],
+    "pairs": 28,
+    "units": "8-bit grayscale",
+    "before": {
+      "common_samples": 1658524,
+      "mean": 16.252428665488107,
+      "p95": 91.0
+    },
+    "after": {
+      "common_samples": 1658524,
+      "mean": 10.21609153681225,
+      "p95": 39.0
+    }
+  },
+  "inputs": {
+    "rig/capture.json": "f10c59fe2a8a1e4698a69f1884a488f90eaafaccb56a90aa8723608c924f327a",
+    "rig/rig.json": "e2a05932d5ca15030674288d6b16f364ada1114c22ccb0b40242264414d5a765",
+    "site/color/static.spz": "e160269e99f67ebf21bfc47ac1c0ad4f5bc355eead17916e4bfe77c2d7753a0e",
+    "site/color/timeline.json": "9324fbb1a3dd75f7fb9061d59564f678f93d9ec0fde92dfa858c49856fbf48a8",
+    "compare51/frames.json": "c31b30d42c4e15794efab92446b3af344a8f1ce823c5b343c8e7af4dd7fa1b26"
+  },
+  "outputs": {
+    "scene/static.spz": "2e96c0350c130c06ce3c4df4d1b7f9806803fa0e00fb48934f8cca1f913d02bb",
+    "scene/timeline.json": "376ce60edb1be7c28aab02299ffaa6b465fd4135599afd3d717ea26ad1916134",
+    "drive/drive.vkgs": "72c511a09cb90f07aec79d18b7704fc54032045b3553a84607583b1bc809f5bf",
+    "side-sr/frames.json": "af652c3b7944e20074a77394622cd4a5f16a0828b163717ec281bca958d283fb",
+    "follow-all/frames.json": "f4483c1f6e5a1474639eabe349ae39b9262568a46f917ffe5af1408420ebc36c"
+  },
+  "gpu": {
+    "side-off": {
+      "n": 29,
+      "mean": 19.296096896551724,
+      "p50": 19.12637,
+      "p95": 23.968522
+    },
+    "side-sr": {
+      "n": 29,
+      "mean": 12.820908275862068,
+      "p50": 12.91949,
+      "p95": 15.596934
+    },
+    "follow-all": {
+      "n": 151,
+      "mean": 9.97028086092715,
+      "p50": 9.53859,
+      "p95": 16.517139999999998
+    }
+  },
+  "exe": "70d87fdadfb7c56b75e9849b9f81994d349372adc321279900ef32856cd5849d",
+  "videos": {
+    "KITTI-0009-sky-follow-1x.mp4": "918d13ced7aca301bb91922ff95a3a8940860eefbadbc933802fade07a2a480f",
+    "KITTI-0009-sky-repair-1x.mp4": "404d9c6149d48c52ef540b7105ad92c899a5fedb4fa578ee655bb15da6181283",
+    "KITTI-0009-sky-sr-toggle-1x.mp4": "ad6253aa4a57f73fd12ff272cc5ef67defe4f4692cb03f5ee007cea512808ea9"
+  }
+}
