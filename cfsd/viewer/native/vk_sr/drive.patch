@@ -1,0 +1,247 @@
+diff --git a/3rdparty/vrdx/CMakeLists.txt b/3rdparty/vrdx/CMakeLists.txt
+index 71cf286..ae17a03 100644
+--- a/3rdparty/vrdx/CMakeLists.txt
++++ b/3rdparty/vrdx/CMakeLists.txt
+@@ -5,7 +5,6 @@ project(vk_radix_sort LANGUAGES CXX)
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED True)
+ 
+-find_package(Vulkan REQUIRED)
+ 
+ # We use SLANG from external resolution in ${Slang_SLANGC_EXECUTABLE}
+ 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0de40d8..530b5bb 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -94,7 +94,6 @@ source_group("Extern Files" FILES ${EXTERN_FILES})
+ target_link_libraries(${PROJECT_NAME} PRIVATE
+   nvpro2::nvapp
+   nvpro2::nvgui
+-  nvpro2::nvvkglsl
+   nvpro2::nvslang
+   nvpro2::nvshaders_host
+   nvpro2::nvutils
+diff --git a/src/dlss_denoiser.cpp b/src/dlss_denoiser.cpp
+index 28b8bc6..5eed109 100644
+--- a/src/dlss_denoiser.cpp
++++ b/src/dlss_denoiser.cpp
+@@ -111,12 +111,14 @@ VkExtent2D DlssDenoiser::updateSize(VkCommandBuffer cmd, VkExtent2D size)
+   if(NVSDK_NGX_FAILED(result))
+   {
+     m_renderingSize = size;
++    m_settings.enable = false;
+     LOGE("DLSS: Failed to query supported input sizes: %d\n", result);
+     return m_renderingSize;  // Return the original size if query fails
+   }
+ 
+   // Choose the size based on the selected mode
+   m_renderingSize = supportedSizes.optimalSize;  // Fixed SR Quality input size for this experimental build.
++  resetHistory();
+   m_outputSize = size;
+ 
+   // Update the last used size mode and clear the change flag
+@@ -127,8 +129,8 @@ VkExtent2D DlssDenoiser::updateSize(VkCommandBuffer cmd, VkExtent2D size)
+       .inputSize     = m_renderingSize,
+       .outputSize    = size,
+   };
+-  m_dlss.deinit();
+   vkDeviceWaitIdle(m_device);
++  m_dlss.deinit();
+   NVSDK_NGX_Result initResult = m_dlss.cmdInit(cmd, m_ngx, initInfo);
+ 
+   // Check if DLSS initialization succeeded
+@@ -201,6 +203,7 @@ void DlssDenoiser::denoise(VkCommandBuffer cmd, glm::vec2 jitter, const glm::mat
+   NVSDK_NGX_Result denoiseResult = m_dlss.cmdDenoise(cmd, m_ngx, {jitter, modelView, projection, reset});
+ 
+   // Check for denoise errors and temporarily disable DLSS if it fails
++  m_lastEvalOk = NVSDK_NGX_SUCCEED(denoiseResult);
+   if(NVSDK_NGX_FAILED(denoiseResult))
+   {
+     LOGE("DLSS: Denoise failed with result: %d - Temporarily disabling DLSS\n", denoiseResult);
+diff --git a/src/dlss_denoiser.hpp b/src/dlss_denoiser.hpp
+index b1771d4..0526af4 100644
+--- a/src/dlss_denoiser.hpp
++++ b/src/dlss_denoiser.hpp
+@@ -82,6 +82,9 @@ public:
+   // Return whether DLSS Ray Reconstruction is actually usable at runtime
+   // (NGX initialized and DLSS-RR available on this device/driver). This is
+   // independent of the user-facing enable toggle returned by isEnabled().
++  void resetHistory() { m_forceReset = true; m_lastEvalOk = false; }
++  bool historyResetPending() const { return m_forceReset; }
++  bool activeSR() const { return isEnabled() && m_lastEvalOk; }
+   bool isRuntimeSupported() const { return m_dlssSupported; }
+ 
+   // Set DLSS enabled state
+@@ -155,5 +158,6 @@ private:
+   VkDevice      m_device{};
+   VkSampler     m_linearSampler{};
+   bool          m_sizeModeChanged = false;  // Track if size mode has changed
++  bool          m_lastEvalOk{false};
+   bool          m_forceReset      = false;  // Force reset of the denoiser
+ };
+diff --git a/src/gaussian_splatting.cpp b/src/gaussian_splatting.cpp
+index fe30df0..6bac7cd 100644
+--- a/src/gaussian_splatting.cpp
++++ b/src/gaussian_splatting.cpp
+@@ -1860,6 +1860,9 @@ void GaussianSplatting::updateAndUploadFrameInfoUBO(VkCommandBuffer cmd, const u
+   // On first frame or if m_prevMVP is identity, initialize with current
+   static glm::mat4 prevViewProj    = glm::mat4(1.0f);
+   glm::mat4        currentViewProj = prmFrame.projectionMatrix * prmFrame.viewMatrix;
++#if defined(USE_DLSS)
++  if(m_dlss.isEnabled() && m_dlss.historyResetPending()) prevViewProj = currentViewProj;
++#endif
+   prmFrame.prevViewProjMatrix      = prevViewProj;
+   prevViewProj                     = currentViewProj;  // Store for next frame
+ 
+diff --git a/src/gaussian_splatting.h b/src/gaussian_splatting.h
+index b550242..bea23dc 100644
+--- a/src/gaussian_splatting.h
++++ b/src/gaussian_splatting.h
+@@ -66,7 +66,6 @@
+ #include <nvvk/descriptors.hpp>
+ #include <nvvk/sbt_generator.hpp>
+ 
+-#include <nvvkglsl/glsl.hpp>
+ #include <nvslang/slang.hpp>
+ 
+ #include <nvapp/application.hpp>
+diff --git a/src/gaussian_splatting_ui.cpp b/src/gaussian_splatting_ui.cpp
+index 3394f49..8ada718 100644
+--- a/src/gaussian_splatting_ui.cpp
++++ b/src/gaussian_splatting_ui.cpp
+@@ -72,6 +72,7 @@ GaussianSplattingUI::GaussianSplattingUI(nvutils::ProfilerManager*   profilerMan
+ 
+ void GaussianSplattingUI::registerParameters(nvutils::ParameterRegistry* parameterRegistry)
+ {
++  parameterRegistry->add({"replaySR", "Initial replay display: native (0) or Quality (1)"}, &m_driveStartSR, -1, 1);
+   parameterRegistry->add({"srStep", "Camera trajectory frame label for GPU timing"}, &m_surveyStep);
+   parameterRegistry->add({.name="srExposure", .help="Show one exposure together with permanent static instance zero",
+     .callbackSuccess=[&](const nvutils::ParameterBase*){
+@@ -214,7 +215,7 @@ void GaussianSplattingUI::onAttach(nvapp::Application* app)
+   }
+ 
+   // Create and register NVML monitor and profiler elements (skip in benchmark mode)
+-  if(!*m_pBenchmarkEnabled)
++  if(!*m_pBenchmarkEnabled && !m_app->fullWindowViewport())
+   {
+     // NVML GPU monitor — suppress its own View menu entry
+     struct GpuMonitorNoMenu : nvgpu_monitor::ElementGpuMonitor
+@@ -445,20 +446,23 @@ void GaussianSplattingUI::onResize(VkCommandBuffer cmd, const VkExtent2D& size)
+ 
+ void GaussianSplattingUI::onPreRender()
+ {
++  if(m_app->fullWindowViewport()) advanceDrive();
+   GaussianSplatting::onPreRender();
+ }
+ 
+ void GaussianSplattingUI::onRender(VkCommandBuffer cmd)
+ {
+-  // Hide all 3D visual helpers in benchmark mode (grid, transform gizmo, light proxies)
+-  if(*m_pBenchmarkEnabled)
++  // Keep editor helpers out of the playback image.
++  if(*m_pBenchmarkEnabled || m_app->fullWindowViewport())
+   {
+     m_helpers.grid.setVisible(false);
+     m_helpers.setEditingMode(false);
+     m_showLightProxies = false;
+   }
+ 
++  const bool srRequested = m_dlss.isEnabled();
+   GaussianSplatting::onRender(cmd);
++  if(srRequested && !m_dlss.isEnabled()) m_requestUpdateShaders = true;
+ }
+ 
+ //--------------------------------------------------------------------------------------------------
+@@ -1624,7 +1628,8 @@ void GaussianSplattingUI::onUIRender()
+   updateTitleIfNeeded();
+ 
+   // Rendering Viewport display the GBuffer
+-  guiDrawViewport();
++  if(m_app->fullWindowViewport()) drawDrive();
++  else guiDrawViewport();
+ 
+   // Handle project loading (synchronous), may trigger a scene loading
+   loadProjectIfNeeded();
+@@ -1637,7 +1642,7 @@ void GaussianSplattingUI::onUIRender()
+   guiLoadSceneAndDrawProgressIfNeeded();
+ 
+   // we never show the UI elements in benchmark mode
+-  if(*m_pBenchmarkEnabled)
++  if(*m_pBenchmarkEnabled || m_app->fullWindowViewport())
+     return;
+ 
+   // Draw the UI parts
+diff --git a/src/gaussian_splatting_ui.h b/src/gaussian_splatting_ui.h
+index d415a23..9e125a3 100644
+--- a/src/gaussian_splatting_ui.h
++++ b/src/gaussian_splatting_ui.h
+@@ -20,6 +20,7 @@
+ #ifndef _GAUSSIAN_SPLATTING_UI_H_
+ #define _GAUSSIAN_SPLATTING_UI_H_
+ 
++#include "drive_replay.hpp"
+ #include <iostream>
+ #include <string>
+ #include <array>
+@@ -66,7 +67,6 @@
+ #include <nvvk/descriptors.hpp>
+ #include <nvvk/sbt_generator.hpp>
+ 
+-#include <nvvkglsl/glsl.hpp>
+ 
+ #include <nvapp/application.hpp>
+ #include <nvapp/elem_camera.hpp>
+@@ -148,6 +148,12 @@ public:  // Methods specializing IAppElement
+   bool isDraggingCursorTarget() const { return m_cursorTargetDragging; }
+ 
+ private:
++  cfsd::DriveReplay m_drive;
++  std::chrono::steady_clock::time_point m_driveClock{};
++  int m_driveLayer{-1};
++  int m_driveStartSR{-1};
++  void advanceDrive();
++  void drawDrive();
+   // Selection helper methods
+   void selectMeshInstance(std::shared_ptr<MeshInstanceVk> instance);
+   void selectSplatSetInstance(std::shared_ptr<SplatSetInstanceVk> instance);
+diff --git a/src/main.cpp b/src/main.cpp
+index a0ad026..f9d59a2 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -53,6 +53,7 @@ int main(int argc, char** argv)
+   // Parse the command line to get the application creation information
+   // those parameter will have no effect if changed via benchmark script
+   // see GaussianSplatting constructor for other options
++  parameterRegistry.add({"diyReplay", "1x exposure-clock playback on the full window framebuffer"}, &appInfo.fullWindowViewport);
+   parameterRegistry.addVector({"size", "Size of the window to be created"}, &appInfo.windowSize);
+   parameterRegistry.add({"vsync"}, &appInfo.vSync);
+   parameterRegistry.add({"headless", "Run without a window (no swapchain, no display)"}, &appInfo.headless);
+diff --git a/src/vkgs_project_reader.cpp b/src/vkgs_project_reader.cpp
+index cb11921..4f4faf3 100644
+--- a/src/vkgs_project_reader.cpp
++++ b/src/vkgs_project_reader.cpp
+@@ -145,6 +145,9 @@ bool VkgsProjectReader::loadProject(const json& data, const std::string& path, G
+       fileVersion = data["version"].get<int>();
+     }
+ 
++    ui->m_drive.load(data);
++    ui->m_driveClock = {};
++    ui->m_driveLayer = -1;
+     // Load all sections using helper functions
+     loadAssetNamingCounters(data, ui);
+     loadRendererSettings(data, ui);
+@@ -223,7 +226,12 @@ void VkgsProjectReader::loadRendererSettings(const json& data, GaussianSplatting
+   LOAD1(prmRtx.fireflyClampThreshold, item, "fireflyClampThreshold");
+ #if defined(USE_DLSS)
+   LOAD1(prmRtx.dlssMinRadianceThreshold, item, "dlssMinRadianceThreshold");
+-  if(item.contains("dlssEnabled"))
++  if(!ui->m_drive.keys.empty()) {
++    const bool requested = ui->m_driveStartSR < 0 ? item.value("dlssEnabled", false) : ui->m_driveStartSR == 1;
++    ui->m_dlss.setEnabled(requested && ui->m_dlss.isRuntimeSupported());
++    ui->m_dlss.resetHistory();
++  }
++  else if(item.contains("dlssEnabled"))
+     ui->m_dlss.setEnabled(item["dlssEnabled"].get<bool>());
+   if(item.contains("dlssSizeMode"))
+     ui->m_dlss.setSizeMode(static_cast<DlssDenoiser::SizeMode>(item["dlssSizeMode"].get<int>()));

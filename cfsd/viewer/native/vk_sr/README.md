@@ -15,3 +15,17 @@ py -3 -B cfsd/viewer/native/vk_sr/run.py --mode sr
 再次使用同一版本会复用构建。也可用 `--viewer 'C:\path\vk_gaussian_splatting.exe'` 打开另一台 Windows x64 机器打包的本版程序。打包命令为 `cmake --install <build目录> --config Release --prefix <私有打包目录>`，保留随附的着色器和动态库。
 
 云端 Linux 已完成整个 Viewer 的编译和链接。软件 Vulkan 设备在创建阶段缺少原版 Viewer 要求的扩展。Windows 私有工具链下载、5070 Ti 窗口显示及实际 NGX 求值仍待 F 实机验证。
+
+## v7.9 连续回放
+
+从 E 成果仓根目录运行以下命令，或双击上级目录中的 `Open-KITTI.cmd`。默认打开 F 的 `D:\挑战杯CFSD\f-private\kitti-v77\native`，可在命令末尾指定其他 E 原生包或 D 的原版导出目录。
+
+```powershell
+py -3 -B cfsd/viewer/native/vk_sr/play.py
+```
+
+从 Native 开始播放加 `--mode native`。窗口内 **SR Quality** 开关保留当前时间和机位，成功求值后显示 **SR active**。播放、暂停和重播位于左上角。调整窗口后可看到实际帧缓冲像素尺寸。程序在静态和各物体层全部载入后开始走时，沿跟车位平滑移至 18° 侧后方再返回。输入包使用原始曝光秒数，当前物体取同一时刻最近的曝光。换物体、重播和循环时清除 SR 历史，保持同一物体的连续机位运动保留历史。
+
+首次构建复用上文的私有缓存机制。使用 F 已激活的私有 MSVC、CMake、Slang 和 NGX 环境可节省下载。保留 F 在 5070 Ti 验证过的 hybrid-3DGS 管线、NGX 创建和求值代码及中文路径链接修复。固定 F 补丁 SHA256 为 `2ff793efae0ed18cf64edbe5f271ca0fafd9f8b94a03bf2f837f1c8cef71cc76`。此入口编译专用回放程序，原 v7.8 冻结机位入口继续可用。[F 实测对应的源码](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/e2513068ded178afecc4e17893fe5f2726df41cf/cfsd/neural-graphics/vk-dlss-sr-quality.patch)
+
+准备可移动的场景可运行 `py -3 -B cfsd/viewer/native/vk_sr/play.py <输入目录> --prepare <新目录>`。随后将新目录或其中的 `drive.vkgs` 传给同一入口。准备阶段只需要 Python，自动复制一次静态层及各独立曝光的物体层，原始文件保留在原处。

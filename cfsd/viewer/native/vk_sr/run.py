@@ -24,9 +24,22 @@ def run(*args, cwd=None):
     subprocess.run(list(map(str, args)), cwd=cwd, check=True)
 
 
-def prepare(cache):
+def prepare(cache, playback=False):
+    patches = [PATCH]
+    core_patch = HERE / "framebuffer.patch"
+    overlay = OVERLAY
+    if playback:
+        patches = [HERE / "f-sr-quality.patch", HERE / "drive.patch"]
+        overlay = {
+            HERE / "FindVulkanExtra.cmake": "cmake/FindVulkanExtra.cmake",
+            HERE / "drive_replay.cpp": "src/drive_replay.cpp",
+            HERE / "drive_replay.hpp": "src/drive_replay.hpp",
+        }
     signature = hashlib.sha256(REVISION.encode())
-    for file in (PATCH, *OVERLAY):
+    inputs = [*patches, *overlay]
+    if playback:
+        inputs.extend([core_patch, HERE / "msvc_link_unicode.py"])
+    for file in inputs:
         signature.update(file.read_bytes())
     root = cache / signature.hexdigest()[:16]
     source = root / "renderer"
@@ -41,16 +54,18 @@ def prepare(cache):
         run("git", "fetch", "--depth=1", "origin", REVISION, cwd=checkout)
         run("git", "checkout", "--detach", REVISION, cwd=checkout)
         run("git", "submodule", "update", "--init", "--depth", "1", cwd=checkout)
-        run("git", "apply", "--check", PATCH, cwd=checkout)
-        run("git", "apply", PATCH, cwd=checkout)
-        for src, dest in OVERLAY.items():
+        for patch in patches:
+            run("git", "apply", patch, cwd=checkout)
+        if playback:
+            run("git", "apply", core_patch, cwd=checkout / "nvpro_core2")
+        for src, dest in overlay.items():
             shutil.copyfile(src, checkout / dest)
         checkout.rename(source)
     return root
 
 
-def build(cache):
-    root = prepare(cache)
+def build(cache, playback=False):
+    root = prepare(cache, playback)
     source = root / "renderer"
     binary = source / "_bin/Release" / ("vk_gaussian_splatting.exe" if os.name == "nt" else "vk_gaussian_splatting")
     stamp = root / "release.complete"
@@ -64,6 +79,8 @@ def build(cache):
         if os.name == "nt":
             from windows_tools import activate
             activate(cache)
+            if playback:
+                configure += [f"-DCMAKE_CXX_LINKER_LAUNCHER={sys.executable};{HERE / 'msvc_link_unicode.py'}"]
             configure += ["-G", "Ninja", "-DCMAKE_C_COMPILER=cl", "-DCMAKE_CXX_COMPILER=cl"]
         run(*configure)
         run("cmake", "--build", root / "build", "--config", "Release", "--target", "vk_gaussian_splatting", "--parallel", "4")

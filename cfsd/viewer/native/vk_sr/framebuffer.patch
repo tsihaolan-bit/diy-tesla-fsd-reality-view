@@ -1,0 +1,51 @@
+diff --git a/nvapp/application.cpp b/nvapp/application.cpp
+index 26d5bbe..ad83d44 100644
+--- a/nvapp/application.cpp
++++ b/nvapp/application.cpp
+@@ -137,7 +137,8 @@ VkResult nvapp::Application::init(ApplicationCreateInfo& info)
+   m_physicalDevice     = info.physicalDevice;
+   m_queues             = info.queues;
+   m_vsyncWanted        = info.vSync;
+-  m_useMenubar         = info.useMenu;
++  m_fullWindowViewport = info.fullWindowViewport;
++  m_useMenubar         = info.useMenu && !m_fullWindowViewport;
+   m_dockSetup          = info.dockSetup;
+   m_headless           = info.headless;
+   m_headlessFrameCount = info.headlessFrameCount;
+@@ -441,7 +442,7 @@ void nvapp::Application::run()
+     // Handle Viewport Updates
+     VkExtent2D         viewportSize = m_windowSize;
+     const ImGuiWindow* viewport     = ImGui::FindWindowByName("Viewport");
+-    if(viewport)
++    if(viewport && !m_fullWindowViewport)
+     {
+       viewportSize = {uint32_t(viewport->Size.x), uint32_t(viewport->Size.y)};
+       ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
+diff --git a/nvapp/application.hpp b/nvapp/application.hpp
+index f70ef6a..d347530 100644
+--- a/nvapp/application.hpp
++++ b/nvapp/application.hpp
+@@ -153,6 +153,7 @@ struct ApplicationCreateInfo
+   bool       vSync{true};       // Enable V-Sync by default
+ 
+   // UI
++  bool                         fullWindowViewport{false};
+   bool                         useMenu{true};                 // Include a menubar
+   bool                         hasUndockableViewport{false};  // Allow floating windows
+   std::function<void(ImGuiID)> dockSetup;                     // Dock layout setup
+@@ -197,6 +198,7 @@ public:
+   bool     isVsync() const { return m_vsyncWanted; }                        // Return true if V-Sync is on
+   void     setVsync(bool v);                                                // Set V-Sync on or off
+   bool     isHeadless() const { return m_headless; }                        // Return true if headless
++  bool     fullWindowViewport() const { return m_fullWindowViewport; }
+   void     setRenderWhileMinimized(bool v) { m_renderWhileMinimized = v; }  // Continue rendering when minimized
+   uint32_t getHeadlessFrameCount() const { return m_headlessFrameCount; }   // Number of frames to render in headless
+ 
+@@ -308,6 +310,7 @@ protected:
+ 
+   std::vector<std::shared_ptr<IAppElement>> m_elements;  // List of application elements to be called
+ 
++  bool        m_fullWindowViewport{false};
+   bool        m_useMenubar{true};   // Will use a menubar
+   bool        m_vsyncWanted{true};  // Wanting swapchain with vsync
+   std::string m_iniFilename;        // Holds an .ini name as UTF-8 since ImGui uses this encoding
