@@ -1,10 +1,18 @@
 # DIY-P0-B-006 · 真实记录复放、延迟与 Isaac 输入准备
 
-正式 v6.1。唯一执行者 Agent B，任务分支 taskB，成果分支 exec/diy-b-sensors。开发与审核基线 `4fe71096327a4c613ed6460466fa4350dc14d343`。仅可写 `cfsd/sensors/` 与 `reports/DIY-B/round6/`，交付入口为该报告目录的 RESULT.md。
+正式 v6.2。唯一执行者 Agent B，任务分支 taskB，成果分支 exec/diy-b-sensors。开发与审核基线 `4fe71096327a4c613ed6460466fa4350dc14d343`。仅可写 `cfsd/sensors/` 与 `reports/DIY-B/round6/`，交付入口为该报告目录的 RESULT.md。
 
 ## 主线交付
 
 钉住 AZIMUT-3 原实录、约 30 秒合成基线、5 秒前缀和留出清单。锁帧号、曝光、发送/接收时钟、载荷及相机/深度绑定，用同一输入在 1× 下投递 0/2000 ms，末批可读、在途、丢失/重复和积压均可追溯。给 A/D/E 一个可重复使用的输入目录与命令，C 单独读留出。用云端已有兼容样例检验未来 Isaac 录包的只读导入、标定、时间戳和深度单位校验，把本机实测栏留待 F/用户设备。
+
+## 公开真实片段复现
+
+牵头筛片并尽早先发可用样本。核对来源、许可、哈希、字节、帧段、曝光时间、标定、世界坐标/位姿来源以及相机与深度或点云的匹配。导入可复跑，隔离建图与留出；动态道路片段保留运动和遮挡时刻。下载受限则换候选并记录原因。
+
+先在公开真实传感器记录上复现，再转个人机 Isaac 实测。继续并行推进原 30 秒机器人基线、0/2000 ms 延迟及末帧追平。已有工作直接接续。B 先交第一份可用片段，其余组按固定 SHA 消费。目标为在已有 KITTI 04 和 AZIMUT-3 之外，新增至少两个独立采集片段，优先两个不同道路场景，其中争取一段有转弯、遮挡或行人/车辆运动的 10–30 秒连续记录。先用可得短窗验证；达不到目标时报告实际时长、阻塞和替代样本。来自同次采集的不同裁切标为同一记录。KITTI 清晰度仍为附加项。
+首个可查候选为 KITTI Raw 的 2011_09_26_drive_0009_sync，固定镜像目录含四路相机和激光雷达各 51 帧、OXTS、各自时间戳和当天标定。先复核传感器文件和位姿的共有时段。第二条优先筛 nuScenes mini 的独立道路记录（如 scene-0061），也可选择许可与访问条件合适的其他道路片段。室外机器人备选为 IntRoLab 官方 stereo_outdoorA/B；先查实话题、标定、位姿来源以及是否需从双目求深度。不得把候选或两帧冒烟测试计作新片段复现。许可未明确授予分发时保留私有复跑命令与可公开的指标。
+[KITTI 固定镜像](https://github.com/aziz-hamadi/3D-scene-reconstruction-using-camera-Lidar-with-KITTI-dataset/tree/00bc059cab648642c9862d2070f3069460d6c45e/KITTI_SAMPLE/RAW/2011_09_26) · [nuScenes 场景定义](https://github.com/nutonomy/nuscenes-devkit/blob/master/python-sdk/nuscenes/utils/splits.py) · [IntRoLab 官方示例](https://github.com/introlab/rtabmap_ros/releases/tag/0.23.13)
 
 ## 附加目标
 
