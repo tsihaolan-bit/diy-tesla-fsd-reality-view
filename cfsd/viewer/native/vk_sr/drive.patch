@@ -22,8 +22,110 @@ index 0de40d8..530b5bb 100644
    nvpro2::nvslang
    nvpro2::nvshaders_host
    nvpro2::nvutils
+diff --git a/shaders/dlss_util.h b/shaders/dlss_util.h
+index e91ea5f..fe3ccae 100644
+--- a/shaders/dlss_util.h
++++ b/shaders/dlss_util.h
+@@ -90,7 +90,7 @@ INLINE float2 halton(int index)
+   const float2 coprimes = float2(2.0F, 3.0F);
+   float2       s        = float2(index, index);
+   float4       a        = float4(1, 1, 0, 0);
+-  while(s.x > 0. && s.y > 0.)
++  while(s.x > 0. || s.y > 0.)
+   {
+     a.x = a.x / coprimes.x;
+     a.y = a.y / coprimes.y;
+diff --git a/shaders/shaderio.h b/shaders/shaderio.h
+index 9d19423..33d10bd 100644
+--- a/shaders/shaderio.h
++++ b/shaders/shaderio.h
+@@ -300,6 +300,7 @@ enum EnvironmentMode
+ };
+ 
+ // Enums to dereference DLSS Images
++#define REPLAY_MAX_BOXES 32
+ enum class DlssImages
+ {
+   eDlssInputImage = 0,   // Output image (RGBA32)
+@@ -307,7 +308,8 @@ enum class DlssImages
+   eDlssSpecAlbedo,       // Specular albedo (RGBA16F)
+   eDlssNormalRoughness,  // Normal and roughness (RGBA16F)
+   eDlssMotion,           // Motion vectors (RG16F)
+-  eDlssDepth,            // Depth (R16F)
++  eDlssDepth,            // Vulkan NDC depth (R32F)
++  eBiasCurrent, eHistory0, eHistory1, eImageCount,
+ };
+ 
+ // Mesh instance type enumeration (available in both C++ and Slang)
+@@ -372,6 +374,11 @@ struct FrameInfo
+ 
+   // DLSS - Previous frame's view-projection matrix for motion vectors (uses unjittered projection)
+   float4x4 prevViewProjMatrix;
++  uint4 replayGuide = uint4(0);  // active, box count, write slot, invalidate
++  float2 replayPrevJitter = float2(0);
++  float4 replayCenter[REPLAY_MAX_BOXES];
++  float4 replayPrevious[REPLAY_MAX_BOXES];
++  float4 replayHalfId[REPLAY_MAX_BOXES];
+   // DLSS - Jittered projection matrix for rasterization when DLSS is enabled
+   // projectionMatrix remains unjittered (used by raygen, motion vectors, etc.)
+   // projectionMatrixJittered is used by raster pipelines for DLSS sub-pixel sampling
+diff --git a/shaders/threedgrt_raytrace.rgen.slang b/shaders/threedgrt_raytrace.rgen.slang
+index 71917ab..a04b6cb 100644
+--- a/shaders/threedgrt_raytrace.rgen.slang
++++ b/shaders/threedgrt_raytrace.rgen.slang
+@@ -136,6 +136,10 @@ struct PixelData
+ };
+ 
+ #if DLSS_ENABLED
++#if HYBRID_ENABLED && NEED_SURFACE_INFO
++#include "replay_io.slang"
++#include "replay_guides.slang"
++#endif
+ struct DlssGuideData
+ {
+   float4 albedo          = float4(0.0, 0.0, 0.0, 1.0);
+@@ -352,7 +356,8 @@ void main()
+     if(bounce == 0)
+     {
+ #if DLSS_ENABLED
+-      populateDlssGuides(pixel, cameraOrigin, dlssGuide);
++      if(frameInfo.replayGuide.x == 0 || HYBRID_ENABLED == 0)
++        populateDlssGuides(pixel, cameraOrigin, dlssGuide);
+ #endif
+ 
+       // shader feedback (TODO rename attributes for better coherence)
+@@ -480,7 +485,11 @@ void initRtxStateFromRasterPass(inout PixelData pixel,
+   if(validDepth)
+   {
+ #if CAMERA_TYPE == CAMERA_PINHOLE
+-    float2 ndc_xy = (launchIdFloat + 0.5) / launchSizeFloat * 2.0 - 1.0;
++    float2 sampleCenter = launchIdFloat + 0.5;
++#if DLSS_ENABLED
++    sampleCenter += pcRay.jitter;
++#endif
++    float2 ndc_xy = sampleCenter / launchSizeFloat * 2.0 - 1.0;
+ 
+     // Unproject picked depth to world space
+     float4 clipPos = float4(ndc_xy, ndcDepthPicked, 1.0);
+@@ -2150,8 +2159,15 @@ void writeToGBuffers<let kVisualizeMode : uint, let kHybridEnabled : uint>(in Fr
+ 
+ #if DLSS_ENABLED
+   // Write rendered image to DLSS input (eResultImage in DLSS G-buffers)
++#if HYBRID_ENABLED && NEED_SURFACE_INFO
++  if(frameInfo.replayGuide.x != 0) {
++    writeReplayGuides(pixelId, resolution, pixelColor);
++    outImages[int(DlssImages::eDlssInputImage)][pixelId] = float4(pixelColor, 1.0);
++    return;
++  }
++#endif
+   outImages[int(DlssImages::eDlssInputImage)][pixelId] = float4(pixelColor, 1.0);
+-
++  outImages[int(DlssImages::eBiasCurrent)][pixelId] = float4(0);
+   // Write guide images if we have valid first hit data
+   const float4x4 viewProjMatrix = mul(frameInfo.viewMatrix, frameInfo.projectionMatrix);
+   if(dlssGuide.isValid)
 diff --git a/src/dlss_denoiser.cpp b/src/dlss_denoiser.cpp
-index 28b8bc6..5eed109 100644
+index 28b8bc6..44b5bba 100644
 --- a/src/dlss_denoiser.cpp
 +++ b/src/dlss_denoiser.cpp
 @@ -111,12 +111,14 @@ VkExtent2D DlssDenoiser::updateSize(VkCommandBuffer cmd, VkExtent2D size)
@@ -51,7 +153,15 @@ index 28b8bc6..5eed109 100644
    NVSDK_NGX_Result initResult = m_dlss.cmdInit(cmd, m_ngx, initInfo);
  
    // Check if DLSS initialization succeeded
-@@ -201,6 +203,7 @@ void DlssDenoiser::denoise(VkCommandBuffer cmd, glm::vec2 jitter, const glm::mat
+@@ -162,6 +164,7 @@ void DlssDenoiser::setResources()
+   dlssResourceFromGBufTexture(DlssRayReconstruction::ResourceType::eSpecularAlbedo, shaderio::DlssImages::eDlssSpecAlbedo);
+   dlssResourceFromGBufTexture(DlssRayReconstruction::ResourceType::eNormalRoughness, shaderio::DlssImages::eDlssNormalRoughness);
+   dlssResourceFromGBufTexture(DlssRayReconstruction::ResourceType::eMotionVector, shaderio::DlssImages::eDlssMotion);
++  dlssResourceFromGBufTexture(DlssRayReconstruction::ResourceType::eBiasCurrent, shaderio::DlssImages::eBiasCurrent);
+   dlssResourceFromGBufTexture(DlssRayReconstruction::ResourceType::eDepth, shaderio::DlssImages::eDlssDepth);
+ }
+ 
+@@ -201,6 +204,7 @@ void DlssDenoiser::denoise(VkCommandBuffer cmd, glm::vec2 jitter, const glm::mat
    NVSDK_NGX_Result denoiseResult = m_dlss.cmdDenoise(cmd, m_ngx, {jitter, modelView, projection, reset});
  
    // Check for denoise errors and temporarily disable DLSS if it fails
@@ -59,41 +169,228 @@ index 28b8bc6..5eed109 100644
    if(NVSDK_NGX_FAILED(denoiseResult))
    {
      LOGE("DLSS: Denoise failed with result: %d - Temporarily disabling DLSS\n", denoiseResult);
+@@ -209,5 +213,8 @@ void DlssDenoiser::denoise(VkCommandBuffer cmd, glm::vec2 jitter, const glm::mat
+     return;
+   }
+ 
++  m_historySlot ^= 1;
++  m_replayPhase = (m_replayPhase + 1) % 32;
++  m_previousJitter = jitter;
+   m_forceReset = false;
+ }
 diff --git a/src/dlss_denoiser.hpp b/src/dlss_denoiser.hpp
-index b1771d4..0526af4 100644
+index b1771d4..acc7f3f 100644
 --- a/src/dlss_denoiser.hpp
 +++ b/src/dlss_denoiser.hpp
-@@ -82,6 +82,9 @@ public:
+@@ -82,6 +82,13 @@ public:
    // Return whether DLSS Ray Reconstruction is actually usable at runtime
    // (NGX initialized and DLSS-RR available on this device/driver). This is
    // independent of the user-facing enable toggle returned by isEnabled().
 +  void resetHistory() { m_forceReset = true; m_lastEvalOk = false; }
++  void beginFrame() { if(!m_lastEvalOk) m_forceReset = true; m_lastEvalOk = false; }
++  uint32_t jitterIndex() const { return 1u + m_replayPhase; }
++  uint32_t writeSlot() const { return m_historySlot; }
++  glm::vec2 previousJitter() const { return m_previousJitter; }
 +  bool historyResetPending() const { return m_forceReset; }
 +  bool activeSR() const { return isEnabled() && m_lastEvalOk; }
    bool isRuntimeSupported() const { return m_dlssSupported; }
  
    // Set DLSS enabled state
-@@ -155,5 +158,6 @@ private:
+@@ -145,8 +152,10 @@ private:
+       {VK_FORMAT_R16G16B16A16_SFLOAT},       // DLSS - SpecAlbedo           : eDlssSpecAlbedo
+       {VK_FORMAT_R16G16B16A16_SFLOAT},       // DLSS - Normal / Roughness   : eDlssNormalRoughness
+       {VK_FORMAT_R16G16_SFLOAT},             // DLSS - Motion vectors       : eDlssMotion
+-      {VK_FORMAT_R16_SFLOAT},                // DLSS - ViewZ                : eDlssDepth
+-      {VK_FORMAT_R8_UNORM},                  // DLSS - Object ID            : eSelectImage (optional)
++      {VK_FORMAT_R32_SFLOAT},                // Vulkan NDC depth                : eDlssDepth
++      {VK_FORMAT_R8_UNORM},                  // Bias current colour
++      {VK_FORMAT_R32G32_SFLOAT},             // Previous/current view depth and stable surface identity
++      {VK_FORMAT_R32G32_SFLOAT},
+   };
+ 
+   nvvk::GBuffer m_dlssGBuffers{};  // G-Buffers: for denoising
+@@ -155,5 +164,9 @@ private:
    VkDevice      m_device{};
    VkSampler     m_linearSampler{};
    bool          m_sizeModeChanged = false;  // Track if size mode has changed
++  uint32_t m_historySlot{};
++  uint32_t m_replayPhase{};
++  glm::vec2 m_previousJitter{};
 +  bool          m_lastEvalOk{false};
    bool          m_forceReset      = false;  // Force reset of the denoiser
  };
+diff --git a/src/dlss_wrapper.cpp b/src/dlss_wrapper.cpp
+index e53532c..c2200e5 100644
+--- a/src/dlss_wrapper.cpp
++++ b/src/dlss_wrapper.cpp
+@@ -339,6 +339,7 @@ NVSDK_NGX_Result DlssRayReconstruction::cmdDenoise(VkCommandBuffer cmd, NgxConte
+   p.Feature.pInColor             = &m_resources[int(ResourceType::eColorIn)];
+   p.Feature.pInOutput            = &m_resources[int(ResourceType::eColorOut)];
+   p.pInDepth                     = &m_resources[int(ResourceType::eDepth)];
++  p.pInBiasCurrentColorMask = &m_resources[int(ResourceType::eBiasCurrent)];
+   p.pInMotionVectors             = &m_resources[int(ResourceType::eMotionVector)];
+   p.InRenderSubrectDimensions    = {m_initInfo.inputSize.width, m_initInfo.inputSize.height};
+   p.InJitterOffsetX              = -info.jitter.x;
+diff --git a/src/dlss_wrapper.hpp b/src/dlss_wrapper.hpp
+index 8614607..21619c0 100644
+--- a/src/dlss_wrapper.hpp
++++ b/src/dlss_wrapper.hpp
+@@ -96,6 +96,7 @@ public:
+     eRoughness,
+     eMotionVector,
+     eDepth,
++    eBiasCurrent,
+     eResourceTypeCount
+   };
+ 
 diff --git a/src/gaussian_splatting.cpp b/src/gaussian_splatting.cpp
-index fe30df0..6bac7cd 100644
+index fe30df0..7acb013 100644
 --- a/src/gaussian_splatting.cpp
 +++ b/src/gaussian_splatting.cpp
-@@ -1860,6 +1860,9 @@ void GaussianSplatting::updateAndUploadFrameInfoUBO(VkCommandBuffer cmd, const u
+@@ -498,6 +498,7 @@ void GaussianSplatting::onPreRender()
+ void GaussianSplatting::onRender(VkCommandBuffer cmd)
+ {
+   NVVK_DBG_SCOPE(cmd);
++  m_dlss.beginFrame();
+   const uint32_t slot = m_app->getFrameCycleIndex();
+   if(m_surveyStep >= 0 && !m_surveyTimer)
+   {
+@@ -652,16 +653,17 @@ void GaussianSplatting::renderPureRaytracingPipeline(VkCommandBuffer cmd, uint32
+     glm::mat4 currentMVP = proj * view;
+ 
+     // Reset denoiser on first frame
+-    bool reset = (prmFrame.frameSampleId == 0);
++    bool reset = prmFrame.replayGuide.x == 0 && prmFrame.frameSampleId == 0;
+ 
+-    // Denoise - use the same jitter that was passed to the shader
++    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
++                           VK_ACCESS_2_MEMORY_WRITE_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
+     m_dlss.denoise(cmd, m_currentJitter, view, proj, reset);
+ 
+     // Store current MVP for next frame
+     m_prevMVP = currentMVP;
+ 
+-    // Memory barrier after DLSS
+-    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT);
++    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
++                           VK_ACCESS_2_MEMORY_WRITE_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
+   }
+ #endif
+ }
+@@ -1131,16 +1133,17 @@ void GaussianSplatting::renderHybridPipeline(VkCommandBuffer cmd, uint32_t splat
+ 
+   // Raytrace secondary rays if meshes exist OR if surface info is needed (for lighting, DLSS, or DOF)
+   // (splat set is optional but must be valid if present)
+-  if(m_shaders.valid && (shouldUseMeshPipeline() || needSurfaceInfo())
++  const bool wroteGuides = m_rtPipeline && m_shaders.valid && (shouldUseMeshPipeline() || needSurfaceInfo())
+      && (prmSelectedPipeline == PIPELINE_HYBRID || prmSelectedPipeline == PIPELINE_HYBRID_3DGUT)
+-     && (splatCount == 0 || rtxValid))  // Allow if no splats, or if splats exist they must be RTX-valid
++     && (splatCount == 0 || rtxValid);
++  if(wroteGuides)
+   {
+     raytrace(cmd);
+   }
+ 
+-  // Apply DLSS denoising for hybrid pipelines (only for Final/Clay — debug visualizations bypass denoising)
++  // Evaluate only a freshly rendered guide set.
+ #if defined(USE_DLSS)
+-  if(m_dlss.isEnabled() && (prmRender.visualize == VISUALIZE_FINAL || prmRender.visualize == VISUALIZE_CLAY))
++  if(wroteGuides && m_dlss.isEnabled() && (prmRender.visualize == VISUALIZE_FINAL || prmRender.visualize == VISUALIZE_CLAY))
+   {
+     auto timerSection = m_profilerGpuTimer.cmdFrameSection(cmd, "DLSS");
+ 
+@@ -1149,13 +1152,14 @@ void GaussianSplatting::renderHybridPipeline(VkCommandBuffer cmd, uint32_t splat
+     const glm::mat4& proj = cameraManip->getPerspectiveMatrix();
+ 
+     // Reset denoiser on first frame
+-    bool reset = (prmFrame.frameSampleId == 0);
++    bool reset = prmFrame.replayGuide.x == 0 && prmFrame.frameSampleId == 0;
+ 
+-    // Denoise - use the same jitter that was passed to the shader
++    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
++                           VK_ACCESS_2_MEMORY_WRITE_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
+     m_dlss.denoise(cmd, m_currentJitter, view, proj, reset);
+ 
+-    // Memory barrier after DLSS
+-    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT);
++    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT,
++                           VK_ACCESS_2_MEMORY_WRITE_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT);
+   }
+ #endif
+ 
+@@ -1716,7 +1720,7 @@ void GaussianSplatting::updateAndUploadFrameInfoUBO(VkCommandBuffer cmd, const u
+   // projectionMatrixJittered is used by raster shaders for DLSS sub-pixel sampling
+   if(m_dlss.isEnabled() && isDlssSupportedPipeline())
+   {
+-    m_currentJitter = shaderio::dlssJitter(prmFrame.frameSampleId);
++    m_currentJitter = shaderio::dlssJitter(prmFrame.replayGuide.x ? m_dlss.jitterIndex() : prmFrame.frameSampleId);
+ 
+     // Start with unjittered projection, then apply jitter
+     prmFrame.projectionMatrixJittered = prmFrame.projectionMatrix;
+@@ -1860,6 +1864,12 @@ void GaussianSplatting::updateAndUploadFrameInfoUBO(VkCommandBuffer cmd, const u
    // On first frame or if m_prevMVP is identity, initialize with current
    static glm::mat4 prevViewProj    = glm::mat4(1.0f);
    glm::mat4        currentViewProj = prmFrame.projectionMatrix * prmFrame.viewMatrix;
 +#if defined(USE_DLSS)
++  prmFrame.replayGuide.z = m_dlss.writeSlot();
++  prmFrame.replayGuide.w = m_dlss.historyResetPending() ? 1u : 0u;
++  prmFrame.replayPrevJitter = m_dlss.previousJitter();
 +  if(m_dlss.isEnabled() && m_dlss.historyResetPending()) prevViewProj = currentViewProj;
 +#endif
    prmFrame.prevViewProjMatrix      = prevViewProj;
    prevViewProj                     = currentViewProj;  // Store for next frame
  
+@@ -3427,7 +3437,7 @@ void GaussianSplatting::initRtDescriptorSet()
+ 
+   // #DLSS - Add binding for DLSS output images array
+ #if defined(USE_DLSS)
+-  m_rtDescriptorBindings.addBinding(RTX_BINDING_DLSS_OUT_IMAGES, VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 7, VK_SHADER_STAGE_RAYGEN_BIT_KHR);
++  m_rtDescriptorBindings.addBinding(RTX_BINDING_DLSS_OUT_IMAGES, VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, uint32_t(shaderio::DlssImages::eImageCount), VK_SHADER_STAGE_RAYGEN_BIT_KHR);
+ #endif
+ 
+   // Environment equirectangular texture (sky or HDR IBL)
+@@ -3484,8 +3494,8 @@ void GaussianSplatting::initRtDescriptorSet()
+     {
+       std::vector<VkDescriptorImageInfo> dlssImageInfos;
+ 
+-      // Bind all DLSS G-buffer images (7 total)
+-      for(uint32_t i = 0; i < 7; ++i)
++      // Bind guide images and both history slots
++      for(uint32_t i = 0; i < uint32_t(shaderio::DlssImages::eImageCount); ++i)
+       {
+         dlssImageInfos.push_back(dlssGBuffers.getDescriptorImageInfo(i));
+       }
+@@ -3543,8 +3553,8 @@ void GaussianSplatting::updateRtDescriptorSet()
+       {
+         std::vector<VkDescriptorImageInfo> dlssImageInfos;
+ 
+-        // Bind all DLSS G-buffer images (7 total)
+-        for(uint32_t i = 0; i < 7; ++i)
++        // Bind guide images and both history slots
++        for(uint32_t i = 0; i < uint32_t(shaderio::DlssImages::eImageCount); ++i)
+         {
+           dlssImageInfos.push_back(dlssGBuffers.getDescriptorImageInfo(i));
+         }
+@@ -3849,7 +3859,7 @@ void GaussianSplatting::raytrace(const VkCommandBuffer& cmdBuf, bool meshDepthOn
+ #if defined(USE_DLSS)
+   if(m_dlss.isEnabled())
+   {
+-    m_currentJitter = shaderio::dlssJitter(prmFrame.frameSampleId);
++    m_currentJitter = shaderio::dlssJitter(prmFrame.replayGuide.x ? m_dlss.jitterIndex() : prmFrame.frameSampleId);
+     m_pcRay.jitter  = m_currentJitter;
+   }
+   else
+@@ -3885,6 +3895,10 @@ void GaussianSplatting::raytrace(const VkCommandBuffer& cmdBuf, bool meshDepthOn
+   }
+ #endif
+ 
++  if(m_dlss.isEnabled())
++    nvvk::cmdMemoryBarrier(cmdBuf, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR,
++                           VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT,
++                           VK_ACCESS_2_SHADER_READ_BIT | VK_ACCESS_2_SHADER_WRITE_BIT);
+   vkCmdTraceRaysKHR(cmdBuf, &m_sbtRegions.raygen, &m_sbtRegions.miss, &m_sbtRegions.hit, &m_sbtRegions.callable,
+                     renderingSize.width, renderingSize.height, 1);
+ }
 diff --git a/src/gaussian_splatting.h b/src/gaussian_splatting.h
 index b550242..bea23dc 100644
 --- a/src/gaussian_splatting.h
@@ -107,18 +404,19 @@ index b550242..bea23dc 100644
  
  #include <nvapp/application.hpp>
 diff --git a/src/gaussian_splatting_ui.cpp b/src/gaussian_splatting_ui.cpp
-index 3394f49..8ada718 100644
+index 3394f49..230a094 100644
 --- a/src/gaussian_splatting_ui.cpp
 +++ b/src/gaussian_splatting_ui.cpp
-@@ -72,6 +72,7 @@ GaussianSplattingUI::GaussianSplattingUI(nvutils::ProfilerManager*   profilerMan
+@@ -72,6 +72,8 @@ GaussianSplattingUI::GaussianSplattingUI(nvutils::ProfilerManager*   profilerMan
  
  void GaussianSplattingUI::registerParameters(nvutils::ParameterRegistry* parameterRegistry)
  {
++  parameterRegistry->add({"replayCoverage", "Suppress isolated static specks in replay SR"}, &m_driveCoverage);
 +  parameterRegistry->add({"replaySR", "Initial replay display: native (0) or Quality (1)"}, &m_driveStartSR, -1, 1);
    parameterRegistry->add({"srStep", "Camera trajectory frame label for GPU timing"}, &m_surveyStep);
    parameterRegistry->add({.name="srExposure", .help="Show one exposure together with permanent static instance zero",
      .callbackSuccess=[&](const nvutils::ParameterBase*){
-@@ -214,7 +215,7 @@ void GaussianSplattingUI::onAttach(nvapp::Application* app)
+@@ -214,7 +216,7 @@ void GaussianSplattingUI::onAttach(nvapp::Application* app)
    }
  
    // Create and register NVML monitor and profiler elements (skip in benchmark mode)
@@ -127,7 +425,7 @@ index 3394f49..8ada718 100644
    {
      // NVML GPU monitor — suppress its own View menu entry
      struct GpuMonitorNoMenu : nvgpu_monitor::ElementGpuMonitor
-@@ -445,20 +446,23 @@ void GaussianSplattingUI::onResize(VkCommandBuffer cmd, const VkExtent2D& size)
+@@ -445,20 +447,23 @@ void GaussianSplattingUI::onResize(VkCommandBuffer cmd, const VkExtent2D& size)
  
  void GaussianSplattingUI::onPreRender()
  {
@@ -153,7 +451,7 @@ index 3394f49..8ada718 100644
  }
  
  //--------------------------------------------------------------------------------------------------
-@@ -1624,7 +1628,8 @@ void GaussianSplattingUI::onUIRender()
+@@ -1624,7 +1629,8 @@ void GaussianSplattingUI::onUIRender()
    updateTitleIfNeeded();
  
    // Rendering Viewport display the GBuffer
@@ -163,7 +461,7 @@ index 3394f49..8ada718 100644
  
    // Handle project loading (synchronous), may trigger a scene loading
    loadProjectIfNeeded();
-@@ -1637,7 +1642,7 @@ void GaussianSplattingUI::onUIRender()
+@@ -1637,7 +1643,7 @@ void GaussianSplattingUI::onUIRender()
    guiLoadSceneAndDrawProgressIfNeeded();
  
    // we never show the UI elements in benchmark mode
@@ -173,7 +471,7 @@ index 3394f49..8ada718 100644
  
    // Draw the UI parts
 diff --git a/src/gaussian_splatting_ui.h b/src/gaussian_splatting_ui.h
-index d415a23..9e125a3 100644
+index d415a23..18f933b 100644
 --- a/src/gaussian_splatting_ui.h
 +++ b/src/gaussian_splatting_ui.h
 @@ -20,6 +20,7 @@
@@ -192,13 +490,15 @@ index d415a23..9e125a3 100644
  
  #include <nvapp/application.hpp>
  #include <nvapp/elem_camera.hpp>
-@@ -148,6 +148,12 @@ public:  // Methods specializing IAppElement
+@@ -148,6 +148,14 @@ public:  // Methods specializing IAppElement
    bool isDraggingCursorTarget() const { return m_cursorTargetDragging; }
  
  private:
 +  cfsd::DriveReplay m_drive;
 +  std::chrono::steady_clock::time_point m_driveClock{};
++  size_t m_drivePrevExposure{};
 +  int m_driveLayer{-1};
++  bool m_driveCoverage{};
 +  int m_driveStartSR{-1};
 +  void advanceDrive();
 +  void drawDrive();
@@ -218,20 +518,29 @@ index a0ad026..f9d59a2 100644
    parameterRegistry.add({"vsync"}, &appInfo.vSync);
    parameterRegistry.add({"headless", "Run without a window (no swapchain, no display)"}, &appInfo.headless);
 diff --git a/src/vkgs_project_reader.cpp b/src/vkgs_project_reader.cpp
-index cb11921..4f4faf3 100644
+index cb11921..aaadffb 100644
 --- a/src/vkgs_project_reader.cpp
 +++ b/src/vkgs_project_reader.cpp
-@@ -145,6 +145,9 @@ bool VkgsProjectReader::loadProject(const json& data, const std::string& path, G
+@@ -145,9 +145,18 @@ bool VkgsProjectReader::loadProject(const json& data, const std::string& path, G
        fileVersion = data["version"].get<int>();
      }
  
 +    ui->m_drive.load(data);
++    prmFrame.replayGuide.x = 0;
 +    ui->m_driveClock = {};
 +    ui->m_driveLayer = -1;
      // Load all sections using helper functions
      loadAssetNamingCounters(data, ui);
      loadRendererSettings(data, ui);
-@@ -223,7 +226,12 @@ void VkgsProjectReader::loadRendererSettings(const json& data, GaussianSplatting
++    if(!ui->m_drive.keys.empty()) {
++      // Pick depth and owner from the same ordered fragment at overlapping splats.
++      prmRaster.sortingMethod = SORTING_GPU_SYNC_RADIX;
++      prmRaster.ftbSyncMode = FTB_SYNC_INTERLOCK;
++    }
+     loadSplatGlobalOptions(data);
+     loadSplatSetsAndInstances(data, fileVersion, ui);
+     loadMeshes(data, fileVersion, path, ui);
+@@ -223,7 +232,12 @@ void VkgsProjectReader::loadRendererSettings(const json& data, GaussianSplatting
    LOAD1(prmRtx.fireflyClampThreshold, item, "fireflyClampThreshold");
  #if defined(USE_DLSS)
    LOAD1(prmRtx.dlssMinRadianceThreshold, item, "dlssMinRadianceThreshold");

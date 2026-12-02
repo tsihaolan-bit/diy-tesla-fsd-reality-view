@@ -24,6 +24,15 @@ def run(*args, cwd=None):
     subprocess.run(list(map(str, args)), cwd=cwd, check=True)
 
 
+def cached_checkout(cache, revision):
+    for repo in sorted(cache.glob("*/renderer/.git")):
+        result = subprocess.run(["git", "-C", repo.parent, "rev-parse", "HEAD"],
+                                capture_output=True, text=True)
+        if result.returncode == 0 and result.stdout.strip() == revision:
+            return repo.parent
+    return None
+
+
 def prepare(cache, playback=False):
     patches = [PATCH]
     core_patch = HERE / "framebuffer.patch"
@@ -32,6 +41,8 @@ def prepare(cache, playback=False):
         patches = [HERE / "f-sr-quality.patch", HERE / "drive.patch"]
         overlay = {
             HERE / "FindVulkanExtra.cmake": "cmake/FindVulkanExtra.cmake",
+            HERE / "replay_io.slang": "shaders/replay_io.slang",
+            HERE / "replay_guides.slang": "shaders/replay_guides.slang",
             HERE / "drive_replay.cpp": "src/drive_replay.cpp",
             HERE / "drive_replay.hpp": "src/drive_replay.hpp",
         }
@@ -51,9 +62,14 @@ def prepare(cache, playback=False):
         run("git", "init", "-q", checkout)
         run("git", "config", "core.autocrlf", "false", cwd=checkout)
         run("git", "remote", "add", "origin", SAMPLE, cwd=checkout)
-        run("git", "fetch", "--depth=1", "origin", REVISION, cwd=checkout)
+        cached = cached_checkout(cache, REVISION)
+        run("git", "fetch", "--depth=1", cached.as_uri() if cached else "origin", REVISION, cwd=checkout)
         run("git", "checkout", "--detach", REVISION, cwd=checkout)
-        run("git", "submodule", "update", "--init", "--depth", "1", cwd=checkout)
+        options = []
+        if cached and (cached / "nvpro_core2/.git").exists():
+            core = (cached / "nvpro_core2").as_uri()
+            options = ["-c", "protocol.file.allow=always", "-c", f"submodule.nvpro_core2.url={core}"]
+        run("git", *options, "submodule", "update", "--init", "--depth", "1", cwd=checkout)
         for patch in patches:
             run("git", "apply", patch, cwd=checkout)
         if playback:
@@ -62,6 +78,24 @@ def prepare(cache, playback=False):
             shutil.copyfile(src, checkout / dest)
         checkout.rename(source)
     return root
+
+
+def sdk_options(cache):
+    versions = {"DLSS_ROOT_OVERRIDE": ("DLSS_VERSION", "310.5.0", "NGX_INCLUDE_DIR", "nvsdk_ngx.h"),
+                "Slang_ROOT": ("Slang_VERSION", "2026.8", "Slang_INCLUDE_DIR", "slang.h")}
+    roots = {name: Path(os.environ[name]).resolve() for name in versions if os.environ.get(name)}
+    for cmake_cache in sorted(cache.glob("*/build/CMakeCache.txt"), reverse=True):
+        values = {}
+        for line in cmake_cache.read_text(encoding="utf-8", errors="replace").splitlines():
+            field, equal, value = line.partition("=")
+            if equal and ":" in field:
+                values[field.split(":")[0]] = value
+        for name, (key, version, inc, header) in versions.items():
+            if name not in roots and values.get(key) == version and inc in values:
+                include_dir = Path(values[inc])
+                if include_dir.is_absolute() and (include_dir / header).is_file():
+                    roots[name] = include_dir.parent
+    return [f"-D{name}={directory}" for name, directory in roots.items()]
 
 
 def build(cache, playback=False):
@@ -73,9 +107,7 @@ def build(cache, playback=False):
         configure = ["cmake", "-S", source, "-B", root / "build", "-DUSE_DLSS=ON",
                      "-DDISABLE_DEFAULT_SCENE=ON", "-DCMAKE_BUILD_TYPE=Release", "-DDLSS_VERSION=310.5.0",
                      "-DNVPRO_CORE2_OUTPUT_DIR=" + str(source)]
-        for name in ("DLSS_ROOT_OVERRIDE", "Slang_ROOT"):
-            if os.environ.get(name):
-                configure.append(f"-D{name}={Path(os.environ[name]).resolve()}")
+        configure += sdk_options(cache)
         if os.name == "nt":
             from windows_tools import activate
             activate(cache)

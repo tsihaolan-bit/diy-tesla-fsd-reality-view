@@ -24,8 +24,24 @@ py -3 -B cfsd/viewer/native/vk_sr/run.py --mode sr
 py -3 -B cfsd/viewer/native/vk_sr/play.py
 ```
 
-从 Native 开始播放加 `--mode native`。窗口内 **SR Quality** 开关保留当前时间和机位，成功求值后显示 **SR active**。播放、暂停和重播位于左上角。调整窗口后可看到实际帧缓冲像素尺寸。程序在静态和各物体层全部载入后开始走时，沿跟车位平滑移至 18° 侧后方再返回。输入包使用原始曝光秒数，当前物体取同一时刻最近的曝光。换物体、重播和循环时清除 SR 历史，保持同一物体的连续机位运动保留历史。
+从 Native 开始播放加 `--mode native`。窗口内 **SR Quality** 开关保留当前时间和机位，成功求值后显示 **SR active**。播放、暂停和重播位于左上角。调整窗口后可看到实际帧缓冲像素尺寸。程序在静态和各物体层全部载入后开始走时，沿跟车位平滑移至 18° 侧后方再返回。输入包使用原始曝光秒数，当前物体取同一时刻最近的曝光。车辆换曝光时按表面 ID 和深度检验历史；重播、循环、调整分辨率及模式切换时清除整帧历史。
 
 首次构建复用上文的私有缓存机制。使用 F 已激活的私有 MSVC、CMake、Slang 和 NGX 环境可节省下载。保留 F 在 5070 Ti 验证过的 hybrid-3DGS 管线、NGX 创建和求值代码及中文路径链接修复。固定 F 补丁 SHA256 为 `2ff793efae0ed18cf64edbe5f271ca0fafd9f8b94a03bf2f837f1c8cef71cc76`。此入口编译专用回放程序，原 v7.8 冻结机位入口继续可用。[F 实测对应的源码](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/e2513068ded178afecc4e17893fe5f2726df41cf/cfsd/neural-graphics/vk-dlss-sr-quality.patch)
 
 准备可移动的场景可运行 `py -3 -B cfsd/viewer/native/vk_sr/play.py <输入目录> --prepare <新目录>`。随后将新目录或其中的 `drive.vkgs` 传给同一入口。准备阶段只需要 Python，自动复制一次静态层及各独立曝光的物体层，原始文件保留在原处。
+
+
+### 当前 KITTI 成片修复
+
+双击 `Open-KITTI.cmd`。首启复用私有缓存内固定版本的源码、子模块、工具链和兼容 SDK，重新编译这次修改的 Viewer。默认读取已有的 51 曝光 SPZ 原生包。旧版 `drive.vkgs` 可直接拖入。启动器将更新后的场景保存在用户缓存的 `CFSD/vk-sr/scenes` 下，再次打开同一输入可复用。解压目录内也可以运行以下命令。
+
+```powershell
+py -3 -B vk_sr/play.py
+py -3 -B vk_sr/play.py --mode native
+```
+
+SR 使用有序的前向光栅深度和同一片元的实例 ID。每个像素按当前抖动反投影，静态表面用前一相机投影，车辆在匹配的刚体坐标系中投影。上一帧的深度与所属表面共同决定 NGX 的当前颜色偏置。重播、循环、尺寸变化、播放长停顿或上次求值中断会清空整帧历史。颜色历史仅由 SR 累积。地图含作者轨迹时直接使用原轨迹；逐曝光 SPZ 缺少轨迹时，使用车辆点簇估计姿态，对有竞争匹配的区域使用当前观测。
+
+若实机仍有孔边孤立飞点，可运行 `py -3 -B vk_sr/play.py --clean-specks`。此选项仅作用于 SR，默认关闭。5×5 邻域内最多两个有覆盖的静态像素才会用当前背景替换；邻域内有前景、未分类的半透明覆盖或超出屏幕时保留原像素。可用同一地图和正常开关的录像判断是否有收益。几何处理的署名和许可随包提供。[上游固定版本](https://github.com/niconielsen32/open-reality-view/tree/cc9fc1d8308c6a20b905f36d86b42f77a170573f)
+
+在解压目录执行 `python -B vk_sr/tests/check_tracks.py` 可复跑双车关联和原版轨迹绑定。在 Linux 上使用 Slang 2026.8 和 C++17 执行 `python -B vk_sr/tests/check_guides.py --slangc /path/to/slangc`，可将同一逐像素着色函数编译为 CPU 代码并检查运动、深度、遮挡和前景保护。

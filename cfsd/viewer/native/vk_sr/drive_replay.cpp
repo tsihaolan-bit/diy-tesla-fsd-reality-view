@@ -20,14 +20,28 @@ void GaussianSplattingUI::advanceDrive()
     if(dt > 0.25) m_drive.cut = true;
   }
   m_driveClock = now;
-  const auto pose = m_drive.sample();
+  size_t exposure{};
+  const auto pose = m_drive.sample(&exposure);
+  const auto& boxes = m_drive.boxes[exposure];
+  const auto& previous = m_drive.boxes[m_drive.cut ? exposure : m_drivePrevExposure];
+  prmFrame.replayGuide.x = m_driveCoverage ? 2u : 1u;
+  prmFrame.replayGuide.y = uint32_t(std::min<size_t>(boxes.size(), REPLAY_MAX_BOXES));
+  for(uint32_t i=0; i<prmFrame.replayGuide.y; ++i) {
+    const auto& box=boxes[i];
+    auto old=std::find_if(previous.begin(),previous.end(),[&](const auto& b){return b.id==box.id;});
+    const bool match=old!=previous.end();
+    prmFrame.replayCenter[i]=box.centerYaw;
+    prmFrame.replayPrevious[i]=match ? old->centerYaw : box.centerYaw;
+    prmFrame.replayHalfId[i]=glm::vec4(box.half,float(match ? box.id : -box.id));
+  }
+  m_drivePrevExposure=exposure;
   if(m_driveLayer != int(pose.layer)) {
     for(size_t i = 0; i < instances.size(); ++i)
       instances[i]->show = i == 0 || i == pose.layer;
     m_assets.splatSets.setVisibilityDirty();
     m_driveLayer = int(pose.layer);
-    // Resampled object SPZs provide no inter-exposure vertex correspondence.
-    m_drive.cut = true;
+    // The per-pixel identity/depth check rejects only newly exposed or unmatched surfaces.
+    resetFrameCounter();
   }
   Camera camera = m_assets.cameras.getCamera();
   camera.eye = pose.eye;

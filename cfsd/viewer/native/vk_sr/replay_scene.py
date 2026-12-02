@@ -8,9 +8,37 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bind import scene_file, vkgs_project
 from trajectory import Trajectory
+from vehicle_pose import add_motion
+
+
+def prepared_project(scene):
+    path = scene / "drive.vkgs" if scene.is_dir() else scene
+    if path.suffix.lower() == ".vkgs" and path.is_file():
+        project = json.loads(path.read_bytes())
+        if "diyReplay" in project:
+            return path, project
+    return None, None
+
+
+def save_project(project, output):
+    path = output / "drive.vkgs"
+    path.write_text(json.dumps(project, allow_nan=False, separators=(",", ":")), encoding="utf-8")
+    return path
 
 
 def replay_project(scene, output, sr=True):
+    prepared, project = prepared_project(scene)
+    if prepared:
+        for layer in project["splatSets"]:
+            source = scene_file(prepared.parent, layer["path"])
+            target = scene_file(output, layer["path"])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if not target.exists():
+                shutil.copyfile(source, target)
+        if project.get("diyMotion", {}).get("version") != 1:
+            add_motion(project, output)
+        project["renderer"]["dlssEnabled"] = sr
+        return save_project(project, output)
     if scene.is_file():
         scene = scene.parent
     scene = scene.resolve()
@@ -38,8 +66,15 @@ def replay_project(scene, output, sr=True):
         return ids[path]
 
     keys = []
+    tracks = None
     if (scene / "replay.json").is_file():
         manifest = json.loads((scene / "replay.json").read_bytes())
+        info = manifest.get("tracks")
+        if info:
+            data = scene_file(scene, info["file"]).read_bytes()
+            if hashlib.sha256(data).hexdigest() != info["sha256"]:
+                raise ValueError("vehicle tracks SHA-256 differs")
+            tracks = json.loads(data)
         static = manifest["static"]
         add_layer(scene_file(scene, static["file"]), static["sha256"])
         lookup = {a["sha256"]: a for a in manifest["assets"]}
@@ -54,6 +89,8 @@ def replay_project(scene, output, sr=True):
     elif (scene / "timeline.json").is_file():
         timeline = json.loads((scene / "timeline.json").read_bytes())
         add_layer(scene_file(scene, timeline["static"]))
+        if timeline.get("tracks"):
+            tracks = json.loads(scene_file(scene, timeline["tracks"]).read_bytes())
         poses = Trajectory(timeline["frames"])
         for frame in timeline["frames"]:
             cam, _ = poses.sample(frame["t"], "tesla")
@@ -72,6 +109,5 @@ def replay_project(scene, output, sr=True):
                             for t, cam, layer in keys]
     if any(b["t"] <= a["t"] for a, b in zip(project["diyReplay"], project["diyReplay"][1:])):
         raise ValueError("source timestamps must increase")
-    path = output / "drive.vkgs"
-    path.write_text(json.dumps(project, allow_nan=False, separators=(",", ":")), encoding="utf-8")
-    return path
+    add_motion(project, output, tracks)
+    return save_project(project, output)
