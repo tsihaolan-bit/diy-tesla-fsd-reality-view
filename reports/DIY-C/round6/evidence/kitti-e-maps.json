@@ -1,0 +1,1277 @@
+{
+  "split": {
+    "observed": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "evaluation": "f5bae12c617ef7e9d64142a470ebad7d54cfba3fc9a8998f60bd7d78dd5cbdea",
+    "rig": "e6dab7161a9dd2e5c09cecaa49f773c39eacfd20a7c0f397fec2e2002c7a0fa0"
+  },
+  "budgets": {
+    "r5": [
+      0.055,
+      16000,
+      65000
+    ],
+    "e6": {
+      "voxel": 0.12,
+      "samples": 20000,
+      "points": 35000
+    }
+  },
+  "rows": [
+    {
+      "camera": "front",
+      "target": "kitti-0009-0004",
+      "target_rgb_sha": "a2b48eb7e1c6620c1afe3ec14a77ccc4ca9372b0c1c9fe96b2dc0d5b9a4b15cc",
+      "target_depth_sha": "dfc0effb4b93a9f590ff15c71084c72c4bbadcb6d1c8fd7168b3e554c4f8f2ec",
+      "source": "kitti-0009-0000",
+      "snapshot": "s00000",
+      "source_ready_ns": "1317042504969505176",
+      "target_start_ns": "1317042505371108985",
+      "packet_sha": "5fc5fea4e13c86af4f43bda450476f3230238624985d9a797cc8b328130cb09c",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18203,
+            "common": 620,
+            "abs_m_sum": 597.486807346344,
+            "foreground_5cm": 347,
+            "behind_5cm": 119
+          },
+          "near": {
+            "measured": 6650,
+            "common": 115,
+            "abs_m_sum": 64.65036535263062,
+            "foreground_5cm": 40,
+            "behind_5cm": 15
+          },
+          "far": {
+            "measured": 11553,
+            "common": 505,
+            "abs_m_sum": 532.8364419937134,
+            "foreground_5cm": 307,
+            "behind_5cm": 104
+          },
+          "revealed": {
+            "measured": 946,
+            "common": 211,
+            "abs_m_sum": 79.90094566345215,
+            "foreground_5cm": 210,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 383,
+            "common": 379,
+            "abs_m_sum": 488.0556740760803,
+            "foreground_5cm": 211,
+            "behind_5cm": 99
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 18203,
+            "common": 571,
+            "abs_m_sum": 579.0180201530457,
+            "foreground_5cm": 328,
+            "behind_5cm": 114
+          },
+          "near": {
+            "measured": 6650,
+            "common": 89,
+            "abs_m_sum": 63.920106410980225,
+            "foreground_5cm": 36,
+            "behind_5cm": 12
+          },
+          "far": {
+            "measured": 11553,
+            "common": 482,
+            "abs_m_sum": 515.0979137420654,
+            "foreground_5cm": 292,
+            "behind_5cm": 102
+          },
+          "revealed": {
+            "measured": 946,
+            "common": 197,
+            "abs_m_sum": 77.0713586807251,
+            "foreground_5cm": 197,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 383,
+            "common": 383,
+            "abs_m_sum": 497.44060611724854,
+            "foreground_5cm": 213,
+            "behind_5cm": 102
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 18203,
+            "common": 491,
+            "abs_m_sum": 539.4756999015808,
+            "foreground_5cm": 275,
+            "behind_5cm": 112
+          },
+          "near": {
+            "measured": 6650,
+            "common": 61,
+            "abs_m_sum": 61.862632274627686,
+            "foreground_5cm": 21,
+            "behind_5cm": 12
+          },
+          "far": {
+            "measured": 11553,
+            "common": 430,
+            "abs_m_sum": 477.6130676269531,
+            "foreground_5cm": 254,
+            "behind_5cm": 100
+          },
+          "revealed": {
+            "measured": 946,
+            "common": 158,
+            "abs_m_sum": 61.10725164413452,
+            "foreground_5cm": 157,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 383,
+            "common": 383,
+            "abs_m_sum": 494.89726066589355,
+            "foreground_5cm": 213,
+            "behind_5cm": 102
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0009",
+      "target_rgb_sha": "c3516b23561229f611bb5c7edf7a76064656346c8a8b1eed311534fe610e0b56",
+      "target_depth_sha": "e32a1004154d6c61a25823a3b559b527490e4b2be7e2a48f53f689a1c2191cb4",
+      "source": "kitti-0009-0000",
+      "snapshot": "s00000",
+      "source_ready_ns": "1317042504969505176",
+      "target_start_ns": "1317042505888359199",
+      "packet_sha": "5fc5fea4e13c86af4f43bda450476f3230238624985d9a797cc8b328130cb09c",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 17804,
+            "common": 302,
+            "abs_m_sum": 613.6110286712646,
+            "foreground_5cm": 191,
+            "behind_5cm": 80
+          },
+          "near": {
+            "measured": 7095,
+            "common": 74,
+            "abs_m_sum": 165.25128650665283,
+            "foreground_5cm": 44,
+            "behind_5cm": 18
+          },
+          "far": {
+            "measured": 10709,
+            "common": 228,
+            "abs_m_sum": 448.3597421646118,
+            "foreground_5cm": 147,
+            "behind_5cm": 62
+          },
+          "revealed": {
+            "measured": 1405,
+            "common": 75,
+            "abs_m_sum": 52.9922399520874,
+            "foreground_5cm": 72,
+            "behind_5cm": 3
+          },
+          "shared": {
+            "measured": 216,
+            "common": 215,
+            "abs_m_sum": 545.9550137519836,
+            "foreground_5cm": 124,
+            "behind_5cm": 69
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 17804,
+            "common": 270,
+            "abs_m_sum": 571.3145606517792,
+            "foreground_5cm": 169,
+            "behind_5cm": 74
+          },
+          "near": {
+            "measured": 7095,
+            "common": 61,
+            "abs_m_sum": 158.8879849910736,
+            "foreground_5cm": 35,
+            "behind_5cm": 17
+          },
+          "far": {
+            "measured": 10709,
+            "common": 209,
+            "abs_m_sum": 412.42657566070557,
+            "foreground_5cm": 134,
+            "behind_5cm": 57
+          },
+          "revealed": {
+            "measured": 1405,
+            "common": 74,
+            "abs_m_sum": 52.771708965301514,
+            "foreground_5cm": 71,
+            "behind_5cm": 3
+          },
+          "shared": {
+            "measured": 216,
+            "common": 216,
+            "abs_m_sum": 546.0182499885559,
+            "foreground_5cm": 125,
+            "behind_5cm": 69
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 17804,
+            "common": 266,
+            "abs_m_sum": 587.0476727485657,
+            "foreground_5cm": 165,
+            "behind_5cm": 77
+          },
+          "near": {
+            "measured": 7095,
+            "common": 53,
+            "abs_m_sum": 161.95521783828735,
+            "foreground_5cm": 29,
+            "behind_5cm": 17
+          },
+          "far": {
+            "measured": 10709,
+            "common": 213,
+            "abs_m_sum": 425.0924549102783,
+            "foreground_5cm": 136,
+            "behind_5cm": 60
+          },
+          "revealed": {
+            "measured": 1405,
+            "common": 72,
+            "abs_m_sum": 51.16461181640625,
+            "foreground_5cm": 69,
+            "behind_5cm": 3
+          },
+          "shared": {
+            "measured": 216,
+            "common": 216,
+            "abs_m_sum": 546.0182499885559,
+            "foreground_5cm": 125,
+            "behind_5cm": 69
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0014",
+      "target_rgb_sha": "1fc40f14bf5bbabe88d7bd6eb16432bf9d6a1d5a74e9bc48d9b86bf059afb870",
+      "target_depth_sha": "389ffe7ec66c088e148a9074d9fa39aed2a77a430c4264df1637fb8886b30182",
+      "source": "kitti-0009-0010",
+      "snapshot": "s00008",
+      "source_ready_ns": "1317042506009540007",
+      "target_start_ns": "1317042506405700570",
+      "packet_sha": "f3fc7c373d15abf673e0c0d18206d04cede5e1f513fe0b630868b3e9618a4fc2",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 17039,
+            "common": 689,
+            "abs_m_sum": 1706.406517982483,
+            "foreground_5cm": 213,
+            "behind_5cm": 283
+          },
+          "near": {
+            "measured": 6054,
+            "common": 123,
+            "abs_m_sum": 763.775444984436,
+            "foreground_5cm": 34,
+            "behind_5cm": 57
+          },
+          "far": {
+            "measured": 10985,
+            "common": 566,
+            "abs_m_sum": 942.6310729980469,
+            "foreground_5cm": 179,
+            "behind_5cm": 226
+          },
+          "revealed": {
+            "measured": 564,
+            "common": 146,
+            "abs_m_sum": 44.894179821014404,
+            "foreground_5cm": 146,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 23,
+            "common": 7,
+            "abs_m_sum": 7.429556846618652,
+            "foreground_5cm": 1,
+            "behind_5cm": 4
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 17039,
+            "common": 198,
+            "abs_m_sum": 201.25742721557617,
+            "foreground_5cm": 122,
+            "behind_5cm": 27
+          },
+          "near": {
+            "measured": 6054,
+            "common": 187,
+            "abs_m_sum": 65.93117189407349,
+            "foreground_5cm": 111,
+            "behind_5cm": 27
+          },
+          "far": {
+            "measured": 10985,
+            "common": 11,
+            "abs_m_sum": 135.32625532150269,
+            "foreground_5cm": 11,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 564,
+            "common": 6,
+            "abs_m_sum": 13.351312160491943,
+            "foreground_5cm": 6,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 23,
+            "common": 23,
+            "abs_m_sum": 33.46686315536499,
+            "foreground_5cm": 16,
+            "behind_5cm": 4
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 17039,
+            "common": 794,
+            "abs_m_sum": 608.5800828933716,
+            "foreground_5cm": 546,
+            "behind_5cm": 139
+          },
+          "near": {
+            "measured": 6054,
+            "common": 130,
+            "abs_m_sum": 116.45110177993774,
+            "foreground_5cm": 72,
+            "behind_5cm": 27
+          },
+          "far": {
+            "measured": 10985,
+            "common": 664,
+            "abs_m_sum": 492.12898111343384,
+            "foreground_5cm": 474,
+            "behind_5cm": 112
+          },
+          "revealed": {
+            "measured": 564,
+            "common": 65,
+            "abs_m_sum": 15.211804389953613,
+            "foreground_5cm": 63,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 23,
+            "common": 23,
+            "abs_m_sum": 33.358417987823486,
+            "foreground_5cm": 15,
+            "behind_5cm": 4
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0019",
+      "target_rgb_sha": "8dd1251e0751ad6f7e651a192e51f881c2d40a5b2cb4a051c9a89a057a99a92c",
+      "target_depth_sha": "7148f7616349043a454389f88ad83e7f35dc1a25f4b0c83669ebb7ecd8149dca",
+      "source": "kitti-0009-0010",
+      "snapshot": "s00008",
+      "source_ready_ns": "1317042506009540007",
+      "target_start_ns": "1317042506923040068",
+      "packet_sha": "f3fc7c373d15abf673e0c0d18206d04cede5e1f513fe0b630868b3e9618a4fc2",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19300,
+            "common": 337,
+            "abs_m_sum": 696.3369681835175,
+            "foreground_5cm": 106,
+            "behind_5cm": 144
+          },
+          "near": {
+            "measured": 6106,
+            "common": 37,
+            "abs_m_sum": 8.946521520614624,
+            "foreground_5cm": 11,
+            "behind_5cm": 12
+          },
+          "far": {
+            "measured": 13194,
+            "common": 300,
+            "abs_m_sum": 687.3904466629028,
+            "foreground_5cm": 95,
+            "behind_5cm": 132
+          },
+          "revealed": {
+            "measured": 859,
+            "common": 52,
+            "abs_m_sum": 34.82470512390137,
+            "foreground_5cm": 51,
+            "behind_5cm": 1
+          },
+          "shared": {
+            "measured": 1,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 19300,
+            "common": 4,
+            "abs_m_sum": 14.508098840713501,
+            "foreground_5cm": 4,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 6106,
+            "common": 4,
+            "abs_m_sum": 14.508098840713501,
+            "foreground_5cm": 4,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 13194,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 859,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 4.199453353881836,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 19300,
+            "common": 478,
+            "abs_m_sum": 268.2277994155884,
+            "foreground_5cm": 338,
+            "behind_5cm": 74
+          },
+          "near": {
+            "measured": 6106,
+            "common": 100,
+            "abs_m_sum": 30.6247615814209,
+            "foreground_5cm": 78,
+            "behind_5cm": 10
+          },
+          "far": {
+            "measured": 13194,
+            "common": 378,
+            "abs_m_sum": 237.60303783416748,
+            "foreground_5cm": 260,
+            "behind_5cm": 64
+          },
+          "revealed": {
+            "measured": 859,
+            "common": 28,
+            "abs_m_sum": 35.418150424957275,
+            "foreground_5cm": 28,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 4.199453353881836,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0024",
+      "target_rgb_sha": "d07f8bc3c1314f67644c0897ba38aaa4c6570d9efea72b7f9a4493dbe423ab4c",
+      "target_depth_sha": "5bba6e7edbde8a00f6c5d91dc8a45acaf1037d46d509d957a304a57c01b1ab00",
+      "source": "kitti-0009-0020",
+      "snapshot": "s00016",
+      "source_ready_ns": "1317042507039596881",
+      "target_start_ns": "1317042507440405899",
+      "packet_sha": "ef08bfba55b51af86eaef17005d339d252502419ca4871b05ddfd3a8444e67ae",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19498,
+            "common": 934,
+            "abs_m_sum": 1715.9366149902344,
+            "foreground_5cm": 271,
+            "behind_5cm": 381
+          },
+          "near": {
+            "measured": 5702,
+            "common": 137,
+            "abs_m_sum": 7.9378557205200195,
+            "foreground_5cm": 15,
+            "behind_5cm": 58
+          },
+          "far": {
+            "measured": 13796,
+            "common": 797,
+            "abs_m_sum": 1707.9987592697144,
+            "foreground_5cm": 256,
+            "behind_5cm": 323
+          },
+          "revealed": {
+            "measured": 543,
+            "common": 169,
+            "abs_m_sum": 39.798553466796875,
+            "foreground_5cm": 169,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 19498,
+            "common": 13,
+            "abs_m_sum": 0.3833794593811035,
+            "foreground_5cm": 0,
+            "behind_5cm": 3
+          },
+          "near": {
+            "measured": 5702,
+            "common": 13,
+            "abs_m_sum": 0.3833794593811035,
+            "foreground_5cm": 0,
+            "behind_5cm": 3
+          },
+          "far": {
+            "measured": 13796,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 543,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 0.08763504028320312,
+            "foreground_5cm": 0,
+            "behind_5cm": 1
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 19498,
+            "common": 16,
+            "abs_m_sum": 0.9137496948242188,
+            "foreground_5cm": 2,
+            "behind_5cm": 7
+          },
+          "near": {
+            "measured": 5702,
+            "common": 16,
+            "abs_m_sum": 0.9137496948242188,
+            "foreground_5cm": 2,
+            "behind_5cm": 7
+          },
+          "far": {
+            "measured": 13796,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 543,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 0.08988809585571289,
+            "foreground_5cm": 0,
+            "behind_5cm": 1
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0029",
+      "target_rgb_sha": "3852cff9a32d2ce38e7f377eda6ab38da57fc464ff0fcec4e3bb4f11e6b75691",
+      "target_depth_sha": "4b10d76077bcd9262f395ad6f9801afead14b6f7e4f5b7fca19d266324a450a7",
+      "source": "kitti-0009-0020",
+      "snapshot": "s00016",
+      "source_ready_ns": "1317042507039596881",
+      "target_start_ns": "1317042507957623995",
+      "packet_sha": "ef08bfba55b51af86eaef17005d339d252502419ca4871b05ddfd3a8444e67ae",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19333,
+            "common": 485,
+            "abs_m_sum": 1616.3277945518494,
+            "foreground_5cm": 122,
+            "behind_5cm": 332
+          },
+          "near": {
+            "measured": 6800,
+            "common": 69,
+            "abs_m_sum": 61.24072027206421,
+            "foreground_5cm": 6,
+            "behind_5cm": 60
+          },
+          "far": {
+            "measured": 12533,
+            "common": 416,
+            "abs_m_sum": 1555.0870742797852,
+            "foreground_5cm": 116,
+            "behind_5cm": 272
+          },
+          "revealed": {
+            "measured": 416,
+            "common": 31,
+            "abs_m_sum": 57.00274181365967,
+            "foreground_5cm": 29,
+            "behind_5cm": 2
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 19333,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 6800,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 12533,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 416,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 19333,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 6800,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 12533,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 416,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0034",
+      "target_rgb_sha": "0e1df48f7536fa929ec72acab7d3b169a8a4c1cd1b40021e27150211c09591e5",
+      "target_depth_sha": "bf27cd88a69f4e9b54884e1c5de56dd5cb8b6cb5b13f08f7511839b72490821c",
+      "source": "kitti-0009-0030",
+      "snapshot": "s00024",
+      "source_ready_ns": "1317042508079637615",
+      "target_start_ns": "1317042508474665517",
+      "packet_sha": "2e640f06eb7cccf702a02a0ce58cf4a47ce4f0b57c5fcf740fbd2210cd9f2806",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18975,
+            "common": 745,
+            "abs_m_sum": 1533.1662678718567,
+            "foreground_5cm": 133,
+            "behind_5cm": 522
+          },
+          "near": {
+            "measured": 7273,
+            "common": 129,
+            "abs_m_sum": 563.3616032600403,
+            "foreground_5cm": 22,
+            "behind_5cm": 97
+          },
+          "far": {
+            "measured": 11702,
+            "common": 616,
+            "abs_m_sum": 969.8046646118164,
+            "foreground_5cm": 111,
+            "behind_5cm": 425
+          },
+          "revealed": {
+            "measured": 345,
+            "common": 66,
+            "abs_m_sum": 55.01970338821411,
+            "foreground_5cm": 64,
+            "behind_5cm": 2
+          },
+          "shared": {
+            "measured": 19,
+            "common": 18,
+            "abs_m_sum": 5.781194686889648,
+            "foreground_5cm": 3,
+            "behind_5cm": 12
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 18975,
+            "common": 77,
+            "abs_m_sum": 28.7925443649292,
+            "foreground_5cm": 17,
+            "behind_5cm": 48
+          },
+          "near": {
+            "measured": 7273,
+            "common": 76,
+            "abs_m_sum": 23.349416732788086,
+            "foreground_5cm": 16,
+            "behind_5cm": 48
+          },
+          "far": {
+            "measured": 11702,
+            "common": 1,
+            "abs_m_sum": 5.443127632141113,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 345,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 19,
+            "common": 19,
+            "abs_m_sum": 5.916583061218262,
+            "foreground_5cm": 3,
+            "behind_5cm": 13
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 18975,
+            "common": 56,
+            "abs_m_sum": 17.38825273513794,
+            "foreground_5cm": 9,
+            "behind_5cm": 38
+          },
+          "near": {
+            "measured": 7273,
+            "common": 56,
+            "abs_m_sum": 17.38825273513794,
+            "foreground_5cm": 9,
+            "behind_5cm": 38
+          },
+          "far": {
+            "measured": 11702,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 345,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 19,
+            "common": 19,
+            "abs_m_sum": 5.920562744140625,
+            "foreground_5cm": 3,
+            "behind_5cm": 13
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0039",
+      "target_rgb_sha": "2302120c165813e6a6248bb410b92c943a56baa29a54116bf08b2d071a0d2a7c",
+      "target_depth_sha": "aaa713fd3934da560793a2f22edfd31bb7ccfa29f1180486be00e246f26d6465",
+      "source": "kitti-0009-0030",
+      "snapshot": "s00024",
+      "source_ready_ns": "1317042508079637615",
+      "target_start_ns": "1317042508991870799",
+      "packet_sha": "2e640f06eb7cccf702a02a0ce58cf4a47ce4f0b57c5fcf740fbd2210cd9f2806",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 17925,
+            "common": 348,
+            "abs_m_sum": 1366.211510181427,
+            "foreground_5cm": 88,
+            "behind_5cm": 234
+          },
+          "near": {
+            "measured": 7922,
+            "common": 99,
+            "abs_m_sum": 282.3925271034241,
+            "foreground_5cm": 21,
+            "behind_5cm": 73
+          },
+          "far": {
+            "measured": 10003,
+            "common": 249,
+            "abs_m_sum": 1083.818983078003,
+            "foreground_5cm": 67,
+            "behind_5cm": 161
+          },
+          "revealed": {
+            "measured": 551,
+            "common": 27,
+            "abs_m_sum": 45.99435615539551,
+            "foreground_5cm": 24,
+            "behind_5cm": 3
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 17925,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 7922,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 10003,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 551,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 17925,
+            "common": 1,
+            "abs_m_sum": 5.947509765625,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 7922,
+            "common": 1,
+            "abs_m_sum": 5.947509765625,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 10003,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 551,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0044",
+      "target_rgb_sha": "2afb654d93423e8b8344ee54fe25813b8b3b907e52f75aab07127b4cc993db64",
+      "target_depth_sha": "d23b716c7e280f891d8f6b922bf2d08b12de779972fa3da0921e232cd650decb",
+      "source": "kitti-0009-0040",
+      "snapshot": "s00032",
+      "source_ready_ns": "1317042509109658299",
+      "target_start_ns": "1317042509508973716",
+      "packet_sha": "698a09ce72f7152c1bf083fc7de22faa77eeb69ab21d11eb8f4c989d415de19c",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18227,
+            "common": 612,
+            "abs_m_sum": 984.9826512336731,
+            "foreground_5cm": 352,
+            "behind_5cm": 164
+          },
+          "near": {
+            "measured": 7019,
+            "common": 113,
+            "abs_m_sum": 201.6441206932068,
+            "foreground_5cm": 66,
+            "behind_5cm": 8
+          },
+          "far": {
+            "measured": 11208,
+            "common": 499,
+            "abs_m_sum": 783.3385305404663,
+            "foreground_5cm": 286,
+            "behind_5cm": 156
+          },
+          "revealed": {
+            "measured": 1005,
+            "common": 197,
+            "abs_m_sum": 111.37736511230469,
+            "foreground_5cm": 196,
+            "behind_5cm": 1
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 0.10754156112670898,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 18227,
+            "common": 4,
+            "abs_m_sum": 1.0040898323059082,
+            "foreground_5cm": 4,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 7019,
+            "common": 4,
+            "abs_m_sum": 1.0040898323059082,
+            "foreground_5cm": 4,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 11208,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 1005,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 0.10754251480102539,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 18227,
+            "common": 81,
+            "abs_m_sum": 33.80220556259155,
+            "foreground_5cm": 58,
+            "behind_5cm": 2
+          },
+          "near": {
+            "measured": 7019,
+            "common": 69,
+            "abs_m_sum": 12.679982662200928,
+            "foreground_5cm": 50,
+            "behind_5cm": 2
+          },
+          "far": {
+            "measured": 11208,
+            "common": 12,
+            "abs_m_sum": 21.122222900390625,
+            "foreground_5cm": 8,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 1005,
+            "common": 6,
+            "abs_m_sum": 5.975076675415039,
+            "foreground_5cm": 6,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 1,
+            "common": 1,
+            "abs_m_sum": 0.10754251480102539,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          }
+        }
+      }
+    },
+    {
+      "camera": "front",
+      "target": "kitti-0009-0049",
+      "target_rgb_sha": "fe7a0ed2bd12c23248827c63ea443c475e5242aa3e00becdd686d90e86db700d",
+      "target_depth_sha": "d4451c7ba2f97edd1b1f41fac0302e19fc3e3aae9ea82e10dba55d99313fa8ef",
+      "source": "kitti-0009-0040",
+      "snapshot": "s00032",
+      "source_ready_ns": "1317042509109658299",
+      "target_start_ns": "1317042510025988256",
+      "packet_sha": "698a09ce72f7152c1bf083fc7de22faa77eeb69ab21d11eb8f4c989d415de19c",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 17829,
+            "common": 334,
+            "abs_m_sum": 769.4631292819977,
+            "foreground_5cm": 89,
+            "behind_5cm": 229
+          },
+          "near": {
+            "measured": 6558,
+            "common": 62,
+            "abs_m_sum": 34.345062494277954,
+            "foreground_5cm": 17,
+            "behind_5cm": 44
+          },
+          "far": {
+            "measured": 11271,
+            "common": 272,
+            "abs_m_sum": 735.1180667877197,
+            "foreground_5cm": 72,
+            "behind_5cm": 185
+          },
+          "revealed": {
+            "measured": 543,
+            "common": 31,
+            "abs_m_sum": 44.748640060424805,
+            "foreground_5cm": 29,
+            "behind_5cm": 2
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "r5": {
+          "all": {
+            "measured": 17829,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 6558,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 11271,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 543,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        },
+        "e6": {
+          "all": {
+            "measured": 17829,
+            "common": 1,
+            "abs_m_sum": 0.40231776237487793,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          },
+          "near": {
+            "measured": 6558,
+            "common": 1,
+            "abs_m_sum": 0.40231776237487793,
+            "foreground_5cm": 1,
+            "behind_5cm": 0
+          },
+          "far": {
+            "measured": 11271,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "revealed": {
+            "measured": 543,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          },
+          "shared": {
+            "measured": 0,
+            "common": 0,
+            "abs_m_sum": 0.0,
+            "foreground_5cm": 0,
+            "behind_5cm": 0
+          }
+        }
+      }
+    }
+  ],
+  "perf": {
+    "r5": {
+      "batches": 41,
+      "snapshots": 6,
+      "wall_s": 6.2701579969989325,
+      "fusion_s": 1.1026304750021154,
+      "export_s": 3.051012302002164
+    },
+    "e6": {
+      "batches": 41,
+      "snapshots": 6,
+      "wall_s": 6.805278623000049,
+      "fusion_s": 2.448930113998358,
+      "export_s": 2.513627135000206
+    }
+  }
+}

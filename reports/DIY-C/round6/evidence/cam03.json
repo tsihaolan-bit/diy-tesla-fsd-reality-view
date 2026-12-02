@@ -1,0 +1,657 @@
+{
+  "source": "00bc059cab648642c9862d2070f3069460d6c45e",
+  "split": {
+    "observed": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "evaluation": "f5bae12c617ef7e9d64142a470ebad7d54cfba3fc9a8998f60bd7d78dd5cbdea",
+    "rig": "e6dab7161a9dd2e5c09cecaa49f773c39eacfd20a7c0f397fec2e2002c7a0fa0"
+  },
+  "right_clock_sha": "3c9c750777b00218699b78a694eed8b9538d634a341f99d96ed6a759134bf353",
+  "right_from_left": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -0.5327119287764802
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0027528969505903854
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -1.5979000000000167e-05
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "rows": [
+    {
+      "target": "kitti-0009-0004",
+      "camera": "CAM03",
+      "source": "kitti-0009-0003",
+      "snapshot": "s00003",
+      "margin_ns": 91550319,
+      "right_rgb_sha": "54dee3091665332fcb121b29dc7453827a581ef7783be368615eafed93256cf2",
+      "right_depth_sha": "edd7594fd100188b09afa809350190304214cd65c3f3dc0eae95361dc83da149",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18200,
+            "common": 1116,
+            "abs_m_sum": 1517.4082255363464,
+            "foreground_5cm": 393,
+            "behind_5cm": 269
+          },
+          "revealed": {
+            "measured": 475,
+            "common": 289,
+            "abs_m_sum": 105.16779279708862,
+            "foreground_5cm": 289,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 47104
+        },
+        "r5": {
+          "all": {
+            "measured": 18200,
+            "common": 2559,
+            "abs_m_sum": 3664.1133105754852,
+            "foreground_5cm": 1178,
+            "behind_5cm": 619
+          },
+          "revealed": {
+            "measured": 475,
+            "common": 232,
+            "abs_m_sum": 194.77081632614136,
+            "foreground_5cm": 221,
+            "behind_5cm": 6
+          },
+          "rgb_abs_channel_sum": 144753
+        },
+        "b6": {
+          "all": {
+            "measured": 18200,
+            "common": 1194,
+            "abs_m_sum": 1788.168476343155,
+            "foreground_5cm": 535,
+            "behind_5cm": 279
+          },
+          "revealed": {
+            "measured": 475,
+            "common": 116,
+            "abs_m_sum": 137.11710214614868,
+            "foreground_5cm": 111,
+            "behind_5cm": 4
+          },
+          "rgb_abs_channel_sum": 66221
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0009",
+      "camera": "CAM03",
+      "source": "kitti-0009-0008",
+      "snapshot": "s00007",
+      "margin_ns": 88830460,
+      "right_rgb_sha": "33dd2d65f23f492a0b593ab59166693fc27ccaec869d41db50ac993c310e2253",
+      "right_depth_sha": "8e7554575c9211f89e83928608e23ccfa60d35539e708e7ab124997589f6769a",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 17871,
+            "common": 1362,
+            "abs_m_sum": 1282.3552227020264,
+            "foreground_5cm": 693,
+            "behind_5cm": 163
+          },
+          "revealed": {
+            "measured": 856,
+            "common": 542,
+            "abs_m_sum": 182.0664439201355,
+            "foreground_5cm": 541,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 81297
+        },
+        "r5": {
+          "all": {
+            "measured": 17871,
+            "common": 1471,
+            "abs_m_sum": 1543.4519574642181,
+            "foreground_5cm": 933,
+            "behind_5cm": 113
+          },
+          "revealed": {
+            "measured": 856,
+            "common": 99,
+            "abs_m_sum": 137.60546350479126,
+            "foreground_5cm": 89,
+            "behind_5cm": 4
+          },
+          "rgb_abs_channel_sum": 73085
+        },
+        "b6": {
+          "all": {
+            "measured": 17871,
+            "common": 1755,
+            "abs_m_sum": 3158.0562138557434,
+            "foreground_5cm": 1081,
+            "behind_5cm": 263
+          },
+          "revealed": {
+            "measured": 856,
+            "common": 263,
+            "abs_m_sum": 409.4197554588318,
+            "foreground_5cm": 245,
+            "behind_5cm": 6
+          },
+          "rgb_abs_channel_sum": 144926
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0014",
+      "camera": "CAM03",
+      "source": "kitti-0009-0013",
+      "snapshot": "s00011",
+      "margin_ns": 86125464,
+      "right_rgb_sha": "abc1016d3bd656bdc1b139e79c6d56e8ecd3ca27dd20dda988e50deee14be7f8",
+      "right_depth_sha": "fa0032060b538059c27b0d2966c521341d96fd661fc70c8e8bd3ff19265cba44",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 17301,
+            "common": 1210,
+            "abs_m_sum": 1049.3474729061127,
+            "foreground_5cm": 390,
+            "behind_5cm": 407
+          },
+          "revealed": {
+            "measured": 497,
+            "common": 292,
+            "abs_m_sum": 82.97937631607056,
+            "foreground_5cm": 292,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 67470
+        },
+        "r5": {
+          "all": {
+            "measured": 17301,
+            "common": 261,
+            "abs_m_sum": 188.80645155906677,
+            "foreground_5cm": 135,
+            "behind_5cm": 30
+          },
+          "revealed": {
+            "measured": 497,
+            "common": 4,
+            "abs_m_sum": 0.21669721603393555,
+            "foreground_5cm": 2,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 18981
+        },
+        "b6": {
+          "all": {
+            "measured": 17301,
+            "common": 777,
+            "abs_m_sum": 642.3036139011383,
+            "foreground_5cm": 414,
+            "behind_5cm": 148
+          },
+          "revealed": {
+            "measured": 497,
+            "common": 52,
+            "abs_m_sum": 10.857040405273438,
+            "foreground_5cm": 48,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 58543
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0019",
+      "camera": "CAM03",
+      "source": "kitti-0009-0018",
+      "snapshot": "s00015",
+      "margin_ns": 83469468,
+      "right_rgb_sha": "32f6eb4f93b0d5d7b0f3efd315eda0c7202a9d2a59895d2619c23637c97677fd",
+      "right_depth_sha": "6a3df4d8a4047c584bdf711b4c16f766829c71f7f2229dd8fec91e7d4cb41c55",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19985,
+            "common": 1245,
+            "abs_m_sum": 1636.997088432312,
+            "foreground_5cm": 381,
+            "behind_5cm": 422
+          },
+          "revealed": {
+            "measured": 474,
+            "common": 253,
+            "abs_m_sum": 80.78508615493774,
+            "foreground_5cm": 253,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 51291
+        },
+        "r5": {
+          "all": {
+            "measured": 19985,
+            "common": 188,
+            "abs_m_sum": 71.42291688919067,
+            "foreground_5cm": 43,
+            "behind_5cm": 40
+          },
+          "revealed": {
+            "measured": 474,
+            "common": 11,
+            "abs_m_sum": 1.0196890830993652,
+            "foreground_5cm": 11,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 10805
+        },
+        "b6": {
+          "all": {
+            "measured": 19985,
+            "common": 231,
+            "abs_m_sum": 101.11506772041321,
+            "foreground_5cm": 87,
+            "behind_5cm": 37
+          },
+          "revealed": {
+            "measured": 474,
+            "common": 12,
+            "abs_m_sum": 7.58478307723999,
+            "foreground_5cm": 12,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 26049
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0024",
+      "camera": "CAM03",
+      "source": "kitti-0009-0023",
+      "snapshot": "s00019",
+      "margin_ns": 90798715,
+      "right_rgb_sha": "98ad8d27b07fab10e0183e8efbbf05d1865a9c1b40e1e7f0a085bc7945255bd2",
+      "right_depth_sha": "331f7a09c1df156780d89c669e8942ea0b168681c67f783f6dd326ad57c3af64",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19584,
+            "common": 1484,
+            "abs_m_sum": 1659.1168341636658,
+            "foreground_5cm": 672,
+            "behind_5cm": 281
+          },
+          "revealed": {
+            "measured": 788,
+            "common": 566,
+            "abs_m_sum": 234.25486707687378,
+            "foreground_5cm": 565,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 54990
+        },
+        "r5": {
+          "all": {
+            "measured": 19584,
+            "common": 233,
+            "abs_m_sum": 9.373109817504883,
+            "foreground_5cm": 39,
+            "behind_5cm": 38
+          },
+          "revealed": {
+            "measured": 788,
+            "common": 9,
+            "abs_m_sum": 0.49506282806396484,
+            "foreground_5cm": 7,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 8044
+        },
+        "b6": {
+          "all": {
+            "measured": 19584,
+            "common": 174,
+            "abs_m_sum": 7.095999240875244,
+            "foreground_5cm": 30,
+            "behind_5cm": 26
+          },
+          "revealed": {
+            "measured": 788,
+            "common": 9,
+            "abs_m_sum": 0.5408005714416504,
+            "foreground_5cm": 8,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 5269
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0029",
+      "camera": "CAM03",
+      "source": "kitti-0009-0028",
+      "snapshot": "s00023",
+      "margin_ns": 88004109,
+      "right_rgb_sha": "6b283945a07deaa3c942fba9634f27f92e9165963711b238b122e29a868aceb7",
+      "right_depth_sha": "43762a4e03dbeb99028325408283084eaf1bf80092697b1a915552139a92ec3d",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19340,
+            "common": 1176,
+            "abs_m_sum": 2098.4735703468323,
+            "foreground_5cm": 264,
+            "behind_5cm": 641
+          },
+          "revealed": {
+            "measured": 284,
+            "common": 172,
+            "abs_m_sum": 82.87662506103516,
+            "foreground_5cm": 172,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 53151
+        },
+        "r5": {
+          "all": {
+            "measured": 19340,
+            "common": 524,
+            "abs_m_sum": 265.96560287475586,
+            "foreground_5cm": 55,
+            "behind_5cm": 393
+          },
+          "revealed": {
+            "measured": 284,
+            "common": 14,
+            "abs_m_sum": 2.407710075378418,
+            "foreground_5cm": 14,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 22739
+        },
+        "b6": {
+          "all": {
+            "measured": 19340,
+            "common": 299,
+            "abs_m_sum": 231.92922353744507,
+            "foreground_5cm": 45,
+            "behind_5cm": 222
+          },
+          "revealed": {
+            "measured": 284,
+            "common": 11,
+            "abs_m_sum": 1.6980390548706055,
+            "foreground_5cm": 11,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 11694
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0034",
+      "camera": "CAM03",
+      "source": "kitti-0009-0033",
+      "snapshot": "s00027",
+      "margin_ns": 85076412,
+      "right_rgb_sha": "6780d277c8e7c312ee781baf67e07c3eec8484802e8b76ebfb42820641817445",
+      "right_depth_sha": "87441393200405e6418121c0331d0a9f0bf3d84b93f358731b4d5fb2788787e7",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 19002,
+            "common": 1522,
+            "abs_m_sum": 2089.5897064208984,
+            "foreground_5cm": 314,
+            "behind_5cm": 712
+          },
+          "revealed": {
+            "measured": 336,
+            "common": 210,
+            "abs_m_sum": 204.48343133926392,
+            "foreground_5cm": 209,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 63712
+        },
+        "r5": {
+          "all": {
+            "measured": 19002,
+            "common": 680,
+            "abs_m_sum": 562.1908173561096,
+            "foreground_5cm": 156,
+            "behind_5cm": 417
+          },
+          "revealed": {
+            "measured": 336,
+            "common": 36,
+            "abs_m_sum": 48.850501537323,
+            "foreground_5cm": 36,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 31563
+        },
+        "b6": {
+          "all": {
+            "measured": 19002,
+            "common": 370,
+            "abs_m_sum": 284.78449535369873,
+            "foreground_5cm": 78,
+            "behind_5cm": 216
+          },
+          "revealed": {
+            "measured": 336,
+            "common": 17,
+            "abs_m_sum": 1.9207854270935059,
+            "foreground_5cm": 16,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 15981
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0039",
+      "camera": "CAM03",
+      "source": "kitti-0009-0038",
+      "snapshot": "s00031",
+      "margin_ns": 82200839,
+      "right_rgb_sha": "de9ce7727bf6381ae8bee971cca3c9f098b734323afd93cd5d93b28c88de32e0",
+      "right_depth_sha": "2e30c4a3096c1028025823f1b4e5e0ec23936f6e9ea6aede008265e089bf0d54",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18247,
+            "common": 1169,
+            "abs_m_sum": 1903.627495765686,
+            "foreground_5cm": 471,
+            "behind_5cm": 368
+          },
+          "revealed": {
+            "measured": 609,
+            "common": 252,
+            "abs_m_sum": 181.68814611434937,
+            "foreground_5cm": 249,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 54441
+        },
+        "r5": {
+          "all": {
+            "measured": 18247,
+            "common": 431,
+            "abs_m_sum": 1172.3936688899994,
+            "foreground_5cm": 267,
+            "behind_5cm": 58
+          },
+          "revealed": {
+            "measured": 609,
+            "common": 37,
+            "abs_m_sum": 221.10981512069702,
+            "foreground_5cm": 36,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 20758
+        },
+        "b6": {
+          "all": {
+            "measured": 18247,
+            "common": 451,
+            "abs_m_sum": 934.3680200576782,
+            "foreground_5cm": 232,
+            "behind_5cm": 107
+          },
+          "revealed": {
+            "measured": 609,
+            "common": 46,
+            "abs_m_sum": 118.8957462310791,
+            "foreground_5cm": 43,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 24146
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0044",
+      "camera": "CAM03",
+      "source": "kitti-0009-0043",
+      "snapshot": "s00035",
+      "margin_ns": 89303741,
+      "right_rgb_sha": "6256f39a34ae5cbb9a990202d87cf43d5f7914e46ed60dda3059e39630467544",
+      "right_depth_sha": "45bc024a0a3d06d9f27c19207ce6896690b8395977c62c1f8f90109c91f5e781",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18027,
+            "common": 999,
+            "abs_m_sum": 1860.014991760254,
+            "foreground_5cm": 394,
+            "behind_5cm": 351
+          },
+          "revealed": {
+            "measured": 489,
+            "common": 222,
+            "abs_m_sum": 150.10642051696777,
+            "foreground_5cm": 222,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 60213
+        },
+        "r5": {
+          "all": {
+            "measured": 18027,
+            "common": 246,
+            "abs_m_sum": 201.92848253250122,
+            "foreground_5cm": 114,
+            "behind_5cm": 46
+          },
+          "revealed": {
+            "measured": 489,
+            "common": 35,
+            "abs_m_sum": 4.0310258865356445,
+            "foreground_5cm": 34,
+            "behind_5cm": 1
+          },
+          "rgb_abs_channel_sum": 11309
+        },
+        "b6": {
+          "all": {
+            "measured": 18027,
+            "common": 374,
+            "abs_m_sum": 384.40148973464966,
+            "foreground_5cm": 202,
+            "behind_5cm": 74
+          },
+          "revealed": {
+            "measured": 489,
+            "common": 29,
+            "abs_m_sum": 7.25065803527832,
+            "foreground_5cm": 29,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 24437
+        }
+      }
+    },
+    {
+      "target": "kitti-0009-0049",
+      "camera": "CAM03",
+      "source": "kitti-0009-0048",
+      "snapshot": "s00039",
+      "margin_ns": 86313358,
+      "right_rgb_sha": "6bb9201d14dfa4c5df674129db7f2f93d3bb2f554a70d9ca573ad970a5c85513",
+      "right_depth_sha": "e86e8021174d2359b3984558542437ef277dc03afac06eebe60ddda960e73a9d",
+      "metrics": {
+        "single": {
+          "all": {
+            "measured": 18257,
+            "common": 1325,
+            "abs_m_sum": 1589.0127847194672,
+            "foreground_5cm": 180,
+            "behind_5cm": 912
+          },
+          "revealed": {
+            "measured": 230,
+            "common": 114,
+            "abs_m_sum": 89.80649328231812,
+            "foreground_5cm": 114,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 66425
+        },
+        "r5": {
+          "all": {
+            "measured": 18257,
+            "common": 260,
+            "abs_m_sum": 241.4147720336914,
+            "foreground_5cm": 49,
+            "behind_5cm": 173
+          },
+          "revealed": {
+            "measured": 230,
+            "common": 3,
+            "abs_m_sum": 0.2002267837524414,
+            "foreground_5cm": 3,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 15517
+        },
+        "b6": {
+          "all": {
+            "measured": 18257,
+            "common": 241,
+            "abs_m_sum": 97.53810811042786,
+            "foreground_5cm": 37,
+            "behind_5cm": 172
+          },
+          "revealed": {
+            "measured": 230,
+            "common": 6,
+            "abs_m_sum": 0.5684089660644531,
+            "foreground_5cm": 6,
+            "behind_5cm": 0
+          },
+          "rgb_abs_channel_sum": 16200
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "first_paint": {
+    "cutoff_ns": "1368730063392850739",
+    "frame_ids": [
+      "az3-0000"
+    ],
+    "displayed_original_frame_id": "az3-0000",
+    "replay_start_to_paint_ms": 4323.161805,
+    "send_to_paint_ms": 4317.240337,
+    "readable_to_paint_ms": 4316.888802,
+    "d_queue_ms": 42.24634,
+    "d_apply_and_export_ms": 362.156775,
+    "d_ready_to_paint_ms": 3912.485687,
+    "pixel_changes": 2622
+  },
+  "last_automatic_paint": {
+    "cutoff_ns": "1368730093379422240",
+    "frame_ids": [
+      "az3-0246"
+    ],
+    "displayed_original_frame_id": "az3-0246",
+    "replay_start_to_paint_ms": 40021.361805,
+    "send_to_paint_ms": 10030.998713,
+    "readable_to_paint_ms": 10030.844446,
+    "d_queue_ms": 4.006421,
+    "d_apply_and_export_ms": 592.506824,
+    "d_ready_to_paint_ms": 9434.331201,
+    "pixel_changes": 8979
+  },
+  "b": {
+    "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+    "receipt_sha256": "cd4a3da8c9b0749a49f67b21b6065db426fd5dee9e001e7087680e3b312c83aa",
+    "sends_sha256": "2f754698eb18eed2d3a71d9ad44250de2af747fec26110486d5260d64b0f103b",
+    "configured_delay_ms": 0.0,
+    "batches": 198,
+    "lost": 0,
+    "duplicates": 0,
+    "recorded_peak_in_flight": 1,
+    "observable_max_backlog": 1,
+    "actual_send_to_readable": {
+      "median_ms": 0.226057,
+      "p95_ms": 0.856304,
+      "max_ms": 12.437369
+    },
+    "sender_schedule_late": {
+      "median_ms": 6.9817235,
+      "p95_ms": 31.28828,
+      "max_ms": 118.315584
+    },
+    "playback_and_drain_ms": 30000.884433,
+    "last_readable_since_start_ms": 29990.517359,
+    "last_frame_ids": [
+      "az3-0246"
+    ],
+    "last_capture_ready_ns": "1368730093379422240",
+    "final_drain_confirmed": true
+  },
+  "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+  "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+  "e_checkpoint": {
+    "live": true,
+    "realtime": true,
+    "transport_lost": false,
+    "final_ready": false,
+    "renderer_cache": 2,
+    "event_cache": 44,
+    "discarded": 0,
+    "sequence": 197,
+    "latest_cutoff_ns": "1368730093379422240"
+  },
+  "replay_start_to_final_geometry_ms": 30587.030604
+}

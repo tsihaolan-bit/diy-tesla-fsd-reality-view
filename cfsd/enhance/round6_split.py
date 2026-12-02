@@ -1,6 +1,7 @@
 """Audit a released B exposure split, including independent sensor and pose arrival times."""
 
 import argparse
+import itertools
 from pathlib import Path
 
 from .d_export import digest
@@ -60,27 +61,27 @@ def audit(root, output, published):
             key=lambda s: int(s["timestamp_ns"]),
         )
         pairs.append(
-            dict(
-                source=source["frame_id"],
-                target=target["frame_id"],
-                source_ready_ns=str(ready(source)),
-                target_start_ns=str(limit),
-                margin_ns=limit - ready(source),
-            )
+            {
+                "source": source["frame_id"],
+                "target": target["frame_id"],
+                "source_ready_ns": str(ready(source)),
+                "target_start_ns": str(limit),
+                "margin_ns": limit - ready(source),
+            }
         )
     stamps = sorted(int(r["timestamp_ns"]) for r in sources + targets)
     write_json(
         output,
-        dict(
-            scene=observed["scene_id"],
-            mapping=len(sources),
-            targets=len(targets),
-            indexes=indexes,
-            span_ns=stamps[-1] - stamps[0],
-            min_margin_ns=min(r["margin_ns"] for r in pairs),
-            max_gap_ns=max(b - a for a, b in zip(stamps, stamps[1:])),
-            pairs=pairs,
-        ),
+        {
+            "scene": observed["scene_id"],
+            "mapping": len(sources),
+            "targets": len(targets),
+            "indexes": indexes,
+            "span_ns": stamps[-1] - stamps[0],
+            "min_margin_ns": min(r["margin_ns"] for r in pairs),
+            "max_gap_ns": max(b - a for a, b in itertools.pairwise(stamps)),
+            "pairs": pairs,
+        },
     )
 
 

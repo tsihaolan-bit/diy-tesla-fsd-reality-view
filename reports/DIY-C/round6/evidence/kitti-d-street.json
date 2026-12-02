@@ -1,0 +1,82 @@
+{
+  "loader": "streetnvs.data.load_sample",
+  "frames": 49,
+  "reference_ids": [
+    "ref0"
+  ],
+  "shapes": {
+    "camera_w2cs": [
+      49,
+      4,
+      4
+    ],
+    "camera_Ks": [
+      49,
+      4,
+      4
+    ],
+    "camref_images_w2cs": [
+      1,
+      4,
+      4
+    ],
+    "camref_images_Ks": [
+      1,
+      4,
+      4
+    ]
+  },
+  "known_rays": [
+    {
+      "frame": 0,
+      "uv": [
+        133,
+        90
+      ],
+      "colliding_points": 5,
+      "near_m": 6.919601965218608,
+      "far_m": 7.399273973273971,
+      "saved_m": 6.919601917266846,
+      "visible_pixels": 4574
+    },
+    {
+      "frame": 24,
+      "uv": [
+        306,
+        77
+      ],
+      "colliding_points": 4,
+      "near_m": 3.3671427462715706,
+      "far_m": 6.635020312024913,
+      "saved_m": 3.367142677307129,
+      "visible_pixels": 4614
+    },
+    {
+      "frame": 48,
+      "uv": [
+        149,
+        86
+      ],
+      "colliding_points": 4,
+      "near_m": 7.603832977245094,
+      "far_m": 8.070640880381596,
+      "saved_m": 7.603833198547363,
+      "visible_pixels": 4599
+    }
+  ],
+  "target_video": false,
+  "depth_and_support_frames_verified": 49,
+  "cutoff_ns": "1317042510149705771",
+  "input_hashes": {
+    "anchor.png": "d0003e4b9eddcecc18e53afcd67bc4b0902762d9dc63d73859156fbd8b17d79c",
+    "camera_data.json": "c124872450e9f2686f58d776be330e14c11dac771dda9a5e955527536622c0c5",
+    "cond_depth.mp4": "71a5a460748ddb6e5483ebac83421afb4eadf3d178de4a10f6fe2338e2818eca",
+    "cond_mask.mp4": "62d1e1b864b78acdfafb895ddb6cffaa9d690b42051c011399584cc0bc94f74c",
+    "cond_rgb.mp4": "48331c3ef84830247e8fa1824ea5a97f7f7edfa227ad63b94080ee4e1c62bf78",
+    "condition.json": "b5053edb8fc9a8f4c866bfcb23fe22d16a7de879c88f27bbf317eb2a27dcb806",
+    "depth_normalization.json": "926b897be935cbce855f61e3388bf3d1982c266916898356f4e6e8fd8c09ca55",
+    "metadata_cond.csv": "57bceb63644e18d73c8ae9b0a39fa1d4d5f8041b9c0d7a4a758b6912a608e629",
+    "metric.npz": "ae46792cc71f829d0cbcf7c2dbb52c84b4a24a30e393d7fadebdef3c8b6c82e8",
+    "ref0.mp4": "cf6b954d739a7278b51eb4a87d7e21a799ba8f88ad84dd08c7dd80808b3c39f2"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "az3": {
+    "0": {
+      "rows": 198,
+      "p50_ms": 0.2235385,
+      "p95_ms": 0.6446003499999997,
+      "last": [
+        [
+          "az3-0246"
+        ],
+        "1368730093379422240",
+        "eab5c91d4ca6ea6e8ed61010f6bcc5dac1b430246a5549bd93f29dba553c2de6"
+      ],
+      "receipt_sha": "9821db6bd12711d6c48ed5fb2b373f3f405d500e5f371824a6a094352385c900",
+      "sends_sha": "9da4e715ee4dc00e7bb7573c0f34accf24c105cbeb6ed2bee41efbe58f8984f3"
+    },
+    "2000": {
+      "rows": 198,
+      "p50_ms": 2000.4686465,
+      "p95_ms": 2001.5475359,
+      "last": [
+        [
+          "az3-0246"
+        ],
+        "1368730093379422240",
+        "eab5c91d4ca6ea6e8ed61010f6bcc5dac1b430246a5549bd93f29dba553c2de6"
+      ],
+      "receipt_sha": "8d05734b8904c6701d6d91b8e7392cbf6004d1c73f7c6bba0d152ba491cc1077",
+      "sends_sha": "851da5dfe1a2ca0f6b788268c418bba38517bd0d508d61f2377bc46100fe259f"
+    }
+  },
+  "sim": {
+    "0": {
+      "rows": 300,
+      "p50_ms": 0.2544825,
+      "p95_ms": 0.6018963,
+      "last": [
+        [
+          "front-0299",
+          "left-0299"
+        ],
+        "1800000028907000123",
+        "d99598618e132c5d6e0119eb9e936215f4fb9095eaf2e2cceda0de76c06dd116"
+      ],
+      "receipt_sha": "182f5e47ed224bd7d6f171f0e2e4209d037a406847eaffd10ab92b4f37be5008",
+      "sends_sha": "4d26eaf43c8967c3ff2fe7805aa3a02ea5e6a82a4f8893207f91d60f1b1c09d6"
+    },
+    "2000": {
+      "rows": 300,
+      "p50_ms": 2000.5429414999999,
+      "p95_ms": 2004.3590694499999,
+      "last": [
+        [
+          "front-0299",
+          "left-0299"
+        ],
+        "1800000028907000123",
+        "d99598618e132c5d6e0119eb9e936215f4fb9095eaf2e2cceda0de76c06dd116"
+      ],
+      "receipt_sha": "7c2b1b890be29ba51ee5911081f4a8e588752140da5ddaa2a016c13f780345d1",
+      "sends_sha": "a55b336d39c4e9f21b956897b5828adab111ce35066327f5a925a0a2ed083327"
+    }
+  },
+  "browser": {
+    "default": {
+      "0-1": {
+        "wall_ms": 56810.195373,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      },
+      "0-2": {
+        "wall_ms": 57100.700737,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      },
+      "0-3": {
+        "wall_ms": 54935.814744,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      },
+      "2000-1": {
+        "wall_ms": 76800.475646,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      }
+    },
+    "quiet": {
+      "0-1": {
+        "wall_ms": 46803.06581,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      },
+      "0-2": {
+        "error": "Browser condition exceeded 95s: cutoff => {\n                    const state = window.diySyncReplay.inspect().current;\n                    return state?.geometry_cutoff_ns === cutoff && state.original_decoded &&\n                        window.diySyncReplay.liveStatus().realtime &&\n                        window.diySyncReplay.events().some(e => e.type === \"view_drawn\" &&\n                            e.geometry_cutoff_ns === cutoff && e.changed_pixels > 0);\n                }"
+      },
+      "0-3": {
+        "wall_ms": 42843.481218,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      },
+      "2000-1": {
+        "wall_ms": 48238.248375,
+        "pixels": 8979,
+        "final_geometry_sha": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+        "rgba_sha": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed"
+      }
+    }
+  }
+}

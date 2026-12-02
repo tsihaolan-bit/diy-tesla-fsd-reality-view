@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "first_paint": {
+    "cutoff_ns": "1368730063392850739",
+    "frame_ids": [
+      "az3-0000"
+    ],
+    "displayed_original_frame_id": "az3-0000",
+    "replay_start_to_paint_ms": 6573.752903,
+    "send_to_paint_ms": 6568.093149,
+    "readable_to_paint_ms": 4567.406926,
+    "d_queue_ms": 5.473395,
+    "d_apply_and_export_ms": 85.717626,
+    "d_ready_to_paint_ms": 4476.215905,
+    "pixel_changes": 2622
+  },
+  "last_automatic_paint": {
+    "cutoff_ns": "1368730093379422240",
+    "frame_ids": [
+      "az3-0246"
+    ],
+    "displayed_original_frame_id": "az3-0246",
+    "replay_start_to_paint_ms": 40867.752903,
+    "send_to_paint_ms": 10878.318654,
+    "readable_to_paint_ms": 8877.754018,
+    "d_queue_ms": 10.124721,
+    "d_apply_and_export_ms": 361.280655,
+    "d_ready_to_paint_ms": 8506.348642,
+    "pixel_changes": 8979
+  },
+  "b": {
+    "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+    "receipt_sha256": "a0cfccc10eb0d8a146fb9ee9e215c9b4826d1a08361e96621d804400a40354b4",
+    "sends_sha256": "addc4895c64154d0eb7343c1b52bf6139995f6ea40f8daa653cdc4f89a076e80",
+    "configured_delay_ms": 2000.0,
+    "batches": 198,
+    "lost": 0,
+    "duplicates": 0,
+    "recorded_peak_in_flight": 15,
+    "observable_max_backlog": 15,
+    "actual_send_to_readable": {
+      "median_ms": 2000.7678975,
+      "p95_ms": 2014.385303,
+      "max_ms": 2062.693924
+    },
+    "sender_schedule_late": {
+      "median_ms": 7.1619985,
+      "p95_ms": 36.868935,
+      "max_ms": 68.360836
+    },
+    "playback_and_drain_ms": 32001.373249,
+    "last_readable_since_start_ms": 31989.998885,
+    "last_frame_ids": [
+      "az3-0246"
+    ],
+    "last_capture_ready_ns": "1368730093379422240",
+    "final_drain_confirmed": true
+  },
+  "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+  "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+  "e_checkpoint": {
+    "live": true,
+    "realtime": true,
+    "transport_lost": false,
+    "final_ready": false,
+    "renderer_cache": 2,
+    "event_cache": 38,
+    "discarded": 0,
+    "sequence": 197,
+    "latest_cutoff_ns": "1368730093379422240"
+  },
+  "replay_start_to_final_geometry_ms": 32361.404261
+}

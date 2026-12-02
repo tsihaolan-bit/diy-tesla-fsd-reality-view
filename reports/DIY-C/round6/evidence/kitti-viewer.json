@@ -1,0 +1,1082 @@
+{
+  "scene_id": "kitti-raw-0009",
+  "snapshots": 6,
+  "originals_decoded": 41,
+  "holdout_exposures_in_catalog": 0,
+  "first": {
+    "type": "geometry_first_paint",
+    "elapsed_ms": 4939.700000000186,
+    "index": 0,
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "cutoff_ns": "1317042504967930880",
+    "geometry_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+    "geometry_cutoff_ns": "1317042504967930880",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "kitti-0009-0000",
+    "captured_at_ns": "1317042504967930880",
+    "view": "follow",
+    "selected_elapsed_ms": 197.1000000005588,
+    "view_input_elapsed_ms": null,
+    "stages": {
+      "request_started_ms": 133.40000000037253,
+      "http_headers_ms": 188,
+      "http_parsed_ms": 194.90000000037253,
+      "cold_renderer": true,
+      "original_decoded_ms": 521.2000000001863,
+      "frame_prepared_ms": 3443.4000000003725,
+      "static_init_started_ms": 3237.899999999441,
+      "static_decoded_ms": 3296.7999999998137,
+      "renderer_started_ms": 202.29999999981374,
+      "renderer_ready_ms": 3326.7999999998137
+    },
+    "changed_pixels": 1034,
+    "width": 126,
+    "height": 78,
+    "static_splats": 9974,
+    "eye": [
+      -12,
+      8,
+      1.2246467991473533e-15
+    ],
+    "camera": "tesla",
+    "readback_ms": 768.4000000003725,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+    "local_pose": {
+      "eye": [
+        -12,
+        8,
+        1.2246467991473533e-15
+      ],
+      "target": [
+        8,
+        0,
+        0
+      ]
+    },
+    "anchor": "vehicle",
+    "received_elapsed_ms": 195.40000000037253
+  },
+  "historical": {
+    "type": "view_drawn",
+    "elapsed_ms": 15851.700000000186,
+    "index": 24,
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "cutoff_ns": "1317042508071493120",
+    "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+    "geometry_cutoff_ns": "1317042508071493120",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "kitti-0009-0030",
+    "captured_at_ns": "1317042508071493120",
+    "view": "follow",
+    "selected_elapsed_ms": 10354.5,
+    "view_input_elapsed_ms": null,
+    "stages": {
+      "request_started_ms": 133.40000000037253,
+      "http_headers_ms": 188,
+      "http_parsed_ms": 194.90000000037253,
+      "cold_renderer": true,
+      "original_decoded_ms": 10421.200000000186,
+      "frame_prepared_ms": 12803.5,
+      "static_init_started_ms": 10725.500048828311,
+      "static_decoded_ms": 10773.200048828498,
+      "renderer_started_ms": 10368.900000000373,
+      "renderer_ready_ms": 10807.600000000559
+    },
+    "changed_pixels": 3538,
+    "width": 126,
+    "height": 78,
+    "static_splats": 35000,
+    "eye": [
+      20.63354192589702,
+      7.999999999999998,
+      0.4597644235809033
+    ],
+    "camera": "tesla",
+    "readback_ms": 2448.2999999998137,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+    "local_pose": {
+      "eye": [
+        -12,
+        7.999999999999998,
+        5.049169221934397e-15
+      ],
+      "target": [
+        8.000000000000002,
+        0,
+        1.380042511236817e-15
+      ]
+    },
+    "anchor": "vehicle",
+    "received_elapsed_ms": 195.40000000037253
+  },
+  "side": {
+    "type": "view_switch_drawn",
+    "elapsed_ms": 20395.10000000056,
+    "index": 24,
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "cutoff_ns": "1317042508071493120",
+    "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+    "geometry_cutoff_ns": "1317042508071493120",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "kitti-0009-0030",
+    "captured_at_ns": "1317042508071493120",
+    "view": "side",
+    "selected_elapsed_ms": 15913.700000000186,
+    "view_input_elapsed_ms": 15913,
+    "stages": {
+      "request_started_ms": 133.40000000037253,
+      "http_headers_ms": 188,
+      "http_parsed_ms": 194.90000000037253,
+      "cold_renderer": false,
+      "original_decoded_ms": 15918.900000000373,
+      "frame_prepared_ms": 15918.900000000373
+    },
+    "changed_pixels": 5182,
+    "width": 126,
+    "height": 78,
+    "static_splats": 35000,
+    "eye": [
+      29.67852916779167,
+      4.5,
+      10.419092000981042
+    ],
+    "camera": "side",
+    "readback_ms": 3024.7000000001863,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+    "local_pose": {
+      "eye": [
+        -3.0000000000000013,
+        4.5,
+        9.999999999999998
+      ],
+      "target": [
+        3,
+        0.5,
+        1.80982962271205e-16
+      ]
+    },
+    "anchor": "vehicle",
+    "received_elapsed_ms": 195.40000000037253
+  },
+  "last": {
+    "type": "view_drawn",
+    "elapsed_ms": 10246.5,
+    "index": 40,
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "cutoff_ns": "1317042510139874304",
+    "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+    "geometry_cutoff_ns": "1317042510139874304",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "kitti-0009-0050",
+    "captured_at_ns": "1317042510139874304",
+    "view": "follow",
+    "selected_elapsed_ms": 4940,
+    "view_input_elapsed_ms": null,
+    "stages": {
+      "request_started_ms": 133.40000000037253,
+      "http_headers_ms": 188,
+      "http_parsed_ms": 194.90000000037253,
+      "cold_renderer": true,
+      "original_decoded_ms": 4981,
+      "frame_prepared_ms": 5371.799999999814,
+      "static_init_started_ms": 5280.699999999255,
+      "static_decoded_ms": 5335,
+      "renderer_started_ms": 4942.5,
+      "renderer_ready_ms": 5368.100000000559
+    },
+    "changed_pixels": 3780,
+    "width": 126,
+    "height": 78,
+    "static_splats": 35000,
+    "eye": [
+      42.901909227960175,
+      7.999999999999998,
+      0.8845436735970909
+    ],
+    "camera": "tesla",
+    "readback_ms": 2305.0999999996275,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+    "local_pose": {
+      "eye": [
+        -12.000000000000004,
+        7.999999999999998,
+        3.002569167690622e-15
+      ],
+      "target": [
+        8,
+        0,
+        1.3838282191154516e-15
+      ]
+    },
+    "anchor": "vehicle",
+    "received_elapsed_ms": 195.40000000037253
+  },
+  "held": {
+    "index": 24,
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "cutoff_ns": "1317042508071493120",
+    "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+    "geometry_cutoff_ns": "1317042508071493120",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "kitti-0009-0030",
+    "captured_at_ns": "1317042508071493120",
+    "view": "side",
+    "selected_elapsed_ms": 15913.700000000186,
+    "view_input_elapsed_ms": 15913,
+    "original_decoded": true,
+    "geometry_active": true
+  },
+  "resumed": {
+    "type": "view_drawn",
+    "elapsed_ms": 30374.299999999814,
+    "index": 40,
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "cutoff_ns": "1317042510139874304",
+    "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+    "geometry_cutoff_ns": "1317042510139874304",
+    "geometry_age_ns": "0",
+    "sensor_id": "front",
+    "frame_id": "kitti-0009-0050",
+    "captured_at_ns": "1317042510139874304",
+    "view": "follow",
+    "selected_elapsed_ms": 26413.900000000373,
+    "view_input_elapsed_ms": null,
+    "stages": {
+      "request_started_ms": 133.40000000037253,
+      "http_headers_ms": 188,
+      "http_parsed_ms": 194.90000000037253,
+      "cold_renderer": false,
+      "frame_prepared_ms": 27075.60000000056,
+      "original_decoded_ms": 27078.5
+    },
+    "changed_pixels": 3780,
+    "width": 126,
+    "height": 78,
+    "static_splats": 35000,
+    "eye": [
+      42.901909227960175,
+      7.999999999999998,
+      0.8845436735970857
+    ],
+    "camera": "tesla",
+    "readback_ms": 3281.899999999441,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+    "local_pose": {
+      "eye": [
+        -12.000000000000004,
+        7.999999999999998,
+        -1.881477016286298e-15
+      ],
+      "target": [
+        8,
+        0,
+        9.398271006919034e-16
+      ]
+    },
+    "anchor": "vehicle",
+    "received_elapsed_ms": 195.40000000037253
+  },
+  "transientFailure": null,
+  "events": [
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 195.6000000005588,
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+      "cutoff_ns": "1317042504967930880",
+      "received_elapsed_ms": 195.40000000037253,
+      "sequence": 40,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253
+      }
+    },
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 195.79999999981374,
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042506002379264",
+      "cutoff_ns": "1317042506002379264",
+      "received_elapsed_ms": 195.40000000037253,
+      "sequence": 40,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253
+      }
+    },
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 195.79999999981374,
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042507037054464",
+      "cutoff_ns": "1317042507037054464",
+      "received_elapsed_ms": 195.40000000037253,
+      "sequence": 40,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253
+      }
+    },
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 195.79999999981374,
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "cutoff_ns": "1317042508071493120",
+      "received_elapsed_ms": 195.40000000037253,
+      "sequence": 40,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253
+      }
+    },
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 195.79999999981374,
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042509105814528",
+      "cutoff_ns": "1317042509105814528",
+      "received_elapsed_ms": 195.40000000037253,
+      "sequence": 40,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253
+      }
+    },
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 195.79999999981374,
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "cutoff_ns": "1317042510139874304",
+      "received_elapsed_ms": 195.40000000037253,
+      "sequence": 40,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253
+      }
+    },
+    {
+      "type": "catalog_loaded",
+      "elapsed_ms": 196.40000000037253,
+      "ticks": 41,
+      "originals": 41,
+      "geometries": 6,
+      "input_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba"
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 3618.7000000001863,
+      "index": 0,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042504967930880",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+      "geometry_cutoff_ns": "1317042504967930880",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0000",
+      "captured_at_ns": "1317042504967930880",
+      "view": "follow",
+      "selected_elapsed_ms": 197.1000000005588,
+      "view_input_elapsed_ms": null,
+      "original_decoded": true,
+      "geometry_active": true,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 521.2000000001863,
+        "frame_prepared_ms": 3443.4000000003725,
+        "static_init_started_ms": 3237.899999999441,
+        "static_decoded_ms": 3296.7999999998137,
+        "renderer_started_ms": 202.29999999981374,
+        "renderer_ready_ms": 3326.7999999998137
+      }
+    },
+    {
+      "type": "geometry_first_paint",
+      "elapsed_ms": 4939.700000000186,
+      "index": 0,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042504967930880",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+      "geometry_cutoff_ns": "1317042504967930880",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0000",
+      "captured_at_ns": "1317042504967930880",
+      "view": "follow",
+      "selected_elapsed_ms": 197.1000000005588,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 521.2000000001863,
+        "frame_prepared_ms": 3443.4000000003725,
+        "static_init_started_ms": 3237.899999999441,
+        "static_decoded_ms": 3296.7999999998137,
+        "renderer_started_ms": 202.29999999981374,
+        "renderer_ready_ms": 3326.7999999998137
+      },
+      "changed_pixels": 1034,
+      "width": 126,
+      "height": 78,
+      "static_splats": 9974,
+      "eye": [
+        -12,
+        8,
+        1.2246467991473533e-15
+      ],
+      "camera": "tesla",
+      "readback_ms": 768.4000000003725,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+      "local_pose": {
+        "eye": [
+          -12,
+          8,
+          1.2246467991473533e-15
+        ],
+        "target": [
+          8,
+          0,
+          0
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 4939.799999999814,
+      "index": 0,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042504967930880",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+      "geometry_cutoff_ns": "1317042504967930880",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0000",
+      "captured_at_ns": "1317042504967930880",
+      "view": "follow",
+      "selected_elapsed_ms": 197.1000000005588,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 521.2000000001863,
+        "frame_prepared_ms": 3443.4000000003725,
+        "static_init_started_ms": 3237.899999999441,
+        "static_decoded_ms": 3296.7999999998137,
+        "renderer_started_ms": 202.29999999981374,
+        "renderer_ready_ms": 3326.7999999998137
+      },
+      "changed_pixels": 1034,
+      "width": 126,
+      "height": 78,
+      "static_splats": 9974,
+      "eye": [
+        -12,
+        8,
+        1.2246467991473533e-15
+      ],
+      "camera": "tesla",
+      "readback_ms": 768.4000000003725,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042504967930880",
+      "local_pose": {
+        "eye": [
+          -12,
+          8,
+          1.2246467991473533e-15
+        ],
+        "target": [
+          8,
+          0,
+          0
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 5537.9000000003725,
+      "index": 40,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042510139874304",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "geometry_cutoff_ns": "1317042510139874304",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0050",
+      "captured_at_ns": "1317042510139874304",
+      "view": "follow",
+      "selected_elapsed_ms": 4940,
+      "view_input_elapsed_ms": null,
+      "original_decoded": true,
+      "geometry_active": true,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 4981,
+        "frame_prepared_ms": 5371.799999999814,
+        "static_init_started_ms": 5280.699999999255,
+        "static_decoded_ms": 5335,
+        "renderer_started_ms": 4942.5,
+        "renderer_ready_ms": 5368.100000000559
+      }
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 10246.5,
+      "index": 40,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042510139874304",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "geometry_cutoff_ns": "1317042510139874304",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0050",
+      "captured_at_ns": "1317042510139874304",
+      "view": "follow",
+      "selected_elapsed_ms": 4940,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 4981,
+        "frame_prepared_ms": 5371.799999999814,
+        "static_init_started_ms": 5280.699999999255,
+        "static_decoded_ms": 5335,
+        "renderer_started_ms": 4942.5,
+        "renderer_ready_ms": 5368.100000000559
+      },
+      "changed_pixels": 3780,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        42.901909227960175,
+        7.999999999999998,
+        0.8845436735970909
+      ],
+      "camera": "tesla",
+      "readback_ms": 2305.0999999996275,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "local_pose": {
+        "eye": [
+          -12.000000000000004,
+          7.999999999999998,
+          3.002569167690622e-15
+        ],
+        "target": [
+          8,
+          0,
+          1.3838282191154516e-15
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "live_paused",
+      "elapsed_ms": 10317.299999999814,
+      "index": 40,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042510139874304",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "geometry_cutoff_ns": "1317042510139874304",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0050",
+      "captured_at_ns": "1317042510139874304",
+      "view": "follow",
+      "selected_elapsed_ms": 4940,
+      "view_input_elapsed_ms": null,
+      "original_decoded": true,
+      "geometry_active": true
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 13007.600000000559,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "follow",
+      "selected_elapsed_ms": 10354.5,
+      "view_input_elapsed_ms": null,
+      "original_decoded": true,
+      "geometry_active": true,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 10421.200000000186,
+        "frame_prepared_ms": 12803.5,
+        "static_init_started_ms": 10725.500048828311,
+        "static_decoded_ms": 10773.200048828498,
+        "renderer_started_ms": 10368.900000000373,
+        "renderer_ready_ms": 10807.600000000559
+      }
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 15851.700000000186,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "follow",
+      "selected_elapsed_ms": 10354.5,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": true,
+        "original_decoded_ms": 10421.200000000186,
+        "frame_prepared_ms": 12803.5,
+        "static_init_started_ms": 10725.500048828311,
+        "static_decoded_ms": 10773.200048828498,
+        "renderer_started_ms": 10368.900000000373,
+        "renderer_ready_ms": 10807.600000000559
+      },
+      "changed_pixels": 3538,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        20.63354192589702,
+        7.999999999999998,
+        0.4597644235809033
+      ],
+      "camera": "tesla",
+      "readback_ms": 2448.2999999998137,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "local_pose": {
+        "eye": [
+          -12,
+          7.999999999999998,
+          5.049169221934397e-15
+        ],
+        "target": [
+          8.000000000000002,
+          0,
+          1.380042511236817e-15
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 15919.299999999814,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "side",
+      "selected_elapsed_ms": 15913.700000000186,
+      "view_input_elapsed_ms": 15913,
+      "original_decoded": true,
+      "geometry_active": true,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "original_decoded_ms": 15918.900000000373,
+        "frame_prepared_ms": 15918.900000000373
+      }
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 20394.900000000373,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "side",
+      "selected_elapsed_ms": 15913.700000000186,
+      "view_input_elapsed_ms": 15913,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "original_decoded_ms": 15918.900000000373,
+        "frame_prepared_ms": 15918.900000000373
+      },
+      "changed_pixels": 5182,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        29.67852916779167,
+        4.5,
+        10.419092000981042
+      ],
+      "camera": "side",
+      "readback_ms": 3024.7000000001863,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "local_pose": {
+        "eye": [
+          -3.0000000000000013,
+          4.5,
+          9.999999999999998
+        ],
+        "target": [
+          3,
+          0.5,
+          1.80982962271205e-16
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "view_switch_drawn",
+      "elapsed_ms": 20395.10000000056,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "side",
+      "selected_elapsed_ms": 15913.700000000186,
+      "view_input_elapsed_ms": 15913,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "original_decoded_ms": 15918.900000000373,
+        "frame_prepared_ms": 15918.900000000373
+      },
+      "changed_pixels": 5182,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        29.67852916779167,
+        4.5,
+        10.419092000981042
+      ],
+      "camera": "side",
+      "readback_ms": 3024.7000000001863,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "local_pose": {
+        "eye": [
+          -3.0000000000000013,
+          4.5,
+          9.999999999999998
+        ],
+        "target": [
+          3,
+          0.5,
+          1.80982962271205e-16
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "transport_disconnected",
+      "elapsed_ms": 20940.900000000373,
+      "error": "Failed to fetch"
+    },
+    {
+      "type": "transport_reconnected",
+      "elapsed_ms": 21498.900000000373
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 21934,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "follow",
+      "selected_elapsed_ms": 21932.799999999814,
+      "view_input_elapsed_ms": 21931.700000000186,
+      "original_decoded": true,
+      "geometry_active": true,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "original_decoded_ms": 21933.700000000186,
+        "frame_prepared_ms": 21933.700000000186
+      }
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 25580.10000000056,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "follow",
+      "selected_elapsed_ms": 21932.799999999814,
+      "view_input_elapsed_ms": 21931.700000000186,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "original_decoded_ms": 21933.700000000186,
+        "frame_prepared_ms": 21933.700000000186
+      },
+      "changed_pixels": 3538,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        20.63354192589702,
+        7.999999999999998,
+        0.45976442358089753
+      ],
+      "camera": "tesla",
+      "readback_ms": 2697.7999999998137,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "local_pose": {
+        "eye": [
+          -12,
+          7.999999999999998,
+          -7.2393184908482e-16
+        ],
+        "target": [
+          8.000000000000002,
+          0,
+          -7.722187621880643e-18
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "view_switch_drawn",
+      "elapsed_ms": 25580.200000000186,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "follow",
+      "selected_elapsed_ms": 21932.799999999814,
+      "view_input_elapsed_ms": 21931.700000000186,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "original_decoded_ms": 21933.700000000186,
+        "frame_prepared_ms": 21933.700000000186
+      },
+      "changed_pixels": 3538,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        20.63354192589702,
+        7.999999999999998,
+        0.45976442358089753
+      ],
+      "camera": "tesla",
+      "readback_ms": 2697.7999999998137,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "local_pose": {
+        "eye": [
+          -12,
+          7.999999999999998,
+          -7.2393184908482e-16
+        ],
+        "target": [
+          8.000000000000002,
+          0,
+          -7.722187621880643e-18
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    },
+    {
+      "type": "live_resumed",
+      "elapsed_ms": 26413.900000000373,
+      "index": 24,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042508071493120",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042508071493120",
+      "geometry_cutoff_ns": "1317042508071493120",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0030",
+      "captured_at_ns": "1317042508071493120",
+      "view": "follow",
+      "selected_elapsed_ms": 21932.799999999814,
+      "view_input_elapsed_ms": 21931.700000000186,
+      "original_decoded": true,
+      "geometry_active": true
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 27079,
+      "index": 40,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042510139874304",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "geometry_cutoff_ns": "1317042510139874304",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0050",
+      "captured_at_ns": "1317042510139874304",
+      "view": "follow",
+      "selected_elapsed_ms": 26413.900000000373,
+      "view_input_elapsed_ms": null,
+      "original_decoded": true,
+      "geometry_active": true,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "frame_prepared_ms": 27075.60000000056,
+        "original_decoded_ms": 27078.5
+      }
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 30374.299999999814,
+      "index": 40,
+      "clock_domain": "kitti_0009_recorded_calendar_ns",
+      "cutoff_ns": "1317042510139874304",
+      "geometry_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "geometry_cutoff_ns": "1317042510139874304",
+      "geometry_age_ns": "0",
+      "sensor_id": "front",
+      "frame_id": "kitti-0009-0050",
+      "captured_at_ns": "1317042510139874304",
+      "view": "follow",
+      "selected_elapsed_ms": 26413.900000000373,
+      "view_input_elapsed_ms": null,
+      "stages": {
+        "request_started_ms": 133.40000000037253,
+        "http_headers_ms": 188,
+        "http_parsed_ms": 194.90000000037253,
+        "cold_renderer": false,
+        "frame_prepared_ms": 27075.60000000056,
+        "original_decoded_ms": 27078.5
+      },
+      "changed_pixels": 3780,
+      "width": 126,
+      "height": 78,
+      "static_splats": 35000,
+      "eye": [
+        42.901909227960175,
+        7.999999999999998,
+        0.8845436735970857
+      ],
+      "camera": "tesla",
+      "readback_ms": 3281.899999999441,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-raw-0009-mirror-51@1317042510139874304",
+      "local_pose": {
+        "eye": [
+          -12.000000000000004,
+          7.999999999999998,
+          -1.881477016286298e-15
+        ],
+        "target": [
+          8,
+          0,
+          9.398271006919034e-16
+        ]
+      },
+      "anchor": "vehicle",
+      "received_elapsed_ms": 195.40000000037253
+    }
+  ],
+  "errors": [],
+  "external": []
+}
