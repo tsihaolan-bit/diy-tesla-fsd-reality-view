@@ -1,0 +1,136 @@
+"""Build the isolated SR Viewer once, then open a DIY scene or Vulkan project."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+SAMPLE = "https://github.com/nvpro-samples/vk_gaussian_splatting.git"
+REVISION = "d9253468591e03ede90ee519d81d500f444362ef"
+PATCH = HERE / "viewer.patch"
+OVERLAY = {HERE / "sr_display.cpp": "src/dlss_denoiser.cpp", HERE.parent / "sr_quality.hpp": "src/sr_quality.hpp"}
+
+
+def run(*args, cwd=None):
+    subprocess.run(list(map(str, args)), cwd=cwd, check=True)
+
+
+def prepare(cache):
+    signature = hashlib.sha256(REVISION.encode())
+    for file in (PATCH, *OVERLAY):
+        signature.update(file.read_bytes())
+    root = cache / signature.hexdigest()[:16]
+    source = root / "renderer"
+    if source.is_dir():
+        return root
+    root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=root) as tmp:
+        checkout = Path(tmp) / "renderer"
+        run("git", "init", "-q", checkout)
+        run("git", "config", "core.autocrlf", "false", cwd=checkout)
+        run("git", "remote", "add", "origin", SAMPLE, cwd=checkout)
+        run("git", "fetch", "--depth=1", "origin", REVISION, cwd=checkout)
+        run("git", "checkout", "--detach", REVISION, cwd=checkout)
+        run("git", "submodule", "update", "--init", "--depth", "1", cwd=checkout)
+        run("git", "apply", "--check", PATCH, cwd=checkout)
+        run("git", "apply", PATCH, cwd=checkout)
+        for src, dest in OVERLAY.items():
+            shutil.copyfile(src, checkout / dest)
+        checkout.rename(source)
+    return root
+
+
+def build(cache):
+    root = prepare(cache)
+    source = root / "renderer"
+    binary = source / "_bin/Release" / ("vk_gaussian_splatting.exe" if os.name == "nt" else "vk_gaussian_splatting")
+    stamp = root / "release.complete"
+    if not (stamp.is_file() and binary.is_file()):
+        configure = ["cmake", "-S", source, "-B", root / "build", "-DUSE_DLSS=ON",
+                     "-DDISABLE_DEFAULT_SCENE=ON", "-DCMAKE_BUILD_TYPE=Release",
+                     "-DNVPRO_CORE2_OUTPUT_DIR=" + str(source)]
+        if os.name == "nt":
+            if shutil.which("cl") and shutil.which("ninja"):
+                configure += ["-G", "Ninja"]
+            else:
+                configure += ["-G", "Visual Studio 17 2022", "-A", "x64"]
+        run(*configure)
+        run("cmake", "--build", root / "build", "--config", "Release", "--target", "vk_gaussian_splatting", "--parallel", "4")
+        if not binary.is_file():
+            raise FileNotFoundError(f"expected Viewer at {binary}")
+        stamp.touch()
+    return binary
+
+
+def select_project(scene, view, tmp):
+    if scene.is_file() and scene.suffix.lower() == ".vkgs":
+        return scene
+    if scene.is_file() and scene.name == "timeline.json":
+        scene = scene.parent
+    if scene.is_file() and scene.suffix.lower() == ".spz":
+        if not (scene.parent / "timeline.json").is_file():
+            return scene
+        timeline = json.loads((scene.parent / "timeline.json").read_bytes())
+        if (scene.parent / timeline["static"]).resolve() != scene:
+            raise ValueError("pass the timeline's static SPZ or the whole scene to retain the foreground")
+        scene = scene.parent
+    project = scene / f"handoff-{view}.vkgs"
+    if project.is_file():
+        return project
+    if (scene / "timeline.json").is_file():
+        # Build bindings in scratch; preserve the original map bytes and source directory.
+        # Build() has no dependence on training status for camera or geometry; keep it unspecified here.
+        sys.path.insert(0, str(HERE.parent))
+        from bind import build as bind_scene
+        bind_scene(scene, tmp, "unspecified")
+        start = tmp / project.name
+        first = json.loads(start.read_bytes())
+        other = "side" if view == "tesla" else "tesla"
+        alternate = json.loads((tmp / f"handoff-{other}.vkgs").read_bytes())
+        if alternate["splatSets"] == first["splatSets"]:
+            first["cameras"] = [first["camera"], alternate["camera"]]
+            start = tmp / "display.vkgs"
+            start.write_text(json.dumps(first), encoding="utf-8")
+        return start
+    raise ValueError(f"no .vkgs, static .spz or author timeline.json at {scene}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    default_map = Path(r"D:\挑战杯CFSD\f-private\kitti-v75\site\color-locked") if os.name == "nt" else None
+    p.add_argument("map", type=Path, nargs="?", default=default_map, help="existing .vkgs, native pack directory, .spz, or author web export")
+    p.add_argument("--mode", choices=["native", "sr"], default="native")
+    p.add_argument("--view", choices=["tesla", "side"], default="tesla")
+    base = Path(os.getenv("LOCALAPPDATA") or os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache")
+    p.add_argument("--cache", type=Path, default=base / "CFSD" / "vk-sr")
+    p.add_argument("--viewer", type=Path, help="use an already built CFSD SR Viewer")
+    args = p.parse_args()
+    if not args.map:
+        p.error("supply a DIY export, native pack, or project")
+    cache = args.cache.resolve()
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as tmp:
+        project = select_project(args.map.resolve(), args.view, Path(tmp))
+        exe = args.viewer.resolve() if args.viewer else build(cache)
+        if args.viewer:
+            # The stock RR binary would silently ignore the SR startup option.
+            help_text = subprocess.run([str(exe), "--help"], cwd=exe.parent, stdout=subprocess.PIPE,
+                                       stderr=subprocess.STDOUT, check=False).stdout
+            if b"--diyDisplay" not in help_text:
+                raise ValueError("the selected executable does not implement the CFSD Super Resolution mode")
+        option = "--inputProject" if project.suffix.lower() == ".vkgs" else "--inputFile"
+        print(f"Map: {args.map.resolve()}\nViewer: {exe}\nRequested: {args.mode}", flush=True)
+        run(exe, "--size", "1280", "720", "--pipeline", "2", "--diyDisplay", int(args.mode == "sr"),
+            option, project.name, cwd=project.parent)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

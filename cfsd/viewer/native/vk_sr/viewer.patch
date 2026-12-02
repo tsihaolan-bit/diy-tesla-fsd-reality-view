@@ -1,0 +1,488 @@
+diff --git a/src/camera_set.h b/src/camera_set.h
+index 82d979b..3cda88b 100644
+--- a/src/camera_set.h
++++ b/src/camera_set.h
+@@ -84,8 +84,11 @@ public:
+   // any modification of the camera must be followed by a setCamera for the change to take place
+   Camera getCamera() { return applyNvutilCamera(m_cameraManip->getCamera(), m_camera); }
+ 
++  uint64_t revision() const { return m_revision; }
++
+   void setCamera(const Camera& camera, bool instantSet = true)
+   {
++    ++m_revision;
+     m_camera = camera;
+     m_cameraManip->setCamera(toNvutilCamera(camera), instantSet);
+   };
+@@ -181,6 +184,7 @@ public:
+ private:
+   Camera                      m_camera;       // active camera
+   std::vector<Camera>         m_presets;      // set of camera presets
++  uint64_t m_revision{};
+   nvutils::CameraManipulator* m_cameraManip;  // camer manipulatror (navigation/animation)
+ 
+   // preserves the additional fields of camera
+diff --git a/src/dlss_denoiser.hpp b/src/dlss_denoiser.hpp
+index 4c94ba0..8bb1b1e 100644
+--- a/src/dlss_denoiser.hpp
++++ b/src/dlss_denoiser.hpp
+@@ -36,6 +36,7 @@
+ // #DLSS
+ #if defined(USE_DLSS)
+ #include "dlss_wrapper.hpp"
++#include "sr_quality.hpp"
+ #include "nvsdk_ngx_helpers_vk.h"
+ #endif
+ 
+@@ -85,20 +86,13 @@ public:
+   bool isRuntimeSupported() const { return m_dlssSupported; }
+ 
+   // Set DLSS enabled state
+-  void setEnabled(bool enabled)
+-  {
+-    m_settings.enable = enabled;
+-    if(enabled)
+-      m_forceReset = true;
+-  }
+-
+-  // Get/Set DLSS size mode
+-  SizeMode getSizeMode() const { return m_settings.sizeMode; }
+-  void     setSizeMode(SizeMode mode)
+-  {
+-    m_settings.sizeMode = mode;
+-    m_sizeModeChanged   = true;
+-  }
++  void setEnabled(bool enabled);
++  int initialMode() const { return m_initialMode; }
++  const char* displayStatus() const;
++  void resetHistory() { m_forceReset = true; m_evaluated = false; }
++  void beginFrame() { if(!m_evaluated) m_forceReset = true; m_evaluated = false; }
++  SizeMode getSizeMode() const { return SizeMode::eOptimal; }
++  void setSizeMode(SizeMode) {}  // Saved RR size presets do not override SR Quality.
+ 
+   // When the size of the rendering changes, we need to update the DLSS buffers
+   VkExtent2D updateSize(VkCommandBuffer cmd, VkExtent2D size);
+@@ -110,7 +104,7 @@ public:
+   void setResource(DlssRayReconstruction::ResourceType resourceId, VkImage image, VkImageView imageView, VkFormat format);
+ 
+   // This is the actual denoising call
+-  void denoise(VkCommandBuffer cmd, glm::vec2 jitter, const glm::mat4& modelView, const glm::mat4& projection, bool reset = false);
++  bool evaluate(VkCommandBuffer cmd, glm::vec2 jitter);
+ 
+   // Return the render size
+   VkExtent2D getRenderSize() const { return m_dlssGBuffers.getSize(); }
+@@ -133,7 +127,14 @@ private:
+ 
+   // #DLSS - Wrapper for DLSS
+   NgxContext            m_ngx{};
+-  DlssRayReconstruction m_dlss{};
++  NVSDK_NGX_Handle* m_feature{};
++  NVSDK_NGX_Parameter* m_featureParams{};
++  diy::QualityExtent m_quality{};
++  std::array<NVSDK_NGX_Resource_VK, int(DlssRayReconstruction::ResourceType::eResourceTypeCount)> m_images{};
++  int m_initialMode{0};
++  bool m_evaluated{false};
++  bool m_failed{false};
++  void fail(const char* stage, NVSDK_NGX_Result result);
+ 
+   // dereferenced by enum DlssImages, must be aligned
+   std::vector<VkFormat> m_bufferInfos = {
+diff --git a/src/dlss_wrapper.cpp b/src/dlss_wrapper.cpp
+index 992e11b..72b1a41 100644
+--- a/src/dlss_wrapper.cpp
++++ b/src/dlss_wrapper.cpp
+@@ -217,7 +217,7 @@ NVSDK_NGX_Result DlssRayReconstruction::getRequiredInstanceExtensions(const NgxC
+ 
+   NVSDK_NGX_FeatureDiscoveryInfo info{};
+   info.SDKVersion                             = NVSDK_NGX_Version_API;
+-  info.FeatureID                              = NVSDK_NGX_Feature_RayReconstruction;
++  info.FeatureID                              = NVSDK_NGX_Feature_SuperSampling;
+   info.Identifier.IdentifierType              = NVSDK_NGX_Application_Identifier_Type_Project_Id;
+   info.Identifier.v.ProjectDesc.EngineType    = appInfo.engineType;
+   info.Identifier.v.ProjectDesc.EngineVersion = appInfo.engineVersion.c_str();
+@@ -246,7 +246,7 @@ NVSDK_NGX_Result DlssRayReconstruction::getRequiredDeviceExtensions(const NgxCon
+   NVSDK_NGX_FeatureCommonInfo    commonInfo{};
+   NVSDK_NGX_FeatureDiscoveryInfo info{};
+   info.SDKVersion                             = NVSDK_NGX_Version_API;
+-  info.FeatureID                              = NVSDK_NGX_Feature_RayReconstruction;
++  info.FeatureID                              = NVSDK_NGX_Feature_SuperSampling;
+   info.Identifier.IdentifierType              = NVSDK_NGX_Application_Identifier_Type_Project_Id;
+   info.Identifier.v.ProjectDesc.EngineType    = appInfo.engineType;
+   info.Identifier.v.ProjectDesc.EngineVersion = appInfo.engineVersion.c_str();
+diff --git a/src/gaussian_splatting.cpp b/src/gaussian_splatting.cpp
+index 793f7ae..dd05f0a 100644
+--- a/src/gaussian_splatting.cpp
++++ b/src/gaussian_splatting.cpp
+@@ -324,7 +324,9 @@ void GaussianSplatting::onResize(VkCommandBuffer cmd, const VkExtent2D& viewport
+ #if defined(USE_DLSS)
+   // Always update DLSS size (following vk_gltf_renderer pattern)
+   // This ensures DLSS is ready regardless of enable state
++  const bool requestedSr = m_dlss.isEnabled();
+   m_dlss.updateSize(cmd, viewportSize);
++  if(requestedSr && !m_dlss.isEnabled()) m_requestUpdateShaders = true;
+   m_dlss.setResources();
+   m_dlss.setResource(DlssRayReconstruction::ResourceType::eColorOut, m_gBuffers.getColorImage(COLOR_MAIN),
+                      m_gBuffers.getColorImageView(COLOR_MAIN), m_gBuffers.getColorFormat(COLOR_MAIN));
+@@ -463,7 +465,7 @@ void GaussianSplatting::onPreRender()
+   // Coerce DLSS state before rebuilding shaders so that the pipelines
+   // created by processUpdateRequests() match the state used in onRender().
+ #if defined(USE_DLSS)
+-  if(m_dlss.isEnabled() && !isDlssSupportedPipeline())
++  if(m_dlss.isEnabled() && (!isDlssSupportedPipeline() || !isSupported.raytracing))
+   {
+     m_dlss.setEnabled(false);
+     m_requestUpdateShaders = true;
+@@ -488,6 +490,10 @@ void GaussianSplatting::onPreRender()
+     bool hasGeometry = (splatCount > 0) || !m_assets.meshes.instances.empty();
+     if(!rtxValid && hasGeometry && isRtxPipelineActive() && !isLoading)
+     {
++#if defined(USE_DLSS)
++      m_dlss.setEnabled(false);
++      resetFrameCounter();
++#endif
+       prmSelectedPipeline    = isSupported.meshShader ? PIPELINE_MESH : PIPELINE_VERT;
+       m_requestUpdateShaders = true;
+     }
+@@ -503,6 +509,12 @@ void GaussianSplatting::onRender(VkCommandBuffer cmd)
+   m_imageCompare.collectMetricsResult();
+ 
+ #if defined(USE_DLSS)
++  m_dlss.beginFrame();
++  if(m_srCameraRevision != m_assets.cameras.revision())
++  {
++    m_srCameraRevision = m_assets.cameras.revision();
++    m_dlss.resetHistory();
++  }
+   // Check if DLSS size mode has changed and update if needed
+   if(m_dlss.isEnabled() && m_dlss.needsSizeUpdate())
+   {
+@@ -511,6 +523,12 @@ void GaussianSplatting::onRender(VkCommandBuffer cmd)
+ 
+     // Update DLSS rendering size based on new size mode
+     m_dlss.updateSize(cmd, m_gBuffers.getSize());
++    if(!m_dlss.isEnabled())
++    {
++      m_requestUpdateShaders = true;
++      resetFrameCounter();
++      return;  // Rebuild native shaders before recording another dispatch.
++    }
+ 
+     // Update DLSS resources after size change
+     m_dlss.setResources();
+@@ -606,40 +624,24 @@ void GaussianSplatting::renderPureRaytracingPipeline(VkCommandBuffer cmd, uint32
+   // If converged, just return (no need to re-render the same converged frame)
+   if(temporalConverged)
+     return;
+-#if defined(USE_DLSS)
+-  if(m_dlss.isEnabled())
+-    prmFrame.frameSampleId++;
+-#endif
+   collectReadBackValuesIfNeeded();
+ 
+   updateAndUploadFrameInfoUBO(cmd, splatCount);
+ 
++  if(m_rtPipeline == VK_NULL_HANDLE) return;
+   raytrace(cmd);
+ 
+-  // Apply DLSS denoising for ray tracing (only for Final/Clay — debug visualizations bypass denoising)
++  // Evaluate SR on the low-resolution raygen guides (only for Final/Clay — debug visualizations bypass denoising)
+ #if defined(USE_DLSS)
+   if(m_dlss.isEnabled() && (prmRender.visualize == VISUALIZE_FINAL || prmRender.visualize == VISUALIZE_CLAY))
+   {
+     auto timerSection = m_profilerGpuTimer.cmdFrameSection(cmd, "DLSS");
+ 
+-    // Get camera matrices
+-    const glm::mat4& view = cameraManip->getViewMatrix();
+-    const glm::mat4& proj = cameraManip->getPerspectiveMatrix();
+-
+-    // Compute MVP for current frame
+-    glm::mat4 currentMVP = proj * view;
+-
+-    // Reset denoiser on first frame
+-    bool reset = (prmFrame.frameSampleId == 0);
+-
+-    // Denoise - use the same jitter that was passed to the shader
+-    m_dlss.denoise(cmd, m_currentJitter, view, proj, reset);
+-
+-    // Store current MVP for next frame
+-    m_prevMVP = currentMVP;
+-
+-    // Memory barrier after DLSS
+-    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT);
++    if(!m_dlss.evaluate(cmd, m_currentJitter))
++    {
++      resetFrameCounter();
++      m_requestUpdateShaders = true;
++    }
+   }
+ #endif
+ }
+@@ -659,10 +661,6 @@ void GaussianSplatting::renderHybridPipeline(VkCommandBuffer cmd, uint32_t splat
+   if(temporalConverged)
+     return;
+ 
+-#if defined(USE_DLSS)
+-  if(m_dlss.isEnabled())
+-    prmFrame.frameSampleId++;
+-#endif
+ 
+   // FTB (front-to-back) mode: used when surface info is needed and NOT stochastic splat
+   // Stochastic splat can generate surface data but uses back-to-front with different depth handling
+@@ -1116,27 +1114,6 @@ void GaussianSplatting::renderHybridPipeline(VkCommandBuffer cmd, uint32_t splat
+     raytrace(cmd);
+   }
+ 
+-  // Apply DLSS denoising for hybrid pipelines (only for Final/Clay — debug visualizations bypass denoising)
+-#if defined(USE_DLSS)
+-  if(m_dlss.isEnabled() && (prmRender.visualize == VISUALIZE_FINAL || prmRender.visualize == VISUALIZE_CLAY))
+-  {
+-    auto timerSection = m_profilerGpuTimer.cmdFrameSection(cmd, "DLSS");
+-
+-    // Get camera matrices
+-    const glm::mat4& view = cameraManip->getViewMatrix();
+-    const glm::mat4& proj = cameraManip->getPerspectiveMatrix();
+-
+-    // Reset denoiser on first frame
+-    bool reset = (prmFrame.frameSampleId == 0);
+-
+-    // Denoise - use the same jitter that was passed to the shader
+-    m_dlss.denoise(cmd, m_currentJitter, view, proj, reset);
+-
+-    // Memory barrier after DLSS
+-    nvvk::cmdMemoryBarrier(cmd, VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT);
+-  }
+-#endif
+-
+   // Perform post processings if needed (e.g. temporal accumulation)
+   // Only accumulate for final image visualization; debug modes (depth, normals, clock, etc.)
+   // display the current frame directly from AUX1 without accumulation.
+diff --git a/src/gaussian_splatting.h b/src/gaussian_splatting.h
+index f761ddf..a957de1 100644
+--- a/src/gaussian_splatting.h
++++ b/src/gaussian_splatting.h
+@@ -204,7 +204,7 @@ protected:
+   // Check if DLSS is supported in current pipeline (RTX and hybrid pipelines)
+   inline bool isDlssSupportedPipeline() const
+   {
+-    return (prmSelectedPipeline == PIPELINE_RTX || prmSelectedPipeline == PIPELINE_HYBRID || prmSelectedPipeline == PIPELINE_HYBRID_3DGUT);
++    return prmSelectedPipeline == PIPELINE_RTX;
+   }
+ 
+   // DLSS enable state that is safe to query even when built without USE_DLSS
+@@ -592,6 +592,7 @@ protected:
+   // DLSS
+ #if defined(USE_DLSS)
+   DlssDenoiser m_dlss;
++  uint64_t m_srCameraRevision{};
+   glm::mat4    m_prevMVP{1.0f};              // Previous frame's model-view-projection for motion vectors
+   glm::vec2    m_currentJitter{0.0f, 0.0f};  // Current frame's jitter for DLSS
+ #endif
+diff --git a/src/gaussian_splatting_ui.cpp b/src/gaussian_splatting_ui.cpp
+index c692d81..3a2c568 100644
+--- a/src/gaussian_splatting_ui.cpp
++++ b/src/gaussian_splatting_ui.cpp
+@@ -1337,44 +1337,18 @@ void GaussianSplattingUI::onUIMenu()
+ #if defined(USE_DLSS)
+     ImGui::SameLine();
+ 
+-    // DLSS Mode selector (only if supported)
+-    ImGui::BeginDisabled(!isDlssSupportedPipeline());
+-
+-    // Convert DLSS state to combined mode: -1=Disabled, 0=Min, 1=Optimal, 2=Max
+-    int dlssMode = m_dlss.isEnabled() ? static_cast<int>(m_dlss.getSizeMode()) : -1;
+-
+-    ImGui::SetNextItemWidth(150.0f);
+-    if(m_ui.enumCombobox(GUI_DLSS_MODE, "##DlssMode", &dlssMode))
++    bool sr = m_dlss.isEnabled();
++    ImGui::BeginDisabled(!m_dlss.isRuntimeSupported() || !isSupported.raytracing);
++    if(ImGui::Checkbox("DLSS SR Quality", &sr))
+     {
+-      if(dlssMode == -1)
+-      {
+-        // Disable DLSS
+-        if(m_dlss.isEnabled())
+-        {
+-          m_dlss.setEnabled(false);
+-          m_requestUpdateShaders = true;
+-        }
+-      }
+-      else
+-      {
+-        // Enable DLSS and set size mode
+-        if(!m_dlss.isEnabled())
+-        {
+-          m_dlss.setEnabled(true);
+-          m_requestUpdateShaders = true;
+-        }
+-        m_dlss.setSizeMode(static_cast<DlssDenoiser::SizeMode>(dlssMode));
+-      }
++      if(sr) prmSelectedPipeline = PIPELINE_RTX;
++      m_dlss.setEnabled(sr);
++      m_requestUpdateShaders = true;
++      resetFrameCounter();
+     }
+-    if(ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+-      ImGui::SetTooltip(
+-          "DLSS Ray Reconstruction denoising mode.\n"
+-          "Available with ray tracing and hybrid pipelines.\n\n"
+-          "- Disabled: DLSS is off, rendering at native resolution.\n"
+-          "- Min: smallest internal resolution, fastest but lowest quality.\n"
+-          "- Optimal: balanced upscaling, recommended for most use cases.\n"
+-          "- Max: largest internal resolution, denoising and anti-aliasing only.");
+     ImGui::EndDisabled();
++    ImGui::SameLine();
++    ImGui::TextUnformatted(m_dlss.displayStatus());
+ #endif
+ 
+     ImGui::SameLine();
+@@ -2233,7 +2207,7 @@ void GaussianSplattingUI::guiDrawDenoisingTree()
+     flags |= ImGuiTreeNodeFlags_Selected;
+ 
+   ImGui::BeginDisabled(!isDlssSupportedPipeline());
+-  ImGui::TreeNodeEx(ICON_MS_BLUR_ON " Denoising", flags);
++  ImGui::TreeNodeEx(ICON_MS_BLUR_ON " Display", flags);
+   if(ImGui::IsItemClicked())
+   {
+     resetSelection();
+@@ -2263,87 +2237,18 @@ void GaussianSplattingUI::guiDrawDenoisingProperties()
+ 
+   namespace PE = nvgui::PropertyEditor;
+ 
+-  bool open = beginCollapsibleGroup("DLSS-RR", true);
++  bool open = beginCollapsibleGroup("Display", true);
+   if(open)
+   {
+-    PE::begin("## DLSS", ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingStretchSame);
+-
++    PE::begin("##Display", ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingStretchSame);
+ #if defined(USE_DLSS)
+-    bool dlssAvailable = m_dlss.isRuntimeSupported() && m_dlss.isInitialized();
+-
+-    if(!dlssAvailable && m_dlss.isInitialized())
+-    {
+-      PE::Text("DLSS", "Not available on this device");
+-    }
+-
+-    ImGui::BeginDisabled(!dlssAvailable);
+-
+-    bool dlssEnabled = m_dlss.isEnabled();
+-    if(PE::Checkbox("Enable", &dlssEnabled,
+-                    "Enable DLSS Ray Reconstruction denoising.\n"
+-                    "Requires a supported NVIDIA GPU and driver.\n"
+-                    "Available with ray tracing and hybrid pipelines."))
+-    {
+-      m_dlss.setEnabled(dlssEnabled);
+-      m_requestUpdateShaders = true;
+-    }
+-
+-    ImGui::BeginDisabled(!m_dlss.isEnabled());
+-
+-    {
+-      const char* sizeModes[]     = {"Min", "Optimal", "Max"};
+-      int         currentSizeMode = static_cast<int>(m_dlss.getSizeMode());
+-      if(PE::entry(
+-             "Size Mode",
+-             [&]() {
+-               bool changed = ImGui::Combo("##DLSSSizeMode", &currentSizeMode, sizeModes, IM_ARRAYSIZE(sizeModes));
+-               if(changed)
+-                 m_dlss.setSizeMode(static_cast<DlssDenoiser::SizeMode>(currentSizeMode));
+-               return changed;
+-             },
+-             "DLSS internal rendering resolution mode.\n"
+-             "- Min: smallest internal resolution, fastest but lowest quality.\n"
+-             "- Optimal: balanced upscaling, recommended for most use cases.\n"
+-             "- Max: largest internal resolution, denoising and anti-aliasing only."))
+-      {
+-      }
+-    }
+-
+-    if(m_dlss.isInitialized())
+-    {
+-      VkExtent2D nativeSize = m_gBuffers.getSize();
+-      PE::entry(
+-          "Current Resolution",
+-          [&]() {
+-            if(m_dlss.isEnabled())
+-            {
+-              VkExtent2D dlssSize = m_dlss.getRenderSize();
+-              ImGui::Text("%d x %d (%d x %d)", dlssSize.width, dlssSize.height, nativeSize.width, nativeSize.height);
+-            }
+-            else
+-            {
+-              ImGui::Text("%d x %d", nativeSize.width, nativeSize.height);
+-            }
+-            return false;
+-          },
+-          "Internal rendering resolution.\n"
+-          "When DLSS is enabled, shows the reduced resolution followed\n"
+-          "by the native viewport resolution in parentheses.\n"
+-          "When DLSS is disabled, shows the native viewport resolution.");
+-    }
+-
+-    PE::DragFloat("Minimum Radiance", &prmRtx.dlssMinRadianceThreshold, 0.001f, 0.0f, 0.1f, "%.3f", 0,
+-                  "Minimum radiance threshold for DLSS input.\n"
+-                  "Clamps pixel radiance to this floor before feeding to the DLSS denoiser.\n"
+-                  "Prevents negative values (e.g. from amplified AO) from causing\n"
+-                  "noisy artifacts in DLSS-denoised regions.");
+-
+-    ImGui::EndDisabled();  // !m_dlss.isEnabled()
+-    ImGui::EndDisabled();  // !dlssAvailable
++    PE::Text("Rendering", m_dlss.displayStatus());
++    if(m_dlss.isEnabled() && m_dlss.getRenderSize().width != 0)
++      ImGui::Text("Input %u x %u   Output %u x %u", m_dlss.getRenderSize().width,
++                  m_dlss.getRenderSize().height, m_gBuffers.getSize().width, m_gBuffers.getSize().height);
+ #else
+-    PE::Text("DLSS", "Not available (compile without USE_DLSS)");
++    PE::Text("Rendering", "Native");
+ #endif
+-
+     PE::end();
+   }
+   endCollapsibleGroup(open);
+diff --git a/src/main.cpp b/src/main.cpp
+index a0ad026..39361ae 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -184,7 +184,7 @@ int main(int argc, char** argv)
+     DlssRayReconstruction::getRequiredDeviceExtensions({}, instance, physicalDevice, extraDeviceExtensions);
+     for(auto& ext : extraDeviceExtensions)
+     {
+-      vkSetup.deviceExtensions.push_back({.extensionName = ext.extensionName, .specVersion = ext.specVersion});
++      vkSetup.deviceExtensions.push_back({.extensionName = ext.extensionName, .required = false, .specVersion = ext.specVersion});
+     }
+     return true;
+   };
+diff --git a/src/vkgs_project_reader.cpp b/src/vkgs_project_reader.cpp
+index cb11921..99e80ca 100644
+--- a/src/vkgs_project_reader.cpp
++++ b/src/vkgs_project_reader.cpp
+@@ -15,6 +15,7 @@
+  * limitations under the License.
+  */
+ 
++#include "hardware_support.h"
+ #include "vkgs_project_reader.h"
+ #include "gaussian_splatting_ui.h"
+ #include "parameters.h"
+@@ -193,6 +194,10 @@ void VkgsProjectReader::loadRendererSettings(const json& data, GaussianSplatting
+     ui->m_app->setVsync(item["vsync"]);
+ 
+   LOAD1(prmSelectedPipeline, item, "pipeline");
++#if defined(USE_DLSS)
++  // Native and SR share exactly the same renderer for this isolated build.
++  if(isSupported.raytracing) prmSelectedPipeline = PIPELINE_RTX;
++#endif
+   LOAD1(prmFrame.shDegree, item, "maxShDegree");
+   LOAD1(prmRender.opacityGaussianDisabled, item, "opacityGaussianDisabled");
+   LOAD1(prmRender.showShOnly, item, "showShOnly");
+@@ -223,8 +228,8 @@ void VkgsProjectReader::loadRendererSettings(const json& data, GaussianSplatting
+   LOAD1(prmRtx.fireflyClampThreshold, item, "fireflyClampThreshold");
+ #if defined(USE_DLSS)
+   LOAD1(prmRtx.dlssMinRadianceThreshold, item, "dlssMinRadianceThreshold");
+-  if(item.contains("dlssEnabled"))
+-    ui->m_dlss.setEnabled(item["dlssEnabled"].get<bool>());
++  ui->m_dlss.resetHistory();
++  ui->m_dlss.setEnabled(ui->m_dlss.initialMode() == 1);
+   if(item.contains("dlssSizeMode"))
+     ui->m_dlss.setSizeMode(static_cast<DlssDenoiser::SizeMode>(item["dlssSizeMode"].get<int>()));
+ #endif
