@@ -44,10 +44,17 @@ def verify_history(page, case, report, history_after_input):
     page.wait_for_timeout(1700)
     if sync_state(page)["current"]["index"] != current["index"]:
         raise ValueError("Viewer advanced while held at a historical time")
+    if history_after_input:
+        before_resume = page.evaluate("window.diySyncReplay.events().length")
     page.locator("#live-mode").evaluate("(button) => button.click()")
     resumed = time.monotonic_ns()
     wait_until(page, """identity => window.diySyncReplay.liveStatus().realtime &&
         window.diySyncReplay.inspect().current?.geometry_id === identity""", arg=final, timeout=25)
+    if history_after_input:
+        wait_until(page, """p => window.diySyncReplay.events().slice(p.before).some(event =>
+            event.type === 'view_drawn' && event.rendered_snapshot_id === p.final && event.changed_pixels > 0)
+        """, arg={"before": before_resume, "final": final}, timeout=35)
+        resumed_visible = time.monotonic_ns()
     page.wait_for_timeout(1900)
     if history_after_input:
         origin = report.get("sender_origin_ns", report["offline_start_ns"])
@@ -55,6 +62,7 @@ def verify_history(page, case, report, history_after_input):
             "phase": "after_input", "pause_since_source_origin_ms": delta(origin, paused),
             "press_since_source_origin_ms": delta(origin, pressed), "draw_since_source_origin_ms": delta(origin, seen),
             "resume_since_source_origin_ms": delta(origin, resumed), "switch_ms": side["elapsed_ms"],
+            "resume_visible_since_source_origin_ms": delta(origin, resumed_visible),
             "side": side, "held_rgb_frame_id": historical["frame_id"], "returned_snapshot_id": final,
         }
     return historical

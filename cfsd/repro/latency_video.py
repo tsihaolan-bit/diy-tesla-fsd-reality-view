@@ -110,6 +110,10 @@ def compose(normal, delayed, out):
                                  ("historical_side_visible", "draw_since_source_origin_ms")):
                 rows.writerow([delay, label, op[field], op["side"]["geometry_cutoff_ns"], op["side"]["frame_id"]])
             rows.writerow([delay, "resume_live", op["resume_since_source_origin_ms"], "", ""])
+            if "resume_visible_since_source_origin_ms" in op:
+                last = drawn[-1]
+                rows.writerow([delay, "resume_visible", op["resume_visible_since_source_origin_ms"],
+                               last["geometry_cutoff_ns"], last["displayed_rgb_id"]])
     return {
         "status": "passed", "video_sha256": digest(target), "events_sha256": digest(out / "events.csv"),
         "source_sha256": left[1]["input"]["prefix_sha256"], "geometry_index_sha256": left[1]["index_sha256"],
