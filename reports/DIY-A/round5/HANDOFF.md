@@ -25,4 +25,10 @@ OPENBLAS_NUM_THREADS=1 "$py" -B -m cfsd.repro.offline prepare --profile original
 
 ## 固定延时计时与模型输入
 
-已完成同一路线的 0 / 2,000 ms 计时，双档各 300 批。实测发送到接收中位数为 0.305 / 2,002.900 ms。两个模型的无权重 CPU 入口已读回。机器人实录可以按 B 命令独立生成，D 已读完 198 批，A 继续核对浏览器离线首中末及独立录屏。 [0 ms 原始回执](evidence/delay-pair-zero/demo.json) · [2,000 ms 原始回执](evidence/delay-pair-high/demo.json) · [实录与延时复跑](RUN.md) · [模型接口](MODELS.md)
+已完成同一路线的 0 / 2,000 ms 计时，双档各 300 批。实测发送到接收中位数为 0.305 / 2,002.900 ms。两个模型的无权重 CPU 入口已读回。 [0 ms 原始回执](evidence/delay-pair-zero/demo.json) · [2,000 ms 原始回执](evidence/delay-pair-high/demo.json) · [实录与延时复跑](RUN.md) · [模型接口](MODELS.md)
+
+## 30 秒机器人实录离线交接
+
+按复跑文档生成 B 的公开室内 SDK 示例窗，再运行 D 和离线核验命令。B 输出 198 个映射观测与 49 个独立留出，D 消费全部映射观测并写出完整索引，E 从索引实际画出首、中、末的几何并逐处核对同场 RGB。中段历史侧视产生 12,665 个变化像素。实时 E 尾部追平未通过 55 秒阶段限制，离线回放已独立通过。
+
+暂存输入的 SHA-256 为 `3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9`，D 索引为 `dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5`。示例媒体在私有目录生成。 [离线实绘回执和跨组 SHA](evidence/robot-closed/closed-replay.json) · [生成命令](RUN.md) · [源记录和许可](evidence/robot-source.json)
