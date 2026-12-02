@@ -61,13 +61,17 @@ def prepare(observed, output):
                               "rgb_path": relative, "rgb_sha256": checks[relative]})
         require(np.allclose(frames[0][2], np.eye(4), atol=1e-9, rtol=0),
                 "The upstream loader would translate the metric world origin")
+        raster_k = k.copy()
+        # gsplat samples raster centres at (u + .5, v + .5). KITTI uses integer centres.
+        raster_k[:2, 2] += .5
         write_json(stage / "rig.json", {"name": "kitti-raw-0009-cam02-mapping",
                    "description": "CAM02 mapping frames of KITTI Raw 0009 in the first OXTS world",
-                   "cams": {"front": {"K": k.tolist(), "size": size, "T_ego_cam": mount.tolist()}},
+                   "cams": {"front": {"K": raster_k.tolist(), "size": size, "T_ego_cam": mount.tolist()}},
                    "frames": {"front": frames}})
         result = {"source_index_sha256": index, "source_camera": "CAM02", "source_count": len(frames),
                   "source_scene": capture["scene_id"], "units": capture["units"], "world_frame": capture["map_frame"],
-                  "camera_axes": "OpenCV optical RDF", "pixel_center": capture["pixel_center"],
+                  "camera_axes": "OpenCV optical RDF", "source_pixel_center": capture["pixel_center"],
+                  "training_pixel_center": "half_integer", "source_K": k.tolist(),
                   "timestamp_origin_ns": str(t0), "clock_domain": capture["clock_domain"],
                   "pose_source": "same-index OXTS GPS/IMU, local FLU and metres; no exposure-time interpolation",
                   "source_split": "mapping CAM02 only", "frames": exposures}
