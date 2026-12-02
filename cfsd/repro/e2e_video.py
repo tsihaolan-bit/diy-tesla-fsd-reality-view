@@ -21,9 +21,10 @@ VIEWPORT = {"width": 1000, "height": 700}
 
 
 class Screencast:
-    def __init__(self, page, folder):
+    def __init__(self, page, folder, *, every_nth_frame=1):
         self.session = page.context.new_cdp_session(page)
         self.folder = folder
+        self.every_nth_frame = every_nth_frame
         folder.mkdir()
         self.frames = []
         self.session.on("Page.screencastFrame", self.add_frame)
@@ -38,7 +39,7 @@ class Screencast:
     def start(self):
         self.session.send("Page.startScreencast", {
             "format": "jpeg", "quality": 84, "maxWidth": VIEWPORT["width"], "maxHeight": VIEWPORT["height"],
-            "everyNthFrame": 1,
+            "everyNthFrame": self.every_nth_frame,
         })
 
     def stop(self):

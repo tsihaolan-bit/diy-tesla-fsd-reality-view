@@ -34,7 +34,7 @@ def record_live(page, case, report):
     out = case / "video"
     out.mkdir()
     result = {"separate_from_benchmark": True, "status": "failed", "error": None}
-    camera = Screencast(page, out / "frames")
+    camera = Screencast(page, out / "frames", every_nth_frame=2)
     camera.start()
     try:
         try:

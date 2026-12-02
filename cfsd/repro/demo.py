@@ -135,7 +135,7 @@ def run(args):
     settings = PROFILES[args.profile]
     args.voxel = args.voxel if args.voxel is not None else (.025 if args.sample == "redwood" else settings["voxel"])
     args.dpr = settings["dpr"]
-    args.viewport = (1000, 700) if args.delay_ms is not None and args.record_operation else settings["viewport"]
+    args.viewport = settings["viewport"]
     if args.root.is_relative_to(REPO) or args.root.is_relative_to(args.input) or args.root.is_relative_to(args.a_package):
         raise ValueError("Choose a fresh output outside the checkout and source directories")
     args.root.mkdir(parents=True)

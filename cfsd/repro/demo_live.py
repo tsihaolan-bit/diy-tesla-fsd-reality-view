@@ -139,6 +139,8 @@ def watched_session(args, case, report, page, origin, browser):
                         if anchor is not None:
                             exercise_history(page, report, anchor)
                     page.wait_for_timeout(100)
+                if args.delay_ms is not None and anchor is not None:
+                    exercise_history(page, report, anchor)
                 entry["exit_code"] = child.returncode
                 if child.returncode:
                     raise ValueError(f"D live exited {child.returncode}. See {path.name}")
