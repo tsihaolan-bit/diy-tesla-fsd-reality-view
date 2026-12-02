@@ -12,3 +12,19 @@ unzip -q reports/DIY-D/round4/live-dual-30.zip -d "$w/scene"
 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python -m cfsd.geometry.demo "$w/scene" "$w/demo"
 cmp "$w/demo/frames.json" reports/DIY-D/round5/first/frames.json
 ```
+
+## StreetNVS 条件交接
+
+[可直接送入读取器的 ZIP](street-conditions.zip) · [49 帧 CPU 验证及逐文件 SHA-256](street-synthetic.json) · [同步标定与原片指纹](synthetic-packet.json)
+
+场景是上述合成路线的 s00049。真实采样的两张相机图均早于或等于截止；在请求的 49 帧横移轨迹上冻结该时刻地图。cond_rgb 是同视角 DIY 基线，metric.npz 保留轴向米制深度与布尔支持；目标真值视频字段留空。运行需要 FFmpeg 的 libx264rgb、Python NumPy、Pillow 和 OpenCV。读取器另需 PyAV 和 CPU PyTorch。
+
+```bash
+w=$(mktemp -d)
+unzip -q reports/DIY-D/round4/live-dual-30.zip -d "$w/scene"
+python -B -m cfsd.geometry.street_conditions "$w/scene" s00049 reports/DIY-D/round5/synthetic-packet.json "$w/conditions"
+git clone -q --no-checkout https://github.com/StreetNVS/StreetNVS "$w/street"
+git -C "$w/street" checkout -q fd002eafa62589bd84d44f87e4fc8461fcec3354
+PYTHONPATH="$w/street" python -B -m cfsd.geometry.tests.street_readback "$w/scene" s00049 "$w/conditions" "$w/verified.json"
+cmp "$w/verified.json" reports/DIY-D/round5/street-synthetic.json
+```

@@ -1,0 +1,282 @@
+{
+  "format": "diy-d-batch/1",
+  "sequence": 49,
+  "header": {
+    "scene_id": "diy-b-turn-occlusion",
+    "snapshot_id": "synthetic-r4-64x40-front-side-full",
+    "origin_ns": "1799999999000000123",
+    "clock_domain": "diy_b_synthetic_sensor_ns",
+    "world_origin_m": [
+      0,
+      0,
+      0
+    ],
+    "rig_translation_subtracted_m": [
+      0,
+      0,
+      0
+    ],
+    "T_source_world_local": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        1012.5
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -75.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        21.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_world_frame": "survey_demo_flu",
+    "source": "synthetic",
+    "source_descriptor": {
+      "acquisition": "procedural",
+      "container": "directory_sequence",
+      "nature": "synthetic"
+    },
+    "front_camera_id": "front",
+    "camera_directions": {
+      "front": "front",
+      "left": "left"
+    },
+    "pixel_center": "integer",
+    "views": [
+      {
+        "request_id": "follow",
+        "view_type": "follow",
+        "snapshot_id": "synthetic-r4-64x40-front-side-full",
+        "K": [
+          [
+            49.0,
+            0.0,
+            31.5
+          ],
+          [
+            0.0,
+            49.0,
+            19.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "image_width": 64,
+        "image_height": 40,
+        "T_world_camera": [
+          [
+            0.221621103589,
+            -0.219012314116,
+            0.950219812838,
+            -2.0
+          ],
+          [
+            -0.975132855791,
+            -0.049775525935,
+            0.215959048372,
+            -0.5
+          ],
+          [
+            0.0,
+            -0.974451642352,
+            -0.224597410307,
+            3.3000000000000007
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  },
+  "keyframe": true,
+  "frames": [
+    {
+      "frame_id": "front-0049",
+      "camera_id": "front",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_width": 64,
+      "image_height": 40,
+      "timestamp_ns": "1800000003900000123",
+      "depth_timestamp_ns": "1800000003900000123",
+      "depth_unit": "mm",
+      "depth_registration": "rgb_aligned_optical_z",
+      "depth_invalid_value": 0,
+      "T_we": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.76400000000001
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_ego_camera": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.55
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.24
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rgb_path": "rgb/front-0049.png",
+      "rgb_sha256": "340a7ec85d4e2c786659a926bf8fc248738096f529a7ba6e83c85643c6d6eea2",
+      "depth_path": "depth/front-0049.png",
+      "depth_sha256": "839773adbc4b39ab63ce2683e42a263e4ef2451ea9a3b8c5e320f0943b65d89d"
+    },
+    {
+      "frame_id": "left-0049",
+      "camera_id": "left",
+      "K": [
+        [
+          49.0,
+          0.0,
+          31.5
+        ],
+        [
+          0.0,
+          49.0,
+          19.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "image_width": 64,
+      "image_height": 40,
+      "timestamp_ns": "1800000003907000123",
+      "depth_timestamp_ns": "1800000003907000123",
+      "depth_unit": "mm",
+      "depth_registration": "rgb_aligned_optical_z",
+      "depth_invalid_value": 0,
+      "T_we": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.766520000000014
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_ego_camera": [
+        [
+          0.913545457643,
+          0.0,
+          0.406736643076,
+          0.06
+        ],
+        [
+          -0.406736643076,
+          0.0,
+          0.913545457643,
+          0.38
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.19
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rgb_path": "rgb/left-0049.png",
+      "rgb_sha256": "09d6ed531c0856662f821f5d564b3fd530c2c312e80237019f7a14bd6564da89",
+      "depth_path": "depth/left-0049.png",
+      "depth_sha256": "f7ef732af8bda2841778fb6a6e9977a9b1ed048ef6266cc52e487382d69a6a94"
+    }
+  ]
+}
