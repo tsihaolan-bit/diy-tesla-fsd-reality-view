@@ -53,3 +53,7 @@
 ### v7.3 · 只做原版复现
 
 本轮先交官方成品的实际回放，再以官方同场景从原始观测复现。原 v7.2 清单留在提交 1bc4d8e16d6686ddd5a624c31573e4a5cd2ad8ee。
+
+### v7.4 · Windows 本机首测
+
+Windows RTX 5070 Ti 由 F 执行作者同场景 Way A 和 Way B，G 服务器暂缓。上次任务见 ced86e8beab9ffba85d3e6239000797212e13cee。
