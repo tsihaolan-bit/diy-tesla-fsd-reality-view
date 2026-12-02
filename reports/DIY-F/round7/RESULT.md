@@ -1,5 +1,44 @@
 # KITTI Raw 0009 本机地图与原生显示
 
+## v7.7 · 51 组探索记录与可回溯静态地图
+
+任务 `DIY-P0-F-007`，任务提交 `0f2c7f4ff8a4aa9292a2fc5f970d7dd8ca330baa`，开发基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。**实测通过**。51 组原始观测生成 1,480,766 个静态彩色融合点，原版分割、融合和 SPZ 导出合计 20.14 秒（不含数据预处理）。梯度训练 0 步。51 个时刻的物体层另存。地图可在传感器停止后重新打开、平移、绕看和自由移动。保留早期 41 组归档。
+
+[打开 51 组归档](http://127.0.0.1:8765/archive51/?survey=dfa709bcb24de78fee12fa6ca0758ed785d7769a8cd816d70c4a37c1d002336a) · [各版本点数、SHA、截止时刻](archive51.json) · [41 组旧归档](http://127.0.0.1:8765/archive/)
+
+这是 KITTI Raw 公路实录 `2011_09_26_drive_0009_sync`。左右彩色相机提供表面颜色，黑白双目补充深度，Velodyne 提供实测距离，OXTS 插值提供各传感器曝光位姿。B 的固定代码 `03164241e4050752f6aeb2712d595f750f1a6a5f` 在本机生成 51 组输入。镜像提交 `00bc059cab648642c9862d2070f3069460d6c45e`。KITTI CC BY-NC-SA 3.0，原始媒体留本地。[KITTI 数据集](https://www.cvlibs.net/datasets/kitti/raw_data.php) · [输入适配器](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/03164241e4050752f6aeb2712d595f750f1a6a5f/cfsd/sensors/kitti_multisensor.py)
+
+七个历史截面分别使用前 8、16、24、32、40、48、51 次扫描，最后一份保留 148,293 个反复测得的激光体素。入图要求至少三次扫描命中同一 16 cm 体素，首末间隔至少四个扫描索引；排除彩色相机识别的车辆等动态掩膜，视野外使用激光反射强度。停留物体可能残留，遮挡后方保留空缺。完整图另外使用原版融合器的双目稠密表面，两个版本的点数口径分别记录。归档用内容 SHA 命名；页面的分享链接绑定归档和地图两个 SHA。浏览器禁用外网请求后实测能打开、切换历史、俯视、平移并重开原历史版本。
+
+| 文件 | SHA256 |
+|---|---|
+| B 输入包的 SHA256SUMS | `edc38b6344077ef18a380a1291c022a8baa9a667b8bd5b7e7ac06b35aa1866ae` |
+| 原版导出 static.spz | `e160269e99f67ebf21bfc47ac1c0ad4f5bc355eead17916e4bfe77c2d7753a0e` |
+| 原版 timeline.json | `9324fbb1a3dd75f7fb9061d59564f678f93d9ec0fde92dfa858c49856fbf48a8` |
+| E 原生渲染交付生成的 replay.json | `a6a4c4b12a9bf89a5bd6df27151e13953fbe6abbd09cfdfda9f30c7ec0ec342c` |
+
+从项目根运行以下 PowerShell。复建时为 `$W` 选择新目录，并将上述 B 提交的 `cfsd/sensors` 准备在 `$W/b/cfsd/sensors`。私有模型和 Python 沿用上一轮。站点使用早期归档中离线保存的 Three.js 和 Spark 文件。
+
+```powershell
+$Old = (Resolve-Path 'f-private/kitti-v75').Path
+$W = (Resolve-Path 'f-private/kitti-v77').Path
+$F = (Resolve-Path 'agent-f/cfsd/neural-graphics').Path
+$P = "$Old/env/Scripts/python.exe"
+& $P -B "$F/kitti0009_all.py" $Old $W
+Copy-Item "$W/rig/cache" "$W/cache" -Recurse
+Push-Location $W
+& $P -B "$Old/diy/run.py" rig --rig rig --model S --depth-w 768 --max-depth 35 --device cuda --fuse-device cuda --memory fuse --voxel 0.08 --segment 1 --seg-model "$Old/yolo11x-seg.pt" --static points --live none --views none --cache cache --bundle bundle --out out
+& $P -B "$Old/diy/tools/export_web3d.py" bundle site/color
+& $P -B "$F/kitti0009_archive.py" $W --diy "$Old/diy"
+Copy-Item "$Old/site/archive/vendor" "$W/site/archive/vendor" -Recurse
+& $P -B "$Old/E/bind.py" site/color native --stage untrained
+Pop-Location
+```
+
+单独重开此归档：`& $P -m http.server 8767 --bind 127.0.0.1 --directory "$W/site"`，然后访问 [独立归档入口](http://127.0.0.1:8767/archive/)。本轮室内和合成场景未测。
+
+## v7.6 · 41 组原始实验
+
 Agent F，DIY-P0-F-007 v7.6。Windows RTX 5070 Ti Laptop 已用原版 DIY 建出可打开的道路地图。首图用 41 张 CAM02 彩色照片。随后按负责人要求加入 CAM03 彩色、CAM00/01 黑白、Velodyne 和 OXTS，并用两台彩色相机恢复表面颜色。当前地图训练步数为 **0**。深度推理、动态分割、建图、车辆轨迹处理与画面渲染均有本地实物。高斯梯度训练在首次光栅化时中断。
 
 ## 打开本机地图

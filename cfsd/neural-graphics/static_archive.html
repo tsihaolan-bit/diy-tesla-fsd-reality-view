@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KITTI 0009 · 静态地图</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#18222d;color:#f2f3ef;font:15px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+section{position:absolute;top:16px;left:16px;padding:14px 16px;max-width:min(420px,calc(100vw - 32px));border:1px solid #50606b;border-radius:10px;background:#19232ef2}
+h1{font-size:18px;margin:0 0 8px}select,button{color:#fff;background:#263646;border:1px solid #536675;border-radius:5px;font:inherit;padding:5px 9px}
+select{max-width:100%;width:100%}button{cursor:pointer}nav{display:flex;gap:6px;margin:9px 0}
+#status,small{font-size:12px;color:#ccdae2}small{position:absolute;bottom:14px;left:16px;padding:4px 8px;background:#19232ee8;border-radius:4px}
+</style>
+<canvas id="map"></canvas>
+<section><h1>KITTI 0009 静态地图</h1><select id="version" aria-label="地图版本"></select>
+<nav><button id="side">侧视</button><button id="top">俯视</button><button id="wide">全景</button></nav>
+<div id="status" aria-live="polite">正在载入地图…</div></section>
+<small>拖动旋转 · 右键平移 · 滚轮缩放 · WASD 自由移动</small>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/postprocessing/Pass.js":"./vendor/Pass.js","@sparkjsdev/spark":"./vendor/spark.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './vendor/OrbitControls.js';
+import {SparkRenderer,SplatMesh} from '@sparkjsdev/spark';
+const canvas=document.querySelector('#map'), status=document.querySelector('#status'), select=document.querySelector('#version');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x223143);
+const spark=new SparkRenderer({renderer}); scene.add(spark);
+const world=new THREE.Group();world.rotation.x=-Math.PI/2;scene.add(world);
+const camera=new THREE.PerspectiveCamera(60,1,.1,500),ctrl=new OrbitControls(camera,canvas);
+ctrl.minDistance=.2; ctrl.maxDistance=180;ctrl.maxPolarAngle=Math.PI*.995;
+let versions=[], current, mesh, request=0, survey;
+function pose(view){
+  if(!current)return;
+  const base=new THREE.Vector3(...current.anchor);
+  const offset=view==='top'?[0,42,.1]:view==='wide'?[-26,23,32]:[-3,4.5,10];
+  ctrl.target.copy(base).add(new THREE.Vector3(3,0,0));
+  camera.position.copy(base).add(new THREE.Vector3(...offset));ctrl.update();
+}
+for(const id of ['side','top','wide'])document.querySelector('#'+id).onclick=()=>pose(id);
+async function load(index){
+  const seq=++request, entry=versions[index];status.textContent='正在载入地图…';
+  const next=new SplatMesh({url:entry.file,extSplats:true,raycastable:false});
+  try{
+    await next.initialized;if(seq!==request){next.dispose();return;}
+    if(mesh){world.remove(mesh);mesh.dispose();}
+    world.add(next);mesh=next;const first=!current;current=entry;if(first)pose('side');
+    status.textContent=entry.points.toLocaleString()+' 个静态点 · '+entry.scans+' 次扫描';
+    history.replaceState(null,'','?survey='+survey+'#'+entry.sha256);
+  }catch(e){next.dispose();if(seq===request)status.textContent='载入失败：'+e.message;}
+}
+select.onchange=()=>load(Number(select.value));
+const keys=new Set();
+addEventListener('keydown',e=>{if(e.target===select||e.ctrlKey||e.altKey||e.metaKey)return;if('wasd'.includes(e.key.toLowerCase())&&e.key.length===1){keys.add(e.key.toLowerCase());e.preventDefault();}});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+function size(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+let last=performance.now();
+renderer.setAnimationLoop(now=>{
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(keys.size){const f=new THREE.Vector3();camera.getWorldDirection(f);f.y=0;f.normalize();
+    const right=new THREE.Vector3().crossVectors(f,camera.up);
+    const move=f.multiplyScalar(Number(keys.has('w'))-Number(keys.has('s'))).addScaledVector(right,Number(keys.has('d'))-Number(keys.has('a'))).multiplyScalar(8*dt);
+    camera.position.add(move);ctrl.target.add(move);}
+  ctrl.update();renderer.render(scene,camera);
+});
+try{
+  const requested=new URLSearchParams(location.search).get('survey');
+  if(requested && !/^[0-9a-f]{64}$/.test(requested))throw Error('归档编号无效');
+  const response=await fetch(requested?'manifests/'+requested+'.json':'index.json',{cache:'no-cache'});
+  if(!response.ok)throw Error(response.status);
+  const bytes=await response.arrayBuffer();
+  survey=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(requested && requested!==survey)throw Error('归档校验失败');
+  versions=JSON.parse(new TextDecoder().decode(bytes)).versions;for(const [i,v] of versions.entries()){
+    const label=v.kind==='fused'?'完整探索 · 彩色融合地图':'历史观测 · '+v.seconds.toFixed(2)+' 秒';
+    select.add(new Option(label,i));}
+  const fromHash=versions.findIndex(v=>v.sha256===location.hash.slice(1));
+  if(location.hash && fromHash<0)throw Error('当前归档缺少指定地图');
+  select.value=String(fromHash<0?versions.length-1:fromHash);await load(Number(select.value));
+}catch(e){status.textContent='读取归档失败：'+e.message;}
+</script>
+</html>
