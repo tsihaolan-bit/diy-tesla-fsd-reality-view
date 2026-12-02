@@ -149,7 +149,9 @@ def exercise(args, output, persist):
         context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
         first = None
         visits = (("cold", "follow"), ("warm", "follow"), ("side", "side"), ("top", "top"))
-        if args.view:
+        if args.history_only:
+            visits = (("history", "follow"),)
+        elif args.view:
             visits = ((args.view, args.view),)
         for visit, view in visits:
             check = output["stages"][visit] = {}
@@ -158,7 +160,7 @@ def exercise(args, output, persist):
             page = context.new_page()
             attach(page, output, origin)
             open_view(page, url, tier["static_points"], check, persist)
-            if visit == "warm":
+            if visit in ("warm", "history"):
                 playback(page, check, persist)
             else:
                 picture = capture_view(page, visit + ".png", args.out, check, output, persist)
@@ -183,7 +185,9 @@ def main():
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--tier", choices=("full", "lite"), required=True)
-    parser.add_argument("--view", choices=VIEWS, help="capture an independent fixed view without interaction tests")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--view", choices=VIEWS, help="capture an independent fixed view without interaction tests")
+    modes.add_argument("--history-only", action="store_true", help="time the actual history and play/pause controls without screenshots")
     parser.add_argument("--chromium", default="/usr/bin/chromium")
     parser.add_argument("--dpr", default=0.55, type=float)
     parser.add_argument("--viewport", nargs=2, default=(768, 512), type=int)
