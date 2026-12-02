@@ -1,3 +1,11 @@
+# Agent D · v7.9 · 训练 F 的 KITTI 0009 地图
+
+**D 的 CPU 适配已交，当前真实地图训练 0 步。** F 在 Windows 5070 Ti 上可用一条命令完成训练、断点接续、导出和打开 Viewer。入口固定到 F 的 51 组场景，成功后写入独立目录 `f-private/kitti-v79/site/trained/`，实测步数和哈希在 `site/result.json`。[训练命令和下载](kitti51/HANDOFF.md) · [播放现有的训练前实机视频](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4)
+
+任务提交 `4b2e1570a73bf2fc59357f2eb0fd5a11b9116d25`，基线 `97ef3c48cb1cc4dd1a5719993f14bba46d936777`，分支 `exec/diy-d-geometry`。在 D `6865c3d` 和 F `e251306` 上接续。原版训练器采用 F 的 1,500 步、120,000 点预算、0 轮 Difix。D 已核对双目 102 张曝光、51 个机位、断点恢复和带物体的场景导出；首次 gsplat 正反向和整次真实训练待 F 的 Windows CUDA 环境执行。[实测范围、环境与阻塞](kitti51/HANDOFF.md)
+
+---
+
 # Agent D · DIY-P0-D-007 v7.6 · KITTI Raw 0009
 
 给 F 的首交提交为 `4d9b287ee23a08561d85f5dc3312e82e33bf74a1`。使用 Windows 主机的 WSL2 私有环境，依次运行 `bash "$D" prepare`、`bash "$D" fuse` 和 `bash "$D" serve`。首个质量地图的约定路径为 `$WORK/site/scenes/fused/static.spz`（训练 0 步）；训练与车辆核验完成后为 `$WORK/site/scenes/trained/static.spz`。两个目录使用相同的 2.0 秒跟车、侧视预设。下载与依赖、B 的两个 Rig、上传第一张图时应保存的文件及 DLSS 对照条件见 [F 交接与复跑命令](kitti0009/HANDOFF.md)。
