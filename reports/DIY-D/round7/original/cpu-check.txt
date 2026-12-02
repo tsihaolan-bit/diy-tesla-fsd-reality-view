@@ -1,0 +1,109 @@
+$ git rev-parse HEAD
+f85a15bfb09632c1699358f60fde584cc8795bbe
+exit=0
+
+$ git status --porcelain
+exit=0
+
+$ sha256sum REPRODUCE.md viewer/viewer3d.html scripts/stage2_display.sh
+5dd03f38a19f3acf5d9c2c4d5913ce5d91c6d95009a5c35d72183c2e14ff487c  REPRODUCE.md
+b104cb468ba03c43f84198bccd08ed73796d68791352d127a86b392bb73dbe50  viewer/viewer3d.html
+6c3a8a3852f7bc3bd0c7fdb1607e949bf64581d911aee0fe231776098805ea81  scripts/stage2_display.sh
+exit=0
+
+$ curl --connect-timeout 8 --max-time 15 -fsSL https://api.github.com/repos/faceninjahq/diy-tesla-fsd-reality-view/releases
+[
+
+]
+exit=0
+
+$ curl --connect-timeout 8 --max-time 15 -fsSL https://faceninja.net/lab/diy-tesla-fsd-reality-view/
+curl: (22) The requested URL returned error: 403
+exit=22
+
+$ curl --connect-timeout 8 --max-time 15 -fsSL https://lab-3d.faceninja.net/diy-tesla-fsd-reality-view/v1/scenes/pittsburgh/timeline.json
+curl: (22) The requested URL returned error: 403
+exit=22
+
+$ curl --connect-timeout 8 --max-time 15 -fsSI https://huggingface.co/faceninjahq/diy-tesla-fsd-reality-view/resolve/main/SHA256SUMS.txt
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Wed, 02 Dec 2026 04:00:47 GMT
+server: envoy
+connection: close
+
+curl: (22) The requested URL returned error: 403
+exit=22
+
+$ curl --connect-timeout 8 --max-time 15 -fsSI https://argoverse.s3.amazonaws.com/datasets/av2/sensor/val/04994d08-156c-3018-9717-ba0e29be8153/city_SE3_egovehicle.feather
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Wed, 02 Dec 2026 04:00:47 GMT
+server: envoy
+connection: close
+
+curl: (22) The requested URL returned error: 403
+exit=22
+
+$ unzip -t /tmp/d73/diy-tesla-fsd-reality-view-site.zip
+unzip:  cannot find or open /tmp/d73/diy-tesla-fsd-reality-view-site.zip, /tmp/d73/diy-tesla-fsd-reality-view-site.zip.zip or /tmp/d73/diy-tesla-fsd-reality-view-site.zip.ZIP.
+exit=9
+
+$ ls -d /workspace/rvhome/data/av2/04994d08-156c-3018-9717-ba0e29be8153 /workspace/difix_ft/difix_ft.pt /workspace/difix-venv/bin/python
+ls: cannot access '/workspace/rvhome/data/av2/04994d08-156c-3018-9717-ba0e29be8153': No such file or directory
+ls: cannot access '/workspace/difix_ft/difix_ft.pt': No such file or directory
+ls: cannot access '/workspace/difix-venv/bin/python': No such file or directory
+exit=2
+
+$ bash -n scripts/stage2_display.sh
+exit=0
+
+$ bash -n scripts/get_data.sh
+exit=0
+
+$ bash -n scripts/pod_setup.sh
+exit=0
+
+$ bash -n scripts/pod_live.sh
+exit=0
+
+$ bash -c 'command -v aws && aws --version'
+exit=1
+
+$ /tmp/d5/venv/bin/python -B -c 'import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.device_count())'
+2.6.0+cpu False 0
+exit=0
+
+$ /tmp/d5/venv/bin/python -B run.py av2 --help
+usage: run.py av2 [-h] [--out OUT] [--cache CACHE] [--model MODEL]
+exit=0
+
+$ /tmp/d5/venv/bin/python -B tools/train_gs.py --help
+usage: train_gs.py [-h] --kind {av2,nuscenes,rig} --src SRC [--scene SCENE]
+exit=0
+
+$ /tmp/d5/venv/bin/python -B tools/track_objects.py --help
+usage: track_objects.py [-h] [--out OUT] [--max-gap MAX_GAP]
+exit=0
+
+$ /tmp/d5/venv/bin/python -B tools/verify_tracks.py --help
+usage: verify_tracks.py [-h] [--kind {,av2,nuscenes,rig}] [--src SRC]
+exit=0
+
+$ /tmp/d5/venv/bin/python -B tools/clean_rest.py --help
+usage: clean_rest.py [-h] [--max-h MAX_H] [--persist PERSIST] bundle
+exit=0
+
+$ /tmp/d5/venv/bin/python -B tools/export_web3d.py --help
+usage: export_web3d.py [-h] [--max-static MAX_STATIC] [--obj-fps OBJ_FPS]
+exit=0
+
+$ /tmp/d5/venv/bin/python -B rt/server.py --help
+usage: server.py [-h] [--bundles BUNDLES] [--port PORT] [--W W] [--H H]
+exit=0
+
+$ git status --porcelain
+exit=0
+

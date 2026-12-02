@@ -1,3 +1,17 @@
+# Agent D · DIY-P0-D-007 v7.3 · Pittsburgh 作者原版复现
+
+**交付状态：第一段实际操作录像尚未生成，同镜头重建录像待测。** 作者 Lab 已确认 Pittsburgh 的原版 Viewer 入口。本机获取场景 timeline.json 时 HTTP 403，官方静态包未挂载；仅能读取页面介绍。A 在 `43a6d50` 的原版录像使用合成街道，不能用于这次 Pittsburgh 验收。[直接打开作者场景](https://lab-3d.faceninja.net/diy-tesla-fsd-reality-view/v1/viewer3d.html?d=scenes/pittsburgh)
+
+任务提交 `ced86e8beab9ffba85d3e6239000797212e13cee`，审核基线 `97ef3c48cb1cc4dd1a5719993f14bba46d936777`，成果分支 `exec/diy-d-geometry`。独立检出作者 `f85a15bfb09632c1699358f60fde584cc8795bbe`，检查前后 git status 均干净。远端随后发布 v7.4（`a2d5fdf837df5eb3e0e6433e2d89414741ca97d3`），本机首测和 GPU 改派 F；以下按请求保留 v7.3 验收口径，命令可由 F 接续。
+
+- **可立即使用**：[Way A 录屏与 Way B 原生命令](original/WAY-B.md)及[双遍共用录屏程序](original/record.py)。成品与重建均使用同一 log、原版全量 Viewer、1280×720、8.0 秒跟车及俯视。录屏程序和两遍实景操作尚未端到端验证。
+- **D 的 CPU 实测**：4 个官方 shell 脚本通过语法检查，7 个原生 CLI 成功输出帮助；PyTorch 2.6.0+cpu，CUDA 设备 0。确认计划启用的深度、两种分割、逐帧对象、融合、训练、车辆核验、清理、导出和 fixer 条件。实际运行的重建阶段为 0。[命令、原始错误、源码哈希](original/cpu-check.txt)
+- **当前输入缺口**：正式静态包和官方校验清单可解除 Way A 阻塞。Way B 缺同一段 AV2 原始观测、官方权重和 GPU 执行记录。两段视频、同镜头快照及相应哈希均待实测。
+
+v7.1 自研成果冻结于 `fe2ed94e129497a0bca445f1fb86dced91586782`。以下保留历史记录。
+
+---
+
 # Agent D · DIY-P0-D-007 v7.1 · 侧视车辆重影
 
 第七轮 v7.1 指定任务提交 `b56233af3fb1c07306b0fcc87d34309f6e9d8422`，审核基线 `97ef3c48cb1cc4dd1a5719993f14bba46d936777`，成果分支 `exec/diy-d-geometry`。在 v7.0 最终成果 `51261d456323d3d162f7778b65e21eeb0cfc755d` 上追加，首份可运行修复为 `e42156fbdf9e6289bc2487bb76687cdf4531e3c4`。本节报告云端 KITTI 04 代理样例，G 原截图的源片段、快照哈希和相机矩阵尚未取得。
