@@ -21,14 +21,17 @@ def trial(root):
         raise ValueError("Both inputs must be passing separate operation recordings")
     start = float(media["source_start_video_ms"]) / 1000
     remaining = float(media["duration_s"]) - start
-    if not 0 <= start < 30 or remaining < 30:
+    first_geometry = case["latency"]["rendered"][0]["drawn_since_start_ms"] / 1000
+    if not -first_geometry < start < 30 or remaining < 30:
         raise ValueError("Operation recording does not cover the 30 second source")
     return suite, case, asset, start, remaining
 
 
 def panel(index, start, padding, delay):
-    return (f"[{index}:v]trim=start={start:.6f},setpts=PTS-STARTPTS,fps=24,"
-            f"tpad=stop_mode=clone:stop_duration={padding:.6f},scale=640:448,"
+    gap = max(0, -start)
+    return (f"[{index}:v]trim=start={max(0, start):.6f},setpts=PTS-STARTPTS,fps=24,"
+            f"tpad=start_duration={gap:.6f}:color=0x10202b:stop_mode=clone:stop_duration={padding:.6f},"
+            "scale=640:448,"
             "pad=640:500:0:52:color=0x10202b,"
             f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='{delay:,} ms added one-way sensor delay':x=14:y=7:fontsize=20:fontcolor=white,"
             "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Source replay':x=14:y=31:fontsize=14:fontcolor=white,"
@@ -36,7 +39,9 @@ def panel(index, start, padding, delay):
             "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Turn interval 9-19 s':x=395:y=31:fontsize=14:fontcolor=0xffd67d:"
             "enable='between(t,9,19)',"
             "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Input ended / catch-up':x=400:y=31:fontsize=14:fontcolor=0xffd67d:"
-            "enable='gte(t,30)'"
+            "enable='gte(t,30)',"
+            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Waiting for the first browser capture':"
+            f"x=14:y=75:fontsize=16:fontcolor=white:enable='lt(t,{gap:.6f})'"
             f"[v{index}]")
 
 
@@ -73,20 +78,24 @@ def compose(normal, delayed, out):
         for record, delay in zip((left, right), delays):
             case = record[1]
             drawn = case["latency"]["rendered"]
+            for label, elapsed in (("source_started", 0), ("source_turn_start", 9000),
+                                   ("source_turn_end", 19000), ("source_ended", 30000)):
+                rows.writerow([delay, label, elapsed, "", ""])
             for i, item in enumerate(drawn):
                 label = "first_visible" if not i else "final_visible" if i == len(drawn) - 1 else "geometry_visible"
                 rows.writerow([delay, label, item["drawn_since_start_ms"],
                                item["geometry_cutoff_ns"], item["displayed_rgb_id"]])
             op = case["history_operation"]
             for label, field in (("historical_side_press", "press_since_source_origin_ms"),
-                                 ("historical_side_visible", "draw_since_source_origin_ms"),
-                                 ("resume_live", "resume_since_source_origin_ms")):
+                                 ("historical_side_visible", "draw_since_source_origin_ms")):
                 rows.writerow([delay, label, op[field], op["side"]["geometry_cutoff_ns"], op["side"]["frame_id"]])
+            rows.writerow([delay, "resume_live", op["resume_since_source_origin_ms"], "", ""])
     return {
         "status": "passed", "video_sha256": digest(target), "events_sha256": digest(out / "events.csv"),
         "source_sha256": left[1]["input"]["prefix_sha256"], "geometry_index_sha256": left[1]["index_sha256"],
         "panels": [{"delay_ms": delay, "local_recording_sha256": digest(record[2]),
-                    "trim_seconds_before_first_send": record[3], "unaltered_source_speed": 1.0}
+                    "trim_seconds_before_first_send": max(0, record[3]),
+                    "browser_capture_gap_seconds": max(0, -record[3]), "unaltered_source_speed": 1.0}
                    for record, delay in zip((left, right), delays)],
         "peer_shas": left[0]["peers"], "video_end_seconds": align_end,
     }
