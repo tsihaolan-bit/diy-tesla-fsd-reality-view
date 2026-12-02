@@ -26,7 +26,10 @@ def compare(folder):
         delta = np.abs(visible - load_png(folder, ref["label"]))
         off = load_png(folder, label + "-off")
         assert entry["png_sha256"] == hashlib.sha256((folder / f"{label}.png").read_bytes()).hexdigest()
-        rows.append({"label": label, "snapshot": entry["snapshot"],
+        dynamic_pixels = 0
+        if entry.get("object_splats"):
+            dynamic_pixels = int(np.any(np.abs(visible - load_png(folder, label + "-static")) > 1, axis=2).sum())
+        rows.append({"dynamic_pixels": dynamic_pixels, "label": label, "snapshot": entry["snapshot"],
                      "different_rgb_pixels": int(np.any(delta != 0, axis=2).sum()),
                      "max_channel_difference": int(delta.max()), "mean_abs_channel_difference": float(delta.mean()),
                      "spark_pixels": int(np.any(np.abs(visible - off) > 1, axis=2).sum())})

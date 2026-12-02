@@ -3,10 +3,11 @@ const { createHash } = require("node:crypto");
 const { mkdir, readFile, writeFile } = require("node:fs/promises");
 const path = require("node:path");
 const { parseArgs } = require("node:util");
+const { gunzipSync } = require("node:zlib");
 const { chromium } = require("playwright");
 
 const { values: args } = parseArgs({ options: {
-  url: { type: "string" }, out: { type: "string" }, lock: { type: "string" },
+  url: { type: "string" }, out: { type: "string" }, maps: { type: "string" }, lock: { type: "string" },
   eye: { type: "string", default: "18,7,26" }, target: { type: "string", default: "18,0,0" },
 } });
 const sha = (data) => createHash("sha256").update(data).digest("hex");
@@ -44,11 +45,15 @@ async function run() {
     const bundle = "/bundles/" + s.bundle + "/";
     const timeline = await (await get(bundle + "timeline.json")).json();
     const spz = Buffer.from(await (await get(bundle + "static.spz")).arrayBuffer());
-    inputs.push({ snapshot: s.snapshot_id, bundle: s.bundle, cutoff_ns: s.cutoff.ns, source_id: photos[i],
+    const objectFile = timeline.frames[s.frame_index].objects;
+    const obj = objectFile && timeline.obj_cap ? Buffer.from(await (await get(bundle + objectFile)).arrayBuffer()) : null;
+    inputs.push({ object_file: obj ? objectFile : null, object_splats: obj ? gunzipSync(obj).readUInt32LE(8) : 0,
+      object_sha256: obj ? sha(obj) : null, snapshot: s.snapshot_id, bundle: s.bundle, cutoff_ns: s.cutoff.ns, source_id: photos[i],
       source_ns: replay.originals[photos[i]].captured_at_ns, source_sha256: sha(bytes), spz_sha256: sha(spz),
       frame_index: s.frame_index, ego_pose: timeline.frames[s.frame_index].T_we, splats: timeline.n_static });
   }
-  if (lock?.snapshots) assert.deepEqual(inputs.map((s) => s.spz_sha256), Object.values(lock.snapshots));
+  const expected = args.maps ? args.maps.split(",") : lock?.snapshots && Object.values(lock.snapshots);
+  if (expected) assert.deepEqual(inputs.map((s) => s.spz_sha256), expected);
   function publication(indices) {
     const i = indices.at(-1);
     return { ...doc, revision: i + 1, sequence: i, cutoff_ns: snaps[i].cutoff.ns,
@@ -62,13 +67,15 @@ async function run() {
     headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   try {
     for (const start of [0, 1, 2, null]) {
-      const context = await browser.newContext({ viewport: { width: 900, height: 640 } });
+      const context = await browser.newContext({ viewport: { width: Math.max(900, canvas[0] + 215), height: Math.max(640, canvas[1] + 310) } });
       const page = await context.newPage();
-      page.setDefaultTimeout(90000);
-      const loads = [], errors = [], jobs = [];
+      page.setDefaultTimeout(180000);
+      const loads = [], objectLoads = [], errors = [], jobs = [];
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("response", (response) => {
         const m = new URL(response.url()).pathname.match(/^\/bundles\/(\d+)\/static\.spz$/);
+        const obj = new URL(response.url()).pathname.match(/^\/bundles\/(\d+)\/objects\/.+\.spz$/);
+        if (obj && response.ok()) jobs.push(response.body().then((bytes) => objectLoads.push({ bundle: Number(obj[1]), sha256: sha(bytes) })));
         if (m && response.ok()) jobs.push(response.body().then((bytes) => loads.push({ bundle: Number(m[1]), sha256: sha(bytes) })));
       });
       let indices = [start ?? 0];
@@ -94,23 +101,35 @@ async function run() {
           return { ...row, iframes: document.querySelectorAll("#geometry iframe").length, active_iframes: active.length,
             selected: window.diySyncReplay.inspect().current };
         }, pose);
-        const { image, background, ...row } = result;
+        const { image, background, staticOnly, ...row } = result;
         assert.equal(row.snapshot, inputs[i].snapshot);
         assert.deepEqual(row.ego_pose, inputs[i].ego_pose);
         assert.equal(row.frame_index, inputs[i].frame_index);
         assert.deepEqual([row.width, row.height], canvas);
         assert.equal(row.active_iframes, 1);
         assert.equal(row.renderers.length, 1);
-        assert.equal(row.mounted.length, 1);
-        assert.equal(row.mounted[0].layer, "static");
-        assert.equal(row.mounted[0].snapshot, row.snapshot);
-        assert.deepEqual(row.mapping, [{ uuid: row.mounted[0].uuid, snapshot: row.snapshot, count: inputs[i].splats }]);
+        const input = inputs[i], dynamic = Boolean(input.object_file);
+        const stat = row.mounted.filter((m) => m.layer === "static");
+        const objs = row.mounted.filter((m) => m.layer === "dynamic");
+        assert.equal(stat.length, 1);
+        assert.equal(objs.length, Number(dynamic));
+        assert(row.mounted.every((m) => m.snapshot === row.snapshot));
+        const map = row.mapping.find((m) => m.uuid === stat[0].uuid);
+        assert.equal(map?.count, input.splats);
+        assert.equal(row.object_splats, input.object_splats);
+        if (dynamic) {
+          assert.equal(row.object_file, input.object_file);
+          assert(row.mapping.some((m) => m.uuid === objs[0].uuid && m.count >= input.object_splats));
+          assert(staticOnly);
+          await save(label + "-static.png", Buffer.from(staticOnly, "base64"));
+        }
+        assert.equal(row.mapping.length, row.mounted.length);
         assert.match(row.renderer, /swiftshader/i);
         const img = Buffer.from(image, "base64"), bg = Buffer.from(background, "base64");
         await save(label + ".png", img);
         await save(label + "-off.png", bg);
         rows.push({ label, input: i, ...row, png_sha256: sha(img), spark_off_png_sha256: sha(bg) });
-        console.log(label, row.snapshot, row.mapping[0].count, sha(img));
+        console.log(label, row.snapshot, input.splats, row.object_splats, sha(img));
       };
       if (start !== null) {
         await capture(start, "single-" + start);
@@ -137,7 +156,10 @@ async function run() {
       assert.deepEqual([...new Set(loads.map((l) => l.bundle))].sort(), indices.map((i) => snaps[i].bundle).sort());
       for (const l of loads) assert.equal(l.sha256, inputs.find((s) => s.bundle === l.bundle).spz_sha256);
       assert.deepEqual(errors, []);
-      trials.push({ start, loads, errors });
+      for (const i of indices.filter((i) => inputs[i].object_file)) {
+        assert(objectLoads.some((l) => l.bundle === inputs[i].bundle && l.sha256 === inputs[i].object_sha256));
+      }
+      trials.push({ start, loads, objectLoads, errors });
       await context.close();
     }
     await save("audit.json", JSON.stringify({ scene_id: scene.scene_id, browser: browser.version(),

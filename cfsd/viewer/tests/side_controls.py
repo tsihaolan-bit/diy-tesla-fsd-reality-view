@@ -73,9 +73,14 @@ def main():
         blob = path.read_bytes()
         xyz, _, _, _ = decode_spz(blob)
         tree = cKDTree(xyz)
+        tl = json.loads((path.parent / "timeline.json").read_bytes())
+        obj_path = path.parent / tl["frames"][0]["objects"]
+        obj_blob = obj_path.read_bytes()
+        obj_xyz = decode_spz(obj_blob)[0]
+        current_map = cKDTree(np.concatenate([xyz, obj_xyz]))
 
-        def support(points):
-            d = tree.query(points)[0]
+        def support(points, target=tree):
+            d = target.query(points)[0]
             return {"measured": len(d), "within_22cm": int(np.sum(d <= radius))}
 
         traces = []
@@ -89,7 +94,9 @@ def main():
                 traces.append({"source": previous["id"], **support(witness)})
         rows.append({"snapshot": current["folder"].name, "source": current["id"],
                      "spz_sha256": hashlib.sha256(blob).hexdigest(), "splats": len(xyz),
-                     "van_seed_depth_m": current["range_m"], "current_rear": support(current["rear"]),
+                     "object_sha256": hashlib.sha256(obj_blob).hexdigest(), "object_splats": len(obj_xyz),
+                     "van_seed_depth_m": current["range_m"], "current_rear": support(current["rear"], current_map),
+                     "current_rear_static_only": support(current["rear"]),
                      "controls": {key: support(points) for key, points in current["controls"].items()},
                      "cleared_old_rear_by_source": traces})
     args.out.write_text(json.dumps({"lock_sha256": hashlib.sha256(args.lock.read_bytes()).hexdigest(),

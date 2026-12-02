@@ -105,6 +105,8 @@ def extended_viewer(upstream, local_dependencies):
     text = replace_once(text, "  world.add(stat);", """  stat.userData.snapshotId = tl.title;
   world.add(stat);
   if (qs.get("resident") === "1") frontMap = { mesh: stat, spark, timeline: tl };""")
+    text = replace_once(text, "  world.add(objMesh);",
+                        "  objMesh.userData.snapshotId = tl.title;\n  world.add(objMesh);")
     # All geometry views use the parent's explicit snapshots and the original presets.
     text = replace_once(text, "boot().catch(fail);",
                         (STATIC / "resident.js").read_text(encoding="utf-8") + "\n" +

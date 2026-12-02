@@ -208,7 +208,7 @@ async function auditSideView(pose) {
     updateCutaway();
     scene.updateMatrixWorld(true);
     camera.updateMatrixWorld(true);
-    const deadline = performance.now() + 30000;
+    const deadline = performance.now() + 120000;
     async function settle() {
       while (state.sorting || state.updateTimeoutId !== undefined || state.sortTimeoutId !== undefined) {
         if (performance.now() > deadline) throw new Error("Side-view sort did not settle");
@@ -251,7 +251,22 @@ async function auditSideView(pose) {
     } finally {
       state.visible = true;
     }
-    return { image: readFrame(), background, snapshot: tl.title, frame_index: fi,
+    const image = readFrame();
+    let staticOnly;
+    if (objMesh && objShown) {
+      try {
+        objMesh.visible = false;
+        await state.update({ scene, camera });
+        await settle();
+        staticOnly = readFrame();
+      } finally {
+        objMesh.visible = true;
+        await state.update({ scene, camera });
+        await settle();
+      }
+    }
+    return { image, background, staticOnly, object_file: objShown,
+      object_splats: objCache.get(objShown)?.es.numSplats ?? 0, snapshot: tl.title, frame_index: fi,
       width, height, mounted, mapping, renderers, visibleObjects, local_pose: localCameraPose(),
       camera_world: camera.matrixWorld.toArray(), projection: camera.projectionMatrix.toArray(),
       ego_pose: tl.frames[fi].T_we, active_splats: state.activeSplats, renderer: window.diyObserverBridge.info().renderer };
