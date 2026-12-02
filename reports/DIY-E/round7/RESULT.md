@@ -1,3 +1,42 @@
+# DIY-P0-E-007 · v7.6 KITTI 0009 原生显示
+
+Agent E · [任务提交 8006971](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/8006971d86ab6d7fe115d6d1d67e0d3fc352743a/tasks/TASK.md) · 审核基线 `77ef8577551aafff98ece7505a8d54e1e36a2731` · 成果分支 `exec/diy-e-viewer`。首个可运行绑定 `1ef782815d20add5dc91e8b1990b1c9ffef18c7c`，同机位校验 `a65f32eced306e61dcff30820d2a21ce9776e7b8`，D 同图原生工程包 `c2d4b4f612e867547b2e646bdb50e8d1eea514e9`。
+
+**先看图。** 两张都是干净的作者 Viewer 在 2.000 s、1280×720、DPR 1 的实际云端截图。输入为 41 帧 CAM02、Velodyne 实测深度和 OXTS 位姿生成的 48,000 点静态地图，训练 0 步，动态层为空。画面所见白色自车为作者车模。内外参、原始观测与输出按 KITTI CC BY-NC-SA 3.0 用于非商业研究。[跟车图](native/measured/tesla.png) · [侧视图](native/measured/side.png) · [逐图 SHA-256、实绘相机与已载点数](native/measured/capture.json) · [来源和许可](native/measured/NOTICE.txt)
+
+**F 可直接打开的原生对照包**为 456,671 B，SHA-256 `91a448a60445c335d1a42119bce7dcb83ef3457b06f6de71bd507f47d3b566f0`。解压即有静态 SPZ、地图绑定、跟车/侧视工程和连续轨迹。以下命令从 E 检出根目录运行，`$Viewer` 指向 F 本机 NVIDIA vk_gaussian_splatting 2026.2.12 可执行文件，解压目录选新路径。云端验证到原生 C++ SPZ 解码与工程文件读回，Windows 画面稍后由 F 回传。[下载原生工程 ZIP](native/measured/kitti0009-velodyne-native.zip)
+
+```powershell
+$Zip = "reports/DIY-E/round7/native/measured/kitti0009-velodyne-native.zip"
+Get-FileHash $Zip -Algorithm SHA256
+Expand-Archive $Zip kitti0009-control
+& $Viewer --size 1280 720 --inputProject "$PWD/kitti0009-control/handoff-tesla.vkgs"
+& $Viewer --size 1280 720 --inputProject "$PWD/kitti0009-control/handoff-side.vkgs"
+```
+
+**F 自建图入口。** D 的 `map.sh prepare / fuse / serve` 在 F 主机独立 WSL2 环境运行。首份预期位置为 `$WORK/site/scenes/fused/static.spz`，融合完成时为 0 步。训练和 finish 完成后分别从训练日志、train_gs.json、trained-scene.sha256 取得实测步数、场景哈希以及完整动态层。两阶段分目录，向 E 工具传入整个场景。F 公布的最近成果 SHA 为 `06aef9770cc106b33885f17afbbfb66363abfe7d`，截至本次核查尚无本轮实机首图、真实路径或 SR 帧时间。[D 的原版建图命令](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/6865c3de31995aa09d79a83853e1160f86147681/reports/DIY-D/round7/kitti0009/HANDOFF.md) · [E 的重绑与截图命令](native/HANDOFF.md)
+
+```powershell
+python -B cfsd/viewer/native/bind.py "$Scene" "$NewOut" --stage untrained
+& $Viewer --size 1280 720 --inputProject "$NewOut/handoff-tesla.vkgs"
+```
+
+## 实际联调
+
+| 输入或验收项 | 实测 |
+|---|---|
+| B 与 D 固定输入 | B 交接 `51d306c9edbbcd811ca4d123d21ba2d20f81d299`，整数像素中心实现 `68b23f033cb7a7f611b20634dc1c7fb1477e5c50`。E 用原 41 张 1242×375 CAM02 建图曝光，观测索引 `d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba`，整数 Rig 索引 `898c36484cf1f0b00500bd02d9fcb919619849a729afe97a86babdffed9eeb68`，测量深度缓存索引 `b225d20fbce5b8accf2b91cb0e46a9b78a650f9605078cb90c716f0bab76e049`。 |
+| 原版 CPU 链路 | 独立复跑 D `6865c3de31995aa09d79a83853e1160f86147681` 的 measured-cache、作者 `f85a15bfb09632c1699358f60fde584cc8795bbe` 的 run.py 和 export_web3d.py。融合 262,866 点，导出 48,000 点、41 张前视图，0 个对象文件。SPZ `602edbab4749bfe0bd488394bf2aa2fc80fe655663be46a7e79f81e26176f5af`、时间线 `9f9d185b159f1fe34d62374eac38a4077e99a9d2e0193387f33fcabd8e870d7f` 均与 D 发布值一致。[D 的原始实测](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/6865c3de31995aa09d79a83853e1160f86147681/reports/DIY-D/round7/kitti0009/cpu-evidence.json) |
+| 图、机位与轨迹 | 解包复核全部 84 个工程和逐工程资产哈希。两段 30 Hz 路径共 314 个采样（含末时刻），轨迹 SHA-256 `f00a994443778fe72626392f1bfab4fb9a400d6376bd37780de1be9799c92cc4`，回放清单 `6568d0f5e167defcdf9ae166f6c6771d5414498a75fbdcb56aa8d886f8a059b4`。两个截图对应最近曝光索引 16。相对实际 draw call 的最大眼点分量差 7.11×10⁻¹⁵ m、朝向差 4.72×10⁻¹⁶。 |
+| 车辆层 | 另外用 D 的 Raw 0009 分层回归末帧。NVIDIA 样例随附 C++ 解码器读到静态 48,000 点及当前车辆 62 点，车辆 SPZ `f16d6be47bf1b85fbbd8f2c98932caedaaa5c58edb10da0096c7f9847be3461a`。作者 Viewer 两机位各完成一次对象换入。Spark 的动态槽分配 2,048 个位置，文件内实际 62 点。无前帧车辆对应关系。层移除另用空与零点对象通过回归。[末帧侧视](native/foreground/side.png) · [逐次读回](native/foreground/capture.json) · [该层来源和生成命令](SIDE_GHOST.md) |
+| SR 输入和运行状态 | 写好基于官方 NGX 的 SuperSampling Quality 尺寸查询、创建、求值接口。按 NVIDIA 样例对应的 SDK 310.5.0 编译成目标文件，并核对 CreateFeature1 和 EvaluateFeature_C 外部符号。真实静态点的 CPU 反投影残差 <10⁻¹² 像素。GPU 的逐像素深度、动态前景向量、NGX 求值、SR 开关画面、VRAM 和 p50/p95 尚待 F 实机。样例默认开关触发 Ray Reconstruction，独立 SR 仍需接入常驻主循环。[接口、证据、剩余接线和三臂实测顺序](native/SR.md) |
+| 环境与体积 | Linux x86-64、私有 Python 3.12.14、Torch 2.8.0+cpu、OpenCV headless、系统 Chromium SwiftShader。无模型权重下载。整数 Rig 34,622,257 B，缓存 133,671,710 B，融合包 6,766,774 B，完整 Web 导出 2,143,384 B，原生工程各文件合计 596,307 B。 |
+| 阻塞原文 | 目标机独立 SR 尚无执行记录。云端运行 `nvidia-smi -L` 返回 `nvidia-smi: command not found`（127）。私有环境运行 `python -B -c 'import depth_pro_2'` 返回 `ModuleNotFoundError: No module named 'depth_pro_2'`（1）。云端实测深度和 Windows Depth Pro 质量路径分别登记。 |
+
+现有 Viewer Python 18 项、Node 9 项，以及新绑定回归 2 项均通过。审核基线以来逐提交检查授权目录、删除和合并。冻结底座清单 251 文件一致，PROVENANCE.json SHA-256 `e254df3c523e00764a3e6b5a5dc17a46655b35cb8d82695fb526e18a2604c1ea`。Challenger_localVLM、localplanner、StreetNVS 工作树干净，HEAD 分别为 `51e79aa6a22c41a235eb5aaa765491e65f0dc685`、`0e1fd0fff12f9fff7d55b174efd88a19e0cb7487`、`fd002eafa62589bd84d44f87e4fc8461fcec3354`。复核期间任务发布分支已推进到 v7.7 的 51 组多传感器任务 `6e71402afc9af022d03cb61375dec23f6e1b7098`。上述结果对应用户指定的 v7.6，以下保留前轮报告。
+
+---
+
 # DIY-P0-E-007 · 常驻渲染器与高分辨率交互
 
 Agent E · v7.1 · 追加任务提交 `8584554df7a07f0e37b353190fd7678e2710dad6` · v7.0 任务提交 `e0d973757b0cd1d61ba52f8e2c1a50986186e2ce` · 开发基线 `77ef8577551aafff98ece7505a8d54e1e36a2731` · 成果分支 `exec/diy-e-viewer`。首份 G 交接为 `06f8f31fb73c824fda8b5c2ec05ac6bbbf784895`，完善的渲染和测试代码为 `ca6fdeb7ffe2ec30003b12b07c47306160c28bdf`。[任务单](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/e0d973757b0cd1d61ba52f8e2c1a50986186e2ce/tasks/TASK.md) · [G 的输入、启动及回退命令](HANDOFF.md)

@@ -56,8 +56,8 @@ inline bool hasExtent(const NVSDK_NGX_Resource_VK& resource, VkExtent2D size) {
 
 inline NVSDK_NGX_Result evaluateQuality(VkCommandBuffer cmd, NVSDK_NGX_Handle* handle, NVSDK_NGX_Parameter* params,
         QualityExtent size, NVSDK_NGX_Resource_VK& color, NVSDK_NGX_Resource_VK& depth, NVSDK_NGX_Resource_VK& motion,
-        NVSDK_NGX_Resource_VK& output, float projectionShiftX, float projectionShiftY, bool reset) {
-    if (!cmd || !handle || !params || !std::isfinite(projectionShiftX) || !std::isfinite(projectionShiftY) ||
+        NVSDK_NGX_Resource_VK& output, float sampleJitterX, float sampleJitterY, bool reset) {
+    if (!cmd || !handle || !params || !std::isfinite(sampleJitterX) || !std::isfinite(sampleJitterY) ||
         !hasExtent(color, size.input) || !hasExtent(depth, size.input) || !hasExtent(motion, size.input) ||
         !hasExtent(output, size.output) || !output.ReadWrite ||
         color.Resource.ImageViewInfo.Image == output.Resource.ImageViewInfo.Image) return NVSDK_NGX_Result_FAIL_InvalidParameter;
@@ -67,10 +67,10 @@ inline NVSDK_NGX_Result evaluateQuality(VkCommandBuffer cmd, NVSDK_NGX_Handle* h
     eval.pInDepth = &depth;
     eval.pInMotionVectors = &motion;
     eval.InMVScaleX = eval.InMVScaleY = 1.0f;
-    // Caller passes projected image displacement in top-left input pixels.
-    // The camera sample offset is opposite to the displacement of the projected image.
-    eval.InJitterOffsetX = -projectionShiftX;
-    eval.InJitterOffsetY = -projectionShiftY;
+    // Accept the same pre-projection jitter convention as nvpro m_currentJitter.
+    // Match the signs used by that sample in dlss_wrapper.cpp.
+    eval.InJitterOffsetX = -sampleJitterX;
+    eval.InJitterOffsetY = -sampleJitterY;
     eval.InReset = reset;
     eval.InRenderSubrectDimensions = {size.input.width, size.input.height};
     eval.InPreExposure = 1.0f;

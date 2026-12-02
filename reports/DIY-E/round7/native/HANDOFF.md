@@ -1,6 +1,8 @@
 # F 的 KITTI 0009 原生显示入口
 
-在 E 仓库根目录运行。Python 3 只用标准库。将 `$Scene` 指向 D 命令在 F 本机实际导出的目录（含 timeline.json、static.spz 及被引用的 objects）；`$Viewer` 是 F 核验过的 NVIDIA vk_gaussian_splatting 可执行文件，`$Out` 是尚未创建的私有目录。保留地图的训练步数、checkpoint 哈希和生成命令；完成优化后用新的目录、实际步数和 `--stage trained` 再绑定。
+D 的 v7.6 未训练 Velodyne 对照包已经打好。解压后打开 handoff-tesla.vkgs 或 handoff-side.vkgs，内含相同 SPZ 和 30 Hz 轨迹。[可下载工程](measured/kitti0009-velodyne-native.zip) · [2 秒实图](measured/tesla.png) · [独立 SR 接线与实测状态](SR.md)
+
+在 E 仓库根目录运行。Python 3 只用标准库。将 `$Scene` 指向 D 命令在 F 本机实际导出的目录（含 timeline.json、static.spz 及被引用的 objects）。`$Viewer` 是 F 核验过的 NVIDIA vk_gaussian_splatting 可执行文件，`$Out` 是尚未创建的私有目录。保留地图的训练步数、checkpoint 哈希和生成命令。完成优化后用新的目录、实际步数和 `--stage trained` 再绑定。
 
 ```powershell
 python cfsd/viewer/native/bind.py "$Scene" "$Out" --stage untrained
@@ -12,9 +14,9 @@ Get-FileHash "$Scene/static.spz", "$Out/replay.json" -Algorithm SHA256
 两台环境都可先用同一份固定输入复跑。以下是 PowerShell，Git Bash 可用同样的 git 和 python 命令。D 检出在新的私有目录，E 工具从当前成果检出运行。
 
 ```powershell
-git clone --no-checkout --filter=blob:none --single-branch --branch exec/diy-d-geometry https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view.git D-readonly
+git -c core.autocrlf=false clone --no-checkout --filter=blob:none --single-branch --branch exec/diy-d-geometry https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view.git D-readonly
 git -C D-readonly sparse-checkout set reports/DIY-D/round7/geometry-fixed
-git -C D-readonly checkout --detach 94a4f88c50db2202fc04ac2d46a81b2b41d08d98
+git -c core.autocrlf=false -C D-readonly checkout --detach 94a4f88c50db2202fc04ac2d46a81b2b41d08d98
 python cfsd/viewer/native/bind.py D-readonly/reports/DIY-D/round7/geometry-fixed kitti-native-control --stage reference-seed
 ```
 
@@ -26,11 +28,11 @@ python cfsd/viewer/native/bind.py D-readonly/reports/DIY-D/round7/geometry-fixed
 
 ## 对齐 D 和 F 的首图
 
-D 已固定 Windows 主机上的 WSL2 建图流程。先执行 prepare、fuse、serve，首份原版导出为 `$WORK/site/scenes/fused`，训练步数为 0；train 和 finish 完成后另有 `$WORK/site/scenes/trained`。这两条是目标路径，交付时写入 F 机器上的实际路径。固定交接截图采用 1280×720、DPR 1、播放暂停、`t=2`。两个 handoff 工程使用时间插值的机位；不足两秒的导出取最后一帧。程序另写 `trajectory.json`，以 30 Hz 采样两个视角并包含各自末帧，`previous` 索引本文件。当前 SPZ 取同一时刻最近曝光，地面线性插值，旋转用四元数球面插值。独立曝光快照和连续回放使用各自的 previous 索引。[D 的固定建图命令和机位](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/4d9b287ee23a08561d85f5dc3312e82e33bf74a1/reports/DIY-D/round7/kitti0009/HANDOFF.md)
+D 已固定 Windows 主机上的 WSL2 建图流程。先执行 prepare、fuse、serve，首份原版导出为 `$WORK/site/scenes/fused`，训练步数为 0。train 和 finish 完成后另有 `$WORK/site/scenes/trained`。这两条是目标路径，交付时写入 F 机器上的实际路径。固定交接截图采用 1280×720、DPR 1、播放暂停、`t=2`。两个 handoff 工程使用时间插值的机位。不足两秒的导出取最后一帧。程序另写 `trajectory.json`，以 30 Hz 采样两个视角并包含各自末帧，`previous` 索引本文件。当前 SPZ 取同一时刻最近曝光，地面线性插值，旋转用四元数球面插值。独立曝光快照和连续回放使用各自的 previous 索引。[D 的固定建图命令和机位](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/4d9b287ee23a08561d85f5dc3312e82e33bf74a1/reports/DIY-D/round7/kitti0009/HANDOFF.md)
 
 原版 Viewer 的 2.000 秒云端参照采用 D 的未训练 LiDAR 种子。使用未修改的作者 HTML 和车模、Chromium 的 SwiftShader。截图保留原版场景和车模，隐去 DOM 面板。实际 draw call 的相机与两份工程的 eye 最大分量差 1.07×10⁻¹⁴ m，方向最大分量差 4.72×10⁻¹⁶。[追车 PNG](reference/tesla.png) · [侧视 PNG](reference/side.png) · [原始读回和文件 SHA-256](reference/capture.json)
 
-复跑截图可使用带 Playwright 的 Node、Chromium，以及作者干净检出。可选的最后一个参数为 CDN 目录镜像，含 three@0.180.0 和 @sparkjsdev/spark@2.4.0 的原文件；省略时从作者指定 CDN 读取。两端对照时将 SCENE 和 PACK 换成同一份 F 产物，使用新的截图目录。
+复跑截图可使用带 Playwright 的 Node、Chromium，以及作者干净检出。可选的最后一个参数为 CDN 目录镜像，含 three@0.180.0 和 @sparkjsdev/spark@2.4.0 的原文件。省略时从作者指定 CDN 读取。两端对照时将 SCENE 和 PACK 换成同一份 F 产物，使用新的截图目录。
 
 ```bash
 DIY_CHROMIUM=/usr/bin/chromium node cfsd/viewer/native/reference.cjs "$UP" "$SCENE" "$PACK" "$NEW_SCREENSHOTS" "$VENDOR"
