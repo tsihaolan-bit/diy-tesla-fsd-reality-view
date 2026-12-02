@@ -10,6 +10,8 @@ import shutil
 import struct
 import tempfile
 
+from trajectory import Trajectory
+
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -52,24 +54,6 @@ def asset(root, name, output):
     return info
 
 
-def camera(frame, view):
-    # Upstream composes the camera in Three Y-up, around the vehicle yaw only.
-    pose = frame["T_we"]
-    if len(pose) != 16 or not all(math.isfinite(x) for x in pose) or pose[12:] != [0, 0, 0, 1]:
-        raise ValueError("expected a finite row-major affine T_we")
-    heading = math.atan2(pose[4], pose[0])
-    s, c = math.sin(heading), math.cos(heading)
-    base = (pose[3], frame.get("ground", 0), -pose[7])
-
-    def point(offset):
-        x, y, z = offset
-        return [base[0] + c*x + s*z, base[1] + y, base[2] - s*x + c*z]
-
-    eye, target = ((-12, 8, 0), (8, 0, 0)) if view == "tesla" else ((-3, 4.5, 10), (3, 0.5, 0))
-    return {"eye": point(eye), "ctr": point(target), "up": [0, 1, 0], "fov": 60,
-            "clip": [0.1, 3000], "dofMode": 0}
-
-
 def halton(index, base):
     result, factor = 0, 1
     while index:
@@ -98,8 +82,13 @@ def build(root, output, stage):
     if track and len(json.loads((output / track["file"]).read_bytes())["frames"]) != len(frames):
         raise ValueError("track timeline length differs")
     rows = []
+    trajectory = Trajectory(frames)
+    playback = []
+    anchors = []
+    duration = times[-1] - times[0]
+    ticks = [k / 30 for k in range(math.ceil(duration*30))] + [duration]
     for view in ("tesla", "side"):
-        cameras = [camera(f, view) for f in frames]
+        cameras = [trajectory.sample(t, view)[0] for t in times]
         for i, (f, cam) in enumerate(zip(frames, cameras)):
             layers = [("static", static)]
             objects = files.get(f.get("objects"))
@@ -121,7 +110,23 @@ def build(root, output, stage):
                          "objects": objects["sha256"] if objects else None, "objectPoints": objects["points"] if objects else 0,
                          "reset": i == 0, "previous": len(rows)-1 if i else None,
                          "projectionJitterInputPx": [halton(i+1, 2), halton(i+1, 3)]})
-    manifest = {"version": 1, "trainingStateDeclared": stage, "title": tl.get("title"),
+        for index, tick in enumerate(ticks):
+            cam, exposure = trajectory.sample(times[0]+tick, view)
+            obj = files.get(frames[exposure].get("objects"))
+            playback.append({"view": view, "time": tick, "exposure": exposure, "camera": cam,
+                             "objects": obj["sha256"] if obj and obj["points"] else None,
+                             "reset": index == 0, "previous": len(playback)-1 if index else None,
+                             "projectionJitterInputPx": [halton(index+1, 2), halton(index+1, 3)]})
+        tick = min(2, duration)
+        cam, exposure = trajectory.sample(times[0]+tick, view)
+        project = json.loads((output/f"{view}-{exposure:05}.vkgs").read_bytes())
+        project.update(camera=cam, cameras=[cam])
+        name = f"handoff-{view}.vkgs"
+        (output/name).write_bytes(encode(project))
+        anchors.append({"view": view, "time": tick, "exposure": exposure, "project": name,
+                        "projectSHA256": digest(encode(project))})
+    (output/"trajectory.json").write_bytes(encode(playback))
+    manifest = {"version": 2, "anchors": anchors, "trajectorySHA256": digest(encode(playback)), "trainingStateDeclared": stage, "title": tl.get("title"),
                 "timelineSHA256": digest(timeline_bytes), "static": static, "tracks": track,
                 "assets": list(files.values()), "frames": rows}
     (output / "replay.json").write_bytes(encode(manifest))
@@ -146,7 +151,7 @@ def main():
     finally:
         if tmp.exists():
             shutil.rmtree(tmp)
-    print(f"{len(manifest['frames'])} projects; static {manifest['static']['sha256']}; "
+    print(f"{len(manifest['frames'])} exposure projects + 2 handoff projects; static {manifest['static']['sha256']}; "
           f"replay {digest((out/'replay.json').read_bytes())}")
 
 
