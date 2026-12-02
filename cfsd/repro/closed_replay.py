@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 from .__main__ import REPO, read_json, write_json
 from .e2e import process, viewer_args, viewer_service
-from .e2e_sync import rig_frames, select_sync_side, sync_state, verify_sync_original
+from .e2e_sync import rig_frames, sync_state, verify_sync_original
 from .e2e_video import Screencast
 from .offline import digest
 from .offline_browser import CHROMIUM_ARGS, attach, wait_until
@@ -46,6 +46,29 @@ def seek(page, target, index):
     return sync_state(page)["current"]
 
 
+def select_archived_side(page, target, before):
+    probe = """p => {
+        const replay = window.diySyncReplay;
+        const state = replay.inspect().current;
+        if (state?.geometry_id !== p.target || state.view !== 'side' || !state.original_decoded) return null;
+        const bridge = document.querySelector('#geometry iframe.active')?.contentWindow.diyObserverBridge;
+        if (bridge?.info().snapshot !== p.target) return null;
+        const pixels = bridge.probeGeometry();
+        if (!pixels || pixels.changed_pixels <= 0 || pixels.camera !== 'side' ||
+            Math.hypot(...pixels.eye.map((x, i) => x - p.before[i])) <= .01) return null;
+        return {...state, ...pixels, rendered_snapshot_id: p.target, method: 'spark_framebuffer_difference'};
+    }"""
+    start = time.monotonic_ns()
+    page.locator('[data-view="side"]').evaluate("button => button.click()")
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        side = page.evaluate(probe, {"target": target, "before": before})
+        if side:
+            return {**side, "elapsed_ms": (time.monotonic_ns() - start) / 1e6}
+        page.wait_for_timeout(300)
+    raise TimeoutError("Side view did not prove changed framebuffer pixels on the selected snapshot in 30s")
+
+
 def run(args, report):
     case = args.matrix / args.case
     index = case / "d/web/index.json"
@@ -69,32 +92,30 @@ def run(args, report):
             page.goto(origin + f"sync?index={positions[0][1]}&dpr={args.dpr}", wait_until="domcontentloaded")
             capture = Screencast(page, args.out / "video-frames") if args.record else None
             if capture:
+                asset = proof["input"]["source_descriptor"]
+                caption = asset.get("robot") or asset.get("data_class") or "Original RGB-D"
+                page.evaluate("""source => {
+                    const label = document.createElement('aside');
+                    Object.assign(label.style,{position:'fixed',zIndex:9999,top:'8px',left:'265px',
+                        background:'#0f1d28',color:'white',padding:'8px',font:'13px system-ui',
+                        pointerEvents:'none'});
+                    label.textContent = source + ' · Pure DIY archived replay';
+                    document.body.append(label);
+                }""", caption)
                 capture.start()
             try:
                 for ordinal, (target, position) in enumerate(positions):
                     current = seek(page, target, position)
                     pair = verify_sync_original(page, case, current, scene, frames, rig)
-                    report["views"].append({"snapshot_id": target, "original": pair, "index": position})
+                    drawn = page.evaluate("""target => window.diySyncReplay.events().find(event =>
+                        event.type === 'view_drawn' && event.rendered_snapshot_id === target && event.changed_pixels > 0)
+                    """, target)
+                    report["views"].append({"snapshot_id": target, "original": pair, "index": position,
+                                            "drawn": drawn, "verified_ns": str(time.monotonic_ns())})
                     if capture:
-                        asset = proof["input"]["source_descriptor"]
-                        caption = asset.get("robot") or asset.get("data_class") or "Original RGB-D"
-                        page.evaluate("""lines => {
-                            let label = document.getElementById('a-real-caption');
-                            if (!label) {
-                                label = document.createElement('aside');
-                                label.id = 'a-real-caption';
-                                Object.assign(label.style,{position:'fixed',zIndex:9999,bottom:'8px',left:'12px',
-                                    background:'#0f1d28',color:'white',padding:'8px',font:'13px system-ui'});
-                                document.body.append(label);
-                            }
-                            label.textContent = lines.join(' · ');
-                        }""", [caption, "Pure DIY archived replay", f"Observed frame {pair['frame_id']}"])
                         page.wait_for_timeout(1700)
                     if ordinal == 1:
-                        start, end, side = select_sync_side(page)
-                        if side["geometry_id"] != target:
-                            raise ValueError("Side view did not draw the selected historical geometry")
-                        report["historical_side"] = {**side, "elapsed_ms": (end - start) / 1e6}
+                        report["historical_side"] = select_archived_side(page, target, drawn["eye"])
                         page.wait_for_timeout(1600 if capture else 200)
                 end = time.monotonic_ns()
             finally:

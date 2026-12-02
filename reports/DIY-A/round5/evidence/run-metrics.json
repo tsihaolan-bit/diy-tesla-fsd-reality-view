@@ -1,0 +1,625 @@
+{
+  "robot-timed": [
+    {
+      "case": "capture-01",
+      "status": "failed",
+      "resolution": null,
+      "metrics_ms": {
+        "unpack_stage_ms": 24.473
+      },
+      "discarded": null,
+      "applied": 0,
+      "received": 0,
+      "final_points": null,
+      "resident_peak_kib": null,
+      "received_unapplied_peak": null,
+      "d_disorder_buffer_peak": null
+    }
+  ],
+  "robot-final": [
+    {
+      "case": "capture-01",
+      "status": "failed",
+      "resolution": [
+        [
+          640,
+          480
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1514.603,
+        "fusion_ms": 27645.775,
+        "d_stream_wall_ms": 51784.43,
+        "offline_to_complete_scene_ms": 107369.004,
+        "last_input_to_final_geometry_ms": 20506.232,
+        "offline_to_first_viewer_frame_ms": 65383.528,
+        "first_pixel_lead_over_last_input_ms": 21479.244,
+        "last_input_to_catchup_ms": 91353.102,
+        "camera_switch_ms": 21077.033,
+        "unpack_stage_ms": 770.885,
+        "b_sync_ms": 45159.295,
+        "e_start_ms": 180.034
+      },
+      "discarded": 43575447,
+      "applied": 198,
+      "received": 198,
+      "final_points": 40000,
+      "resident_peak_kib": 48596,
+      "received_unapplied_peak": 56,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "robot-verified": [
+    {
+      "case": "capture-01",
+      "status": "failed",
+      "resolution": [
+        [
+          640,
+          480
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 2005.662,
+        "fusion_ms": 35457.934,
+        "d_stream_wall_ms": 69129.119,
+        "offline_to_complete_scene_ms": 145006.006,
+        "last_input_to_final_geometry_ms": 37505.427,
+        "unpack_stage_ms": 1348.18,
+        "b_sync_ms": 57263.363,
+        "e_start_ms": 229.226
+      },
+      "discarded": 43575447,
+      "applied": 198,
+      "received": 198,
+      "final_points": 40000,
+      "resident_peak_kib": 49628,
+      "received_unapplied_peak": 86,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "lounge-timed": [
+    {
+      "case": "capture-01",
+      "status": "passed",
+      "resolution": [
+        [
+          640,
+          480
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 2385.786,
+        "fusion_ms": 6534.736,
+        "d_stream_wall_ms": 17693.286,
+        "offline_to_complete_scene_ms": 43314.16,
+        "last_input_to_final_geometry_ms": 3597.416,
+        "offline_to_first_viewer_frame_ms": 40734.824,
+        "first_pixel_lead_over_last_input_ms": -1018.08,
+        "last_input_to_catchup_ms": 13123.594,
+        "camera_switch_ms": 23216.581,
+        "unpack_stage_ms": 332.935,
+        "b_sync_ms": 18967.081,
+        "e_start_ms": 154.078
+      },
+      "discarded": 15383925,
+      "applied": 61,
+      "received": 61,
+      "final_points": 30773,
+      "resident_peak_kib": 51904,
+      "received_unapplied_peak": 13,
+      "d_disorder_buffer_peak": 12
+    }
+  ],
+  "delay-zero": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1312.18,
+        "fusion_ms": 16091.473,
+        "d_stream_wall_ms": 31860.43,
+        "offline_to_complete_scene_ms": 39172.186,
+        "last_input_to_final_geometry_ms": 1017.084,
+        "offline_to_first_viewer_frame_ms": 15507.019,
+        "first_pixel_lead_over_last_input_ms": 22648.082,
+        "last_input_to_catchup_ms": 29846.876,
+        "camera_switch_ms": 3954.211,
+        "unpack_stage_ms": 727.141,
+        "b_sync_ms": 2334.156,
+        "e_start_ms": 127.285
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 45132,
+      "received_unapplied_peak": 23,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "delay-high": [
+    {
+      "case": "synthetic-01",
+      "status": "failed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "unpack_stage_ms": 276.62,
+        "b_sync_ms": 2431.549,
+        "e_start_ms": 255.008
+      },
+      "discarded": null,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 38664,
+      "received_unapplied_peak": 37,
+      "d_disorder_buffer_peak": null
+    }
+  ],
+  "delay-pair-zero": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1865.262,
+        "fusion_ms": 16557.81,
+        "d_stream_wall_ms": 33911.326,
+        "offline_to_complete_scene_ms": 40860.914,
+        "last_input_to_final_geometry_ms": 2553.584,
+        "offline_to_first_viewer_frame_ms": 17851.396,
+        "first_pixel_lead_over_last_input_ms": 20455.934,
+        "last_input_to_catchup_ms": 23543.575,
+        "camera_switch_ms": 26889.964,
+        "unpack_stage_ms": 342.339,
+        "b_sync_ms": 2261.432,
+        "e_start_ms": 177.558
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44664,
+      "received_unapplied_peak": 19,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "delay-pair-high": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 3481.18,
+        "fusion_ms": 15229.192,
+        "d_stream_wall_ms": 34707.035,
+        "offline_to_complete_scene_ms": 43498.268,
+        "last_input_to_final_geometry_ms": 1577.077,
+        "offline_to_first_viewer_frame_ms": 20721.844,
+        "first_pixel_lead_over_last_input_ms": 21199.347,
+        "last_input_to_catchup_ms": 31331.993,
+        "camera_switch_ms": 5484.29,
+        "unpack_stage_ms": 369.711,
+        "b_sync_ms": 3259.131,
+        "e_start_ms": 208.282
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 43964,
+      "received_unapplied_peak": 20,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "delay-video-zero": [
+    {
+      "case": "synthetic-01",
+      "status": "failed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 823.776,
+        "fusion_ms": 11808.951,
+        "d_stream_wall_ms": 68251.173,
+        "offline_to_complete_scene_ms": 36779.706,
+        "last_input_to_final_geometry_ms": 566.544,
+        "unpack_stage_ms": 259.728,
+        "b_sync_ms": 2023.527,
+        "e_start_ms": 131.047
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 41096,
+      "received_unapplied_peak": 7,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "delay-video-high": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 3579.017,
+        "fusion_ms": 11298.939,
+        "d_stream_wall_ms": 33773.931,
+        "offline_to_complete_scene_ms": 41257.476,
+        "last_input_to_final_geometry_ms": 704.547,
+        "offline_to_first_viewer_frame_ms": 17315.907,
+        "first_pixel_lead_over_last_input_ms": 23237.022,
+        "last_input_to_catchup_ms": 11134.905,
+        "camera_switch_ms": 6133.63,
+        "unpack_stage_ms": 541.732,
+        "b_sync_ms": 2605.202,
+        "e_start_ms": 127.816
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44092,
+      "received_unapplied_peak": 7,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "delay-record-retry-0": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1263.073,
+        "fusion_ms": 12986.478,
+        "d_stream_wall_ms": 31266.622,
+        "offline_to_complete_scene_ms": 37827.036,
+        "last_input_to_final_geometry_ms": 536.591,
+        "offline_to_first_viewer_frame_ms": 13636.668,
+        "first_pixel_lead_over_last_input_ms": 23653.777,
+        "last_input_to_catchup_ms": 13885.752,
+        "camera_switch_ms": 15100.376,
+        "unpack_stage_ms": 414.769,
+        "b_sync_ms": 2295.007,
+        "e_start_ms": 178.364
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44200,
+      "received_unapplied_peak": 7,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "delay-record-retry-2000": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 2862.721,
+        "fusion_ms": 12576.882,
+        "d_stream_wall_ms": 33177.439,
+        "offline_to_complete_scene_ms": 39105.096,
+        "last_input_to_final_geometry_ms": 576.848,
+        "offline_to_first_viewer_frame_ms": 14253.685,
+        "first_pixel_lead_over_last_input_ms": 24274.564,
+        "last_input_to_catchup_ms": 14268.057,
+        "camera_switch_ms": 11835.44,
+        "unpack_stage_ms": 292.861,
+        "b_sync_ms": 1892.711,
+        "e_start_ms": 128.976
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44624,
+      "received_unapplied_peak": 10,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "baseline-64": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 827.662,
+        "fusion_ms": 11361.607,
+        "d_stream_wall_ms": 31140.618,
+        "offline_to_complete_scene_ms": 37691.798,
+        "last_input_to_final_geometry_ms": 553.527,
+        "offline_to_first_viewer_frame_ms": 12369.913,
+        "first_pixel_lead_over_last_input_ms": 24768.357,
+        "last_input_to_catchup_ms": 15222.576,
+        "camera_switch_ms": 1595.12,
+        "unpack_stage_ms": 335.218,
+        "b_sync_ms": 2353.953,
+        "e_start_ms": 127.35
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 46000,
+      "received_unapplied_peak": 9,
+      "d_disorder_buffer_peak": 1
+    },
+    {
+      "case": "synthetic-02",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1080.729,
+        "fusion_ms": 12114.923,
+        "d_stream_wall_ms": 31787.772,
+        "offline_to_complete_scene_ms": 37674.933,
+        "last_input_to_final_geometry_ms": 1060.852,
+        "offline_to_first_viewer_frame_ms": 10691.041,
+        "first_pixel_lead_over_last_input_ms": 25923.041,
+        "last_input_to_catchup_ms": 17351.067,
+        "camera_switch_ms": 2426.744,
+        "unpack_stage_ms": 379.794,
+        "b_sync_ms": 2077.396,
+        "e_start_ms": 178.822
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44636,
+      "received_unapplied_peak": 10,
+      "d_disorder_buffer_peak": 1
+    },
+    {
+      "case": "synthetic-03",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 892.189,
+        "fusion_ms": 12000.274,
+        "d_stream_wall_ms": 31315.756,
+        "offline_to_complete_scene_ms": 37250.129,
+        "last_input_to_final_geometry_ms": 704.714,
+        "offline_to_first_viewer_frame_ms": 11485.497,
+        "first_pixel_lead_over_last_input_ms": 25059.918,
+        "last_input_to_catchup_ms": 47542.213,
+        "camera_switch_ms": 11938.495,
+        "unpack_stage_ms": 231.478,
+        "b_sync_ms": 1988.818,
+        "e_start_ms": 130.312
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44996,
+      "received_unapplied_peak": 13,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "max-64": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          64,
+          40
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 996.402,
+        "fusion_ms": 7907.63,
+        "d_stream_wall_ms": 14360.887,
+        "offline_to_complete_scene_ms": 19740.161,
+        "last_input_to_final_geometry_ms": 12456.292,
+        "offline_to_first_viewer_frame_ms": 12935.475,
+        "first_pixel_lead_over_last_input_ms": -5651.606,
+        "last_input_to_catchup_ms": 28381.95,
+        "camera_switch_ms": 18459.838,
+        "unpack_stage_ms": 211.119,
+        "b_sync_ms": 1929.851,
+        "e_start_ms": 101.599
+      },
+      "discarded": 0,
+      "applied": 300,
+      "received": 300,
+      "final_points": 22248,
+      "resident_peak_kib": 44496,
+      "received_unapplied_peak": 263,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "320-source": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          320,
+          240
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1251.407,
+        "fusion_ms": 1644.765,
+        "d_stream_wall_ms": 4783.852,
+        "offline_to_complete_scene_ms": 9728.301,
+        "last_input_to_final_geometry_ms": 950.99,
+        "offline_to_first_viewer_frame_ms": 12289.654,
+        "first_pixel_lead_over_last_input_ms": -3512.343,
+        "last_input_to_catchup_ms": 8340.872,
+        "camera_switch_ms": 8699.34,
+        "unpack_stage_ms": 26.773,
+        "b_sync_ms": 960.348,
+        "e_start_ms": 179.041
+      },
+      "discarded": 1752318,
+      "applied": 30,
+      "received": 30,
+      "final_points": 9570,
+      "resident_peak_kib": 38740,
+      "received_unapplied_peak": 6,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "320-max": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          320,
+          240
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1078.346,
+        "fusion_ms": 1290.609,
+        "d_stream_wall_ms": 4073.668,
+        "offline_to_complete_scene_ms": 7579.677,
+        "last_input_to_final_geometry_ms": 3169.103,
+        "offline_to_first_viewer_frame_ms": 10633.541,
+        "first_pixel_lead_over_last_input_ms": -6222.967,
+        "last_input_to_catchup_ms": 12118.528,
+        "camera_switch_ms": 11014.558,
+        "unpack_stage_ms": 28.363,
+        "b_sync_ms": 809.547,
+        "e_start_ms": 128.909
+      },
+      "discarded": 1752318,
+      "applied": 30,
+      "received": 30,
+      "final_points": 9570,
+      "resident_peak_kib": 38640,
+      "received_unapplied_peak": 30,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "640-source": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          640,
+          480
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 908.378,
+        "fusion_ms": 1245.82,
+        "d_stream_wall_ms": 5095.735,
+        "offline_to_complete_scene_ms": 10236.536,
+        "last_input_to_final_geometry_ms": 1522.238,
+        "offline_to_first_viewer_frame_ms": 12162.431,
+        "first_pixel_lead_over_last_input_ms": -3448.133,
+        "last_input_to_catchup_ms": 7492.821,
+        "camera_switch_ms": 5007.904,
+        "unpack_stage_ms": 54.847,
+        "b_sync_ms": 2106.879,
+        "e_start_ms": 153.086
+      },
+      "discarded": 8089136,
+      "applied": 30,
+      "received": 30,
+      "final_points": 9826,
+      "resident_peak_kib": 47692,
+      "received_unapplied_peak": 5,
+      "d_disorder_buffer_peak": 1
+    }
+  ],
+  "640-max": [
+    {
+      "case": "synthetic-01",
+      "status": "passed",
+      "resolution": [
+        [
+          640,
+          480
+        ]
+      ],
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 967.926,
+        "fusion_ms": 1076.016,
+        "d_stream_wall_ms": 3994.402,
+        "offline_to_complete_scene_ms": 9380.406,
+        "last_input_to_final_geometry_ms": 3206.453,
+        "offline_to_first_viewer_frame_ms": 12754.089,
+        "first_pixel_lead_over_last_input_ms": -6580.136,
+        "last_input_to_catchup_ms": 12264.308,
+        "camera_switch_ms": 1920.021,
+        "unpack_stage_ms": 35.805,
+        "b_sync_ms": 2178.382,
+        "e_start_ms": 127.489
+      },
+      "discarded": 8089136,
+      "applied": 30,
+      "received": 30,
+      "final_points": 9826,
+      "resident_peak_kib": 48128,
+      "received_unapplied_peak": 30,
+      "d_disorder_buffer_peak": 1
+    }
+  ]
+}

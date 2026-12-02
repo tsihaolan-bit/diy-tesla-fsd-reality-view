@@ -1,6 +1,6 @@
 # 第五轮 CPU 复跑
 
-命令在 A 成果提交的仓库根目录执行。需要系统 Chromium、FFmpeg、ffprobe、Python 3.12 和 Git。所有生成文件使用新私有运行目录。目录生成后可只访问本机回环做回放与录屏。分别保留按时输入、极限吞吐、录屏和失败目录。
+命令在 A 成果提交的仓库根目录执行。需要系统 Chromium、FFmpeg、ffprobe、DejaVu Sans 字体、Python 3.12 和 Git。所有生成文件使用新私有运行目录。目录生成后可只访问本机回环做回放与录屏。分别保留按时输入、极限吞吐、录屏和失败目录。
 
 ## 准备输入与固定提交
 
@@ -52,6 +52,19 @@ test -f "$R5/robot-run/capture-01/d/web/index.json"
 
 实时跟随失败时，已完整发布的 D 索引可独立核验和回放。选择时间轴可回看原始图像与对应截止的几何，暂停态可切换观察视角。实录视频在自己的私有目录生成。若缓存校验失败，保留失败日志并重建到新目录。原版程序合成街道复跑见 [首份交接](HANDOFF.md)。
 
+复跑最终实录视频时，在同一份 B/D 输出上固定使用新版 E。以下步骤需要 `jq`。
+
+```bash
+R5_E_FINAL=5a56f957273922d3e5ea8e4bce3e8a9b521df60e
+git --git-dir="$R5/peers.git" fetch --no-tags --depth=1 "$R5_REPO" "$R5_E_FINAL"
+mkdir -p "$R5/robot-replay/peers/E"
+git --git-dir="$R5/peers.git" archive "$R5_E_FINAL" cfsd/viewer viewer | tar -x -C "$R5/robot-replay/peers/E"
+ln -s "$R5/robot-run/capture-01" "$R5/robot-run/a-package" "$R5/robot-replay/"
+jq --arg e "$R5_E_FINAL" '.peers.E=$e' "$R5/robot-run/demo.json" > "$R5/robot-replay/demo.json"
+"$R5_PY" -B -m cfsd.repro.closed_replay --matrix "$R5/robot-replay" --case capture-01 \
+  --record --out "$R5/robot-record-latest"
+```
+
 ## 0 ms 与 2,000 ms 单向延时
 
 ```bash
@@ -67,7 +80,7 @@ done
   --out "$R5/delay-comparison"
 ```
 
-B 的同一队列实现处理两档。相同 1× 源节奏与观测，注入的丢包、限速与随机抖动关闭。每个样例的 `packets/sends.jsonl` 与 `packets/receipts.jsonl` 记录 B 主机时钟。A 按几何截止和 B 批次 ID 连接实际绘制，再输出延迟分布。两次录制按首个已发送批次对齐，转向参考区间为源时轴 9–19 秒，约在 16 秒请求历史首块和侧视，23 秒后恢复。记录实际按键与绘制时刻。视频仅在末尾补帧对齐两栏长度。
+B 的同一队列实现处理两档。相同 1× 源节奏与观测，注入的丢包、限速与随机抖动关闭。每个样例的 `packets/sends.jsonl` 与 `packets/receipts.jsonl` 记录 B 主机时钟。A 按几何截止和 B 批次 ID 连接实际绘制，再输出延迟分布。两次录制按首个已发送批次对齐。转向区间为源时轴 9–19 秒，16 秒后申请历史首块，原片和几何就绪时切侧视，23 秒后且操作结束时恢复。事件表保留实际操作与绘制时刻。若浏览器首个录制帧晚于首发，仅以带标识的等待画面填充这段间隙，结尾补最后一帧对齐两栏长度。
 
 ## 档位和室内备用来源
 
@@ -88,3 +101,51 @@ r5 --sample capture --input "$R5/lounge/observed" --algorithm live --pace source
 ```
 
 Stanford Lounge 只做有真实 RGB-D 的室内备用对照。帧索引和标称 30 Hz 提供回放节奏，原始采集墙钟未记录。数据使用须署名 Qianyi Zhou 与 Vladlen Koltun，并引用 *Dense Scene Reconstruction with Points of Interest*。 [数据来源与条款](https://qianyi.info/scenedata.html)
+
+原版全量历史跳转复核需要 `original` 离线包。复跑前保持其它浏览器关闭。
+
+```bash
+"$R5_PY" -B -m cfsd.repro.offline prepare --profile original --root "$R5/original"
+"$R5_PY" -B -m cfsd.repro.offline replay --root "$R5/original" --port 0
+```
+
+将回环服务打印的地址赋值给 `R5_ORIGIN`，在另一终端复用 `R5`、`R5_PY` 并运行。
+
+```bash
+if timeout 130s "$R5_PY" -B -m cfsd.repro.offline_browser --origin "$R5_ORIGIN" --root "$R5/original" \
+  --tier full --dpr .42 --viewport 768 512 --history-only --out "$R5/history-full"; then
+  printf '%s\n' 'Full history check completed'
+else
+  printf 'Full history exit %s\n' "$?"
+fi
+timeout 110s "$R5_PY" -B -m cfsd.repro.offline_browser --origin "$R5_ORIGIN" --root "$R5/original" \
+  --tier lite --dpr .42 --viewport 768 512 --history-only --out "$R5/history-lite"
+```
+
+## C 的隔离留出
+
+```bash
+R5_C_D=89f1d817f6f9a35c2e5d02ea3de9cfb9abe6faf1
+git --git-dir="$R5/peers.git" fetch --no-tags --depth=1 "$R5_REPO" "$R5_C_D"
+mkdir "$R5/quality-C" "$R5/quality-D"
+git --git-dir="$R5/peers.git" archive "$R5_C" cfsd/enhance | tar -x -C "$R5/quality-C"
+git --git-dir="$R5/peers.git" archive "$R5_C_D" cfsd/geometry rv | tar -x -C "$R5/quality-D"
+(cd "$R5/quality-C" && PYTHONPATH="$R5/quality-D" "$R5_PY" -B -m cfsd.enhance.clip_quality \
+  "$R5/robot/observed/capture.json" "$R5/robot/evaluation/reference.json" "$R5/quality" --camera-id front)
+```
+
+下面将同一完整 D 地图交给 C 的历史地图评分。复用原 B 输入，避免把未来快照或留出目标交给建图。
+
+```bash
+R5_C_FINAL=014d9a9b063cb2a74510349d4e2675f5ac27368c
+git --git-dir="$R5/peers.git" fetch --no-tags --depth=1 "$R5_REPO" "$R5_C_FINAL"
+mkdir -p "$R5/maps/scene" "$R5/maps/demo" "$R5/maps-C" "$R5/maps-D"
+git --git-dir="$R5/peers.git" archive "$R5_C_FINAL" cfsd/enhance | tar -x -C "$R5/maps-C"
+git --git-dir="$R5/peers.git" archive "$R5_D" cfsd/geometry rv tools/export_web3d.py | tar -x -C "$R5/maps-D"
+ln -s "$R5/robot-run/capture-01/d/build" "$R5/maps/scene/build"
+ln -s "$R5/robot-run/capture-01/d/web/index.json" "$R5/maps/demo/frames.json"
+(cd "$R5/maps-C" && PYTHONPATH="$R5/maps-D" "$R5_PY" -B -m cfsd.enhance.robot_maps \
+  "$R5/robot" "$R5/maps" "$R5/map-quality")
+```
+
+D/C 的独立 KITTI 道路短窗及 TUM 手持录包使用各自的固定输入与许可。 [KITTI](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/6713726fbb082ab544e92b2d177e1016c53b369d/reports/DIY-D/round5/road/README.md) · [C 的全量结果](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/014d9a9b063cb2a74510349d4e2675f5ac27368c/reports/DIY-C/round5/RESULT.md)

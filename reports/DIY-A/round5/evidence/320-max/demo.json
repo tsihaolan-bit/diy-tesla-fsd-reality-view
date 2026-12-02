@@ -1,0 +1,941 @@
+{
+  "schema_version": 1,
+  "sample": "synthetic",
+  "hardware": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_logical_cpus": 5,
+    "architecture": "x86_64",
+    "platform": "Linux",
+    "python": "3.12.14"
+  },
+  "input": "/workspace/scratch/diy-a-round5/front320",
+  "a_sha": "3589245c95f05b1b54c3624990eb3576c5e33c86",
+  "a_repro_clean": false,
+  "clock": "same-host CLOCK_MONOTONIC; capture clock and wall duration separate",
+  "peers": {
+    "B": "dcca8e231afd43c8f2036850275a4421e59e7412",
+    "D": "2ad89090f37d74dcb78c8d156aba5e3011bd09dd",
+    "E": "be6949d7fda82ce8318fed614706c7bbbc5c51af"
+  },
+  "profile": "default",
+  "settings": {
+    "voxel": 0.12,
+    "dpr": 0.55,
+    "viewport": [
+      800,
+      560
+    ],
+    "pace": "max",
+    "algorithm": "live",
+    "budget_seconds": 95,
+    "fault": "normal",
+    "record_operation": false,
+    "added_delay_ms": null,
+    "b_timed_feed": false,
+    "mapping_cameras": null,
+    "d_sample_limit": 12000,
+    "d_point_limit": 40000
+  },
+  "a_package_sha256": "12d46629f6f5c6952d8b462841b776531761c7b946d05eea512bf39378f6dd66",
+  "cases": [
+    {
+      "schema_version": 1,
+      "status": "passed",
+      "error": null,
+      "case": "synthetic-01",
+      "prefix_seconds": null,
+      "repeat": 1,
+      "stages": {
+        "unpack_stage": {
+          "start_ns": "3149046124795",
+          "exit_code": 0,
+          "end_ns": "3149074488007",
+          "elapsed_ms": 28.363
+        },
+        "b_sync": {
+          "start_ns": "3149074529369",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.sensors",
+            "build-recording",
+            "--manifest",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/capture/capture.json",
+            "--calibration",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/capture/calibration.json",
+            "--output",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/rig",
+            "--mode",
+            "diagnostic",
+            "--tolerance-ns",
+            "20000000"
+          ],
+          "cwd": "/workspace/scratch/diy-a-round5/320-max/peers/B",
+          "log": "b_sync.log",
+          "end_ns": "3149884076172",
+          "elapsed_ms": 809.547
+        },
+        "b_validate": {
+          "start_ns": "3149884138816",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.sensors",
+            "validate-recording",
+            "--data",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/rig"
+          ],
+          "cwd": "/workspace/scratch/diy-a-round5/320-max/peers/B",
+          "log": "b_validate.log",
+          "end_ns": "3150393834549",
+          "elapsed_ms": 509.696
+        },
+        "e_start": {
+          "start_ns": "3150395041145",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.viewer.serve",
+            "--offline",
+            "--port",
+            "0",
+            "--live-export",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/d",
+            "--b-capture",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/rig",
+            "--a-package",
+            "/workspace/scratch/diy-a-round5/320-max/a-package",
+            "--final-cutoff-ns",
+            "1800000013400000123"
+          ],
+          "log": "e_live_server.log",
+          "end_ns": "3150523950372",
+          "elapsed_ms": 128.909
+        },
+        "d_live": {
+          "start_ns": "3152671677096",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "/workspace/scratch/diy-a-repro/cfsd/repro/demo_worker.py",
+            "--rig",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/rig",
+            "--inbox",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/packets",
+            "--session",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/d",
+            "--pace",
+            "max",
+            "--voxel",
+            "0.12",
+            "--samples",
+            "12000",
+            "--points",
+            "40000",
+            "--camera",
+            "front",
+            "--b-checkout",
+            "/workspace/scratch/diy-a-round5/320-max/peers/B",
+            "--capture",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/capture",
+            "--fault",
+            "normal"
+          ],
+          "log": "d_live.log",
+          "cwd": "/workspace/scratch/diy-a-round5/320-max/peers/D",
+          "end_ns": "3156745344773",
+          "elapsed_ms": 4073.668
+        },
+        "e_catchup": {
+          "start_ns": "3156746994496",
+          "exit_code": 0,
+          "end_ns": "3165605807000",
+          "elapsed_ms": 8858.813
+        },
+        "e_camera_switch": {
+          "start_ns": "3165605820330",
+          "exit_code": 0,
+          "end_ns": "3177708301650",
+          "elapsed_ms": 12102.481
+        },
+        "e_catalog": {
+          "start_ns": "3178258817219",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.viewer.serve",
+            "--d-export",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/d",
+            "--b-capture",
+            "/workspace/scratch/diy-a-round5/320-max/synthetic-01/rig",
+            "--a-package",
+            "/workspace/scratch/diy-a-round5/320-max/a-package",
+            "--offline",
+            "--inspect"
+          ],
+          "cwd": "/workspace/scratch/diy-a-round5/320-max/peers/E",
+          "log": "catalog.json",
+          "end_ns": "3178487002477",
+          "elapsed_ms": 228.185
+        }
+      },
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 1078.346,
+        "fusion_ms": 1290.609,
+        "d_stream_wall_ms": 4073.668,
+        "offline_to_complete_scene_ms": 7579.677,
+        "last_input_to_final_geometry_ms": 3169.103,
+        "offline_to_first_viewer_frame_ms": 10633.541,
+        "first_pixel_lead_over_last_input_ms": -6222.967,
+        "last_input_to_catchup_ms": 12118.528,
+        "camera_switch_ms": 11014.558,
+        "unpack_stage_ms": 28.363,
+        "b_sync_ms": 809.547,
+        "e_start_ms": 128.909
+      },
+      "offline_start_ns": "3149046105711",
+      "input": {
+        "scene_id": "diy-b-turn-occlusion",
+        "source": "synthetic",
+        "source_snapshot_id": "synthetic-r4-320x240-front-short",
+        "capture_provenance": {
+          "acquisition": "procedural",
+          "container": "directory_sequence",
+          "nature": "synthetic"
+        },
+        "clock_domain": "diy_b_synthetic_sensor_ns",
+        "recording": null,
+        "recording_format": "4.0",
+        "original_checksums_sha256": "55602146ac4db4d8e8fad481097fe43ec0086d13595f210b662c0962ffc516e4",
+        "original_capture_sha256": "720666ba4a20ce3062a1ac990ef7371b4bb9722ce16b041ef8a872bc6e51f584",
+        "prefix_sha256": "f37072d89c00da35be5447fd5e6432804638fb97ebc32f79fa3d542e0ebba91d",
+        "source_frames_total": 30,
+        "prefix_seconds": null,
+        "source_nominal_duration_ns": "3000000000",
+        "capture_wall_duration_ns": null,
+        "capture_wall_metadata": null,
+        "capture_wall_clock_domain": null,
+        "capture_wall_basis": null,
+        "capture_wall_start_ns": null,
+        "capture_wall_end_ns": null,
+        "capture_wall_to_host_offset_ns": null,
+        "source_descriptor": {},
+        "source_variant": null,
+        "seed": null,
+        "window_origin_ns": "1799999999000000123",
+        "prefix_cutoff_ns": "1800000013400000123",
+        "earliest_exposure_ns": "1800000010500000123",
+        "latest_exposure_ns": "1800000013400000123",
+        "exposure_span_ns": "2900000000",
+        "camera_counts": {
+          "front": 30
+        },
+        "file_count": 62,
+        "resolutions": [
+          [
+            320,
+            240
+          ]
+        ]
+      },
+      "admission_selection": "diagnostic",
+      "admission": {
+        "schema_version": "2.0",
+        "mode": "diagnostic",
+        "published": true,
+        "capture_provenance": {
+          "acquisition": "procedural",
+          "container": "directory_sequence",
+          "nature": "synthetic",
+          "basis": "explicit"
+        },
+        "input_sha256": "f37072d89c00da35be5447fd5e6432804638fb97ebc32f79fa3d542e0ebba91d",
+        "readable_camera_ids": [
+          "front"
+        ],
+        "missing_camera_ids": [],
+        "multi_camera_synchronized": false,
+        "geometry_available": true,
+        "exact_groups": 0,
+        "tolerance_ns": "20000000",
+        "native_loader": {
+          "master_groups": 30,
+          "comparable_multicamera_groups": 0,
+          "exact_only": 0,
+          "native_only": 0
+        },
+        "skew_candidates": {},
+        "rejection_reasons": {}
+      },
+      "rig_observations_sha256": "06310a9f7913a7deeade9956a5aa91b943eca93a78f8ecf4c955226f58434b28",
+      "wait_screen_seen_ns": "3152638759491",
+      "e_adapter": "E native live session with Spark pixel checks",
+      "sampled_d_peak_rss_kib": 38640,
+      "browser_paint_events": [
+        {
+          "type": "geometry_first_paint",
+          "elapsed_ms": 7245.200000000186,
+          "index": 0,
+          "clock_domain": "diy_b_synthetic_sensor_ns",
+          "cutoff_ns": "1800000010500000123",
+          "geometry_id": "synthetic-r4-320x240-front-short@1800000010500000123",
+          "geometry_cutoff_ns": "1800000010500000123",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "front-0115",
+          "captured_at_ns": "1800000010500000123",
+          "view": "follow",
+          "selected_elapsed_ms": 1568,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 1519.2000000001863,
+            "http_headers_ms": 1560.2000000001863,
+            "http_parsed_ms": 1561.6000000000931,
+            "cold_renderer": true,
+            "original_decoded_ms": 1616.3999999999069,
+            "frame_prepared_ms": 6334.800000000279,
+            "static_init_started_ms": 2302.4998046876863,
+            "static_decoded_ms": 2990.4998046876863,
+            "renderer_started_ms": 1574.3999999999069,
+            "renderer_ready_ms": 3022
+          },
+          "changed_pixels": 1041,
+          "width": 198,
+          "height": 123,
+          "static_splats": 2837,
+          "eye": [
+            -11.65609205415383,
+            8,
+            2.85228294968994
+          ],
+          "camera": "tesla",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000010500000123",
+          "local_pose": {
+            "eye": [
+              -12.000000000000002,
+              8,
+              2.2065682614424986e-15
+            ],
+            "target": [
+              7.999999999999999,
+              0,
+              -1.0408340855860843e-16
+            ]
+          },
+          "anchor": "vehicle",
+          "received_elapsed_ms": 1564.5,
+          "host_observed_ns": "3159679647128"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 7251.100000000093,
+          "index": 0,
+          "clock_domain": "diy_b_synthetic_sensor_ns",
+          "cutoff_ns": "1800000010500000123",
+          "geometry_id": "synthetic-r4-320x240-front-short@1800000010500000123",
+          "geometry_cutoff_ns": "1800000010500000123",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "front-0115",
+          "captured_at_ns": "1800000010500000123",
+          "view": "follow",
+          "selected_elapsed_ms": 1568,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 1519.2000000001863,
+            "http_headers_ms": 1560.2000000001863,
+            "http_parsed_ms": 1561.6000000000931,
+            "cold_renderer": true,
+            "original_decoded_ms": 1616.3999999999069,
+            "frame_prepared_ms": 6334.800000000279,
+            "static_init_started_ms": 2302.4998046876863,
+            "static_decoded_ms": 2990.4998046876863,
+            "renderer_started_ms": 1574.3999999999069,
+            "renderer_ready_ms": 3022
+          },
+          "changed_pixels": 1041,
+          "width": 198,
+          "height": 123,
+          "static_splats": 2837,
+          "eye": [
+            -11.65609205415383,
+            8,
+            2.85228294968994
+          ],
+          "camera": "tesla",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000010500000123",
+          "local_pose": {
+            "eye": [
+              -12.000000000000002,
+              8,
+              2.2065682614424986e-15
+            ],
+            "target": [
+              7.999999999999999,
+              0,
+              -1.0408340855860843e-16
+            ]
+          },
+          "anchor": "vehicle",
+          "received_elapsed_ms": 1564.5,
+          "host_observed_ns": "3159681864636"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 13146.5,
+          "index": 29,
+          "clock_domain": "diy_b_synthetic_sensor_ns",
+          "cutoff_ns": "1800000013400000123",
+          "geometry_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+          "geometry_cutoff_ns": "1800000013400000123",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "front-0144",
+          "captured_at_ns": "1800000013400000123",
+          "view": "follow",
+          "selected_elapsed_ms": 7252.300000000279,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 6321.700000000186,
+            "http_headers_ms": 6369.600000000093,
+            "http_parsed_ms": 6376.600000000093,
+            "cold_renderer": true,
+            "original_decoded_ms": 7334.899999999907,
+            "frame_prepared_ms": 10801.700000000186,
+            "static_init_started_ms": 7898,
+            "static_decoded_ms": 8158.799999999814,
+            "renderer_started_ms": 7269.800000000279,
+            "renderer_ready_ms": 8188.100000000093
+          },
+          "changed_pixels": 1946,
+          "width": 198,
+          "height": 123,
+          "static_splats": 9570,
+          "eye": [
+            -9.533066835256196,
+            8,
+            5.61103389877858
+          ],
+          "camera": "tesla",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+          "local_pose": {
+            "eye": [
+              -12.000000000000005,
+              8,
+              2.220446049250313e-15
+            ],
+            "target": [
+              8,
+              0,
+              1.1102230246251565e-15
+            ]
+          },
+          "anchor": "vehicle",
+          "received_elapsed_ms": 6376.700000000186,
+          "host_observed_ns": "3165575207712"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 24155.399999999907,
+          "index": 29,
+          "clock_domain": "diy_b_synthetic_sensor_ns",
+          "cutoff_ns": "1800000013400000123",
+          "geometry_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+          "geometry_cutoff_ns": "1800000013400000123",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "front-0144",
+          "captured_at_ns": "1800000013400000123",
+          "view": "side",
+          "selected_elapsed_ms": 13278.80000000028,
+          "view_input_elapsed_ms": 13278.30000000028,
+          "stages": {
+            "request_started_ms": 6321.700000000186,
+            "http_headers_ms": 6369.600000000093,
+            "http_parsed_ms": 6376.600000000093,
+            "cold_renderer": false,
+            "frame_prepared_ms": 13739.30000000028,
+            "original_decoded_ms": 13749.200000000186
+          },
+          "changed_pixels": 4798,
+          "width": 198,
+          "height": 123,
+          "static_splats": 9570,
+          "eye": [
+            3.2392115401680983,
+            4.499999999999999,
+            9.83819667074147
+          ],
+          "camera": "side",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+          "local_pose": {
+            "eye": [
+              -2.999999999999999,
+              4.499999999999999,
+              10
+            ],
+            "target": [
+              3,
+              0.5,
+              -2.220446049250313e-16
+            ]
+          },
+          "anchor": "vehicle",
+          "received_elapsed_ms": 6376.700000000186,
+          "host_observed_ns": "3176601925020"
+        },
+        {
+          "type": "view_switch_drawn",
+          "elapsed_ms": 24159.200000000186,
+          "index": 29,
+          "clock_domain": "diy_b_synthetic_sensor_ns",
+          "cutoff_ns": "1800000013400000123",
+          "geometry_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+          "geometry_cutoff_ns": "1800000013400000123",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "front-0144",
+          "captured_at_ns": "1800000013400000123",
+          "view": "side",
+          "selected_elapsed_ms": 13278.80000000028,
+          "view_input_elapsed_ms": 13278.30000000028,
+          "stages": {
+            "request_started_ms": 6321.700000000186,
+            "http_headers_ms": 6369.600000000093,
+            "http_parsed_ms": 6376.600000000093,
+            "cold_renderer": false,
+            "frame_prepared_ms": 13739.30000000028,
+            "original_decoded_ms": 13749.200000000186
+          },
+          "changed_pixels": 4798,
+          "width": 198,
+          "height": 123,
+          "static_splats": 9570,
+          "eye": [
+            3.2392115401680983,
+            4.499999999999999,
+            9.83819667074147
+          ],
+          "camera": "side",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+          "local_pose": {
+            "eye": [
+              -2.999999999999999,
+              4.499999999999999,
+              10
+            ],
+            "target": [
+              3,
+              0.5,
+              -2.220446049250313e-16
+            ]
+          },
+          "anchor": "vehicle",
+          "received_elapsed_ms": 6376.700000000186,
+          "host_observed_ns": "3176613012695"
+        }
+      ],
+      "first_geometry": {
+        "event": "applied",
+        "host_ns": "3153750023315",
+        "sequence": 0,
+        "cutoff_ns": "1800000010500000123",
+        "snapshot": {
+          "path": "s00000",
+          "observation_cutoff_ns": "1800000010500000123",
+          "snapshot_id": "synthetic-r4-320x240-front-short@1800000010500000123"
+        },
+        "has_snapshot": true,
+        "sampled": 12000,
+        "valid_measurements": 67935,
+        "discarded_samples": 55935,
+        "evicted_voxels": 0,
+        "static_points": 2837,
+        "fusion_ms": 25.897009999880538,
+        "decode_backproject_ms": 49.70777200014709,
+        "build_export_ms": 311.9406219998382,
+        "packed_voxel_keys": false,
+        "peak_rss_kib": 43388,
+        "coverage": {
+          "follow": 0.029700520833333334
+        },
+        "wall_ms": 411.5752259999681,
+        "ready_unix_ns": "1796172892418390112",
+        "packet_arrival_ns": "3153331784443"
+      },
+      "last_input": {
+        "event": "arrival",
+        "host_ns": "3155693058501",
+        "sequence": 29,
+        "observation_cutoff_ns": "1800000013400000123",
+        "arrival_ns": "3153456680045",
+        "scheduled_host_ns": "3153456353764",
+        "queued": 1,
+        "source_frame_ids": [
+          "front-0144"
+        ],
+        "primary_missing": false,
+        "sent_ns": "3153456353764",
+        "planned_receive_ns": "3153456353764",
+        "duplicate": false
+      },
+      "final_geometry": {
+        "event": "applied",
+        "host_ns": "3156625782751",
+        "sequence": 29,
+        "cutoff_ns": "1800000013400000123",
+        "snapshot": {
+          "path": "s00029",
+          "observation_cutoff_ns": "1800000013400000123",
+          "snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123"
+        },
+        "has_snapshot": true,
+        "sampled": 12000,
+        "valid_measurements": 72276,
+        "discarded_samples": 60276,
+        "evicted_voxels": 0,
+        "static_points": 9570,
+        "fusion_ms": 40.290197000103944,
+        "decode_backproject_ms": 7.554837000043335,
+        "build_export_ms": 849.364702999992,
+        "packed_voxel_keys": false,
+        "peak_rss_kib": 43388,
+        "coverage": {
+          "follow": 0.06829427083333334
+        },
+        "wall_ms": 931.7358139996941,
+        "ready_unix_ns": "1796172895294158343",
+        "packet_arrival_ns": "3153456680045"
+      },
+      "d_summary": {
+        "received_batches": 30,
+        "applied_batches": 30,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "missing_primary": 0,
+        "snapshots": 2,
+        "queue_peak": 1,
+        "max_process_rss_kib": 43388,
+        "input_schedule_span_ms": 124.896,
+        "direct_source_origin": "1800000010500000123",
+        "d_fusion_total_ms": 1290.609,
+        "discarded_samples": 1752318,
+        "evicted_voxels": 0
+      },
+      "first_valid_pixels": {
+        "type": "geometry_first_paint",
+        "elapsed_ms": 7245.200000000186,
+        "index": 0,
+        "clock_domain": "diy_b_synthetic_sensor_ns",
+        "cutoff_ns": "1800000010500000123",
+        "geometry_id": "synthetic-r4-320x240-front-short@1800000010500000123",
+        "geometry_cutoff_ns": "1800000010500000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-0115",
+        "captured_at_ns": "1800000010500000123",
+        "view": "follow",
+        "selected_elapsed_ms": 1568,
+        "view_input_elapsed_ms": null,
+        "stages": {
+          "request_started_ms": 1519.2000000001863,
+          "http_headers_ms": 1560.2000000001863,
+          "http_parsed_ms": 1561.6000000000931,
+          "cold_renderer": true,
+          "original_decoded_ms": 1616.3999999999069,
+          "frame_prepared_ms": 6334.800000000279,
+          "static_init_started_ms": 2302.4998046876863,
+          "static_decoded_ms": 2990.4998046876863,
+          "renderer_started_ms": 1574.3999999999069,
+          "renderer_ready_ms": 3022
+        },
+        "changed_pixels": 1041,
+        "width": 198,
+        "height": 123,
+        "static_splats": 2837,
+        "eye": [
+          -11.65609205415383,
+          8,
+          2.85228294968994
+        ],
+        "camera": "tesla",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000010500000123",
+        "local_pose": {
+          "eye": [
+            -12.000000000000002,
+            8,
+            2.2065682614424986e-15
+          ],
+          "target": [
+            7.999999999999999,
+            0,
+            -1.0408340855860843e-16
+          ]
+        },
+        "anchor": "vehicle",
+        "received_elapsed_ms": 1564.5,
+        "host_observed_ns": "3159679647128"
+      },
+      "final_valid_pixels": {
+        "type": "view_drawn",
+        "elapsed_ms": 13146.5,
+        "index": 29,
+        "clock_domain": "diy_b_synthetic_sensor_ns",
+        "cutoff_ns": "1800000013400000123",
+        "geometry_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+        "geometry_cutoff_ns": "1800000013400000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-0144",
+        "captured_at_ns": "1800000013400000123",
+        "view": "follow",
+        "selected_elapsed_ms": 7252.300000000279,
+        "view_input_elapsed_ms": null,
+        "stages": {
+          "request_started_ms": 6321.700000000186,
+          "http_headers_ms": 6369.600000000093,
+          "http_parsed_ms": 6376.600000000093,
+          "cold_renderer": true,
+          "original_decoded_ms": 7334.899999999907,
+          "frame_prepared_ms": 10801.700000000186,
+          "static_init_started_ms": 7898,
+          "static_decoded_ms": 8158.799999999814,
+          "renderer_started_ms": 7269.800000000279,
+          "renderer_ready_ms": 8188.100000000093
+        },
+        "changed_pixels": 1946,
+        "width": 198,
+        "height": 123,
+        "static_splats": 9570,
+        "eye": [
+          -9.533066835256196,
+          8,
+          5.61103389877858
+        ],
+        "camera": "tesla",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+        "local_pose": {
+          "eye": [
+            -12.000000000000005,
+            8,
+            2.220446049250313e-15
+          ],
+          "target": [
+            8,
+            0,
+            1.1102230246251565e-15
+          ]
+        },
+        "anchor": "vehicle",
+        "received_elapsed_ms": 6376.700000000186,
+        "host_observed_ns": "3165575207712"
+      },
+      "first_pixels_before_last_input": false,
+      "first_pixels_from_first_chunk": true,
+      "camera_switch": {
+        "type": "view_switch_drawn",
+        "elapsed_ms": 24159.200000000186,
+        "index": 29,
+        "clock_domain": "diy_b_synthetic_sensor_ns",
+        "cutoff_ns": "1800000013400000123",
+        "geometry_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+        "geometry_cutoff_ns": "1800000013400000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-0144",
+        "captured_at_ns": "1800000013400000123",
+        "view": "side",
+        "selected_elapsed_ms": 13278.80000000028,
+        "view_input_elapsed_ms": 13278.30000000028,
+        "stages": {
+          "request_started_ms": 6321.700000000186,
+          "http_headers_ms": 6369.600000000093,
+          "http_parsed_ms": 6376.600000000093,
+          "cold_renderer": false,
+          "frame_prepared_ms": 13739.30000000028,
+          "original_decoded_ms": 13749.200000000186
+        },
+        "changed_pixels": 4798,
+        "width": 198,
+        "height": 123,
+        "static_splats": 9570,
+        "eye": [
+          3.2392115401680983,
+          4.499999999999999,
+          9.83819667074147
+        ],
+        "camera": "side",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+        "local_pose": {
+          "eye": [
+            -2.999999999999999,
+            4.499999999999999,
+            10
+          ],
+          "target": [
+            3,
+            0.5,
+            -2.220446049250313e-16
+          ]
+        },
+        "anchor": "vehicle",
+        "received_elapsed_ms": 6376.700000000186
+      },
+      "final_interaction_event": {
+        "type": "final_snapshot_interaction_ready",
+        "elapsed_ms": 24159.5,
+        "index": 29,
+        "clock_domain": "diy_b_synthetic_sensor_ns",
+        "cutoff_ns": "1800000013400000123",
+        "geometry_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+        "geometry_cutoff_ns": "1800000013400000123",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "front-0144",
+        "captured_at_ns": "1800000013400000123",
+        "view": "side",
+        "selected_elapsed_ms": 13278.80000000028,
+        "view_input_elapsed_ms": 13278.30000000028,
+        "stages": {
+          "request_started_ms": 6321.700000000186,
+          "http_headers_ms": 6369.600000000093,
+          "http_parsed_ms": 6376.600000000093,
+          "cold_renderer": false,
+          "frame_prepared_ms": 13739.30000000028,
+          "original_decoded_ms": 13749.200000000186
+        },
+        "changed_pixels": 4798,
+        "width": 198,
+        "height": 123,
+        "static_splats": 9570,
+        "eye": [
+          3.2392115401680983,
+          4.499999999999999,
+          9.83819667074147
+        ],
+        "camera": "side",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123",
+        "local_pose": {
+          "eye": [
+            -2.999999999999999,
+            4.499999999999999,
+            10
+          ],
+          "target": [
+            3,
+            0.5,
+            -2.220446049250313e-16
+          ]
+        },
+        "anchor": "vehicle",
+        "received_elapsed_ms": 6376.700000000186
+      },
+      "e_live_status": {
+        "live": true,
+        "realtime": true,
+        "transport_lost": false,
+        "final_ready": true,
+        "renderer_cache": 2,
+        "event_cache": 12,
+        "discarded": 0,
+        "sequence": 29,
+        "latest_cutoff_ns": "1800000013400000123"
+      },
+      "verified_original": {
+        "camera_id": "front",
+        "frame_id": "front-0144",
+        "exposure_ns": "1800000013400000123",
+        "clock_domain": "diy_b_synthetic_sensor_ns",
+        "rgb_sha256": "bb12ab5fb6afcd1b59e0523362c5a5853a32aec19544a49bb36d432b7965072d",
+        "display_rgba_sha256": "27e8dc012bd17f082a17f33b20a7c6a7ab89c338edb9082c65ba5a6bc37954f2",
+        "geometry_cutoff_ns": "1800000013400000123",
+        "replay_cutoff_ns": "1800000013400000123"
+      },
+      "service_shutdown_code": -15,
+      "index": "d/web/index.json",
+      "index_sha256": "5a355b0abf95f0d0ed4df31ce0e180009e7b14fd54cf55c932750c962d16f33e",
+      "snapshots": [
+        {
+          "path": "s00000",
+          "observation_cutoff_ns": "1800000010500000123",
+          "snapshot_id": "synthetic-r4-320x240-front-short@1800000010500000123"
+        },
+        {
+          "path": "s00029",
+          "observation_cutoff_ns": "1800000013400000123",
+          "snapshot_id": "synthetic-r4-320x240-front-short@1800000013400000123"
+        }
+      ],
+      "catalog_sha256": "62763443128350f23fb87d6037236574fcc5da9e004a1f4671727a15b25eb9ff",
+      "offline_end_ns": "3178488199311",
+      "browser": {
+        "errors": [],
+        "external_requests": [],
+        "request_failures": [],
+        "chromium": "156.0.8078.79"
+      },
+      "partial_counts": {
+        "arrival": 30,
+        "applied": 30
+      },
+      "observed_d_peak_rss_kib": 43388,
+      "replay_file_count": 393,
+      "replay_inventory_sha256": "6f021f4d2f8dae6e0651f9b878d90da2600344d0e516bf5f7470db95665ada92"
+    }
+  ],
+  "first_ms": {
+    "first_geometry_from_fusion_ms": 1078.346,
+    "fusion_ms": 1290.609,
+    "d_stream_wall_ms": 4073.668,
+    "offline_to_complete_scene_ms": 7579.677,
+    "last_input_to_final_geometry_ms": 3169.103,
+    "offline_to_first_viewer_frame_ms": 10633.541,
+    "first_pixel_lead_over_last_input_ms": -6222.967,
+    "last_input_to_catchup_ms": 12118.528,
+    "camera_switch_ms": 11014.558,
+    "unpack_stage_ms": 28.363,
+    "b_sync_ms": 809.547,
+    "e_start_ms": 128.909
+  },
+  "median_ms": {
+    "b_sync_ms": 809.547,
+    "camera_switch_ms": 11014.558,
+    "d_stream_wall_ms": 4073.668,
+    "e_start_ms": 128.909,
+    "first_geometry_from_fusion_ms": 1078.346,
+    "first_pixel_lead_over_last_input_ms": -6222.967,
+    "fusion_ms": 1290.609,
+    "last_input_to_catchup_ms": 12118.528,
+    "last_input_to_final_geometry_ms": 3169.103,
+    "offline_to_complete_scene_ms": 7579.677,
+    "offline_to_first_viewer_frame_ms": 10633.541,
+    "unpack_stage_ms": 28.363
+  }
+}

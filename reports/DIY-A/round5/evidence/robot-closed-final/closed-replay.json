@@ -1,0 +1,65 @@
+{
+  "status": "failed",
+  "error": "E closed before bind. See e_server.log",
+  "views": [],
+  "stages": {
+    "closed_catalog": {
+      "start_ns": "3428054874542",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round5/final-peers/replay/capture-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round5/final-peers/replay/capture-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-a-round5/final-peers/replay/a-package",
+        "--offline",
+        "--inspect"
+      ],
+      "cwd": "/workspace/scratch/diy-a-round5/final-peers/replay/peers/E",
+      "log": "closed_catalog.log",
+      "end_ns": "3428307795015",
+      "elapsed_ms": 252.92
+    },
+    "e_start": {
+      "start_ns": "3428314754460",
+      "exit_code": 1,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--d-export",
+        "/workspace/scratch/diy-a-round5/final-peers/replay/capture-01/d",
+        "--b-capture",
+        "/workspace/scratch/diy-a-round5/final-peers/replay/capture-01/rig",
+        "--a-package",
+        "/workspace/scratch/diy-a-round5/final-peers/replay/a-package",
+        "--offline",
+        "--port",
+        "0"
+      ],
+      "log": "e_server.log",
+      "error": "E closed before bind. See e_server.log",
+      "end_ns": "3428493224646",
+      "elapsed_ms": 178.47
+    }
+  },
+  "errors": [],
+  "request_failures": [],
+  "external_requests": [],
+  "input_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+  "geometry_index_sha256": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+  "d_final_snapshot": "rtabmap-az3-60s-30s@1368730093379422240",
+  "peers": {
+    "B": "dcca8e231afd43c8f2036850275a4421e59e7412",
+    "D": "2ad89090f37d74dcb78c8d156aba5e3011bd09dd",
+    "E": "5a56f957273922d3e5ea8e4bce3e8a9b521df60e"
+  },
+  "live_run_status": "failed",
+  "service_shutdown_code": 1
+}

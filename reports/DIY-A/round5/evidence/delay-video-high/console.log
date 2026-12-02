@@ -1,0 +1,6 @@
+Task was destroyed but it is pending!
+task: <Task cancelling name='Task-496' coro=<create_task_and_ignore_exception.<locals>._ignore_exception() done, defined at /workspace/scratch/diy-a-round4/venv/lib/python3.12/site-packages/playwright/_impl/_helper.py:397> wait_for=<Future finished result=None>>
+Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+{"case": "synthetic-01", "status": "passed", "error": null, "metrics_ms": {"first_geometry_from_fusion_ms": 3579.017, "fusion_ms": 11298.939, "d_stream_wall_ms": 33773.931, "offline_to_complete_scene_ms": 41257.476, "last_input_to_final_geometry_ms": 704.547, "offline_to_first_viewer_frame_ms": 17315.907, "first_pixel_lead_over_last_input_ms": 23237.022, "last_input_to_catchup_ms": 11134.905, "camera_switch_ms": 6133.63, "unpack_stage_ms": 541.732, "b_sync_ms": 2605.202, "e_start_ms": 127.816}}

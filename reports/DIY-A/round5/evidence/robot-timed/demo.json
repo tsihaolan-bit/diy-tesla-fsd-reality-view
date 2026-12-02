@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "sample": "capture",
+  "hardware": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_logical_cpus": 5,
+    "architecture": "x86_64",
+    "platform": "Linux",
+    "python": "3.12.14"
+  },
+  "input": "/workspace/scratch/diy-a-round5/robot/observed",
+  "a_sha": "e0dbbada6b6e899295dc33bd0c4cb894ece61a15",
+  "a_repro_clean": true,
+  "clock": "same-host CLOCK_MONOTONIC; capture clock and wall duration separate",
+  "peers": {
+    "B": "fc6f12640153fb78994b221aff4d00dba42a335d",
+    "D": "f231fb4182815c5bf82f84d8bf52e11e599b11ab",
+    "E": "e311c46a6f046712be8c022b0aa36ee30c526c41"
+  },
+  "profile": "default",
+  "settings": {
+    "voxel": 0.08,
+    "dpr": 0.55,
+    "viewport": [
+      800,
+      560
+    ],
+    "pace": "source",
+    "algorithm": "live",
+    "budget_seconds": 100,
+    "fault": "normal",
+    "record_operation": false,
+    "added_delay_ms": null,
+    "b_timed_feed": true,
+    "mapping_cameras": null,
+    "d_sample_limit": 12000,
+    "d_point_limit": 40000
+  },
+  "a_package_sha256": "12d46629f6f5c6952d8b462841b776531761c7b946d05eea512bf39378f6dd66",
+  "cases": [
+    {
+      "schema_version": 1,
+      "status": "failed",
+      "error": "Unexpected observation resource field: support_path",
+      "case": "capture-01",
+      "prefix_seconds": null,
+      "repeat": 1,
+      "stages": {
+        "unpack_stage": {
+          "start_ns": "1428358678644",
+          "exit_code": 1,
+          "error": "Unexpected observation resource field: support_path",
+          "end_ns": "1428383152069",
+          "elapsed_ms": 24.473
+        }
+      },
+      "metrics_ms": {
+        "unpack_stage_ms": 24.473
+      },
+      "offline_start_ns": "1428358660061",
+      "offline_end_ns": "1428383535921",
+      "browser": {
+        "errors": [],
+        "external_requests": [],
+        "request_failures": []
+      }
+    }
+  ],
+  "first_ms": {
+    "unpack_stage_ms": 24.473
+  },
+  "median_ms": {}
+}
