@@ -1,7 +1,9 @@
 """Feed one observable, bounded D session from an archived B observation rig."""
 
 import argparse
+from contextlib import nullcontext
 import hashlib
+from inspect import signature
 import json
 import queue
 import subprocess
@@ -55,19 +57,29 @@ def run_native(args):
     ) as producer:
         try:
             emit("producer_started", argv=cmd, log="b_feed.log")
-            consume_native(args, producer)
+            if args.warm_export:
+                from cfsd.geometry.export_worker import worker
+                exporter = worker()
+            else:
+                exporter = nullcontext()
+            with exporter as export:
+                consume_native(args, producer, export)
         finally:
             if producer.poll() is None:
                 producer.terminate()
 
 
-def consume_native(args, producer):
+def consume_native(args, producer, exporter=None):
     out_of_order = {}
     expected = duplicates = delivered = 0
+    supports_readiness = "available_at_ns" in signature(apply).parameters
 
     def apply_one(item):
-        path, seq, received = item
-        reply = apply(args.session, path, voxel=args.voxel, samples=args.samples, points=args.points)
+        path, seq, received, ready = item
+        options = {"available_at_ns": ready} if supports_readiness else {}
+        if exporter is not None:
+            options["exporter"] = exporter
+        reply = apply(args.session, path, voxel=args.voxel, samples=args.samples, points=args.points, **options)
         if reply.get("sequence") != seq:
             raise ValueError(f"D returned a different sequence: {reply}")
         if seq < expected:
@@ -104,13 +116,14 @@ def consume_native(args, producer):
         if hashlib.sha256(packet).hexdigest() != chunk["assets_sha256"][chunk["d_geometry_packet"]]:
             raise ValueError("B geometry packet hash mismatch")
         seq = json.loads(packet)["sequence"]
+        item = path, seq, received, receipt["capture_ready_ns"]
         if seq > expected:
             if seq in out_of_order or len(out_of_order) >= QUEUE_LIMIT:
                 raise ValueError("Exceeded the bounded out-of-order buffer")
-            out_of_order[seq] = path, seq, received
+            out_of_order[seq] = item
             emit("buffered_out_of_order", sequence=seq, waiting_for=expected)
             continue
-        apply_one((path, seq, received))
+        apply_one(item)
         if seq < expected:
             duplicates += 1
             continue
@@ -203,5 +216,6 @@ if __name__ == "__main__":
     parser.add_argument("--capture", type=Path)
     parser.add_argument("--fault", default="normal")
     parser.add_argument("--delay-ms", type=int)
+    parser.add_argument("--warm-export", action="store_true")
     args = parser.parse_args()
     (run_native if args.b_checkout else run)(args)

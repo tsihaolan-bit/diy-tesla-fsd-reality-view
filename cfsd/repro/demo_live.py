@@ -37,11 +37,17 @@ def high_water_rss(pid):
 
 
 def observer_command(args, case):
-    rig = read_json(case / "rig/observations.json")
-    selected = None if native_producer(args) else (args.cameras or [args.front_camera])
-    cutoff = max(max(int(frame["timestamp_ns"]), int(frame["depth_timestamp_ns"]))
-                 for frame in rig["observations"] if frame.get("depth_timestamp_ns")
-                 and (not selected or frame["camera_id"] in selected))
+    if native_producer(args):
+        capture = read_json(case / "capture/capture.json")
+        fields = ("timestamp_ns", "depth_timestamp_ns", "lidar_timestamp_ns", "pose_timestamp_ns")
+        cutoff = max(int(row[field]) for row in capture["frames"] if row.get("depth_path")
+                     for field in fields if row.get(field) is not None)
+    else:
+        rig = read_json(case / "rig/observations.json")
+        selected = args.cameras or [args.front_camera]
+        cutoff = max(max(int(frame["timestamp_ns"]), int(frame["depth_timestamp_ns"]))
+                     for frame in rig["observations"] if frame.get("depth_timestamp_ns")
+                     and frame["camera_id"] in selected)
     return [sys.executable, "-B", "-m", "cfsd.viewer.serve", "--offline", "--port", "0",
             "--live-export", case / "d", "--b-capture", case / "rig",
             "--a-package", args.root / "a-package", "--final-cutoff-ns", cutoff]
@@ -123,8 +129,10 @@ def watched_session(args, case, report, page, origin, browser):
         cmd += ["--b-checkout", args.root / "peers/B", "--capture", case / "capture", "--fault", args.fault]
         if args.delay_ms is not None:
             cmd += ["--delay-ms", args.delay_ms]
+        if args.warm_export:
+            cmd += ["--warm-export"]
     elif args.fault != "normal" or args.delay_ms is not None:
-        raise ValueError("Transport simulation needs B's native synthetic timed replay")
+        raise ValueError("Transport simulation needs B's native timed replay")
     cmd = list(map(str, cmd))
     path = case / "d_live.log"
     anchor = None
@@ -141,7 +149,7 @@ def watched_session(args, case, report, page, origin, browser):
                     if time.monotonic() >= deadline:
                         entry["exit_code"] = 124
                         raise TimeoutError(f"D live exceeded {args.budget_seconds}s. See {path.name}")
-                    if args.delay_ms is not None:
+                    if args.delay_ms is not None and not args.defer_history:
                         anchor = anchor or source_anchor(case)
                         if anchor is not None:
                             exercise_history(page, report, anchor)
@@ -187,6 +195,8 @@ def watched_session(args, case, report, page, origin, browser):
         last_input_to_final_geometry_ms=delta(last_input, final["host_ns"]),
     )
     final_identity = final["snapshot"]["snapshot_id"]
+    if args.delay_ms is not None:
+        report["sender_origin_ns"] = arrivals[0]["sent_ns"]
     with phase(report, "e_catchup"):
         wait_until(page, """identity => window.diySyncReplay?.events().some(e =>
             e.type === "view_drawn" && e.geometry_id === identity && e.changed_pixels > 0)""",
@@ -223,6 +233,7 @@ def watched_session(args, case, report, page, origin, browser):
         if ready["geometry_id"] != final_identity or ready["rendered_snapshot_id"] != final_identity:
             raise ValueError("E did not confirm final snapshot interaction")
         report["final_interaction_event"] = ready
+        report["metrics_ms"]["offline_to_final_interactive_ms"] = delta(report["offline_start_ns"], time.monotonic_ns())
         report["e_live_status"] = page.evaluate("window.diySyncReplay.liveStatus()")
         scene = page.evaluate("async () => (await (await fetch('/live.json')).json()).scene")
         b_frames, rig = rig_frames(case)
@@ -237,7 +248,7 @@ def watched_session(args, case, report, page, origin, browser):
     if args.delay_ms is not None:
         report["latency"] = align_arrivals(arrivals, delivered, snapshots, args.delay_ms)
         operation = report.get("history_operation", {})
-        if "resumed_host_ns" not in operation or "side" not in operation:
+        if not args.defer_history and ("resumed_host_ns" not in operation or "side" not in operation):
             raise ValueError("The scripted side switch and resume were not proven; see history_operation")
     if browser["external_requests"] or browser["request_failures"] or browser["errors"]:
         raise ValueError("Live Viewer recorded errors or unexpected network traffic")
@@ -262,7 +273,7 @@ def run_live(args, case, seconds, repeat, *, stage_input):
                 attach(page, browser_report, origin)
                 if args.record_operation:
                     from .demo_live_video import record_live
-                    with record_live(page, case, report):
+                    with record_live(page, case, report, history_after_input=args.defer_history):
                         watched_session(args, case, report, page, origin, browser_report)
                 else:
                     watched_session(args, case, report, page, origin, browser_report)
