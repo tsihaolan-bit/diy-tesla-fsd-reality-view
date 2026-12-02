@@ -16,6 +16,7 @@ def render(work, exe, project):
 SEQUENCE "hybrid native"
 --pipeline 3
 --dlssEnable 0
+--updateData
 --sequenceframes 8
 SEQUENCE "capture native"
 --saveImageBuffer 0
@@ -23,6 +24,7 @@ SEQUENCE "capture native"
 --sequenceframes 2
 SEQUENCE "enable DLSS ray reconstruction"
 --dlssEnable 1
+--updateData
 --sequenceframes 12
 SEQUENCE "capture RR guides and output"
 --saveImageBuffer -1

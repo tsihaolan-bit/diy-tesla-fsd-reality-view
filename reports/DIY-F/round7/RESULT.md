@@ -68,3 +68,19 @@ $env:OPENBLAS_NUM_THREADS = '1'
 **原生渲染已出图。** NVIDIA 官方 Windows 包 vkgs-2026.2.12 的 ZIP SHA-256 为 `8f2c145bd26879ef3c8648e63d5cd57166aff88a83d936dfaab9ecb46eccac8c`。全传感器补色前地图的同机位有 1920×1080 光栅原生、1280×720 光栅输入双线性放大、1280×720 混合渲染 RR 开关图。E 工程包含静态层和当前物体层；原版网页的自车、轨迹带和背景合成不在该工程中。GPU 时间 P50/P95、动态层跨帧运动和车尾拖影尚无可引用结果。
 
 **独立 DLSS SR Quality 尚未实测通过。** 现有可执行程序公开的是 DLSS Denoiser 开关；源码复用 NGX 的 DLSSD 创建/评估入口。单独的 SR 需要相应的 NGX 创建/评估、匹配的颜色/深度/运动矢量与曝光、抖动、切镜重置，以及连续帧动态物体的历史对应。已完成的开关图不充当独立 SR 画质或速度结论。帧生成未测。[NVIDIA 样例](https://github.com/nvpro-samples/vk_gaussian_splatting) · [NVIDIA DLSS SDK](https://github.com/NVIDIA/DLSS)
+
+## 补色地图的 DLSS 实测
+
+**光线重建开关已在补色后的自建地图上跑通。** 同一 Vulkan 进程、同一混合渲染管线、同一 SPZ、同一个 2.000 秒插值侧视机位，关闭和打开 RR 均得到可见画面。两图输出均为 1280×720；启用后导出的颜色、反照率、深度、法线和运动矢量缓冲均为 853×480。日志记录 `DLSS_ENABLED = 1` 和图像写出。首次切换未触发管线重建，开启后主图全黑；按样例加入 `--updateData` 后解决。仅设置开关和载入 DLL 均不足以单独说明画面成功。
+
+本机私有目录 `rr-color-final` 保存完整 compare.cfg、renderer.log、off_main.png、on_main.png、on_dlss_*.png 以及 RR-compare.jpg。两张最终图 RGB8 平均绝对差为 0.498/255。该数描述两个输出之差，不能代表准确率。该机位的近处缺面在两侧均可见。此次静态暂停曝光没有车辆运动历史，无法判断车尾拖影、标线闪烁、交互延迟或性能收益。GPU 总帧时间 P50/P95、建图显存峰值未测。首次多进程分档探测在 70 秒启动限时中断；本节数据来自随后成功的单进程对照。
+
+```powershell
+$exe = (Get-ChildItem "$W/vk" -Recurse -Filter vk_gaussian_splatting.exe | Select-Object -First 1).FullName
+& $P -B "$W/E/bind.py" "$W/site/color-locked" "$W/native-color-new" --stage untrained
+& $P -B "$F/kitti0009_rr.py" "$W/rr-new" $exe "$W/native-color-new/handoff-side.vkgs"
+```
+
+[场景与查看器截图哈希](artifacts.json) · [开关图、引导缓冲哈希与实际尺寸](rr-color.json)
+
+**独立 SR 已实现接入补丁，尚未编译验证。** F 的实验补丁用于 NVIDIA 样例 `d9253468591e03ede90ee519d81d500f444362ef` 的单独源码副本，原发布程序继续提供 RR。补丁改变 NGX 功能发现、最优输入尺寸、创建和评估入口，选择 SuperSampling MaxQuality、自动曝光、原版 NDC 深度和低分辨率运动矢量，传入抖动与历史重置，并在 SDK 创建和首次评估成功时打印证据。补丁已在干净源码上通过 `git apply --check` 并实际应用至私有副本。私有 CMake 4.5.1 + Ninja 的配置阶段返回 `No CMAKE_C_COMPILER could be found` 和 `No CMAKE_CXX_COMPILER could be found`。当前未生成 SR 可执行文件。还需在兼容 Windows C++/Vulkan 构建环境编译并验证同图运行、透明高斯动态运动矢量及 GPU 时间戳。上游的发布版不是应用补丁后的二进制。[SR 接入补丁](../../../cfsd/neural-graphics/vk-dlss-sr-quality.patch)

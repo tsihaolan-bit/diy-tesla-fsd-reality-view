@@ -1,0 +1,272 @@
+--- a/src/dlss_wrapper.cpp
++++ b/src/dlss_wrapper.cpp
+@@ -144,7 +144,7 @@
+   NVSDK_NGX_FeatureCommonInfo    commonInfo = {};
+   NVSDK_NGX_FeatureDiscoveryInfo info       = {};
+   info.SDKVersion                           = NVSDK_NGX_Version_API;
+-  info.FeatureID                            = NVSDK_NGX_Feature_RayReconstruction;
++  info.FeatureID                            = NVSDK_NGX_Feature_SuperSampling;
+   info.Identifier.IdentifierType            = NVSDK_NGX_Application_Identifier_Type_Application_Id;
+   info.Identifier.v.ApplicationId           = g_ApplicationID;
+   info.ApplicationDataPath                  = L" ";  // Non-empty string required by NGX API
+@@ -171,11 +171,11 @@
+ 
+   // Check if DLSS_D (which is the DLSS_RR RayReconstruction Denoiser) is available.
+   NVSDK_NGX_Result resUpdatedDriver =
+-      context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSamplingDenoising_NeedsUpdatedDriver, &needsUpdatedDriver);
++      context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSampling_NeedsUpdatedDriver, &needsUpdatedDriver);
+   NVSDK_NGX_Result resVersionMajor =
+-      context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSamplingDenoising_MinDriverVersionMajor, &minDriverVersionMajor);
++      context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSampling_MinDriverVersionMajor, &minDriverVersionMajor);
+   NVSDK_NGX_Result resVersionMinor =
+-      context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSamplingDenoising_MinDriverVersionMinor, &minDriverVersionMinor);
++      context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSampling_MinDriverVersionMinor, &minDriverVersionMinor);
+ 
+   if(NVSDK_NGX_SUCCEED(resUpdatedDriver))
+   {
+@@ -185,22 +185,22 @@
+       if(NVSDK_NGX_SUCCEED(resVersionMajor) && NVSDK_NGX_SUCCEED(resVersionMinor))
+       {
+         // Min Driver Version required: minDriverVersionMajor.minDriverVersionMinor
+-        LOGW("DLSS_RR: Minimum driver version required: %d.%d\n", minDriverVersionMajor, minDriverVersionMinor);
++        LOGW("DLSS SR: Minimum driver version required: %d.%d\n", minDriverVersionMajor, minDriverVersionMinor);
+         return false;
+       }
+     }
+   }
+ 
+-  NVSDK_NGX_Result resDlssSupported = context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSamplingDenoising_Available, &supported);
++  NVSDK_NGX_Result resDlssSupported = context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSampling_Available, &supported);
+   if(NVSDK_NGX_FAILED(resDlssSupported) || !supported)
+   {
+-    LOGW("DLSS_RR: not available on this hardware/platform\n");
++    LOGW("DLSS SR: not available on this hardware/platform\n");
+     return false;
+   }
+-  resDlssSupported = context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSamplingDenoising_FeatureInitResult, &supported);
++  resDlssSupported = context.getNgxParams()->Get(NVSDK_NGX_Parameter_SuperSampling_FeatureInitResult, &supported);
+   if(NVSDK_NGX_FAILED(resDlssSupported) || !supported)
+   {
+-    LOGW("DLSS_RR: denied for this application\n");
++    LOGW("DLSS SR: denied for this application\n");
+     return false;
+   }
+ 
+@@ -217,7 +217,7 @@
+ 
+   NVSDK_NGX_FeatureDiscoveryInfo info{};
+   info.SDKVersion                             = NVSDK_NGX_Version_API;
+-  info.FeatureID                              = NVSDK_NGX_Feature_RayReconstruction;
++  info.FeatureID                              = NVSDK_NGX_Feature_SuperSampling;
+   info.Identifier.IdentifierType              = NVSDK_NGX_Application_Identifier_Type_Project_Id;
+   info.Identifier.v.ProjectDesc.EngineType    = appInfo.engineType;
+   info.Identifier.v.ProjectDesc.EngineVersion = appInfo.engineVersion.c_str();
+@@ -246,7 +246,7 @@
+   NVSDK_NGX_FeatureCommonInfo    commonInfo{};
+   NVSDK_NGX_FeatureDiscoveryInfo info{};
+   info.SDKVersion                             = NVSDK_NGX_Version_API;
+-  info.FeatureID                              = NVSDK_NGX_Feature_RayReconstruction;
++  info.FeatureID                              = NVSDK_NGX_Feature_SuperSampling;
+   info.Identifier.IdentifierType              = NVSDK_NGX_Application_Identifier_Type_Project_Id;
+   info.Identifier.v.ProjectDesc.EngineType    = appInfo.engineType;
+   info.Identifier.v.ProjectDesc.EngineVersion = appInfo.engineVersion.c_str();
+@@ -275,51 +275,20 @@
+   m_initInfo = info;
+ 
+ 
+-  NVSDK_NGX_DLSSD_Create_Params dlssdParams = {};
+-
+-  dlssdParams.InDenoiseMode = NVSDK_NGX_DLSS_Denoise_Mode_DLUnified;
+-
+-
+-  if(info.packedNormalRoughness)
+-  {
+-    dlssdParams.InRoughnessMode = NVSDK_NGX_DLSS_Roughness_Mode_Packed;  // we pack roughness into the normal's w channel
+-  }
+-  else
+-  {
+-    dlssdParams.InRoughnessMode = NVSDK_NGX_DLSS_Roughness_Mode_Unpacked;
+-  }
+-
+-  if(info.hardwareDepth)
+-  {
+-    dlssdParams.InUseHWDepth = NVSDK_NGX_DLSS_Depth_Type_HW;  // we're providing hardware (raster) depth
+-  }
+-  else
+-  {
+-    dlssdParams.InUseHWDepth = NVSDK_NGX_DLSS_Depth_Type_Linear;  // we're providing linear depth
+-  }
+-
+-
+-  dlssdParams.InWidth        = info.inputSize.width;
+-  dlssdParams.InHeight       = info.inputSize.height;
+-  dlssdParams.InTargetWidth  = info.outputSize.width;
+-  dlssdParams.InTargetHeight = info.outputSize.height;
+-
+-  // Though marked as 'optional', these are absolutely needed
+-  dlssdParams.InFeatureCreateFlags = NVSDK_NGX_DLSS_Feature_Flags_IsHDR | NVSDK_NGX_DLSS_Feature_Flags_MVLowRes;
+-
+-
+-  // Using Preset_E (Latest transformer model, required for DoF guide support)
+-  // Preset_D = Default transformer, Preset_E = Latest transformer (only two valid options)
+-  NVSDK_NGX_RayReconstruction_Hint_Render_Preset dlssdModel = NVSDK_NGX_RayReconstruction_Hint_Render_Preset_E;
+-  context.getNgxParams()->Set(NVSDK_NGX_Parameter_RayReconstruction_Hint_Render_Preset_Quality, dlssdModel);
+-  context.getNgxParams()->Set(NVSDK_NGX_Parameter_RayReconstruction_Hint_Render_Preset_Balanced, dlssdModel);
+-  context.getNgxParams()->Set(NVSDK_NGX_Parameter_RayReconstruction_Hint_Render_Preset_Performance, dlssdModel);
+-  context.getNgxParams()->Set(NVSDK_NGX_Parameter_RayReconstruction_Hint_Render_Preset_UltraPerformance, dlssdModel);
+-
+-
+-  CALL_NGX(NGX_VULKAN_CREATE_DLSSD_EXT1(context.getDevice(), cmd, info.creationNodeMask, info.visibilityNodeMask,
+-                                        &m_handle, context.getNgxParams(), &dlssdParams));
+-
++  NVSDK_NGX_DLSS_Create_Params params{};
++  params.Feature.InWidth            = info.inputSize.width;
++  params.Feature.InHeight           = info.inputSize.height;
++  params.Feature.InTargetWidth      = info.outputSize.width;
++  params.Feature.InTargetHeight     = info.outputSize.height;
++  params.Feature.InPerfQualityValue = NVSDK_NGX_PerfQuality_Value_MaxQuality;
++  params.InFeatureCreateFlags = NVSDK_NGX_DLSS_Feature_Flags_IsHDR
++                              | NVSDK_NGX_DLSS_Feature_Flags_MVLowRes
++                              | NVSDK_NGX_DLSS_Feature_Flags_AutoExposure;
++  CALL_NGX(NGX_VULKAN_CREATE_DLSS_EXT1(context.getDevice(), cmd, info.creationNodeMask, info.visibilityNodeMask,
++                                       &m_handle, context.getNgxParams(), &params));
++  m_logFirstSrEvaluation = true;
++  LOGI("Created NGX SuperSampling Quality %ux%u -> %ux%u\n", info.inputSize.width, info.inputSize.height,
++       info.outputSize.width, info.outputSize.height);
+   return NVSDK_NGX_Result_Success;
+ }
+ 
+@@ -328,6 +297,7 @@
+   if(m_handle)
+   {
+     CALL_NGX(NVSDK_NGX_VULKAN_ReleaseFeature(m_handle));
++    m_handle = nullptr;
+   }
+   return NVSDK_NGX_Result_Success;
+ }
+@@ -343,7 +313,7 @@
+   float sharpness;
+ 
+ 
+-  CALL_NGX(NGX_DLSSD_GET_OPTIMAL_SETTINGS(context.getNgxParams(), info.outputSize.width, info.outputSize.height, info.perfQualityValue,
++  CALL_NGX(NGX_DLSS_GET_OPTIMAL_SETTINGS(context.getNgxParams(), info.outputSize.width, info.outputSize.height, info.perfQualityValue,
+                                           &sizes->optimalSize.width, &sizes->optimalSize.height, &sizes->maxSize.width,
+                                           &sizes->maxSize.height, &sizes->minSize.width, &sizes->minSize.height, &sharpness));
+ 
+@@ -365,44 +335,24 @@
+ NVSDK_NGX_Result DlssRayReconstruction::cmdDenoise(VkCommandBuffer cmd, NgxContext& context, const DenoiseInfo& info)
+ {
+ 
+-  NVSDK_NGX_VK_DLSSD_Eval_Params evalParams = {};
+-  evalParams.pInDiffuseAlbedo               = &m_resources[int(ResourceType::eDiffuseAlbedo)];
+-  evalParams.pInDiffuseHitDistance          = nullptr;
+-  evalParams.pInSpecularAlbedo              = &m_resources[int(ResourceType::eSpecularAlbedo)];
+-  evalParams.pInSpecularHitDistance = m_resources[int(ResourceType::eSpecularHitDistance)].Resource.ImageViewInfo.ImageView ?
+-                                          &m_resources[int(ResourceType::eSpecularHitDistance)] :
+-                                          nullptr;
+-
+-  evalParams.pInNormals = &m_resources[int(ResourceType::eNormalRoughness)];
+-  // Is this needed with NVSDK_NGX_DLSS_Roughness_Mode_Packed?
+-  if(m_initInfo.packedNormalRoughness)
+-  {
+-    evalParams.pInRoughness = &m_resources[int(ResourceType::eNormalRoughness)];
+-  }
+-  else
+-  {
+-    evalParams.pInRoughness = &m_resources[int(ResourceType::eRoughness)];
+-  }
+-  evalParams.pInColor         = &m_resources[int(ResourceType::eColorIn)];
+-  evalParams.pInOutput        = &m_resources[int(ResourceType::eColorOut)];
+-  evalParams.pInDepth         = &m_resources[int(ResourceType::eDepth)];
+-  evalParams.pInMotionVectors = &m_resources[int(ResourceType::eMotionVector)];
+-
+-  evalParams.InJitterOffsetX = -info.jitter.x;
+-  evalParams.InJitterOffsetY = -info.jitter.y;
+-  evalParams.InMVScaleX      = 1.0f;
+-  evalParams.InMVScaleY      = 1.0f;
+-
+-  evalParams.InRenderSubrectDimensions.Width  = m_initInfo.inputSize.width;
+-  evalParams.InRenderSubrectDimensions.Height = m_initInfo.inputSize.height;
+-
+-  glm::mat4 modelViewRowMajor     = glm::transpose(info.modelView);
+-  glm::mat4 projectionRowMajor    = glm::transpose(info.projection);
+-  evalParams.pInWorldToViewMatrix = glm::value_ptr(modelViewRowMajor);
+-  evalParams.pInViewToClipMatrix  = glm::value_ptr(projectionRowMajor);
+-
+-  evalParams.InReset = info.reset;
+-
+-  CALL_NGX(NGX_VULKAN_EVALUATE_DLSSD_EXT(cmd, m_handle, context.getNgxParams(), &evalParams));
+-  return NVSDK_NGX_Result_Success;
+-}
++  NVSDK_NGX_VK_DLSS_Eval_Params p{};
++  p.Feature.pInColor             = &m_resources[int(ResourceType::eColorIn)];
++  p.Feature.pInOutput            = &m_resources[int(ResourceType::eColorOut)];
++  p.pInDepth                     = &m_resources[int(ResourceType::eDepth)];
++  p.pInMotionVectors             = &m_resources[int(ResourceType::eMotionVector)];
++  p.InRenderSubrectDimensions    = {m_initInfo.inputSize.width, m_initInfo.inputSize.height};
++  p.InJitterOffsetX              = -info.jitter.x;
++  p.InJitterOffsetY              = -info.jitter.y;
++  p.InMVScaleX                   = 1.0f;
++  p.InMVScaleY                   = 1.0f;
++  p.InPreExposure                = 1.0f;
++  p.InExposureScale              = 1.0f;
++  p.InReset                      = info.reset || m_logFirstSrEvaluation;
++  CALL_NGX(NGX_VULKAN_EVALUATE_DLSS_EXT(cmd, m_handle, context.getNgxParams(), &p));
++  if(m_logFirstSrEvaluation)
++  {
++    LOGI("NGX SuperSampling Quality evaluation succeeded (reset=%d)\n", p.InReset);
++    m_logFirstSrEvaluation = false;
++  }
++  return NVSDK_NGX_Result_Success;
++}
+--- a/src/dlss_wrapper.hpp
++++ b/src/dlss_wrapper.hpp
+@@ -156,6 +156,7 @@
+ 
+ 
+ private:
++  bool m_logFirstSrEvaluation = true;
+   InitInfo                                                                 m_initInfo{};
+   NVSDK_NGX_Handle*                                                        m_handle{};
+   std::array<NVSDK_NGX_Resource_VK, int(ResourceType::eResourceTypeCount)> m_resources;
+--- a/src/dlss_denoiser.cpp
++++ b/src/dlss_denoiser.cpp
+@@ -35,7 +35,7 @@
+ 
+ void DlssDenoiser::registerParameters(nvutils::ParameterRegistry* paramReg)
+ {
+-  paramReg->add({"dlssEnable", "DLSS Denoiser: Enable DLSS denoiser"}, &m_settings.enable);
++  paramReg->add({"dlssEnable", "Enable standalone NGX DLSS Super Resolution Quality"}, &m_settings.enable);
+ }
+ 
+ void DlssDenoiser::init(const InitResources& resources)
+@@ -62,7 +62,7 @@
+ {
+   if(m_initialized)
+     return;
+-  SCOPED_TIMER("Initializing DLSS Denoiser\n");
++  SCOPED_TIMER("Initializing NGX DLSS Super Resolution\n");
+ 
+   m_device = resources.allocator->getDevice();
+ 
+@@ -115,19 +115,7 @@
+   }
+ 
+   // Choose the size based on the selected mode
+-  switch(m_settings.sizeMode)
+-  {
+-    case SizeMode::eMin:
+-      m_renderingSize = supportedSizes.minSize;
+-      break;
+-    case SizeMode::eMax:
+-      m_renderingSize = supportedSizes.maxSize;
+-      break;
+-    case SizeMode::eOptimal:
+-    default:
+-      m_renderingSize = supportedSizes.optimalSize;
+-      break;
+-  }
++  m_renderingSize = supportedSizes.optimalSize;  // Fixed SR Quality input size for this experimental build.
+ 
+   // Update the last used size mode and clear the change flag
+   m_sizeModeChanged = false;
