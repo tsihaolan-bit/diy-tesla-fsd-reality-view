@@ -101,9 +101,10 @@ def _rectified(cv, message, rectification):
     return cv.remap(rgb, *rectification, cv.INTER_LINEAR)
 
 
-def _stereo_depth(cv, left, right, k, baseline, matchers):
+def _stereo_depth(cv, left, right, k, baseline, matchers, *, min_support=8000):
     # Use left/right consistency plus positive disparity. Zero means unknown.
-    gray_l, gray_r = (cv.cvtColor(frame, cv.COLOR_RGB2GRAY) for frame in (left, right))
+    gray_l, gray_r = (frame if frame.ndim == 2 else cv.cvtColor(frame, cv.COLOR_RGB2GRAY)
+                      for frame in (left, right))
     d = matchers[0].compute(gray_l, gray_r).astype(np.float32) / 16
     backward = matchers[1].compute(gray_r, gray_l).astype(np.float32) / 16
     row, col = np.indices(d.shape)
@@ -112,7 +113,7 @@ def _stereo_depth(cv, left, right, k, baseline, matchers):
     valid = (d > 1.25) & (r_col >= 0) & (r_col < d.shape[1]) & (comparison < 0) & (np.abs(comparison + d) <= 1.5)
     depth = np.divide(k[0, 0] * baseline, d, out=np.zeros_like(d), where=valid)
     depth[(depth < .6) | (depth > 40)] = 0
-    require(np.count_nonzero(depth) >= 8000, "Insufficient stable disparity for the stereo capture")
+    require(np.count_nonzero(depth) >= min_support, "Insufficient stable disparity for the stereo capture")
     return gray_l, depth
 
 
