@@ -55,3 +55,7 @@ PYTHONPATH="$w/author:$PWD" python -B -m cfsd.sensors.kitti_run_cache --observed
 ## 审计
 
 传感器单元测试 40/40。冻结底座校验 251/251。只向 `exec/diy-b-sensors` 追加提交，范围为 `cfsd/sensors/` 和 `reports/DIY-B/round7/`，历史报告保留，无合并。main 冻结提交 `f85a15bfb09632c1699358f60fde584cc8795bbe`。只读仓库 Challenger_localVLM `51e79aa6a22c41a235eb5aaa765491e65f0dc685`、localplanner `0e1fd0fff12f9fff7d55b174efd88a19e0cb7487`、StreetNVS `fd002eafa62589bd84d44f87e4fc8461fcec3354`，工作树均干净。源数据、缓存、原始地图、完整 MP4 在私有目录 `/workspace/scratch/diy-b-round7`，审计文件含 SHA-256。 [证据完整性清单](evidence/SHA256SUMS)
+
+## v7.3 作者原版复现
+
+按固定 v7.3 执行的作者 Pittsburgh Way A、Way B 核对、失败原文和单场景交接见 [v7.3 结果](v73/RESULT.md)。
