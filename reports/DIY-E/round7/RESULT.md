@@ -1,3 +1,13 @@
+# E · 真实车辆轨迹与主 F 时序捕获
+
+[下载 Windows 捕获包](trained-capture/CFSD-Trained-Capture.zip)。本轮任务 taskE@acedc5d，匹配 [D 的保覆盖导出](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/2052cb4/reports/DIY-D/round7/RESULT.md)。在解压目录执行以下命令，令 `$Coverage` 指向 D 的新输出目录。
+
+```powershell
+.\Capture-Trained-KITTI.cmd --follow --coverage $Coverage --no-diagnostics
+```
+
+场景绑定按曝光时戳读取 world_FLU 车辆轨迹，保留缺失关联。显露区域的当前帧偏置同时考虑亚像素重投影邻域中的旧车辆身份。跟车片沿用 F 的 151 个机位。曝光绑定、空帧回退与 31 个 Slang 像素用例在云端 CPU 通过；本版拖尾变化需以 F 的实机成片为准。
+
 # DIY-P0-E-007 · 训练后画面缺失与严重拖影
 
 E 已将时序修复接入 F 的侧视全光追与跟车捕获，入口复用原地图、checkpoint 和机位。F 原片 2.500 s 对应第 24 号曝光，原生视图已出现上下两段红色轮廓。新版实机录像、路面可见率与拖尾改善量待 F 的 5070 Ti 实测。[下载可运行包](https://raw.githubusercontent.com/tsihaolan-bit/diy-tesla-fsd-reality-view/1c59c12abb9a3b3a89f2a5568549f4ceba93f342/reports/DIY-E/round7/trained-capture/CFSD-Trained-Capture.zip) · [本次结果、同机位截图和复跑命令](trained-capture/RESULT.md)

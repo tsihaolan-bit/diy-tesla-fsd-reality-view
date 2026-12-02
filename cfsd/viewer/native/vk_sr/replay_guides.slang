@@ -1,3 +1,20 @@
+// A fractional history lookup can straddle a moving silhouette. Reject pixels
+// for which any contributing tap still belongs to the previous foreground.
+bool replayOwnsFootprint(uint slot, float2 previousPixel, float2 size, float owner)
+{
+  float2 topLeft = floor(previousPixel - 0.5);
+  float2 f = frac(previousPixel - 0.5);
+  for(int y=0; y<2; ++y)
+    for(int x=0; x<2; ++x) {
+      float weight = (x == 0 ? 1.0-f.x : f.x) * (y == 0 ? 1.0-f.y : f.y);
+      if(weight <= 0.02) continue;
+      float2 tap = topLeft + float2(x,y);
+      if(any(tap < 0) || any(tap >= size)) return false;
+      if(replayHistory(slot,uint2(tap)).y != owner) return false;
+    }
+  return true;
+}
+
 // Geometry-only history validation. The colour history is owned exclusively by NGX.
 // Reprojection/depth-consistency adapted from Open Reality View temporal_stab.py
 // (Nicolai Nielsen, PolyForm Noncommercial 1.0.0; see temporal-NOTICE.txt).
@@ -84,6 +101,7 @@ void writeReplayGuides(uint2 pixel, float2 size, inout float3 color)
   bool valid=!drop && usable && inFront && frameInfo.replayGuide.w==0
              && all(prevPixel>=0) && all(prevPixel<size);
   uint writeSlot=frameInfo.replayGuide.z;
+  if(valid) valid = replayOwnsFootprint(1-writeSlot,prevPixel,size,owner);
   if(valid) {
     float2 old=replayHistory(1-writeSlot,uint2(prevPixel));
     valid=old.y==owner && (!solid || abs(old.x-prev.w)<=max(0.10,0.04*prev.w));

@@ -22,6 +22,7 @@ def main():
         ("sky ignores translation", 0, False, -1), ("partial transmittance", 0, True, -2),
         ("new track", -4, True, 7), ("vehicle disocclusion", -4, True, 7),
         ("vehicle 3% depth jump", -4, True, 7), ("static 3% depth variance", 0, False, 0),
+        ("previous vehicle at fractional tap", 0, True, 0),
     ]
     rows = run(args.slangc, args.cxx, Path(__file__).with_name("ray_cases.slang"),
                [args.shaders], len(cases))

@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from bind import read_motion
 from vehicle_pose import add_motion
 
 
@@ -30,14 +32,8 @@ def bind_capture(native, project, rows, layer_ids):
             assets[sha]={"id":len(assets)+1,"path":path_by_sha[sha]}
         source.append({"t":row["sourceTime"],"layer":assets[sha]["id"] if sha and row["objectPoints"] else 0})
     timeline={"splatSets":list(assets.values()),"diyReplay":source}
-    tracks=None
-    if manifest.get("tracks"):
-        info=manifest["tracks"]
-        path=native/info["file"]
-        if digest(path)!=info["sha256"]:
-            raise ValueError("tracks SHA mismatch")
-        tracks=json.loads(path.read_bytes())
-    add_motion(timeline,native,tracks)
+    tracks, box_source = read_motion(native, manifest, [r["sourceTime"] for r in exposures])
+    add_motion(timeline, native, tracks, box_source)
     keys=[]
     for r in rows:
         idx=r["exposure"]

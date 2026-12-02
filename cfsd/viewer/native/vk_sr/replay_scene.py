@@ -6,7 +6,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from bind import scene_file, vkgs_project
+from bind import read_motion, scene_file, vkgs_project
 from trajectory import Trajectory
 from vehicle_pose import add_motion
 
@@ -66,15 +66,10 @@ def replay_project(scene, output, sr=True):
         return ids[path]
 
     keys = []
-    tracks = None
+    document = None
     if (scene / "replay.json").is_file():
         manifest = json.loads((scene / "replay.json").read_bytes())
-        info = manifest.get("tracks")
-        if info:
-            data = scene_file(scene, info["file"]).read_bytes()
-            if hashlib.sha256(data).hexdigest() != info["sha256"]:
-                raise ValueError("vehicle tracks SHA-256 differs")
-            tracks = json.loads(data)
+        document = manifest
         static = manifest["static"]
         add_layer(scene_file(scene, static["file"]), static["sha256"])
         lookup = {a["sha256"]: a for a in manifest["assets"]}
@@ -89,8 +84,7 @@ def replay_project(scene, output, sr=True):
     elif (scene / "timeline.json").is_file():
         timeline = json.loads((scene / "timeline.json").read_bytes())
         add_layer(scene_file(scene, timeline["static"]))
-        if timeline.get("tracks"):
-            tracks = json.loads(scene_file(scene, timeline["tracks"]).read_bytes())
+        document = timeline
         poses = Trajectory(timeline["frames"])
         for frame in timeline["frames"]:
             cam, _ = poses.sample(frame["t"], "tesla")
@@ -109,5 +103,6 @@ def replay_project(scene, output, sr=True):
                             for t, cam, layer in keys]
     if any(b["t"] <= a["t"] for a, b in zip(project["diyReplay"], project["diyReplay"][1:])):
         raise ValueError("source timestamps must increase")
-    add_motion(project, output, tracks)
+    tracks, source = read_motion(scene, document, [k[0] for k in keys])
+    add_motion(project, output, tracks, source)
     return save_project(project, output)

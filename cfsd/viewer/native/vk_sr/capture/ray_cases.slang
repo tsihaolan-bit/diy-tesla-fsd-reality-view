@@ -10,7 +10,8 @@ static Params frameInfo;
 static Push pcRay;
 static float2 old;
 static float4 result[3];
-float2 replayHistory(uint slot,uint2 pixel) { result[2]=float4(pixel,slot,1); return old; }
+static uint scenario;
+float2 replayHistory(uint slot,uint2 pixel) { result[2]=float4(pixel,slot,1); return scenario==14 && pixel.x==32 ? float2(10,17) : old; }
 void storeReplayGuides(uint2 pixel,uint slot,float2 next,float depth,float2 motion,bool valid) {
   result[0]=float4(motion,valid ? 0 : 1,depth);
   result[1]=float4(next,slot,1);
@@ -24,8 +25,9 @@ RWStructuredBuffer<float4> output;
 [numthreads(1,1,1)]
 void check(uint3 id : SV_DispatchThreadID) {
   uint i=id.x;
+  scenario=i;
   pcRay.jitter=float2(0);
-  frameInfo.replayPrevJitter=float2(0);
+  frameInfo.replayPrevJitter=float2(i == 14 ? -0.25 : 0,0);
   float4x4 I=float4x4(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);
   frameInfo.viewMatrix=I;
   frameInfo.viewInverse=I;

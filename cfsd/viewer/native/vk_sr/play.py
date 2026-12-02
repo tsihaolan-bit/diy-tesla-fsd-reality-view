@@ -27,7 +27,7 @@ def cached_project(scene, cache):
     else:
         path = root / "timeline.json"
         data = json.loads(path.read_bytes())
-        layers = [data["static"], data.get("tracks"), *(frame.get("objects") for frame in data["frames"])]
+        layers = [data["static"], data.get("tracks"), data.get("motionTracks"), *(frame.get("objects") for frame in data["frames"])]
     digest = hashlib.sha256(str(path).encode())
     digest.update(path.read_bytes())
     for name in ("vehicle_pose.py", "replay_scene.py"):

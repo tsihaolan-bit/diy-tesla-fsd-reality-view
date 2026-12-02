@@ -109,11 +109,11 @@ def match(current, previous, dt, next_id):
     return next_id
 
 
-def add_motion(project, root, tracks=None):
+def add_motion(project, root, tracks=None, track_source=None):
     keys=project["diyReplay"]
     if tracks is not None:
         rows=author_boxes(tracks, len(keys))
-        source="author-tracks"
+        source=track_source or "author-tracks"
     else:
         files={s["id"]:root/s["path"] for s in project["splatSets"]}
         rows=[]
@@ -132,5 +132,5 @@ def add_motion(project, root, tracks=None):
             rows.append(previous)
         source="spz-component-estimates"
     for key,boxes in zip(keys,rows):
-        key["boxes"]=boxes
+        key["boxes"]=boxes if key["layer"] else []
     project["diyMotion"]={"version":1,"source":source}

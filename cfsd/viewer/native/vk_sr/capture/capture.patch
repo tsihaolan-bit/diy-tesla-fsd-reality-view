@@ -1,8 +1,7 @@
 diff --git a/shaders/replay_guides.slang b/shaders/replay_guides.slang
-index 523a823..027aa15 100644
 --- a/shaders/replay_guides.slang
 +++ b/shaders/replay_guides.slang
-@@ -8,48 +8,17 @@ float2 replayRotate(float2 xz, float yaw)
+@@ -25,48 +25,17 @@ float2 replayRotate(float2 xz, float yaw)
    return float2(c*xz.x+s*xz.y, -s*xz.x+c*xz.y);
  }
  
@@ -56,7 +55,7 @@ index 523a823..027aa15 100644
        int match = -1;
        for(uint i=0; i<frameInfo.replayGuide.y; ++i) {
          float4 center = frameInfo.replayCenter[i];
-@@ -76,18 +45,76 @@ void writeReplayGuides(uint2 pixel, float2 size, inout float3 color)
+@@ -93,19 +62,77 @@ void writeReplayGuides(uint2 pixel, float2 size, inout float3 color)
    // IGNORED translations for sky leave clip.w positive for a forward ray.
    float2 motion=0;
    float2 prevPixel=0;
@@ -71,6 +70,7 @@ index 523a823..027aa15 100644
 +             && (!solid || (prev.z>0 && prev.z<prev.w))
               && all(prevPixel>=0) && all(prevPixel<size);
    uint writeSlot=frameInfo.replayGuide.z;
+   if(valid) valid = replayOwnsFootprint(1-writeSlot,prevPixel,size,owner);
    if(valid) {
      float2 old=replayHistory(1-writeSlot,uint2(prevPixel));
 -    valid=old.y==owner && (!solid || abs(old.x-prev.w)<=max(0.10,0.04*prev.w));

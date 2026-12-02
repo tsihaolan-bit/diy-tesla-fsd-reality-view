@@ -78,7 +78,7 @@ def main():
         scene=coverage/"scene"
         verify(scene/"timeline.json",receipt["outputs"]["scene/timeline.json"])
         tl=json.loads((scene/"timeline.json").read_bytes())
-        files=[tl["static"],tl.get("tracks"),*(r.get("objects") for r in tl["frames"])]
+        files=[tl["static"],tl.get("tracks"),tl.get("motionTracks"),*(r.get("objects") for r in tl["frames"])]
         for name in set(filter(None,files)):
             verify(scene_file(scene,name),receipt["outputs"]["scene/"+name])
         native=out/"coverage-native"

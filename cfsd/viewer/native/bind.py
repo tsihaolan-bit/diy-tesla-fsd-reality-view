@@ -54,6 +54,26 @@ def asset(root, name, output):
     return info
 
 
+def read_motion(root, scene, times):
+    """Resolve a tracking sidecar from either timeline.json or a bound replay.json."""
+    measured = scene.get("motionTracks")
+    info = measured or scene.get("tracks")
+    if not info:
+        return None, None
+    path = info["file"] if isinstance(info, dict) else info
+    data = scene_file(root, path).read_bytes()
+    if isinstance(info, dict) and digest(data) != info["sha256"]:
+        raise ValueError("vehicle tracks SHA-256 differs")
+    tracks = json.loads(data)
+    if len(tracks["frames"]) != len(times):
+        raise ValueError("vehicle tracks and exposure count differ")
+    if measured:
+        if tracks.get("coordinateFrame") != "world_FLU" or tracks.get("times") != times:
+            raise ValueError("motion tracks use a different coordinate frame or exposure clock")
+        return tracks, "d-motion-tracks"
+    return tracks, "author-tracks"
+
+
 def halton(index, base):
     result, factor = 0, 1
     while index:
@@ -82,7 +102,7 @@ def build(root, output, stage):
     trajectory = Trajectory(frames)
     times = trajectory.times
     files = {}
-    for name in dict.fromkeys([tl["static"], tl.get("tracks")] + [f.get("objects") for f in frames]):
+    for name in dict.fromkeys([tl["static"], tl.get("tracks"), tl.get("motionTracks")] + [f.get("objects") for f in frames]):
         if name is not None:
             files[name] = asset(root, name, output)
     static = files[tl["static"]]
@@ -91,6 +111,8 @@ def build(root, output, stage):
     track = files.get(tl.get("tracks"))
     if track and len(json.loads((output / track["file"]).read_bytes())["frames"]) != len(frames):
         raise ValueError("track timeline length differs")
+    if tl.get("motionTracks"):
+        read_motion(root, tl, times)
     rows = []
     playback = []
     anchors = []
@@ -132,6 +154,8 @@ def build(root, output, stage):
     manifest = {"version": 2, "anchors": anchors, "trajectorySHA256": digest(encode(playback)), "trainingStateDeclared": stage, "title": tl.get("title"),
                 "timelineSHA256": digest(timeline_bytes), "static": static, "tracks": track,
                 "assets": list(files.values()), "frames": rows}
+    if tl.get("motionTracks"):
+        manifest["motionTracks"] = files[tl["motionTracks"]]
     (output / "replay.json").write_bytes(encode(manifest))
     return manifest
 

@@ -1,5 +1,13 @@
 # KITTI 0009 训练后画面捕获
 
+使用 D 的 2052cb4 或后续保覆盖导出时，传入该次输出目录：
+
+```powershell
+.\Capture-Trained-KITTI.cmd --follow --coverage $Coverage --no-diagnostics
+```
+
+将 `$Coverage` 设置为含 result.json 和 scene 的目录。程序从 timeline.motionTracks 读取曝光对应的可靠车辆 ID 和姿态，将几何、深度与运动按同一时间绑定。combined/exposures.json 中 boxSource 为 d-motion-tracks，空盒列表表示该曝光没有可靠关联。第一个命令可沿用既有 Windows 编译工具与缓存，会按着色器内容选用新版二进制。
+
 在 F 的 Windows 5070 Ti 上解压 ZIP，在解压根目录运行。复用 F 的私有地图、1,500 步 checkpoint、逐曝光车辆和既有相机缓存。首次启动从固定 NVIDIA 样例编译带捕获修复的 Viewer，使用本机的 Git、Vulkan SDK、已有 E 编译缓存和 F 私有 Python 环境（NumPy、Pillow）。编码复用 F 的 FFmpeg。
 
 ```powershell

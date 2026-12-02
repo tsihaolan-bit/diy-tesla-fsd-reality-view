@@ -55,6 +55,37 @@ class BindingTest(unittest.TestCase):
         self.assertEqual(m["anchors"][0]["exposure"], 1)
         self.assertNotEqual(self.bind().returncode, 0)
 
+    def test_measured_track_capture_uses_exact_exposure(self):
+        sys.path.insert(0, str(Path(__file__).parent / "vk_sr" / "capture"))
+        from sequence import bind_capture
+        times = [frame["t"] for frame in self.frames]
+        tracks = {"coordinateFrame": "world_FLU", "times": times,
+                  "types": {"car": [4, 2, 1.5]},
+                  "tracks": [{"id": 4, "type": "car", "scale": 1, "stretch": 1}],
+                  "frames": [[[4, 3, 2, 0, 0.2]], [], []]}
+        self.tl.update(motionTracks="motion-tracks.json", tracks="templates.json")
+        (self.scene / "templates.json").write_text(json.dumps({"frames": [[], [], []]}))
+        (self.scene / "motion-tracks.json").write_text(json.dumps(tracks))
+        result = self.bind()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        manifest = read(self.out / "replay.json")
+        track = manifest["motionTracks"]
+        rows = [r for r in read(self.out / "trajectory.json") if r["view"] == "side"]
+        layer_ids = {rows[0]["objects"]: 1}
+        project = {}
+        receipts = bind_capture(self.out, project, rows, layer_ids)
+        for row in receipts:
+            self.assertEqual(row["boxSource"], "d-motion-tracks")
+            expected = [[5, 3, 0.75, -2, 0.2, 2, 0.75, 1]] if row["exposure"] == 0 else []
+            self.assertEqual(row["boxes"], expected)
+        tracks["times"] = [times[1], times[0], times[2]]
+        data = json.dumps(tracks).encode()
+        (self.out / track["file"]).write_bytes(data)
+        track["sha256"] = hashlib.sha256(data).hexdigest()
+        (self.out / "replay.json").write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "exposure clock"):
+            bind_capture(self.out, project, rows, layer_ids)
+
     def test_incomplete_asset_and_outside_reference(self):
         (self.scene/"car.spz").write_bytes(gzip.compress(bytes(16)))
         result = self.bind()
