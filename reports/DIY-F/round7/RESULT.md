@@ -1,5 +1,114 @@
 # KITTI Raw 0009 本机地图与原生显示
 
+## 正式交付 · 修复训练后画面缺失与严重拖影
+
+本轮沿用 KITTI Raw 0009 的已建地图、1,500 步 checkpoint、51 次传感器曝光和 151 个原跟车机位。正式输入为 D 的保覆盖导出 `390a80dd8276501da220368207aee081790fa02b` 与 E 的原生时序捕获 `1c59c12abb9a3b3a89f2a5568549f4ceba93f342`。F 在 Windows RTX 5070 Ti Laptop 上编译并运行。成果分支 `exec/diy-f-neural-graphics`，任务提交 `289a9f072e7ce97df898a416cc3c56178fbe01b6`，基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。
+
+**[播放 0–5 秒正常速度对照，全程左为训练前 sky-fix、右为正式修复](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@e0b039d805d75e2c64904570b510f2e1bff88855/reports/DIY-F/round7/media/KITTI-0009-fixed-follow-1x.mp4)** · [同一修复地图，左原生、右 DLSS SR Quality](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@e0b039d805d75e2c64904570b510f2e1bff88855/reports/DIY-F/round7/media/KITTI-0009-fixed-native-sr-1x.mp4) · [1.833 秒训练前、旧训练、新修复的同机位裁图](media/KITTI-0009-fixed-road.jpg)
+
+**实测通过。** 1.833 秒的前景路面、墙和路边停着的车恢复到训练前的覆盖。以训练前亮像素（RGB 最大分量 >24）为参照，统计同一位置变成近黑（≤8）的像素。该帧的路面区域共 44,200 个亮像素，旧训练版中 44,158 个变黑，修复后为 0；墙面 981 → 0，停放车辆 508 → 0。整段中，75,925,624 个基线亮像素帧在旧训练片中有 48.70% 变黑，正式修复片中仅 5 个变黑。旧训练片来自此前渲染器；三个版本使用相同相机和记录时间。该指标衡量新增黑洞，不能衡量地图在观测范围以外的完整性。
+
+**拖影部分通过。** 渲染了原生全场、原生静态层、原生车辆层、正常 SR 和逐帧清空历史的 SR。两路 SR 的实际光线采样编号和投影抖动在 151 帧上逐帧匹配。用独立跟踪结果选出移动车辆刚离开、本帧原生已显露背景的位置。18 次曝光切换共得到 332 个有效像素；正常与清空历史两路的最大颜色分量差均值 1.92、P95 为 8（满量程 255）。其中 6 个超过 16，分别出现在 0.70、1.30、3.60 秒。差值表明旧帧对输出仍有影响，尚未证明所有车辆的旧轮廓都已消失。
+
+**地图仍有的缺陷。** 0 秒镜头后方有大块空白，3.27 秒右下树叶呈拉长色团，5.00 秒近处两侧仍有拉长纹理。这些位置在训练前、修复后原生和 SR 里均可见，关闭 SR 不能恢复已有地图缺少的细节。默认回放保持训练前 sky-fix，新修复作为可单独打开的地图。
+
+**本机性能。** 两段视频均为每栏 1280×720、30 fps 源时间，全长 151 帧含 5.000 秒端点，使用同一混合光追管线。51 组源曝光中有 49 组落在该时间窗内。NGX 实际执行 SR Quality，未启用插帧。修复图原生 GPU 帧时间均值 / P95 为 8.71 / 16.78 ms，SR 为 28.87 / 49.58 ms。这里测的是整条渲染路径。两段媒体从发布地址回读，SHA256 均与本机一致。[输入输出哈希、逐曝光车辆统计、GPU 日志哈希及像素结果](film-final.json)
+
+本机正式地图为 `f-private/kitti-coverage-d9a109460bc22fe5/scene/static.spz`，8,204,635 字节，SHA256 `5cc7d5d81fdac6edd30aeff3f3b5f05f5ca6ffd0f88693a2d6eb6765659c6565`。使用自由查看入口实际生成的同一份静态工程进行了原生绘制测试，输出 1280×720，PNG SHA256 `ab63b23f1d7d3472b2302345af56947e486e6de2327a13eb2313136708995c24`。未测试人工鼠标漫游的响应时间。
+
+**地图如何恢复。** 原地图有 1,135,488 个高斯。旧训练用权重最高的 120,000 个作为起点，checkpoint 中 81,259 个通过透明度门槛，训练导出进一步裁到 75,427 个。新导出恢复全部 1,135,488 个，保留位置、透明度、尺度、朝向，使用 checkpoint 和多次观测为其中 3,412 个点修正颜色。新增训练步数为 0。D 单独修复 51 份车辆图层，其中 49 份使用跟踪结果。E 采集时逐曝光切换车辆；D 的导出时间线未附带轨迹文件，E 按车辆点集估算运动。用于评估车尾的移动区域取自独立跟踪器。
+
+**在本机打开。** 双击 [修复后的静态地图](../../../cfsd/neural-graphics/Open-KITTI-repaired-static.cmd) 可以自由转动相机。该入口加载正式导出的 `scene/static.spz`，默认原生光追。要看跟车，运行下方第一行，追加 `native` 可关闭 SR。无参数的跟车入口沿用训练前 sky-fix 基线。
+
+```powershell
+.\agent-f\cfsd\neural-graphics\Open-KITTI-coverage-replay.cmd repair
+.\agent-f\cfsd\neural-graphics\Open-KITTI-coverage-replay.cmd repair native
+```
+
+**复跑。** 从本机工作区根目录执行。已完成的候选和录制目录受覆盖保护。首次复跑需在新私有输出目录使用同一份原始缓存。下面 `film-repair/D2`、`film-repair/E2` 分别保存上述 D、E 固定 SHA 的 `cfsd/geometry/kitti51` 与 `cfsd/viewer/native`，不修改其源码。F 在拷贝出的 E 查看器上将基准测试的光线随机采样编号绑定到录像帧号，日常交互仍使用原有时钟。首次不固定时，两次录制的抖动相同，151 帧的光线采样编号都有偏移，故该次数据不能用于历史误差统计。
+
+```powershell
+$p=(Resolve-Path f-private/kitti-v75/env/Scripts/python.exe).Path
+$w=(Resolve-Path f-private/kitti-v77).Path
+$src=(Resolve-Path agent-f/cfsd/neural-graphics).Path
+$d="$w/film-repair/D2/cfsd/geometry/kitti51"
+$e="$w/film-repair/E2/cfsd/viewer/native/vk_sr"
+$t="$w/film-temporal"
+$map="$w/../kitti-coverage-d9a109460bc22fe5"
+& $p -B "$d/coverage_export.py" f-private
+& "$src/kitti0009_build_film.ps1" f-private -Capture
+$exe="$t/renderer/_bin/Release/vk_gaussian_splatting.exe"
+& $p -B "$e/play.py" "$map/scene" --prepare "$t/drive-new"
+& $p -B "$e/play.py" "$w/sky-fix/scene" --prepare "$w/film-repair/drive-base"
+& $p -B "$e/capture/f_capture.py" "$w/sky-fix/native" "$t/baseline-aligned" $exe --count 151 --start 0 --view tesla --mode srq --pipeline 3 --reference "$w/sky-fix/follow-all/frames.json"
+& $p -B "$e/capture/trained.py" --follow --coverage $map --viewer $exe --out "$t/candidate-aligned"
+# 车尾评估复用 tracker 轨迹，缺少该缓存时先生成。
+if (!(Test-Path "$w/film-repair/tracks/tracks.json")) {
+    & $p -B "$w/../kitti-v75/diy/tools/track_objects.py" "$w/sky-fix/bundle" --out "$w/film-repair/tracks"
+}
+& $p -B "$src/kitti0009_finish_capture.py" $w $map agent-f/reports/DIY-F/round7
+```
+
+来源为 Geiger 等人的 KITTI Raw `2011_09_26_drive_0009_sync` 城市道路。左右彩色相机提供颜色，黑白双目辅助深度，Velodyne 提供实测距离，OXTS 提供车辆位姿。成片按 CC BY-NC-SA 3.0 分享。未使用室内或合成数据。原始传感器数据、checkpoint、SDK 和 Viewer 二进制保存在本机。[KITTI 来源及许可](https://www.cvlibs.net/datasets/kitti/raw_data.php)
+
+## 先行适配记录 · D、E 正式修复到达前的独立版本
+
+**[播放 0–5 秒修复对照：左为训练前 sky-fix，右为新修复](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@159f58963e054951b85577bed91fafd2f9e8a718/reports/DIY-F/round7/media/KITTI-0009-coverage-repair-1x.mp4)** · [同一新地图，左原生、右 SR Quality](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@159f58963e054951b85577bed91fafd2f9e8a718/reports/DIY-F/round7/media/KITTI-0009-coverage-native-sr-1x.mp4) · [1.83 秒训练前、旧训练、新修复三图](media/KITTI-0009-coverage-1p833.jpg)
+
+训练后大片变黑的前景路面已经恢复。1.83 秒时，镜头左侧的墙、前方道路和右侧停着的车都保留到修复图里。新图与训练前的可用基线接近。0 秒时车后方仍缺大范围观测，3.27 秒时右下角仍有模糊团块，5 秒时两侧仍有拉长纹理。原生画面里也能看到。修复版作为独立候选，回放和原生展示的默认入口采用训练前 sky-fix。旧训练地图可显式选取。
+
+### 实机链路与覆盖
+
+F 在 Windows RTX 5070 Ti Laptop 上直接读取原 1,500 步 checkpoint，未重新训练。以 1,135,488 个 sky-fix 高斯作为永久地图，复用 D 的 `Observations.evidence`、`clean` 和 SPZ 导出。只移除重复观测中有车辆证据、同时缺乏静态支持的 247 个点，保留 1,135,241 个。checkpoint 给有观测支持、与训练表面距离小于 6 cm 的 12,920 个点提供了受限的颜色调整。D 此固定提交的原版入口会选择旧基线或稀疏训练图，本轮由 F 的适配器选择密集底图、加载 checkpoint，并调用 D 的几何与车辆实现。
+
+车辆静态层与每次曝光的车辆层分开。D 的跟踪器在 51 组曝光中得到 2 个停放轨迹和 5 个移动车辆轨迹。49 组曝光实际使用了 D 的跟踪融合。融合后的车辆点还要在该次曝光保留的车辆表面 12 cm 内。E 的 Vulkan 指引按车辆身份、前后深度及相机运动处理历史。录制时仅改变播放时钟和相机来源，逐帧使用此前保存的 151 个相机矩阵、曝光索引、1280×720 输出和 30 Hz 时间戳。左右两个 SR 通道均使用 853×480 输入并实际执行 NGX，均有 151 个指引记录。首帧清除历史。无插帧。左侧 E 根据原 sky-fix 分曝光点集估计运动，右侧 E 读取修复导出的轨迹。
+
+| 检查 | 结果 |
+|---|---|
+| 全段亮区变为近黑 | 以训练前画面 RGB 最大值 >24 的 75,463,083 个像素帧为参照，旧训练片中有 48.407% 变为 ≤8，修复片中有 0.00447%。这是画面覆盖指标。旧训练片采用此前的查看器，同一相机和时刻。 |
+| 1.833 秒前景路面 | 参照区域 44,200 个亮像素，旧训练画面中 44,158 个变为近黑，修复版为 0。右墙区域相应为 981 → 0，右侧停放车辆区域为 504 → 0。 |
+| 车辆离开后的历史残留 | 同图分别录制“带车／只画静态层”的原生与 SR，共四次。跟踪旧车点须在上一原生画面确实可见，投到本帧后离开当前车辆覆盖区，且本帧原生与静态参照的 RGB 分量差均 ≤4。得到 22 次曝光切换、294 个像素样本。带车 SR 与静态 SR 的最大通道差均值 2.16、P95 为 7（0–255）。3 个样本超过 16，位于 0.90、1.10、1.53 秒。 |
+| 实测 GPU 帧时间，均值 / P95 | 基线 SR 24.86 / 34.49 ms；修复 SR 26.34 / 33.43 ms；修复原生 8.82 / 17.89 ms。该轨迹下原生更快。数值覆盖本次整个渲染调用，非独立 NGX 开销。 |
+
+**验收边界。** 已验证路面覆盖恢复、车辆层随真实曝光切换、E 的时序模式和 NGX 实际求值。上述 294 个样本是严格筛选后的可见车尾区域，不能覆盖所有车辆。图层隐藏也会改变深度及历史指引，差值不全部等于肉眼可见的拖影。未取得第三人称真值，尚未证明所有机位的拖尾消失。需要人工复核的时间点已列出。现有完整地图、旧 checkpoint、训练前回放和旧训练版均独立保留。[输入输出 SHA256、逐帧车辆统计、屏幕区域和时序残留记录](film-coverage.json)
+
+### 打开与复跑
+
+在本机工作区根目录运行。直接双击 [回放入口](../../../cfsd/neural-graphics/Open-KITTI-coverage-replay.cmd) 默认打开训练前基线。用以下参数打开修复候选。
+
+```powershell
+.\agent-f\cfsd\neural-graphics\Open-KITTI-coverage-replay.cmd repair
+.\agent-f\cfsd\neural-graphics\Open-KITTI-coverage-replay.cmd repair native
+```
+
+任务分支 `taskF@289a9f072e7ce97df898a416cc3c56178fbe01b6`，开发基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`，前序 F `c35dbffa3a28e55ce5663989fd30a459c32f46ab`。D `3b366c482f4422013038a3a8e1304018b1386806` 和 E `e449c6d4db32e0e44e5fbfc40c0715b44e85ac78` 均以该 SHA 解包到私有目录。B 的 51 组 KITTI Raw 0009 输入、标定、位姿和许可见下方原记录。本轮只使用本机的数据、既有私有工具链和 SDK。D 使用的 Open Reality View 代码遵循其附带的 PolyForm Noncommercial 1.0.0 及署名；E 的实现随包包含独立的时序署名和许可。未随仓库分发 SDK、checkpoint 或原始道路数据。
+
+以下为本轮新私有输出目录首次构建顺序，已完成的输出可直接打开。录制目录已存在时脚本拒绝覆盖。
+
+```powershell
+$private=(Resolve-Path f-private).Path
+$w="$private/kitti-v77/film-repair"
+$old="$private/kitti-v75"
+$p="$old/env/Scripts/python.exe"
+$src=(Resolve-Path agent-f/cfsd/neural-graphics).Path
+$e="$w/E/cfsd/viewer/native/vk_sr"
+# D、E 子目录分别解包上述固定提交的 cfsd/geometry/kitti51 和 cfsd/viewer/native。
+& $p -B "$old/diy/tools/track_objects.py" "$w/../sky-fix/bundle" --out "$w/tracks"
+& $p -B "$src/kitti0009_film_repair.py" $private
+& "$src/kitti0009_build_film.ps1" $private
+& $p -B "$e/play.py" "$w/../sky-fix/scene" --prepare "$w/drive-base"
+& $p -B "$e/play.py" "$w/scene" --prepare "$w/drive-new"
+& $p -B "$src/kitti0009_drive_capture.py" $w base srq
+& $p -B "$src/kitti0009_drive_capture.py" $w new srq
+& $p -B "$src/kitti0009_drive_capture.py" $w new native
+& $p -B "$src/kitti0009_drive_capture.py" $w new native --static-only
+& $p -B "$src/kitti0009_drive_capture.py" $w new srq --static-only
+& $p -B "$src/kitti0009_vacated_pixels.py" $w
+& $p -B "$src/kitti0009_screen_coverage.py" $w
+& $p -B "$src/kitti0009_normal_speed_pair.py" $w "$w/comparison.mp4"
+& $p -B "$src/kitti0009_normal_speed_pair.py" $w "$w/native-sr.mp4" --toggle
+```
+
 ## 训练后地图与全光追测试
 
 **实测通过：同一张训练后地图可以同时开启全光追 3DGRT 和 DLSS Super Resolution Quality。** 在 2.5 秒树冠放大图上，右边的颗粒比左边少，树梢上几处偏青白的斑块仍然可见。两侧黑色是查看器的空背景。现有结果可以支持显示更平滑，树木和天空的完整分离仍未达到。
