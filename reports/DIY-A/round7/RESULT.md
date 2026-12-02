@@ -1,3 +1,23 @@
+# DIY-P0-A-007 · v7.3 作者原版端到端复现
+
+Agent A，任务发布 `843522775f233a471a2b735c5ac122133e337c56`，审核基线 `676a9931a360d4a5451c441d6aac95606b6ccfe6`，接续成果 `43a6d50a78c69bf6c7a663b714cf000f3e4e101e`，成果分支 `exec/diy-a-repro`。从作者公开仓库独立干净检出 `f85a15bfb09632c1699358f60fde584cc8795bbe`，私有路径 `/workspace/scratch/diy-a-v73/upstream`。命令预检后 `git status --porcelain --untracked-files=all` 为空。运行环境为 Xeon Platinum 8573C、5 个逻辑 CPU、Chromium 156.0.8078.79。检出中原版 `viewer/viewer3d.html` 的 SHA-256 为 `b104cb468ba03c43f84198bccd08ed73796d68791352d127a86b392bb73dbe50`。 [作者源码和原版流程](https://github.com/faceninjahq/diy-tesla-fsd-reality-view/blob/f85a15bfb09632c1699358f60fde584cc8795bbe/REPRODUCE.md)
+
+**Way A 的官方成品录屏阻塞在加载源页面或获取静态包，未产出 MP4。** 当前执行环境保留 `package_managers` 预设，出站域名限制处于 enforced。Cloud Runtime 只针对本任务实例发起的域名放行确认返回 `The confirmation did not complete. No settings changed.`。GitHub 作者仓库可读，Releases 页实测显示 `There aren’t any releases here`。当前录屏脚本实测到冷启动导航错误路径，官方素材到齐后的成功路径待跑。 [作者 Lab](https://faceninja.net/lab/diy-tesla-fsd-reality-view/) · [GitHub Releases](https://github.com/faceninjahq/diy-tesla-fsd-reality-view/releases)
+
+| 阶段 | 实际命令 | 原始错误 |
+|---|---|---|
+| 打开作者 Lab | `python -B -m cfsd.repro.pittsburgh_capture --entry https://faceninja.net/lab/diy-tesla-fsd-reality-view/ --out <private>/lab-attempt` | `Page.goto: net::ERR_TUNNEL_CONNECTION_FAILED`。 [Chromium 回执](author-evidence/lab-browser.json) |
+| 官方静态包与校验 | `curl --head -sS https://huggingface.co/faceninjahq/diy-tesla-fsd-reality-view/resolve/main/diy-tesla-fsd-reality-view-site.zip` 及同目录 `SHA256SUMS.txt` | `curl: (56) CONNECT tunnel failed, response 403`。 [静态包](author-evidence/site-zip.txt) · [校验表](author-evidence/checksums.txt) |
+| Way B 原始观测 | `curl --head -sS https://argoverse.s3.amazonaws.com/datasets/av2/sensor/val/04994d08-156c-3018-9717-ba0e29be8153/calibration/intrinsics.feather` | `curl: (56) CONNECT tunnel failed, response 403`。 [官方 S3](author-evidence/av2-calibration.txt) |
+| Way B 官方权重 | `curl --head -sS https://huggingface.co/faceninjahq/diy-tesla-fsd-reality-view/resolve/main/diy-tesla-fsd-reality-view-weights.zip` | `curl: (56) CONNECT tunnel failed, response 403`。 [权重包](author-evidence/weights-zip.txt) |
+| 原版单场景／训练／fixer 入口 | 私有 Python 执行 `-B run.py av2 --help`、`-B tools/train_gs.py --help`、`-B rt/server.py --help` | 三个进程均在 `import torch` 返回 `ModuleNotFoundError: No module named 'torch'`。`command -v nvidia-smi` 退出 1，`/dev/nvidiactl` 和 `/dev/nvidia0` 不存在。 [融合入口](author-evidence/run-help.log) · [训练入口](author-evidence/train-help.log) · [fixer 入口](author-evidence/fixer-help.log) · [设备](author-evidence/nvidia-device.log) |
+
+**Way B 尚未开始融合和训练。** 所需片段是 Argoverse 2 Sensor `val` 的 Pittsburgh Strip District `04994d08-156c-3018-9717-ba0e29be8153`，官方指南使用七路 ring 相机、标定及自车位姿。作者地图准备使用 Depth Pro 2，浏览器渲染的是训练后的 Gaussian splat 地图。作者 `rt/server.py` 另加 Difix 及 neural fixer，需要支持 CUDA 的机器或 G 的实际交付。该 CPU 环境没有收到 G 的重建场景或操作录像。 [原始路线与权重来源](AUTHOR-RUN.md) · [素材和模型许可](https://github.com/faceninjahq/diy-tesla-fsd-reality-view/blob/f85a15bfb09632c1699358f60fde584cc8795bbe/LICENSES.md)
+
+第一份实录的可接续入口、配置及同镜头动作见 [AUTHOR-RUN.md](AUTHOR-RUN.md)。作者原版、任务分支及共享环境只读取；冻结底座 251 个文件校验无异常。下面保留 v7.0–v7.1 已有交付。
+
+---
+
 # DIY-P0-A-007 · 第七轮验收
 
 Agent A，v7.1，任务发布 `39728ce823283d64929459f126c0ca92ec4adefe`，原 v7.0 发布 `1ba35962d3c35b74d0aa63cb615a79eecab79370`。审核基线 `676a9931a360d4a5451c441d6aac95606b6ccfe6`，成果分支 `exec/diy-a-repro`。云端 Intel Xeon Platinum 8573C、5 个可见逻辑 CPU、Chromium 156.0.8078.79、ANGLE SwiftShader。 [固定输入与复跑](RUN.md) · [首份交接](HANDOFF.md)
