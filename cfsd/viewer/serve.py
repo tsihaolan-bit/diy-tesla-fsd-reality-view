@@ -84,7 +84,8 @@ def extended_viewer(upstream, local_dependencies):
     text = replace_once(text, "    objRequest(fi);", "")
     photo_line = next(line for line in text.splitlines() if line.startswith("    if (fr.front) { frontImg.src"))
     text = replace_once(text, photo_line, "")
-    text = replace_once(text, "renderer.setAnimationLoop(frame);", "renderer.setAnimationLoop(observerFrame);")
+    text = replace_once(text, "renderer.setAnimationLoop(frame);",
+                        'if (qs.get("quiet") !== "1") renderer.setAnimationLoop(observerFrame);')
     text = replace_once(text, "  const stat = new SplatMesh({", "  measureStaticStart();\n  const stat = new SplatMesh({")
     text = replace_once(text, "dbg.ready = true; dbg.nStatic",
                         "measureStaticReady(); dbg.ready = true; requestDraw(); dbg.nStatic")
@@ -171,7 +172,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.file(upstream)
             elif path in {"/", "/observer.mjs", "/state.mjs", "/style.css"}:
                 self.file(STATIC / ("index.html" if path == "/" else path[1:]))
-            elif path in {"/sync", "/sync/", "/sync.mjs", "/sync.css"}:
+            elif path in {"/sync", "/sync/", "/sync.mjs", "/sync.css", "/generated.mjs"}:
                 self.file(STATIC / ("sync.html" if path.rstrip("/") == "/sync" else path[1:]))
             elif match := re.fullmatch(r"/bundles/(\d+)/(.+)", path):
                 self.file(self.library.bundle_assets[int(match[1])][match[2]])
@@ -206,7 +207,9 @@ def main():
     parser.add_argument("--b-capture", type=Path, help="B normalized output with snapshot.json and rig.json (for --d-export)")
     parser.add_argument("--c-results", type=Path, help="optional C enhancement index directory (for --d-export)")
     parser.add_argument("--c-review", type=Path, help="optional C side comparison directory with layers.json")
+    parser.add_argument("--generated-review", type=Path, help="optional fixed-camera result with generated.json")
     parser.add_argument("--final-cutoff-ns", help="expected final D geometry cutoff of this live session")
+    parser.add_argument("--link-delay-ms", type=int, help="display the packet feeder's configured application delay")
     deps = parser.add_mutually_exclusive_group()
     deps.add_argument("--deps", type=Path, help="private node_modules containing upstream's pinned packages")
     deps.add_argument("--a-package", type=Path, help="A's hash-locked offline package root (local vendor resources)")
@@ -214,19 +217,23 @@ def main():
     parser.add_argument("--inspect", action="store_true", help="print the normalized catalog and exit")
     parser.add_argument("--port", type=int, default=8775)
     args = parser.parse_args()
-    if (args.b_capture or args.c_results or args.c_review) and not (args.d_export or args.live_export):
+    if (args.b_capture or args.c_results or args.c_review or args.generated_review) and not (args.d_export or args.live_export):
         parser.error("--b-capture and --c-results require a D export or equivalent fields in --library v2.0")
     if args.final_cutoff_ns is not None and not args.live_export:
         parser.error("--final-cutoff-ns applies only to --live-export")
+    if args.link_delay_ms is not None and (not args.live_export or not 0 <= args.link_delay_ms <= 30000):
+        parser.error("--link-delay-ms needs --live-export and an integer in [0, 30000]")
     if args.offline and not (args.deps or args.a_package):
         parser.error("--offline requires --deps or --a-package with pinned local JavaScript")
     try:
         if args.live_export:
             final_cutoff = ns(args.final_cutoff_ns) if args.final_cutoff_ns is not None else None
-            library = LiveLibrary(args.live_export, args.b_capture, args.c_results, final_cutoff, args.c_review)
+            library = LiveLibrary(args.live_export, args.b_capture, args.c_results, final_cutoff, args.c_review,
+                                  link_delay_ms=args.link_delay_ms, generated_review=args.generated_review)
         else:
             library = Library(manifest=args.library, bundle=args.bundle, d_export=args.d_export,
-                              b_capture=args.b_capture, c_results=args.c_results, c_review=args.c_review)
+                              b_capture=args.b_capture, c_results=args.c_results, c_review=args.c_review,
+                              generated_review=args.generated_review)
         dependencies = dependencies_for(args.deps, args.a_package)
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))

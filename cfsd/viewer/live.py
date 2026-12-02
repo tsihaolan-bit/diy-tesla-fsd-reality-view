@@ -56,11 +56,14 @@ def d_sensor_replay(library, root, trajectory, groups, cutoff):
 
 
 class LiveLibrary:
-    def __init__(self, root, capture, enhancements=None, final_cutoff=None, review=None):
+    def __init__(self, root, capture, enhancements=None, final_cutoff=None, review=None, *, link_delay_ms=None,
+                 generated_review=None):
         self.root = root.resolve()
         self.capture = capture
         self.enhancements = enhancements
         self.review = review
+        self.link_delay_ms = link_delay_ms
+        self.generated_review = generated_review
         self.final_cutoff = final_cutoff
         self.library = None
         self.lock = Lock()
@@ -144,7 +147,8 @@ class LiveLibrary:
         if len(snapshots) > MAX_BUNDLES:
             raise ValueError("D publication exceeds the session snapshot limit")
         candidate = Library(d_export=self.root, b_capture=self.capture, c_results=self.enhancements,
-                            d_index=index, previous=self.library, live_cutoff=int(cutoff), c_review=self.review)
+                            d_index=index, previous=self.library, live_cutoff=int(cutoff), c_review=self.review,
+                            generated_review=self.generated_review)
         scene = candidate.scenes[0]
         groups = self.groups
         if not self.capture:
@@ -188,4 +192,4 @@ class LiveLibrary:
                 self.retry_after = time.monotonic() + 2
                 self.state = self.state | {"status": "rejected", "discarded": self.discarded,
                                            "error": str(error)}
-            return json.dumps(self.state).encode()
+            return json.dumps(self.state | {"link_delay_ms": self.link_delay_ms}).encode()

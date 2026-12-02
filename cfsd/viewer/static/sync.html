@@ -19,6 +19,7 @@
   <main>
     <p id="source"></p>
     <p id="transport" role="status" hidden></p>
+    <p id="link-delay" hidden></p>
     <div class="layout">
       <section aria-labelledby="geometry-heading">
         <h2 id="geometry-heading">重建几何</h2>
@@ -44,6 +45,7 @@
         <dl>
           <div><dt id="captured-label">曝光时间</dt><dd id="captured">—</dd></div>
           <div><dt>帧 ID</dt><dd id="frame-id">—</dd></div>
+          <div id="photo-live-age" hidden><dt>距最新已收截止</dt><dd id="original-received-age">—</dd></div>
         </dl>
       </section>
     </div>
@@ -57,6 +59,7 @@
       <dl>
         <div><dt>回放截止</dt><dd id="selected">—</dd></div>
         <div><dt>时钟域</dt><dd id="domain">—</dd></div>
+        <div id="map-live-age" hidden><dt>几何距最新已收截止</dt><dd id="geometry-received-age">—</dd></div>
       </dl>
       <p id="status" role="status">正在读取本地索引</p>
     </section>
@@ -67,6 +70,20 @@
         <span id="review-source"></span>
       </div>
       <div id="review-media" class="viewport" hidden></div>
+    </section>
+    <section id="generated-review" class="timeline" aria-label="同机位旁路对照" hidden>
+      <h2>同机位旁路对照</h2>
+      <div class="controls">
+        <label for="generated-model">可选结果</label>
+        <select id="generated-model">
+          <option value="off">关闭</option>
+          <option value="streetnvs">StreetNVS</option>
+          <option value="anyview-dvs">AnyView-DVS</option>
+        </select>
+      </div>
+      <p id="generated-status" role="status"></p>
+      <p id="generated-binding"></p>
+      <div id="generated-views" class="generated-views" hidden></div>
     </section>
   </main>
 </body>

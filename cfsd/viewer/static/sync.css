@@ -18,6 +18,11 @@ section { background: #1a2028; border: 1px solid #344051; border-radius: .5rem; 
 .viewport iframe.active { visibility: visible; }
 [hidden] { display: none !important; }
 #review-source { color: #b8c8d4; }
+#generated-status, #generated-binding { padding: 0 1rem .65rem; overflow-wrap: anywhere; }
+.generated-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0 1rem .7rem; }
+.generated-views figure { margin: 0; }
+.generated-views img { display: block; width: 100%; max-height: 14rem; object-fit: contain; background: #0b0d11; }
+.generated-views figcaption { padding: .25rem 0; }
 .controls { display: flex; align-items: center; gap: .5rem; padding: .65rem 1rem; }
 button, select { padding: .35rem .65rem; min-height: 2rem; font: inherit; border: 1px solid #69778a; border-radius: .28rem; }
 button[aria-pressed="true"] { background: #aee4f7; color: #101419; }

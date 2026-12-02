@@ -7,6 +7,7 @@ import re
 
 from .handoff import check_exposures, d_coordinates, originals, read_capture
 from .enhancement import read_index, review_layers
+from .generated import read_generated
 from .recording import source_info
 from .sync import synchronized_replay
 
@@ -221,7 +222,7 @@ def upstream_scene(bundle, timeline):
 
 class Library:
     def __init__(self, manifest=None, bundle=None, d_export=None, b_capture=None, c_results=None, *,
-                 d_index=None, previous=None, live_cutoff=None, c_review=None):
+                 d_index=None, previous=None, live_cutoff=None, c_review=None, generated_review=None):
         self.bundles = list(previous.bundles) if previous else []
         self.bundle_numbers = dict(previous.bundle_numbers) if previous else {}
         self.bundle_assets = dict(previous.bundle_assets) if previous else {}
@@ -229,7 +230,8 @@ class Library:
         self.media_keys = {path: key for key, path in self.layer_assets.items()}
         self.scenes = []
         if d_export:
-            self.scenes.append(self.load_recording(d_export, b_capture, c_results, d_index, live_cutoff, c_review))
+            self.scenes.append(self.load_recording(d_export, b_capture, c_results, d_index, live_cutoff,
+                                                   c_review, generated_review))
         elif bundle:
             bundle = bundle.resolve()
             timeline = read_json(relative(bundle, "timeline.json"))
@@ -249,7 +251,8 @@ class Library:
         if len({s["scene_id"] for s in self.scenes}) != len(self.scenes):
             raise ValueError("Duplicate scene ID")
 
-    def load_recording(self, d_export, b_capture, c_results, d_index=None, live_cutoff=None, c_review=None):
+    def load_recording(self, d_export, b_capture, c_results, d_index=None, live_cutoff=None,
+                       c_review=None, generated_review=None):
         root = d_export.resolve()
         if d_index is None:
             d_index = read_json(relative(root, "web/index.json"))
@@ -264,6 +267,13 @@ class Library:
             reviews = review_layers(c_review.resolve(), root, d_index, read_json, relative, ns, self.media)
             for snapshot in scene["snapshots"]:
                 snapshot["reviews"] = reviews.get(snapshot["snapshot_id"], [])
+        if generated_review:
+            try:
+                scene["generated_views"] = read_generated(
+                    generated_review.resolve(), root, d_index, scene, read_json, relative, ns, self.media)
+            except (ValueError, OSError, KeyError, TypeError) as error:
+                scene["generated_views"] = []
+                scene["generated_error"] = str(error)
         if c_results:
             scene_id, results = read_index(c_results.resolve(), relative(root, "build"), read_json, relative)
             if scene_id != scene["scene_id"]:

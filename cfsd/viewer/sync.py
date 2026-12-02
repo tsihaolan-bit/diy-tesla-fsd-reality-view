@@ -58,7 +58,14 @@ def synchronized_replay(capture, snapshots, groups, media, root, ns, live_cutoff
         geometry[timestamp] = item["snapshot_id"]
         # A first chunk can precede its full camera group. Exact exposures are
         # already available at that cutoff, while later group members are not.
-        buckets.setdefault(timestamp, dict(exact.get(timestamp, {})))
+        members = buckets.setdefault(timestamp, dict(exact.get(timestamp, {})))
+        # A registered RGB-D cutoff can be slightly later than the RGB
+        # exposure. Use only the originals D explicitly bound to this snapshot.
+        for photo in item.get("cameras", []):
+            frame = exposures.get(photo["frame_id"])
+            if (frame and frame["camera_id"] == photo["camera_id"] and
+                    frame["rgb_ns"] == photo["captured"]["ns"] and int(frame["rgb_ns"]) <= timestamp):
+                members.setdefault(frame["camera_id"], photo["frame_id"])
 
     originals = {}
     for frame_id, frame in exposures.items():

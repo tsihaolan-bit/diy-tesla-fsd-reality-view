@@ -59,6 +59,16 @@ class SynchronizedReplayTest(unittest.TestCase):
         self.assertEqual(ticks[2]["originals"], {})
         self.assertEqual(ticks[3]["originals"], {"left": "l1"})
 
+    def test_rgbd_cutoff_keeps_the_explicit_earlier_rgb(self):
+        geometry = self.geometry(3) | {"cameras": [
+            {"frame_id": "f0", "camera_id": "front", "captured": {"ns": str(self.start)}},
+            {"frame_id": "l0", "camera_id": "left", "captured": {"ns": str(self.start + 7)}},
+        ]}
+        ticks = self.join([geometry], self.groups)["ticks"]
+        self.assertEqual(ticks[0]["geometry_id"], "g")
+        self.assertEqual(ticks[0]["originals"], {"front": "f0"})
+        self.assertEqual(ticks[1]["originals"], {"front": "f0", "left": "l0"})
+
     def test_group_and_geometry_future_observations_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "another recording"):
             self.join([self.geometry(0)], self.groups | {"input_sha256": "b" * 64})

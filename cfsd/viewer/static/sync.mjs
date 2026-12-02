@@ -1,3 +1,5 @@
+import { generatedReview } from "/generated.mjs";
+
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const afterPaint = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -8,7 +10,9 @@ const drawn = new Map();
 const loadedOriginals = new Set();
 const presets = { follow: "tesla", side: "side", bev: "top" };
 const labels = { follow: "跟随", side: "侧视", bev: "俯视" };
-const live = new URLSearchParams(location.search).get("live") === "1";
+const settings = new URLSearchParams(location.search);
+const live = settings.get("live") === "1";
+const quiet = settings.get("quiet") === "1";
 const received = new Map();
 const httpStages = new Map();
 const MAX_EVENTS = 2048;
@@ -22,6 +26,9 @@ let playbackGeneration = 0;
 let liveState, realtime = true, loadingHead = false, transportLost = false;
 let finalReady = false;
 let reviewsEnabled = false, reviewPanel = null, reviewMode = "off";
+const generatedTimeout = Number(settings.get("generated_timeout_ms") ?? 2000);
+const generated = generatedReview({ emit, timeoutMs: Number.isFinite(generatedTimeout) ?
+  Math.max(100, Math.min(15000, generatedTimeout)) : 2000 });
 
 function emit(type, detail = {}) {
   const event = { type, elapsed_ms: performance.now(), ...detail };
@@ -34,8 +41,11 @@ async function loadOriginal(photo) {
   if (photo.media.status !== "available" || photo.media.type !== "image") {
     throw new Error(`原片不可读 · ${photo.frame_id}`);
   }
+  const shown = $("original").querySelector("img");
+  if (quiet && shown?.dataset.sourceUrl === photo.media.url && shown.naturalWidth > 0) return shown;
   const image = new Image();
   image.alt = `${photo.camera_id} 原片 ${photo.frame_id}`;
+  image.dataset.sourceUrl = photo.media.url;
   image.src = photo.media.url;
   await image.decode();
   loadedOriginals.add(photo.frame_id);
@@ -61,7 +71,8 @@ async function prepareGeometry(geometry, isCurrent) {
       d: `/bundles/${geometry.bundle}`, car: "0", traffic: "0", play: "0",
       ground: "0", scope: "cutoff", view: presets[view], dpr: String(dpr),
     });
-    if (replay.source.legacy_source === "public_dataset") args.set("anchor", "camera");
+    if (replay.source.legacy_source === "public_dataset" || settings.get("anchor") === "camera") args.set("anchor", "camera");
+    if (quiet) args.set("quiet", "1");
     frame.src = `/render/viewer3d.html?${args}`;
     $("geometry").append(frame);
     slot = { frame, bridge: null, geometry: null, view: null, renderer_started_ms: performance.now() };
@@ -180,7 +191,7 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
       }
       emit("view_drawn", detail);
       const views = drawn.get(selection.geometry_id) ?? {};
-      const other = views[previous?.view];
+      const other = views[previous?.view] ?? Object.values(views).find((known) => known.view !== selection.view);
       if (other && previous?.geometry_id === selection.geometry_id && previous.view !== selection.view &&
           Math.hypot(...other.eye.map((coordinate, i) => coordinate - pixels.eye[i])) > .01) {
         switchedGeometryId = selection.geometry_id;
@@ -204,12 +215,13 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
   }
 }
 
-async function select(next, { forceProbe = false } = {}) {
+async function select(next, { forceProbe = false, inputAt = null, supersedable = false } = {}) {
   if (!replay || !connected) return false;
   const generation = ++revision;
   index = Math.max(0, Math.min(next, replay.ticks.length - 1));
-  const isCurrent = () => generation === revision;
   const tick = replay.ticks[index];
+  const superseded = () => supersedable && realtime && replay.ticks.at(-1).geometry_id !== tick.geometry_id;
+  const isCurrent = () => generation === revision && !superseded();
   const camera = $("camera").value;
   const orientation = view;
   const photo = replay.originals[tick.originals[camera]];
@@ -223,6 +235,7 @@ async function select(next, { forceProbe = false } = {}) {
     sensor_id: camera, frame_id: photo?.frame_id ?? null,
     captured_at_ns: photo?.captured_at_ns ?? null, view: orientation,
     selected_elapsed_ms: performance.now(),
+    view_input_elapsed_ms: inputAt,
   };
   $("timeline").value = index;
   $("status").textContent = "正在准备所选时刻";
@@ -244,7 +257,10 @@ async function select(next, { forceProbe = false } = {}) {
       return slot;
     }).catch((error) => { geometryError = error; }),
   ]);
-  if (!isCurrent()) return false;
+  if (!isCurrent()) {
+    if (generation === revision && superseded()) emit("geometry_superseded", selection);
+    return false;
+  }
   const previous = current;
   const changed = showGeometry(slot, geometry, orientation);
   $("original").querySelector("img")?.remove();
@@ -263,6 +279,7 @@ async function select(next, { forceProbe = false } = {}) {
   }
   current = { ...selection, original_decoded: Boolean(image), geometry_active: Boolean(slot) };
   updateReview();
+  generated.select(current);
   const error = geometryError ?? imageError;
   $("status").textContent = error ? error.message : "已显示所选回放时刻";
   if (error) emit("asset_error", { ...current, error: error.message });
@@ -270,6 +287,7 @@ async function select(next, { forceProbe = false } = {}) {
   if (slot && (changed || forceProbe || !drawn.get(selection.geometry_id)?.[orientation])) {
     await recordGeometry(slot, { ...selection, stages }, previous, isCurrent);
   }
+  if (generation === revision && superseded()) emit("geometry_superseded", selection);
   updateReadiness();
   return isCurrent() && !error;
 }
@@ -371,6 +389,7 @@ window.diySyncReplay = {
 function setReplay(scene, timing) {
   const initial = !replay;
   replay = scene.sensor_replay;
+  generated.catalog(scene);
   const at = performance.now();
   for (const geometry of scene.snapshots) {
     if (geometry.reviews) reviewsEnabled = true;
@@ -430,7 +449,8 @@ async function followHead() {
       const target = Number.isInteger(first) && first >= 0 ? first : replay.ticks.length - 1;
       const tick = replay.ticks[target];
       if (current?.cutoff_ns === tick.cutoff_ns && current.geometry_id === tick.geometry_id) break;
-      if (!await select(target)) break;
+      if (!await select(target, { supersedable: quiet && firstPaint }) &&
+          (!quiet || replay.ticks.at(-1).geometry_id === tick.geometry_id)) break;
     }
   } finally {
     loadingHead = false;
@@ -445,6 +465,14 @@ function updateTransport() {
     liveState?.error].filter(Boolean).join(" · ");
   const at = received.get(current?.geometry_id);
   $("geometry-wall").textContent = at === undefined ? "—" : `${Math.max(0, Math.round(performance.now() - at))} ms`;
+  const delay = liveState?.link_delay_ms;
+  $("link-delay").hidden = delay === null || delay === undefined;
+  if (!$("link-delay").hidden) $("link-delay").textContent = `模拟链路 · 配置单向附加 ${delay} ms`;
+  const latest = liveState?.cutoff_ns;
+  for (const [id, timestamp] of [["original-received-age", current?.captured_at_ns],
+    ["geometry-received-age", current?.geometry_cutoff_ns]]) {
+    $(id).textContent = latest && timestamp ? `${BigInt(latest) - BigInt(timestamp)} ns（源时钟）` : "—";
+  }
 }
 
 async function poll() {
@@ -497,7 +525,7 @@ function bindControls() {
   $("next").onclick = () => { setRealtime(false); pause(); void select(index + 1); };
   $("camera").onchange = () => { pause(); void select(index); };
   for (const button of document.querySelectorAll("[data-view]")) {
-    button.onclick = () => { pause(); view = button.dataset.view; void select(index); };
+    button.onclick = (event) => { pause(); view = button.dataset.view; void select(index, { inputAt: event.timeStamp }); };
   }
   $("play").onclick = () => {
     if (playing) {
@@ -536,6 +564,8 @@ async function boot() {
     $("live-mode").hidden = false;
     $("transport").hidden = false;
     $("wall-age").hidden = false;
+    $("photo-live-age").hidden = false;
+    $("map-live-age").hidden = false;
     $("status").textContent = "等待可读的 D 快照";
     void poll();
     return;
