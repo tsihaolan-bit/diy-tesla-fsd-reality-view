@@ -1,4 +1,8 @@
-# DIY-P0-E-007 · v7.6 KITTI 0009 原生显示
+# DIY-P0-E-007 · v7.9 连续跟车回放
+
+[播放正常速度的实机片段、下载 Windows 跟车入口并查看实测](replay/README.md)
+
+## v7.6 KITTI 0009 原生显示
 
 Agent E · [任务提交 8006971](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/8006971d86ab6d7fe115d6d1d67e0d3fc352743a/tasks/TASK.md) · 审核基线 `77ef8577551aafff98ece7505a8d54e1e36a2731` · 成果分支 `exec/diy-e-viewer`。首个可运行绑定 `1ef782815d20add5dc91e8b1990b1c9ffef18c7c`，同机位校验 `a65f32eced306e61dcff30820d2a21ce9776e7b8`，D 同图原生工程包 `c2d4b4f612e867547b2e646bdb50e8d1eea514e9`。
 
