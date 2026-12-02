@@ -4,6 +4,7 @@ Adapted from Agent C's fixed 010c61e KITTI adapter. The upstream checkout
 supplies geometry and rendering.
 """
 import argparse
+from contextlib import nullcontext
 from fractions import Fraction
 import hashlib
 import json
@@ -35,7 +36,11 @@ def main():
     parser.add_argument("upstream", type=Path)
     parser.add_argument("capture", type=Path)
     parser.add_argument("mp4", type=Path)
+    parser.add_argument("--baseline", type=Path, help="Published original-cadence film; enables two-panel delayed rendering")
+    parser.add_argument("--delay-s", type=float, default=1.0)
     args = parser.parse_args()
+    if not np.isfinite(args.delay_s) or args.delay_s < 0:
+        parser.error("--delay-s must be finite and non-negative")
     upstream = args.upstream.resolve()
     root = args.capture.resolve()
     if subprocess.check_output(["git", "-C", upstream, "rev-parse", "HEAD"], text=True).strip() != UPSTREAM:
@@ -61,6 +66,10 @@ def main():
                           *(int(c["timestamp_ns"]) for c in r["cameras"].values())) for r in rows])
     if (np.diff(ticks) <= 0).any():
         raise ValueError("Sensor groups are not ordered by physical availability")
+    delayed = None
+    if args.baseline:
+        from .kitti_delay import DelayComparison
+        delayed = DelayComparison(ticks, rows, args.baseline, args.delay_s)
     caches = root / cache["cache"] / f"v3_{rig['name']}_{cache['model']}_{cache['depth_w']}"
     # KITTI's OXTS origin is the IMU; Open Reality View places the virtual car at road height.
     imu_from_body = np.eye(4)
@@ -121,8 +130,15 @@ def main():
     class KittiReplay(harness.ReplayHarness):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
-            self._ticks = ticks
+            self._ticks = ticks[:delayed.count] if delayed else ticks
             self.tick_rate_hz = 1e9 / np.median(np.diff(ticks))
+
+        def display_time(self, idx):
+            return delayed.display_time(idx)
+
+        def display_pose(self, idx):
+            now = self.display_time(idx)
+            return self._log.ego_poses.interp(now, horizon_ns=now)
 
     harness.AV2Log = KittiLog
     harness.ReplayHarness = KittiReplay
@@ -142,23 +158,32 @@ def main():
         container.metadata["comment"] = "Source-timed capture. Open Reality View, Copyright (c) 2026 Nicolai Nielsen."
         rate = Fraction(1e9 / float(np.median(np.diff(ticks)))).limit_denominator(10000)
         stream = container.add_stream("libx264", rate=rate)
-        stream.width, stream.height, stream.pix_fmt = 960, 540, "yuv420p"
+        stream.width, stream.height = (1920, 588) if delayed else (960, 540)
+        stream.pix_fmt = "yuv420p"
         stream.time_base = stream.codec_context.time_base = tb
         stream.options = {"crf": "18", "preset": "medium", "bf": "0"}
         recorded = []
 
+        def encode(picture, tick):
+            frame = av.VideoFrame.from_ndarray(picture, format="bgr24")
+            frame.pts = int(round((int(tick) - int(ticks[0])) / 1000))
+            frame.time_base = tb
+            for packet in stream.encode(frame):
+                container.mux(packet)
+            recorded.append(tick)
+
+        if delayed:
+            for idx in range(delayed.first):
+                encode(delayed.panel(idx), ticks[idx])
+
         def compose(fs, main_bgr, hud, layout):
-            assert main_bgr.shape == (540, 960, 3) and fs.tick_idx == len(recorded)
+            idx = fs.tick_idx + (delayed.first if delayed else 0)
+            assert main_bgr.shape == (540, 960, 3) and idx == len(recorded)
             picture = main_bgr.copy()
             line = f"{data['dataset']} | {CREDITS}"
             cv2.putText(picture, line, (16, 523), cv2.FONT_HERSHEY_SIMPLEX, .42, (12, 12, 12), 3, cv2.LINE_AA)
             cv2.putText(picture, line, (16, 523), cv2.FONT_HERSHEY_SIMPLEX, .42, (240, 240, 240), 1, cv2.LINE_AA)
-            frame = av.VideoFrame.from_ndarray(picture, format="bgr24")
-            frame.pts = int(round((fs.tick_ts_ns - int(ticks[0])) / 1000))
-            frame.time_base = tb
-            for packet in stream.encode(frame):
-                container.mux(packet)
-            recorded.append(fs.tick_ts_ns)
+            encode(delayed.panel(idx, picture) if delayed else picture, ticks[idx])
             return original_compose(fs, main_bgr, hud, layout)
 
         live_view.compose = compose
@@ -166,7 +191,13 @@ def main():
         sys.argv = ["run_live.py", "--config", str(upstream / "configs/reality_view_av2_light.yaml"),
                     "--log_path", str(root), "--headless", "--no_record", "--name", data["dataset"],
                     "--sway_deg", "18", "--sway_period", str(4 * duration)]
-        runpy.run_path(str(upstream / "scripts/run_live.py"), run_name="__main__")
+        entry = delayed.render_entry(upstream) if delayed else nullcontext(upstream / "scripts/run_live.py")
+        with entry as script:
+            runpy.run_path(str(script), run_name="__main__")
+        if delayed:
+            if next(delayed.frames, None) is not None:
+                raise ValueError("Reference contains extra display frames")
+            delayed.baseline.close()
         if not np.array_equal(recorded, ticks):
             raise RuntimeError("Recorded timestamps differ from the KITTI group timestamps")
         for packet in stream.encode():

@@ -1,0 +1,20 @@
+--- scripts/run_live.py
++++ scripts/run_live.py
+@@ -497,5 +497,5 @@
+         with stage("render"):  # map cull/gather + raster; .cpu() at the end synchronises the GPU
+-            T_we = fs.T_world_ego_at_tick
++            T_we = h.display_pose(fs.tick_idx)
+             if getattr(source, "T_corr", None) is not None:  # odometry correction from the geometry source (ICP)
+                 T_we = source.T_corr @ T_we
+             g, n_static, n_dyn = snap.gather(fs_full.image_ts_ns[args.view_cam] / 1e9 if view_ok else t)  # movers at the photo's time
+@@ -531,8 +531,8 @@
+             mov_xyz_d, mov_rad_d = g.xyz[n_static:], g.radius[n_static:]  # everything that is not the static map
+             n_compl_ = pc.xyz.shape[0] if completion is not None else 0  # predicted parts sit at the tail
+             mov_rgb_d = g.rgb[n_static:]
+-            if args.sway_deg:  # demo follow cam: gentle swing around the car, constant height / distance
+-                tt = (fs.tick_ts_ns - t0_ns) / 1e9
++            if args.sway_deg:  # KITTI capture-sequence sway on the current (local OXTS) clock
++                tt = (h.display_time(fs.tick_idx) - t0_ns) / 1e9
+                 cam.azimuth_deg = (args.azimuth or 0.0) + args.sway_deg * np.sin(2 * np.pi * tt / args.sway_period)
+             if args.tour:  # chase (sway) -> full 360 orbit -> front view looking back at the road driven
+                 tt = (fs.tick_ts_ns - t0_ns) / 1e9
