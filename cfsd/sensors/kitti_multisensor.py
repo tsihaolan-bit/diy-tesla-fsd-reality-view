@@ -1,4 +1,4 @@
-"""Build the original DIY rig and a geometry cache for all 51 KITTI 0009 groups.
+"""Build the original DIY rig and geometry cache from a synchronized KITTI Raw window.
 
 Pass the output directory to run.py rig --rig and its cache/ to --cache.
 The --model and --depth-w values must match on both commands. The cache is
@@ -11,7 +11,10 @@ from io import BytesIO
 import json
 import math
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
+from urllib.request import urlopen
 
 import numpy as np
 from PIL import Image
@@ -27,7 +30,6 @@ from .outdoor_stereo import _stereo_depth
 from .road_probe import _z_buffer
 
 
-SCENE = "kitti-0009-multisensor"
 GRAY = ("image_00", "image_01")
 COLOR = ("image_02", "image_03")
 CAMERAS = GRAY + COLOR
@@ -61,11 +63,11 @@ def _cached(entry, key):
     return data
 
 
-def _exposure(i, left, right):
+def _exposure(i, left, right, drive=DRIVE, fetch=_fetch):
     stem = f"{i:010d}"
 
     def image(camera):
-        return _fetch(f"{DRIVE}/{camera}/data/{stem}.png", 2_500_000)
+        return fetch(f"{drive}/{camera}/data/{stem}.png", 2_500_000)
 
     if left:
         entry = left[i]
@@ -78,8 +80,8 @@ def _exposure(i, left, right):
         body, pose_sha = np.asarray(row["T_world_ego"]), row["source_oxts_sha256"]
     else:
         rgb = image(COLOR[0])
-        cloud = _fetch(f"{DRIVE}/velodyne_points/data/{stem}.bin", 3_000_000)
-        body = _fetch(f"{DRIVE}/oxts/data/{stem}.txt", 12_000)
+        cloud = fetch(f"{drive}/velodyne_points/data/{stem}.bin", 3_000_000)
+        body = fetch(f"{drive}/oxts/data/{stem}.txt", 12_000)
         pose_sha = _sha(body)
     right_rgb = _cached(right[i], "rgb_path") if right else image(COLOR[1])
     return (image(GRAY[0]), image(GRAY[1]), rgb, right_rgb), cloud, body, pose_sha
@@ -121,43 +123,80 @@ def _project(xyz, camera_from_source, calibration):
     return metric_z
 
 
-def _cache(stage, model, depth_w, calibration):
-    root = stage / "cache" / f"v3_{SCENE}_{model}_{depth_w}"
+def _cache(stage, scene, model, depth_w, calibration, count):
+    root = stage / "cache" / f"v3_{scene}_{model}_{depth_w}"
     root.mkdir(parents=True)
     depths, rgbs = {}, {}
     for camera in COLOR:
         k, (w, h) = calibration[camera][:2]
         depths[camera] = np.lib.format.open_memmap(root / f"{camera}.depth.npy", mode="w+",
-                                                  dtype="<f4", shape=(SCANS, h, w))
+                                                  dtype="<f4", shape=(count, h, w))
         rgbs[camera] = np.lib.format.open_memmap(root / f"{camera}.rgb.npy", mode="w+",
-                                               dtype=np.uint8, shape=(SCANS, h, w, 3))
-        write_json(root / f"{camera}.json", {"n": SCANS, "infer_size": [w, h], "keep_every": 1,
+                                               dtype=np.uint8, shape=(count, h, w, 3))
+        write_json(root / f"{camera}.json", {"n": count, "infer_size": [w, h], "keep_every": 1,
                    "f_px_infer": float(k[0, 0]), "model": "KITTI Velodyne and rectified grayscale stereo", "device": "cpu",
                    "seconds": 0, "fps": None, "depth_unit": "m", "invalid": 0})
     return depths, rgbs
 
 
-def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768):
+def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768, raw_dir=None,
+            start_frame=0, frame_count=SCANS, raw_url=None, sequence=None):
     import cv2
 
     output = Path(output).resolve()
     left, right = (Path(path).resolve() if path is not None else None for path in (reuse_left, reuse_right))
-    require(not output.exists() and all(path is None or not output.is_relative_to(path) for path in (left, right)),
+    raw = Path(raw_dir).resolve() if raw_dir is not None else None
+    require(not output.exists() and all(path is None or not output.is_relative_to(path) for path in (left, right, raw)),
             "Choose a fresh output outside the cached source directories")
     require(model in {"S", "B", "L", "H"} and depth_w > 0, "Invalid original DIY cache arguments")
+    require(start_frame >= 0 and 2 <= frame_count <= 100, "Expected a positive window of 2–100 source frames")
+    require(not (raw is not None and raw_url is not None) and
+            ((raw_url is None) == (sequence is None)), "Pass either --raw-dir or --raw-url with --sequence")
+    require(raw_url is None or (urlsplit(raw_url).scheme == "https" and urlsplit(raw_url).netloc),
+            "Expected an HTTPS day directory for --raw-url")
+    native = raw is not None or raw_url is not None
+    drive = raw.name if raw is not None else sequence or DRIVE
+    match = re.fullmatch(r"\d{4}_\d{2}_\d{2}_drive_(\d{4})_sync", drive)
+    require(match is not None, "Expected a synchronized KITTI Raw drive directory")
+    require(not native or (left is None and right is None and (raw is None or raw.is_dir())),
+            "Use either a native RAW directory or the pinned mirror caches")
+    require(native or start_frame + frame_count <= SCANS, "Mirror window exceeds the available 0009 payload")
+    scene = f"kitti-{match[1]}-multisensor"
+
+    def fetch(name, cap):
+        if raw_url is not None:
+            with urlopen(f"{raw_url.rstrip('/')}/{name}", timeout=45) as stream:
+                data = stream.read(cap + 1)
+        elif raw is not None:
+            with source_file(raw.parent, name).open("rb") as stream:
+                data = stream.read(cap + 1)
+        else:
+            return _fetch(name, cap)
+        require(0 < len(data) <= cap, f"Unexpected native KITTI file size: {name}")
+        return data
+
     cv2.setNumThreads(1)
     left_rows, right_rows = _reused(left, right)
-    calibration_src = {name: _fetch(name, 100_000) for name in CALIBRATION}
-    clock_src = {sensor: _fetch(f"{DRIVE}/{sensor}/timestamps.txt", 100_000) for sensor in SENSORS}
+    calibration_src = {name: fetch(name, 100_000) for name in CALIBRATION}
+    clock_src = {sensor: fetch(f"{drive}/{sensor}/timestamps.txt", 100_000) for sensor in SENSORS}
     if left:
         known = read_json(left / "observed/source.json")["original_metadata_sha256"]
         require(all(_sha(data) == known[name] for name, data in {**calibration_src, **clock_src}.items()),
                 "Source clocks or calibration differ from the frozen capture")
     calibration = {cam: _calibration(calibration_src, cam[-2:]) for cam in CAMERAS}
-    stamps = {sensor: _clock(raw)[:SCANS] for sensor, raw in clock_src.items()}
+    window = slice(start_frame, start_frame + frame_count)
+    stamps = {}
+    for sensor, clock in clock_src.items():
+        if not native:
+            stamps[sensor] = _clock(clock)[window]
+        else:
+            lines = clock.decode("ascii").splitlines()[window]
+            require(len(lines) == frame_count and all(lines), f"Missing {sensor} clock in selected window")
+            stamps[sensor] = np.asarray(lines, dtype="datetime64[ns]").astype(np.int64)
+            require((np.diff(stamps[sensor]) > 0).all(), f"Unordered {sensor} timestamps in selected window")
     t0 = min(value[0] for value in stamps.values())
     common = (max(value[0] for value in stamps.values()), min(value[-1] for value in stamps.values()))
-    require(common[1] - common[0] >= 5 * NS and
+    require(common[1] > common[0] and
             max(np.max(abs(ts - stamps[COLOR[0]])) for ts in stamps.values()) < 20_000_000,
             "Sensor exposures do not match the fixed common window")
     t_lidar_ego = calibration[GRAY[0]][4]
@@ -174,7 +213,8 @@ def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768):
     matchers = [cv2.StereoSGBM_create(minDisparity=minimum, **settings) for minimum in (0, -128)]
     output.parent.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=12) as pool:
-        exposures = list(pool.map(lambda i: _exposure(i, left_rows, right_rows), range(SCANS)))
+        exposures = list(pool.map(lambda i: _exposure(i, left_rows, right_rows, drive, fetch),
+                                  range(start_frame, start_frame + frame_count)))
     poses = _poses(exposures)
     with TemporaryDirectory(prefix=".kitti-multi-", dir=output.parent) as temp:
         stage = Path(temp) / "package"
@@ -182,11 +222,12 @@ def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768):
             (stage / name).mkdir(parents=True)
         for name, data in {**calibration_src, **{f"{s}_timestamps.txt": raw for s, raw in clock_src.items()}}.items():
             (stage / "metadata" / name).write_bytes(data)
-        depths, rgbs = _cache(stage, model, depth_w, calibration)
+        depths, rgbs = _cache(stage, scene, model, depth_w, calibration, frame_count)
         frames = {cam: [] for cam in COLOR}
         ledger = []
         for i, (image_bytes, cloud, _, source_pose_sha) in enumerate(exposures):
-            stem = f"{i:010d}"
+            source_index = start_frame + i
+            stem = f"{source_index:010d}"
             assets = {cam: _decode(data, cam, calibration[cam], stage, stem)
                       for cam, data in zip(CAMERAS, image_bytes)}
             require(len(cloud) % 16 == 0, f"Invalid Velodyne scan length: {stem}")
@@ -220,7 +261,7 @@ def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768):
                     row["lidar_pixels"] = int(np.count_nonzero(lidar_z))
                     row["stereo_only_pixels"] = int(np.count_nonzero((stereo_z > 0) & (lidar_z == 0)))
                 per_camera[cam] = row
-            ledger.append({"index": i, "cameras": per_camera, "velodyne_path": scan_rel, "velodyne_sha256": _sha(cloud),
+            ledger.append({"index": source_index, "cameras": per_camera, "velodyne_path": scan_rel, "velodyne_sha256": _sha(cloud),
                            "velodyne_timestamp_ns": str(lidar_time), "oxts_timestamp_ns": str(pose_time),
                            "oxts_source_sha256": source_pose_sha, "T_world_ego_at_oxts": poses[i].tolist()})
         require(all(sum(row["cameras"][cam]["stereo_only_pixels"] for row in ledger) > 0 for cam in COLOR),
@@ -232,9 +273,11 @@ def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768):
         del array
         cameras = {cam: {"K": cal[0].tolist(), "size": cal[1], "T_ego_cam": t_ego_camera[cam].tolist()}
                    for cam, cal in calibration.items()}
-        write_json(stage / "rig.json", {"name": SCENE, "description": "KITTI Raw 0009 color stereo in local OXTS FLU",
+        write_json(stage / "rig.json", {"name": scene, "description": f"KITTI Raw {match[1]} color stereo in local OXTS FLU",
                    "cams": {cam: cameras[cam] for cam in COLOR}, "frames": frames})
-        write_json(stage / "capture.json", {"dataset": DRIVE, "mirror": MIRROR, "revision": REV, "license": LICENSE,
+        source = ({"mirror": MIRROR, "revision": REV} if not native
+                  else {"source_layout": "KITTI Raw native synchronized", "raw_url": raw_url})
+        write_json(stage / "capture.json", {"dataset": drive, **source, "license": LICENSE,
                    "units": "m", "world_axes": "FLU", "camera_axes": "OpenCV RDF", "pixel_center": "integer",
                    "clock": "KITTI recorded calendar ns", "timestamp_origin_ns": str(t0),
                    "shared_window_ns": [str(t) for t in common],
@@ -246,7 +289,7 @@ def prepare(output, reuse_left=None, reuse_right=None, model="S", depth_w=768):
         index = _index_hash(stage)
         stage.rename(output)
     return {"rig": str(output / "rig.json"), "cache": str(output / "cache"), "model": model, "depth_w": depth_w,
-            "groups": SCANS, "sha256sums_sha256": index}
+            "groups": frame_count, "sha256sums_sha256": index}
 
 
 if __name__ == "__main__":
@@ -254,6 +297,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--reuse-left", type=Path, help="Optional old KITTI package with observed and evaluation directories")
     parser.add_argument("--reuse-right", type=Path, help="Optional sealed v7 CAM03 evaluation directory")
+    parser.add_argument("--raw-dir", type=Path, help="Native *_sync directory, with day calibration in its parent")
+    parser.add_argument("--raw-url", help="Pinned HTTPS day directory containing the sequence and its calibration")
+    parser.add_argument("--sequence", help="Native *_sync sequence name for --raw-url")
+    parser.add_argument("--start-frame", type=int, default=0)
+    parser.add_argument("--frame-count", type=int, default=SCANS)
     parser.add_argument("--model", choices=("S", "B", "L", "H"), default="S")
     parser.add_argument("--depth-w", type=int, default=768)
     print(json.dumps(prepare(**vars(parser.parse_args()))))
