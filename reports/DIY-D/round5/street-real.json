@@ -1,0 +1,81 @@
+{
+  "loader": "streetnvs.data.load_sample",
+  "frames": 49,
+  "reference_ids": [
+    "ref0"
+  ],
+  "shapes": {
+    "camera_w2cs": [
+      49,
+      4,
+      4
+    ],
+    "camera_Ks": [
+      49,
+      4,
+      4
+    ],
+    "camref_images_w2cs": [
+      1,
+      4,
+      4
+    ],
+    "camref_images_Ks": [
+      1,
+      4,
+      4
+    ]
+  },
+  "known_rays": [
+    {
+      "frame": 0,
+      "uv": [
+        115,
+        136
+      ],
+      "colliding_points": 6,
+      "near_m": 4.498075107169172,
+      "far_m": 4.928124687244014,
+      "saved_m": 4.498075008392334,
+      "visible_pixels": 16859
+    },
+    {
+      "frame": 24,
+      "uv": [
+        206,
+        145
+      ],
+      "colliding_points": 7,
+      "near_m": 4.15037979058945,
+      "far_m": 4.839318452189769,
+      "saved_m": 4.150379657745361,
+      "visible_pixels": 16657
+    },
+    {
+      "frame": 48,
+      "uv": [
+        188,
+        135
+      ],
+      "colliding_points": 7,
+      "near_m": 3.8305985727150573,
+      "far_m": 4.753793347652824,
+      "saved_m": 3.8305985927581787,
+      "visible_pixels": 16059
+    }
+  ],
+  "target_video": false,
+  "depth_and_support_frames_verified": 49,
+  "cutoff_ns": "1368730078515252220",
+  "input_hashes": {
+    "anchor.png": "9e51c6dbf128ba39ce09e1433f8a9ac37e868e6ca367117642ba6952573af42a",
+    "camera_data.json": "e249144a9e5400f9b455f543749c69f2372fd4d5f2df3407cd59f504941d669f",
+    "cond_depth.mp4": "e1276c709e2070340e157f33356f589e73c8ac7335583488a1d7340ecba789f5",
+    "cond_mask.mp4": "c7b1a8a19a00652da97eff65332e3123a2cffa5554bdddb199ff4505e0d7fcf7",
+    "cond_rgb.mp4": "68dfcec2c175da2c3e2b7d53f8fcd0bda681d3204d1c4aa90779ea3e5fc643eb",
+    "condition.json": "bf33076da4dfc6c2bf35490b4f84ccdac9b06e790715a3aeeda5705f1c1eac25",
+    "metadata_cond.csv": "57bceb63644e18d73c8ae9b0a39fa1d4d5f8041b9c0d7a4a758b6912a608e629",
+    "metric.npz": "93ea848e6ddfbaa803db58270d27ce3d6fda4d16c53f427626bd2819ef9f450d",
+    "ref0.mp4": "949fb7c571f391e537fe60602ebeafbd02625f486988fb2515b582f47620eb00"
+  }
+}

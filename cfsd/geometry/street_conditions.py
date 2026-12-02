@@ -138,7 +138,10 @@ def build(scene, name, packet_path, out, count=49, fps=10, offset_m=0.6, max_wid
         encode(d / "cond_rgb.mp4", images, fps)
         encode(
             d / "cond_mask.mp4",
-            [np.repeat(m[:, :, None], 3, axis=2).astype("uint8") * 255 for m in masks],
+            [
+                np.repeat((~m)[:, :, None], 3, axis=2).astype("uint8") * 255
+                for m in masks
+            ],
             fps,
         )
         depth_frames = []
@@ -228,7 +231,7 @@ def build(scene, name, packet_path, out, count=49, fps=10, offset_m=0.6, max_wid
                 spz_sha256=digest(scene / "web" / name / "static.spz"),
                 measured_geometry="DIY fused registered observations; not raw sensor LiDAR",
                 depth="positive optical Z metres, zero unknown",
-                mask="255=projected supported, 0=unknown",
+                mask="0=projected supported, 255=unknown; metric support True=observed",
                 depth_video=dict(
                     palette="OpenCV JET, invalid black", offset=base, scale=span
                 ),

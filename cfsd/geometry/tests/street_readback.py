@@ -55,7 +55,22 @@ def verify(scene, name, conditions, output):
     )
     for i, ref in enumerate(meta["references"]):
         assert int(ref["timestamp_ns"]) <= int(meta["cutoff_ns"])
-        raw = camera[ref["loader_id"]]["c2w_per_frame"][0]
+        refcam = camera[ref["loader_id"]]
+        rk = np.array(refcam["intrinsics"])
+        normalized_k = rk.copy()
+        normalized_k[0] /= refcam["image_width"]
+        normalized_k[1] /= refcam["image_height"]
+        np.testing.assert_allclose(
+            sample["camref_images_Ks"][i, :3, :3], normalized_k, atol=1e-6
+        )
+        originals = read(scene / "build" / name / "source.json")["originals"]
+        original = next(o for o in originals if o["frame_id"] == ref["frame_id"])
+        with Image.open(scene / "build" / name / original["path"]) as im:
+            np.testing.assert_array_equal(
+                sample["camref_images"][i],
+                im.convert("RGB").resize((w, h), Image.Resampling.BILINEAR),
+            )
+        raw = refcam["c2w_per_frame"][0]
         rc = np.array(raw)
         rc[:3, 3] *= 0.1
         np.testing.assert_allclose(
@@ -88,7 +103,7 @@ def verify(scene, name, conditions, output):
         nearest = nearest.reshape(h, w)
         np.testing.assert_allclose(nearest, zs[i], atol=1e-5)
         np.testing.assert_array_equal(
-            np.asarray(sample["cond_video_mask"][i])[:, :, 0], mask[i] * 255
+            np.asarray(sample["cond_video_mask"][i])[:, :, 0], (~mask[i]) * 255
         )
         norm = np.clip((zs[i] - d["offset"]) / d["scale"], 0, 1)
         jet = cv2.applyColorMap((norm * 255).astype(np.uint8), cv2.COLORMAP_JET)[

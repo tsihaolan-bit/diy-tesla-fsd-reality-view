@@ -23,7 +23,7 @@ cmp "$w/demo/frames.json" reports/DIY-D/round5/first/frames.json
 w=$(mktemp -d)
 unzip -q reports/DIY-D/round4/live-dual-30.zip -d "$w/scene"
 python -B -m cfsd.geometry.street_conditions "$w/scene" s00049 reports/DIY-D/round5/synthetic-packet.json "$w/conditions"
-git clone -q --no-checkout https://github.com/StreetNVS/StreetNVS "$w/street"
+git clone -q --no-checkout https://github.com/tsihaolan-bit/StreetNVS "$w/street"
 git -C "$w/street" checkout -q fd002eafa62589bd84d44f87e4fc8461fcec3354
 PYTHONPATH="$w/street" python -B -m cfsd.geometry.tests.street_readback "$w/scene" s00049 "$w/conditions" "$w/verified.json"
 cmp "$w/verified.json" reports/DIY-D/round5/street-synthetic.json
@@ -40,3 +40,5 @@ w=$(mktemp -d)/r5
 bash cfsd/geometry/round5_robot.sh "$w"
 # 已有示例包时，可在命令末尾附上 /path/to/demo_mapping_bag.zip
 ```
+
+当前 street-conditions.zip 已按上游导出规范修正视频掩码，黑色是已观测、白色是未知，metric.npz 中 support=True 表示已观测。首版 f231fb4 的视频掩码反向。固定 C 06d3603b913e3945e58b4c173f49eea7cd27f676 的独立检查，直接读取修正后的合成和实录包，分别检查 125,440 和 3,763,200 个像素，原输入错位均为零。[合成复验](street-synthetic-gate.json) · [实录复验](street-real-gate.json)
