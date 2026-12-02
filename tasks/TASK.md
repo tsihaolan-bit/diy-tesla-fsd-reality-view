@@ -1,17 +1,9 @@
-# 公开与滚动场景独立读回、投影及设备测试交接
+# DIY-P0-F-007 · Windows RTX 5070 Ti 原版实测
 
-正式 v4.1，DIY-P0-F-004，唯一执行者 Agent F。本轮开发与审核基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。
+正式 v7.4，唯一执行者 Agent F，首测设备为用户 Windows 电脑上的 RTX 5070 Ti。任务分支 taskF，成果分支 exec/diy-f-neural-graphics，远端审核基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。先登记本机分支、HEAD 和已有工作，必要时用独立检出保留现场。本轮报告 reports/DIY-F/round7/RESULT.md；本人授权目录为 cfsd/neural-graphics/ 与 reports/DIY-F/round7/。
 
-任务分支 taskF，成果分支 exec/diy-f-neural-graphics。第四轮专属可写目录仅 cfsd/neural-graphics/ 与 reports/DIY-F/round4/，第四轮交付入口 reports/DIY-F/round4/RESULT.md。领取时回报任务号、任务提交、基线及成果分支。
+第一交付为真正可播放的官方成品操作录像。用 Windows 原生 Edge 或 Chrome 的 WebGL2 打开作者官方 Pittsburgh 场景。优先复用已缓存并验过哈希的官方静态包，或直接用 https://faceninja.net/lab/diy-tesla-fsd-reality-view/ 。录跟随、侧视、俯视和暂停；记录显卡的实际型号、专用显存、浏览器 WebGL/ANGLE renderer、真实画布尺寸与录屏分辨率。核实使用本机 NVIDIA 硬件；录屏注明 Way A 成品回放。尽快给用户 MP4 的可打开位置。可把原素材留在本机。
 
-## 本组工程与验收
+随后对照原作者 https://github.com/faceninjahq/diy-tesla-fsd-reality-view 的干净提交 f85a15bfb09632c1699358f60fde584cc8795bbe 和 REPRODUCE.md Way B，只取 AV2 Pittsburgh val 04994d08-156c-3018-9717-ba0e29be8153 所需输入和官方发布权重。先点清可复用缓存、增量下载、临时峰值、剩余空间和 CUDA 可用性。在现有可用 WSL2/Linux CUDA 或兼容的隔离环境运行官方流程。Windows 原生浏览器的 Way A 可独立完成。确认 WSL 发行版、GPU 映射、PyTorch/CUDA 与原项目扩展兼容性；驱动/系统级安装、提权或重启需另报给用户。官方脚本中的路径和并行多场景设置按本机单卡、同场景隔离运行，保留官方算法及画质参数。全配置确实失败时给出命令、日志、失败阶段和显存；若试官方支持的缩小配置，单列结果。不要切去服务器运行。
 
-第二轮 CPU 读回已在最终报告提交复验；原第三轮预案中的坐标和投影复核并入本轮。请实现可在 CPU 独立复跑的几何检查：读取 Redwood、合成单/多相机、可得道路包首中末快照，核对 SPZ/PLY/颜色、米制尺度、相机投影及源轨迹；模拟索引更新和半写入故障，区分文件就绪与真实显示。交确定性 CPU 基线与供授权设备日后使用的 Vulkan/DLSS 能力预检及性能计量脚本。加入单位、坐标手性、时间戳、截断场景与不完整 SPZ 的负例；制作固定相机路径与对照输入，给出 Vulkan 与 RR 所需缓冲和可验证的设备输出字段。把核对结果交 A/E 作为测试证据。真实 GPU 显示与推理继续列待测。
-
-## 共同接口、数据与保护
-
-A–E 在云端 CPU 执行，F 是负责人个人电脑上的本地 Agent。本轮 F 在本机独立 DIY 工作目录用 CPU 验证；个人 Isaac、GPU 性能实测另行安排。云端与本机通过成果分支固定 SHA、可复跑命令及场景包哈希交接。F 按 B/D 发布的提交和相对路径取得输入，核对哈希；报告记录本机环境和执行结果，并把成果提交 SHA 交 A/E。共同验收按 B→D→E→A，C 做留出评估，F 的独立验证不阻塞。各组尽早先发布首批可运行接口、样例获取命令和 SHA，再锁本轮相邻提交做整段复验。没有上游包时用前轮已发布输入继续独立工作，正式报告标记缺口。
-
-共同输入一为 Open3D 的 SampleRedwoodRGBDImages，官方示例包 SHA-256 为 4f161ba04d81cbe628fc69dac20552749f1b255b0090fe51c766e5d02355937b，官方 MD5 为 43971c5f690c9cfc52dda8c96a0140ee。可从 https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip 获取。仅读 color/depth/00000–00003、相机内参、对应里程计位姿和 RGB-D 配对；00004 RGB/深度与测试位姿仅进入独立评测。不要解包或消费随包的 example_tsdf_pcd.ply。640×480，Open3D 示例使用毫米深度、逆 odometry.log 的相机位姿传给融合器。演示安排的 10 Hz 与实采时间分别记录；这是很短的室内样本。MAINLINE 经 D 第三轮归一化 Rig 入口复核四帧建图有 16,608 个体素点，体素 .025 m；这组结果只供查找单位或接口错误。数据条款与代码许可分别登记，原数据和衍生媒体只在取得相应权利后向外分发。
-共同输入二为既有 30 秒合成记录及新生成的同路线不同分辨率、机位、故障注入变体。明确区分公开观测、程序合成、真实 Isaac。第三条线尝试一份可使用的真实道路或移动机器人小段并记录来源与结论。输入、成品、留出数据与工作目录分开。
-验收逐项标记 PASS / FAIL / 未测，交 CPU 原始日志、可复跑命令、SHA、输入哈希、许可、资源峰值及失败项。每轮审查相对任务基线和累计完整 Diff、每个提交、删除、未经批准合并、分支污染、环境与冻结哈希。仅增量开发，读固定的相邻提交；不合并、不改 main、Challenger_localVLM、localplanner、冻结底座、共享前端、全局依赖或共享环境，不使用实验室 GPU，不下大型权重/完整数据集，不控制车辆。发现越权即停审批，报告负责人并在责任分支修正。正式集成须负责人明确批准。
+Way B 交同镜头原始观测重建录像、各阶段耗时、峰值显存和复跑命令。保持 Way A 与 Way B 身份独立。A 收 F 的视频，B/D 提供数据清单与官方命令，E 给原版镜头操作，C 核对结果。本轮只复现原版，先搁置旧版 Vulkan/DLSS、自研 Viewer、模型融合和 Isaac。遵守原项目保护和许可；上游代码只读。审核相对任务基线完整 Git diff、每次提交、删除、越权、合并、环境和冻结哈希，禁止并入 main 或改共享环境。
