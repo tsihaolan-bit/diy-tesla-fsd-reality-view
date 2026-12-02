@@ -1,0 +1,61 @@
+{
+  "task": "05487ed0ed0acdde752bddb27d0d01e8cee50f4e",
+  "author": "f85a15bfb09632c1699358f60fde584cc8795bbe",
+  "B": "68b23f033cb7a7f611b20634dc1c7fb1477e5c50",
+  "protected": {
+    "Challenger_localVLM": {
+      "HEAD": "51e79aa6a22c41a235eb5aaa765491e65f0dc685",
+      "clean": true
+    },
+    "localplanner": {
+      "HEAD": "0e1fd0fff12f9fff7d55b174efd88a19e0cb7487",
+      "clean": true
+    },
+    "StreetNVS": {
+      "HEAD": "fd002eafa62589bd84d44f87e4fc8461fcec3354",
+      "clean": true
+    }
+  },
+  "original_trees_clean": true,
+  "indexes_sha256": {
+    "observed": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "integer": "898c36484cf1f0b00500bd02d9fcb919619849a729afe97a86babdffed9eeb68",
+    "half_integer": "23ce5b5a80ebb178a5078c5ac376001a4e35e104bfcde7d026b6d6a5eb1a42a3",
+    "measured-cache": "b225d20fbce5b8accf2b91cb0e46a9b78a650f9605078cb90c716f0bab76e049"
+  },
+  "diagnostic": "B measured Velodyne optical Z; CPU, points/live none, training 0, no DLSS",
+  "local_bytes": {
+    "observed": 188967635,
+    "integer": 34622257,
+    "half_integer": 34622262,
+    "measured-cache": 133671710,
+    "diag-bundle": 6766674,
+    "diag-web": 2143384
+  },
+  "static_spz_sha256": "602edbab4749bfe0bd488394bf2aa2fc80fe655663be46a7e79f81e26176f5af",
+  "timeline_sha256": "9f9d185b159f1fe34d62374eac38a4077e99a9d2e0193387f33fcabd8e870d7f",
+  "depthpro_fusion_exit": "ModuleNotFoundError: No module named 'depth_pro_2'",
+  "native_quality_map": null,
+  "weights_downloaded": false,
+  "training_steps": 0,
+  "cpu_render": [
+    {
+      "url": "http://127.0.0.1:17867/viewer3d.html?d=scenes/velodyne&t=2&view=tesla&play=0&lite=0&dpr=1",
+      "t": 2,
+      "frames": 13,
+      "nStatic": 48000,
+      "errors": [],
+      "carGlb": true,
+      "screenshot_sha256": "f4d712d65de7b293f2aeafdb6411ab55709f8255b00777a3511628c4fc394ed8"
+    },
+    {
+      "url": "http://127.0.0.1:17867/viewer3d.html?d=scenes/velodyne&t=2&view=side&play=0&lite=0&dpr=1",
+      "t": 2,
+      "frames": 13,
+      "nStatic": 48000,
+      "errors": [],
+      "carGlb": true,
+      "screenshot_sha256": "fac09f234bef723db955c859414586dbd05f8013905fd20c858a6f20f6e6212e"
+    }
+  ]
+}

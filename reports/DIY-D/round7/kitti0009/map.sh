@@ -2,6 +2,7 @@
 # Run in F's private Linux/WSL2 GPU environment. All generated files go under WORK.
 set -euo pipefail
 : "${UP:?clean author checkout}" "${WORK:?absolute private work directory}"
+report=$(dirname "$(realpath "$0")")
 UP=$(realpath "$UP")
 WORK=$(realpath -m "$WORK")
 [[ "$WORK" != "$UP" && "$WORK" != "$UP/"* ]]
@@ -45,6 +46,7 @@ case "${1:-}" in
     "$PY" -u "$UP/run.py" rig --rig "$runrig" --cache "$cache" --out "$WORK/run" --bundle "$first" \
       --device cuda --fuse-device cuda --model L --depth-w 1024 --max-depth 35 --voxel 0.08 \
       --memory fuse --static gs --segment 1 --live objects --views none 2>&1 | tee "$WORK/fusion.log"
+    "$PY" "$report/inspect_fusion.py" "$cache" "$first" > "$WORK/quality-evidence.json"
     "$PY" "$UP/tools/export_web3d.py" "$first" "$web/scenes/fused" | tee "$WORK/first-export.log"
     mkdir -p "$web"
     cp "$UP/viewer/viewer3d.html" "$web/"

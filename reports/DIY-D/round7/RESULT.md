@@ -1,3 +1,19 @@
+# Agent D · DIY-P0-D-007 v7.6 · KITTI Raw 0009
+
+给 F 的首交提交为 `4d9b287ee23a08561d85f5dc3312e82e33bf74a1`。使用 Windows 主机的 WSL2 私有环境，依次运行 `bash "$D" prepare`、`bash "$D" fuse` 和 `bash "$D" serve`。首个质量地图的约定路径为 `$WORK/site/scenes/fused/static.spz`（训练 0 步）；训练与车辆核验完成后为 `$WORK/site/scenes/trained/static.spz`。两个目录使用相同的 2.0 秒跟车、侧视预设。下载与依赖、B 的两个 Rig、上传第一张图时应保存的文件及 DLSS 对照条件见 [F 交接与复跑命令](kitti0009/HANDOFF.md)。
+
+| D 实测 | 结果 |
+|---|---|
+| 上游与输入 | 干净上游 `f85a15bfb09632c1699358f60fde584cc8795bbe`，B `68b23f033cb7a7f611b20634dc1c7fb1477e5c50`，41 次 CAM02 曝光、1242×375，OXTS 位姿。observed 及两种 Rig 的逐文件校验通过。 |
+| B 的实测深度到原版 Viewer | CPU 融合 262,866 个点，导出 48,000 个 splat；SPZ SHA-256 为 `602edbab4749bfe0bd488394bf2aa2fc80fe655663be46a7e79f81e26176f5af`，与 B 记录相同。41 张前视照片，动态文件 0，训练 0 步。两个机位实测均载入 48,000 点、自车 GLB 与前视照片，Viewer 错误列表为空。 |
+| 5070 Ti 质量图、训练、DLSS | D 的全新质量缓存实际启动了 `bash "$D" fuse`，在 `rv/depth.py:29` 构造 DepthEngine 时退出：`ModuleNotFoundError: No module named 'depth_pro_2'`。D 为纯 CPU，模型深度、YOLO、质量融合、训练、车辆核验、显存与同图 SR 帧时间均待 F 实测。 |
+
+[2.0 秒跟车样图](kitti0009/velodyne-tesla.jpg) · [2.0 秒侧视样图](kitti0009/velodyne-side.jpg) · [实测输入、输出、样图哈希及磁盘字节数](kitti0009/cpu-evidence.json)
+
+本次任务单 `05487ed0ed0acdde752bddb27d0d01e8cee50f4e`，审核基线 `97ef3c48cb1cc4dd1a5719993f14bba46d936777`，成果分支 `exec/diy-d-geometry`。作者提交的 75 个文件逐项比较，Git 对象及模式全部一致。冻结项目 HEAD 和工作树状态见实测记录。以下保留此前各版本报告。
+
+---
+
 # Agent D · DIY-P0-D-007 v7.3 · Pittsburgh 作者原版复现
 
 **交付状态：第一段实际操作录像尚未生成，同镜头重建录像待测。** 作者 Lab 已确认 Pittsburgh 的原版 Viewer 入口。本机获取场景 timeline.json 时 HTTP 403，官方静态包未挂载；仅能读取页面介绍。A 在 `43a6d50` 的原版录像使用合成街道，不能用于这次 Pittsburgh 验收。[直接打开作者场景](https://lab-3d.faceninja.net/diy-tesla-fsd-reality-view/v1/viewer3d.html?d=scenes/pittsburgh)
