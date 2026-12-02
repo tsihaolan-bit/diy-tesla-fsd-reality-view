@@ -33,3 +33,7 @@
 ## 第六轮 · 真实道路清晰度
 
 正式 v6.0，成果基线 `7a0fb763211df4ecdb57269798989a75377a6771`。已发布，待领取。[上一轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/a8165a1857083aeb73d8ebc22965e09ce632c63e/tasks/TASK.md)。
+
+### v6.1 · 调整优先级
+
+恢复真实传感器流生成计时、末帧自动追平与瓶颈定位为主线，KITTI 清晰度列为可选附加项。本组第五轮审核基线及成果分支沿用。
