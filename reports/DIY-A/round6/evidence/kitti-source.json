@@ -1,0 +1,204 @@
+{
+  "source": {
+    "source_scene": "real_road",
+    "dataset": "KITTI Raw 2011_09_26_drive_0009_sync",
+    "mirror": "https://raw.githubusercontent.com/aziz-hamadi/3D-scene-reconstruction-using-camera-Lidar-with-KITTI-dataset",
+    "mirror_commit": "00bc059cab648642c9862d2070f3069460d6c45e",
+    "dataset_license": "KITTI CC BY-NC-SA 3.0; official dataset conditions, media kept local",
+    "camera": "rectified CAM02 colour",
+    "range_sensor": "Velodyne HDL-64E, unmodified XYZ and reflectance",
+    "depth_source": "sparse projected optical Z in metres; nearest return per integer pixel",
+    "pose_source": "same indexed KITTI OXTS GPS/IMU sample; local world is first OXTS FLU pose",
+    "registration": "K from P_rect_02; rectification and translation offsets; rigid same-index association, no deskew",
+    "calendar_clock": "original KITTI calendar nanoseconds, no inferred time zone",
+    "rotation_translation_chain": {
+      "T_camera_lidar": [
+        [
+          0.00023477369814709992,
+          -0.9999441545437641,
+          -0.0105634778110522,
+          0.0570524478595304
+        ],
+        [
+          0.010449407416592825,
+          0.010565353641379319,
+          -0.9998895741176487,
+          -0.07546671853346001
+        ],
+        [
+          0.9999453885620024,
+          0.00012436537838650679,
+          0.010451302995668946,
+          -0.2693869124058732
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_camera_imu": [
+        [
+          0.000998747205656553,
+          -0.9999903820710413,
+          0.004259378487635177,
+          -0.25422760500525077
+        ],
+        [
+          0.00841690182755742,
+          -0.004250821136069464,
+          -0.9999555696753273,
+          0.7190941084821951
+        ],
+        [
+          0.9999640486966582,
+          0.001034553284226362,
+          0.008412575208732587,
+          -1.0863370561924168
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_lidar_imu": [
+        [
+          0.9999976,
+          0.0007553071,
+          -0.002035826,
+          -0.8086759
+        ],
+        [
+          -0.0007854027,
+          0.9998898,
+          -0.01482298,
+          0.3195559
+        ],
+        [
+          0.002024406,
+          0.01482454,
+          0.9998881,
+          -0.7997231
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "payload_frame_indices": [
+      0,
+      50
+    ],
+    "complete_time_index_count": {
+      "image_00": 447,
+      "image_01": 447,
+      "image_02": 447,
+      "image_03": 447,
+      "velodyne_points": 447,
+      "oxts": 447
+    },
+    "interval_shared_by_indexed_assets_ns": [
+      "1317042504973999360",
+      "1317042510129387539"
+    ],
+    "original_metadata_sha256": {
+      "calib_cam_to_cam.txt": "edc1eae281cb95e41798a98dcc545521449527145477ff852dbf3a4ec48c643c",
+      "calib_velo_to_cam.txt": "9dc0c3e92dfceceb9500caa2c9488261a52640e43c3f7c3045ca1ed7927e7266",
+      "calib_imu_to_velo.txt": "07ca9ed33a2d968fc6358617d2c70e048b6f8e0f6ee5b73ae963afc1b19456ce",
+      "image_00": "5349a5055e3c9f0a066095aea652c3f9f656c37cbc451af6d0ef4c9726719487",
+      "image_01": "69ad4ace9110e9224ba17e4d806b9553ef0600ae94d16014c53aa6f310c977df",
+      "image_02": "b1f15319a46e75837a886a93969a37cf87f4bc1ba735616332f142343567b1fd",
+      "image_03": "3c9c750777b00218699b78a694eed8b9538d634a341f99d96ed6a759134bf353",
+      "velodyne_points": "3c166e9e833ba927547b05e7ba500558ca9645a160defb86d11701955aa12b14",
+      "oxts": "68d959c6c7bcf6407bc75c5cce25edbab738cbf2f3dfecfc15abfe67a889c4ed"
+    }
+  },
+  "observed_frames": 41,
+  "evaluation_frames": 10,
+  "camera_exposure_span_ns": "5171943424",
+  "common_sensor_span_ns": "5155388179",
+  "max_frame_skew_across_sensors_ns": 11274562,
+  "payload_bytes": 138810113,
+  "valid_depth_pixels": [
+    16529,
+    19555
+  ],
+  "first_world_position_m": [
+    [
+      0.9999999999999999,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -1.7658483497390356e-17,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.2189677050447968e-18,
+      5.576921454139965e-18,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "last_world_position_m": [
+    [
+      0.9998074233648009,
+      0.019622007277512118,
+      -0.000304983670473868,
+      54.899596298348285
+    ],
+    [
+      -0.019616355471522844,
+      0.9997223504628983,
+      0.01305452346709306,
+      -1.1199515320225621
+    ],
+    [
+      0.0005610549463746961,
+      -0.01304602680279662,
+      0.9999147395663331,
+      0.11673755511629288
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "observed_index_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+  "evaluation_index_sha256": "f5bae12c617ef7e9d64142a470ebad7d54cfba3fc9a8998f60bd7d78dd5cbdea",
+  "rig_index_sha256": "e6dab7161a9dd2e5c09cecaa49f773c39eacfd20a7c0f397fec2e2002c7a0fa0",
+  "rig": {
+    "scene_id": "kitti-raw-0009",
+    "snapshot_id": "kitti-raw-0009-mirror-51",
+    "frames": 41,
+    "camera_order": [
+      "front"
+    ],
+    "observed_until_ns": "1317042510139874304",
+    "native_master_frames": 41,
+    "native_scene_size": [
+      1242,
+      375
+    ],
+    "exact_groups": 0,
+    "input_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "contains_known_point": false
+  }
+}

@@ -1,0 +1,1725 @@
+{
+  "robot-0": {
+    "a_sha": "f84eaf5ffca3ff288d8897be623eadff57168258",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": 0,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 8,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 48552,
+          "input_schedule_span_ms": 29987.037,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13154.035,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 638.709,
+          "fusion_ms": 13154.035,
+          "d_stream_wall_ms": 31796.923,
+          "offline_to_complete_scene_ms": 72865.539,
+          "last_input_to_final_geometry_ms": 1178.954,
+          "offline_to_first_viewer_frame_ms": 45869.501,
+          "first_pixel_lead_over_last_input_ms": 25817.085,
+          "last_input_to_catchup_ms": 13130.094,
+          "camera_switch_ms": 3991.712,
+          "offline_to_final_interactive_ms": 88850.459,
+          "unpack_stage_ms": 661.683,
+          "b_sync_ms": 33876.113,
+          "e_start_ms": 102.177
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 0.292,
+          "p95_ms": 0.766,
+          "max_ms": 8.479
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 6525.51,
+            "p95_ms": 13130.094,
+            "max_ms": 13130.094
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 6526.028,
+            "p95_ms": 13130.378,
+            "max_ms": 13130.378
+          },
+          "first_draw_since_send_origin_ms": 4172.383,
+          "last_draw_since_send_origin_ms": 43117.367,
+          "tail_since_last_receive_ms": 13130.094
+        },
+        "total_from_staging_ms": 91409.262,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      },
+      {
+        "case": "capture-02",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 8,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 62472,
+          "input_schedule_span_ms": 29986.938,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13795.547,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 626.36,
+          "fusion_ms": 13795.547,
+          "d_stream_wall_ms": 31553.858,
+          "offline_to_complete_scene_ms": 67975.644,
+          "last_input_to_final_geometry_ms": 964.441,
+          "offline_to_first_viewer_frame_ms": 41326.042,
+          "first_pixel_lead_over_last_input_ms": 25685.16,
+          "last_input_to_catchup_ms": 8026.036,
+          "camera_switch_ms": 4272.469,
+          "offline_to_final_interactive_ms": 79353.345,
+          "unpack_stage_ms": 598.256,
+          "b_sync_ms": 29769.995,
+          "e_start_ms": 155.735
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 0.253,
+          "p95_ms": 1.277,
+          "max_ms": 8.468
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 5850.362,
+            "p95_ms": 11564.934,
+            "max_ms": 11564.934
+          },
+          "send_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 5850.635,
+            "p95_ms": 11565.277,
+            "max_ms": 11565.277
+          },
+          "first_draw_since_send_origin_ms": 4304.878,
+          "last_draw_since_send_origin_ms": 38013.22,
+          "tail_since_last_receive_ms": 8026.036
+        },
+        "total_from_staging_ms": 81293.481,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      },
+      {
+        "case": "capture-03",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 9,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 71004,
+          "input_schedule_span_ms": 29985.445,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13152.547,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 830.84,
+          "fusion_ms": 13152.547,
+          "d_stream_wall_ms": 31891.551,
+          "offline_to_complete_scene_ms": 71391.023,
+          "last_input_to_final_geometry_ms": 1059.863,
+          "offline_to_first_viewer_frame_ms": 44155.86,
+          "first_pixel_lead_over_last_input_ms": 26175.301,
+          "last_input_to_catchup_ms": 13671.961,
+          "camera_switch_ms": 3518.359,
+          "offline_to_final_interactive_ms": 87608.11,
+          "unpack_stage_ms": 660.179,
+          "b_sync_ms": 33082.92,
+          "e_start_ms": 127.83
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 0.281,
+          "p95_ms": 0.9,
+          "max_ms": 4.649
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8404.291,
+            "p95_ms": 13671.961,
+            "max_ms": 13671.961
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8404.598,
+            "p95_ms": 13672.36,
+            "max_ms": 13672.36
+          },
+          "first_draw_since_send_origin_ms": 3812.007,
+          "last_draw_since_send_origin_ms": 43657.672,
+          "tail_since_last_receive_ms": 13671.961
+        },
+        "total_from_staging_ms": 90285.715,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "robot-2000": {
+    "a_sha": "c2f47f0357aa554533977f90c8d0a397f2af44dd",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": 2000,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 8,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 48932,
+          "input_schedule_span_ms": 30023.163,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13250.616,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 2728.35,
+          "fusion_ms": 13250.616,
+          "d_stream_wall_ms": 33808.049,
+          "offline_to_complete_scene_ms": 71783.353,
+          "last_input_to_final_geometry_ms": 1007.806,
+          "offline_to_first_viewer_frame_ms": 44663.857,
+          "first_pixel_lead_over_last_input_ms": 26111.69,
+          "last_input_to_catchup_ms": 14668.475,
+          "camera_switch_ms": 3317.75,
+          "offline_to_final_interactive_ms": 88806.712,
+          "unpack_stage_ms": 617.51,
+          "b_sync_ms": 31210.988,
+          "e_start_ms": 162.279
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 2000.648,
+          "p95_ms": 2013.381,
+          "max_ms": 2034.872
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8266.765,
+            "p95_ms": 14668.475,
+            "max_ms": 14668.475
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 10268.456,
+            "p95_ms": 16676.974,
+            "max_ms": 16676.974
+          },
+          "first_draw_since_send_origin_ms": 5913.042,
+          "last_draw_since_send_origin_ms": 46692.1,
+          "tail_since_last_receive_ms": 14668.475
+        },
+        "total_from_staging_ms": 90771.678,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "robot-cold": {
+    "a_sha": "c2f47f0357aa554533977f90c8d0a397f2af44dd",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": 0,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": false,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 10,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 49416,
+          "input_schedule_span_ms": 29985.179,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 12671.601,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 1229.735,
+          "fusion_ms": 12671.601,
+          "d_stream_wall_ms": 32726.483,
+          "offline_to_complete_scene_ms": 70397.091,
+          "last_input_to_final_geometry_ms": 1745.763,
+          "offline_to_first_viewer_frame_ms": 43604.709,
+          "first_pixel_lead_over_last_input_ms": 25046.619,
+          "last_input_to_catchup_ms": 14026.114,
+          "camera_switch_ms": 3749.213,
+          "offline_to_final_interactive_ms": 86463.54,
+          "unpack_stage_ms": 678.673,
+          "b_sync_ms": 30464.622,
+          "e_start_ms": 127.685
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 0.266,
+          "p95_ms": 0.878,
+          "max_ms": 8.458
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8715.118,
+            "p95_ms": 14026.114,
+            "max_ms": 14026.114
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8715.458,
+            "p95_ms": 14026.475,
+            "max_ms": 14026.475
+          },
+          "first_draw_since_send_origin_ms": 4940.438,
+          "last_draw_since_send_origin_ms": 44011.581,
+          "tail_since_last_receive_ms": 14026.114
+        },
+        "total_from_staging_ms": 88284.444,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "kitti-e2e": {
+    "a_sha": "c2f47f0357aa554533977f90c8d0a397f2af44dd",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": null,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 15312,
+        "interactive_pixels": 13808,
+        "first_frame": "kitti-0009-0000",
+        "last_frame": "kitti-0009-0050",
+        "status": "failed",
+        "error": "B source exposure or D/E cutoff identity differs",
+        "applied": 41,
+        "received": 41,
+        "peak_backlog": 8,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 41,
+          "applied_batches": 41,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 2,
+          "queue_peak": 1,
+          "max_process_rss_kib": 57852,
+          "input_schedule_span_ms": 5167.376,
+          "direct_source_origin": "1317042504969505176",
+          "d_fusion_total_ms": 3443.639,
+          "discarded_samples": 257900,
+          "evicted_voxels": 308553
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 1168.103,
+          "fusion_ms": 3443.639,
+          "d_stream_wall_ms": 6977.981,
+          "offline_to_complete_scene_ms": 25753.566,
+          "last_input_to_final_geometry_ms": 992.858,
+          "offline_to_first_viewer_frame_ms": 25422.852,
+          "first_pixel_lead_over_last_input_ms": -662.144,
+          "last_input_to_catchup_ms": 6569.548,
+          "camera_switch_ms": 3515.45,
+          "offline_to_final_interactive_ms": 34885.177,
+          "unpack_stage_ms": 1118.075,
+          "b_sync_ms": 13734.301,
+          "e_start_ms": 102.962
+        },
+        "observed_rgb_span_ns": "5171943424",
+        "staged_capture_index_sha256": "89e81e5455e9b5da52c8a5796d45f326028685c206f08e9e4c914727f6fe53f5",
+        "b_capture_index_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+        "transport_ms": null,
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": null,
+          "send_to_draw_visible": null,
+          "first_draw_since_send_origin_ms": null,
+          "last_draw_since_send_origin_ms": null,
+          "tail_since_last_receive_ms": null
+        },
+        "total_from_staging_ms": 35567.289,
+        "hashes": {
+          "staged_capture": "4acb8aafa98631785281a874c40e4921bb87b14a6486b9815b87a93b2511755b",
+          "rig": "b659cc6077d62ab469fa2aef8fb37514addea9ad0111cd3088ad84baa583dcf7",
+          "web_index": "ccb568ce261cdf7fac8968a8196a113ec6ef5c83aef03a061ded7944c0654a6a",
+          "final_spz": "7fb2fd7b59200b2fa41fb61ede31d242dfe3da63ad49903d075eec76950ee8a8"
+        }
+      }
+    ]
+  },
+  "outdoor-e2e": {
+    "a_sha": "c2f47f0357aa554533977f90c8d0a397f2af44dd",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": null,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22242,
+        "interactive_pixels": 23540,
+        "first_frame": "outdoor-a-0000",
+        "last_frame": "outdoor-a-0118",
+        "status": "passed",
+        "error": null,
+        "applied": 96,
+        "received": 96,
+        "peak_backlog": 4,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 96,
+          "applied_batches": 96,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 3,
+          "queue_peak": 1,
+          "max_process_rss_kib": 52340,
+          "input_schedule_span_ms": 14755.388,
+          "direct_source_origin": "1415737872926272869",
+          "d_fusion_total_ms": 7039.16,
+          "discarded_samples": 18168436,
+          "evicted_voxels": 103469
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 737.811,
+          "fusion_ms": 7039.16,
+          "d_stream_wall_ms": 15815.897,
+          "offline_to_complete_scene_ms": 37035.79,
+          "last_input_to_final_geometry_ms": 372.82,
+          "offline_to_first_viewer_frame_ms": 25797.72,
+          "first_pixel_lead_over_last_input_ms": 10865.249,
+          "last_input_to_catchup_ms": 6815.819,
+          "camera_switch_ms": 4154.933,
+          "offline_to_final_interactive_ms": 47674.077,
+          "unpack_stage_ms": 1473.753,
+          "b_sync_ms": 15484.129,
+          "e_start_ms": 127.736
+        },
+        "observed_rgb_span_ns": "14748296023",
+        "staged_capture_index_sha256": "f489c7c990e7bd41cbfb756b2d08588f53d7371b3d904d33caf996189672bfc4",
+        "b_capture_index_sha256": "6c9b5fd554848554ad232b1d298e8c5f24bd1a4d42cb340c2e9cc01c5c381834",
+        "transport_ms": null,
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": null,
+          "send_to_draw_visible": null,
+          "first_draw_since_send_origin_ms": null,
+          "last_draw_since_send_origin_ms": null,
+          "tail_since_last_receive_ms": null
+        },
+        "total_from_staging_ms": 50124.869,
+        "hashes": {
+          "staged_capture": "a6b8f96e4f0a7ed6bfaa892013a75e1fd5ec56476af1a8780f55ec393cbe1428",
+          "rig": "bb5971469917a6ac16680c7c875ea20b5a52247271154be867ea409facd60af4",
+          "web_index": "123b4e7e9e9b2250b5093f4dbd4c59df9d12582ec7ffb6431ce8a2580b4a8c9e",
+          "final_spz": "a6df1c5fb63b78dc5882c11856a3c1af4b48a93ce8cefb435a5a81f47e619436"
+        }
+      }
+    ]
+  },
+  "outdoor-bitwise-e2e": {
+    "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": null,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22191,
+        "interactive_pixels": 23538,
+        "first_frame": "outdoor-a-0000",
+        "last_frame": "outdoor-a-0118",
+        "status": "passed",
+        "error": null,
+        "applied": 96,
+        "received": 96,
+        "peak_backlog": 5,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 96,
+          "applied_batches": 96,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 3,
+          "queue_peak": 1,
+          "max_process_rss_kib": 51812,
+          "input_schedule_span_ms": 14736.323,
+          "direct_source_origin": "1415737872926272869",
+          "d_fusion_total_ms": 6765.728,
+          "discarded_samples": 18170340,
+          "evicted_voxels": 103884
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 870.219,
+          "fusion_ms": 6765.728,
+          "d_stream_wall_ms": 15719.972,
+          "offline_to_complete_scene_ms": 36326.097,
+          "last_input_to_final_geometry_ms": 311.595,
+          "offline_to_first_viewer_frame_ms": 25641.103,
+          "first_pixel_lead_over_last_input_ms": 10373.399,
+          "last_input_to_catchup_ms": 6219.743,
+          "camera_switch_ms": 5061.349,
+          "offline_to_final_interactive_ms": 47337.323,
+          "unpack_stage_ms": 752.523,
+          "b_sync_ms": 15128.579,
+          "e_start_ms": 103.378
+        },
+        "observed_rgb_span_ns": "14748296023",
+        "staged_capture_index_sha256": "146b76879cd7a7f39cc60e9648daef518477487188d1aa8890187c97da1d483d",
+        "b_capture_index_sha256": "178a03761b469d8525e24354d0ddbb03af8b08c9e339271830ad75b5dd50c840",
+        "transport_ms": null,
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": null,
+          "send_to_draw_visible": null,
+          "first_draw_since_send_origin_ms": null,
+          "last_draw_since_send_origin_ms": null,
+          "tail_since_last_receive_ms": null
+        },
+        "total_from_staging_ms": 49391.854,
+        "hashes": {
+          "staged_capture": "5008fe01a0c3fca0e1c5966bc71d561675f02c417ee134fc92d81ac5bdf6d431",
+          "rig": "bea1f9a026a0255afb03cf72ea5606e9159b8b741d967121103a8629bc7f9b0d",
+          "web_index": "123b4e7e9e9b2250b5093f4dbd4c59df9d12582ec7ffb6431ce8a2580b4a8c9e",
+          "final_spz": "3b5f353b14b0eb3c285ee3877198ea37726f65fb1a9820481a2725a39af378de"
+        }
+      }
+    ]
+  },
+  "synthetic-0": {
+    "a_sha": "c2f47f0357aa554533977f90c8d0a397f2af44dd",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": 0,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "synthetic-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 5245,
+        "interactive_pixels": 8975,
+        "first_frame": "front-0000",
+        "last_frame": "front-0299",
+        "status": "passed",
+        "error": null,
+        "applied": 300,
+        "received": 300,
+        "peak_backlog": 8,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 300,
+          "applied_batches": 300,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 49504,
+          "input_schedule_span_ms": 29899.247,
+          "direct_source_origin": "1799999999000000123",
+          "d_fusion_total_ms": 17058.717,
+          "discarded_samples": 0,
+          "evicted_voxels": 31139
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 671.075,
+          "fusion_ms": 17058.717,
+          "d_stream_wall_ms": 30837.899,
+          "offline_to_complete_scene_ms": 35298.037,
+          "last_input_to_final_geometry_ms": 234.215,
+          "offline_to_first_viewer_frame_ms": 9039.696,
+          "first_pixel_lead_over_last_input_ms": 26024.125,
+          "last_input_to_catchup_ms": 8014.264,
+          "camera_switch_ms": 4237.008,
+          "offline_to_final_interactive_ms": 47350.25,
+          "unpack_stage_ms": 310.898,
+          "b_sync_ms": 1810.944,
+          "e_start_ms": 129.812
+        },
+        "observed_rgb_span_ns": "29900000000",
+        "staged_capture_index_sha256": "034ec71210a5cd790a90c50e4f9fcc550ae03cb5b21f575df90a6e88c66a8f26",
+        "b_capture_index_sha256": "7c1f7150efe94e89d052e24cba2e2e7d8e2e86b91434c6ef1048f41731939f1d",
+        "transport_ms": {
+          "samples": 300,
+          "median_ms": 0.233,
+          "p95_ms": 0.539,
+          "max_ms": 4.536
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 6824.526,
+            "p95_ms": 13654.837,
+            "max_ms": 13654.837
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 6824.715,
+            "p95_ms": 13655.016,
+            "max_ms": 13655.016
+          },
+          "first_draw_since_send_origin_ms": 3876.515,
+          "last_draw_since_send_origin_ms": 37913.765,
+          "tail_since_last_receive_ms": 8014.264
+        },
+        "total_from_staging_ms": 49487.201,
+        "hashes": {
+          "staged_capture": "0985898d8b1c3671584f87581a47e50f88d51ce053c4508c55606149927537d2",
+          "rig": "d30dd00d8733222f14832ec579c2f2559af9aaebcda1cdd903dbe0f338473654",
+          "web_index": "b1ade44ed9ea2297e841f68a5e8c4cc279f70a273822362001f39060248ba063",
+          "final_spz": "7aa1f9a7130e579cbdb2273dbd5ac3af97567aab5e196c94ecd33f11429a1bfa"
+        }
+      }
+    ]
+  },
+  "synthetic-r5-budget": {
+    "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.12,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": 0,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 400000,
+      "d_point_limit": 150000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "synthetic-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 8090,
+        "interactive_pixels": 9359,
+        "first_frame": "front-0000",
+        "last_frame": "front-0299",
+        "status": "passed",
+        "error": null,
+        "applied": 300,
+        "received": 300,
+        "peak_backlog": 5,
+        "geometry_points": 22248,
+        "d_summary": {
+          "received_batches": 300,
+          "applied_batches": 300,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 44756,
+          "input_schedule_span_ms": 29902.753,
+          "direct_source_origin": "1799999999000000123",
+          "d_fusion_total_ms": 9049.356,
+          "discarded_samples": 0,
+          "evicted_voxels": 0
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 673.465,
+          "fusion_ms": 9049.356,
+          "d_stream_wall_ms": 30880.483,
+          "offline_to_complete_scene_ms": 35690.127,
+          "last_input_to_final_geometry_ms": 229.991,
+          "offline_to_first_viewer_frame_ms": 9584.737,
+          "first_pixel_lead_over_last_input_ms": 25875.399,
+          "last_input_to_catchup_ms": 5513.608,
+          "camera_switch_ms": 2698.162,
+          "offline_to_final_interactive_ms": 43708.514,
+          "unpack_stage_ms": 338.741,
+          "b_sync_ms": 1635.567,
+          "e_start_ms": 128.652
+        },
+        "observed_rgb_span_ns": "29900000000",
+        "staged_capture_index_sha256": "034ec71210a5cd790a90c50e4f9fcc550ae03cb5b21f575df90a6e88c66a8f26",
+        "b_capture_index_sha256": "7c1f7150efe94e89d052e24cba2e2e7d8e2e86b91434c6ef1048f41731939f1d",
+        "transport_ms": {
+          "samples": 300,
+          "median_ms": 0.259,
+          "p95_ms": 1.687,
+          "max_ms": 10.693
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 5017.485,
+            "p95_ms": 9771.996,
+            "max_ms": 9771.996
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 5018.943,
+            "p95_ms": 9772.367,
+            "max_ms": 9772.367
+          },
+          "first_draw_since_send_origin_ms": 4029.282,
+          "last_draw_since_send_origin_ms": 35416.668,
+          "tail_since_last_receive_ms": 5513.608
+        },
+        "total_from_staging_ms": 45735.718,
+        "hashes": {
+          "staged_capture": "0985898d8b1c3671584f87581a47e50f88d51ce053c4508c55606149927537d2",
+          "rig": "d30dd00d8733222f14832ec579c2f2559af9aaebcda1cdd903dbe0f338473654",
+          "web_index": "b1ade44ed9ea2297e841f68a5e8c4cc279f70a273822362001f39060248ba063",
+          "final_spz": "2c311f740cf06d34b83b7bd32cdca4f72b82477a077d5885b8184eef06fac125"
+        }
+      }
+    ]
+  },
+  "synthetic-ros-retry": {
+    "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": null,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "ros-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 1014,
+        "interactive_pixels": 2375,
+        "first_frame": "front-1000000123",
+        "last_frame": "front-1300000123",
+        "status": "passed",
+        "error": null,
+        "applied": 4,
+        "received": 4,
+        "peak_backlog": 2,
+        "geometry_points": 3240,
+        "d_summary": {
+          "received_batches": 4,
+          "applied_batches": 4,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 2,
+          "queue_peak": 1,
+          "max_process_rss_kib": 43416,
+          "input_schedule_span_ms": 301.171,
+          "direct_source_origin": "1000000123",
+          "d_fusion_total_ms": 23.459,
+          "discarded_samples": 0,
+          "evicted_voxels": 0
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 728.589,
+          "fusion_ms": 23.459,
+          "d_stream_wall_ms": 1287.927,
+          "offline_to_complete_scene_ms": 4732.038,
+          "last_input_to_final_geometry_ms": 68.508,
+          "offline_to_first_viewer_frame_ms": 9540.101,
+          "first_pixel_lead_over_last_input_ms": -4876.571,
+          "last_input_to_catchup_ms": 8331.287,
+          "camera_switch_ms": 1350.161,
+          "offline_to_final_interactive_ms": 14396.24,
+          "unpack_stage_ms": 7.362,
+          "b_sync_ms": 306.267,
+          "e_start_ms": 103.331
+        },
+        "observed_rgb_span_ns": "300000000",
+        "staged_capture_index_sha256": "4a3c71a17eb80e2166343dcddfbe87919e72a0b63d19fd436bb42a7908a0357c",
+        "b_capture_index_sha256": "e757290a2722215cce16959e764102db91a479fd598822b56298ce8cab9657ae",
+        "transport_ms": null,
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": null,
+          "send_to_draw_visible": null,
+          "first_draw_since_send_origin_ms": null,
+          "last_draw_since_send_origin_ms": null,
+          "tail_since_last_receive_ms": null
+        },
+        "total_from_staging_ms": 15218.44,
+        "hashes": {
+          "staged_capture": "c8ee9c7ece1c1626015166b2b8febb2d244fcd797f0cb29ccc53d74b4a5a6a3b",
+          "rig": "261eb0f85ad2d40118131bc08bb1bb2805aef4b910c3956da2a53b827c570a39",
+          "web_index": "4086455912cbb507084497f1adfaa45b6b65fe382ca01fd8cd11cefca32dcf12",
+          "final_spz": "d87407533274950349130b32c4ab4d062db43efbc0821b62df51b0a4b3964e42"
+        }
+      }
+    ]
+  },
+  "robot-video-0": {
+    "a_sha": "c30e490e39ef348f6ac8100f213540643fcc5b7f",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": true,
+      "added_delay_ms": 0,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "failed",
+        "error": "Side view did not prove changed framebuffer pixels on the selected snapshot in 30s",
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 9,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 48704,
+          "input_schedule_span_ms": 30002.208,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 14085.85,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 848.554,
+          "fusion_ms": 14085.85,
+          "d_stream_wall_ms": 32246.3,
+          "offline_to_complete_scene_ms": 71345.905,
+          "last_input_to_final_geometry_ms": 1365.761,
+          "offline_to_first_viewer_frame_ms": 44439.524,
+          "first_pixel_lead_over_last_input_ms": 25540.62,
+          "last_input_to_catchup_ms": 13936.935,
+          "camera_switch_ms": 3740.59,
+          "offline_to_final_interactive_ms": 87699.481,
+          "unpack_stage_ms": 988.058,
+          "b_sync_ms": 31517.496,
+          "e_start_ms": 102.621
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 0.239,
+          "p95_ms": 0.79,
+          "max_ms": 19.019
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8096.394,
+            "p95_ms": 13936.935,
+            "max_ms": 13936.935
+          },
+          "send_to_draw_visible": {
+            "samples": 6,
+            "median_ms": 8096.588,
+            "p95_ms": 13937.31,
+            "max_ms": 13937.31
+          },
+          "first_draw_since_send_origin_ms": 4468.102,
+          "last_draw_since_send_origin_ms": 43939.408,
+          "tail_since_last_receive_ms": 13936.935
+        },
+        "total_from_staging_ms": 123770.698,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "robot-video-2000": {
+    "a_sha": "2732a8b94fc35c1baf52675fa3830cb8bab6d49d",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": true,
+      "added_delay_ms": 2000,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "failed",
+        "error": "Side view did not prove changed framebuffer pixels on the selected snapshot in 30s",
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 7,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 49820,
+          "input_schedule_span_ms": 29988.662,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13509.72,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 2724.462,
+          "fusion_ms": 13509.72,
+          "d_stream_wall_ms": 33484.29,
+          "offline_to_complete_scene_ms": 72928.904,
+          "last_input_to_final_geometry_ms": 724.959,
+          "offline_to_first_viewer_frame_ms": 46182.759,
+          "first_pixel_lead_over_last_input_ms": 26021.186,
+          "last_input_to_catchup_ms": 9402.317,
+          "camera_switch_ms": 3930.557,
+          "offline_to_final_interactive_ms": 85578.985,
+          "unpack_stage_ms": 1017.904,
+          "b_sync_ms": 31302.36,
+          "e_start_ms": 127.045
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 2000.633,
+          "p95_ms": 2010.987,
+          "max_ms": 2029.496
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 6678.175,
+            "p95_ms": 12845.658,
+            "max_ms": 12845.658
+          },
+          "send_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 8679.435,
+            "p95_ms": 14847.715,
+            "max_ms": 14847.715
+          },
+          "first_draw_since_send_origin_ms": 5972.452,
+          "last_draw_since_send_origin_ms": 41391.571,
+          "tail_since_last_receive_ms": 9402.317
+        },
+        "total_from_staging_ms": 122893.344,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "robot-retry-video-0": {
+    "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": true,
+      "added_delay_ms": 0,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 6,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 49364,
+          "input_schedule_span_ms": 29984.294,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13283.438,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 630.307,
+          "fusion_ms": 13283.438,
+          "d_stream_wall_ms": 31066.649,
+          "offline_to_complete_scene_ms": 68677.523,
+          "last_input_to_final_geometry_ms": 492.294,
+          "offline_to_first_viewer_frame_ms": 43084.259,
+          "first_pixel_lead_over_last_input_ms": 25100.97,
+          "last_input_to_catchup_ms": 8564.752,
+          "camera_switch_ms": 3983.547,
+          "offline_to_final_interactive_ms": 80790.63,
+          "unpack_stage_ms": 952.206,
+          "b_sync_ms": 30069.918,
+          "e_start_ms": 102.305
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 0.271,
+          "p95_ms": 1.327,
+          "max_ms": 17.242
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 6428.117,
+            "p95_ms": 12486.508,
+            "max_ms": 12486.508
+          },
+          "send_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 6428.328,
+            "p95_ms": 12486.701,
+            "max_ms": 12486.701
+          },
+          "first_draw_since_send_origin_ms": 4887.265,
+          "last_draw_since_send_origin_ms": 38549.664,
+          "tail_since_last_receive_ms": 8564.752
+        },
+        "total_from_staging_ms": 97630.063,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "operation_mp4": "e084c60a764cdb66d31e01a4b8f48a1d4f14e08462c0549f4c3e6c210849b07d",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "robot-retry-video-2000": {
+    "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": true,
+      "added_delay_ms": 2000,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 22638,
+        "interactive_pixels": 22938,
+        "first_frame": "az3-0000",
+        "last_frame": "az3-0246",
+        "status": "passed",
+        "error": null,
+        "applied": 198,
+        "received": 198,
+        "peak_backlog": 7,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 198,
+          "applied_batches": 198,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 7,
+          "queue_peak": 1,
+          "max_process_rss_kib": 48924,
+          "input_schedule_span_ms": 29984.819,
+          "direct_source_origin": "1368730063392850739",
+          "d_fusion_total_ms": 13550.518,
+          "discarded_samples": 43575447,
+          "evicted_voxels": 25072
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 2689.773,
+          "fusion_ms": 13550.518,
+          "d_stream_wall_ms": 33204.127,
+          "offline_to_complete_scene_ms": 73742.209,
+          "last_input_to_final_geometry_ms": 455.59,
+          "offline_to_first_viewer_frame_ms": 48154.826,
+          "first_pixel_lead_over_last_input_ms": 25131.794,
+          "last_input_to_catchup_ms": 10597.504,
+          "camera_switch_ms": 2894.537,
+          "offline_to_final_interactive_ms": 86814.227,
+          "unpack_stage_ms": 1052.074,
+          "b_sync_ms": 32661.757,
+          "e_start_ms": 128.135
+        },
+        "observed_rgb_span_ns": "29986566607",
+        "staged_capture_index_sha256": "3cf7d934d6b41144244f23c827d521f421fcf8c4871d8b09df7830678a61c4e9",
+        "b_capture_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "transport_ms": {
+          "samples": 198,
+          "median_ms": 2000.787,
+          "p95_ms": 2012.701,
+          "max_ms": 2059.673
+        },
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 7651.592,
+            "p95_ms": 12429.801,
+            "max_ms": 12429.801
+          },
+          "send_to_draw_visible": {
+            "samples": 5,
+            "median_ms": 9652.239,
+            "p95_ms": 14439.229,
+            "max_ms": 14439.229
+          },
+          "first_draw_since_send_origin_ms": 6855.732,
+          "last_draw_since_send_origin_ms": 42582.897,
+          "tail_since_last_receive_ms": 10597.504
+        },
+        "total_from_staging_ms": 104927.552,
+        "hashes": {
+          "staged_capture": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+          "rig": "3efd4b24d08c2cd550ce15702529a2a8b31b37085aa3530ceffc90cec6d971f3",
+          "web_index": "dadc51b5cb0fafad7d57dd8a632d3c61af5efa8528dfc93339c42c326ffde7b5",
+          "operation_mp4": "e31eb2069ddd882d9d8f83cc3df5f04b1d780b274bbac6b248e8b0cec1eba709",
+          "final_spz": "d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0"
+        }
+      }
+    ]
+  },
+  "kitti-retry": {
+    "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+    "clean": true,
+    "peers": {
+      "B": "38f209164a8915bd48eae9975c00770b5e985218",
+      "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+      "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+    },
+    "settings": {
+      "voxel": 0.08,
+      "dpr": 0.55,
+      "viewport": [
+        800,
+        560
+      ],
+      "pace": "source",
+      "algorithm": "live",
+      "budget_seconds": 115,
+      "fault": "normal",
+      "record_operation": false,
+      "added_delay_ms": null,
+      "b_timed_feed": true,
+      "history_during_input": false,
+      "warm_export": true,
+      "mapping_cameras": null,
+      "d_sample_limit": 12000,
+      "d_point_limit": 40000
+    },
+    "hardware": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "visible_logical_cpus": 5,
+      "architecture": "x86_64",
+      "platform": "Linux",
+      "python": "3.12.14"
+    },
+    "cases": [
+      {
+        "case": "capture-01",
+        "staged": true,
+        "imported": true,
+        "reconstructed": true,
+        "auto_final_pixels": 15312,
+        "interactive_pixels": 13808,
+        "first_frame": "kitti-0009-0000",
+        "last_frame": "kitti-0009-0050",
+        "status": "passed",
+        "error": null,
+        "applied": 41,
+        "received": 41,
+        "peak_backlog": 18,
+        "geometry_points": 40000,
+        "d_summary": {
+          "received_batches": 41,
+          "applied_batches": 41,
+          "duplicates": 0,
+          "out_of_order": 0,
+          "missing_primary": 0,
+          "snapshots": 2,
+          "queue_peak": 1,
+          "max_process_rss_kib": 58104,
+          "input_schedule_span_ms": 5194.134,
+          "direct_source_origin": "1317042504969505176",
+          "d_fusion_total_ms": 4456.128,
+          "discarded_samples": 257900,
+          "evicted_voxels": 308553
+        },
+        "metrics_ms": {
+          "first_geometry_from_fusion_ms": 1014.556,
+          "fusion_ms": 4456.128,
+          "d_stream_wall_ms": 9035.846,
+          "offline_to_complete_scene_ms": 30209.8,
+          "last_input_to_final_geometry_ms": 3037.36,
+          "offline_to_first_viewer_frame_ms": 28451.49,
+          "first_pixel_lead_over_last_input_ms": -1279.05,
+          "last_input_to_catchup_ms": 10790.273,
+          "camera_switch_ms": 4573.893,
+          "offline_to_final_interactive_ms": 42609.961,
+          "unpack_stage_ms": 1983.408,
+          "b_sync_ms": 14385.017,
+          "e_start_ms": 165.501
+        },
+        "observed_rgb_span_ns": "5171943424",
+        "staged_capture_index_sha256": "89e81e5455e9b5da52c8a5796d45f326028685c206f08e9e4c914727f6fe53f5",
+        "b_capture_index_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+        "transport_ms": null,
+        "latency_endpoints_ms": {
+          "receive_to_draw_visible": null,
+          "send_to_draw_visible": null,
+          "first_draw_since_send_origin_ms": null,
+          "last_draw_since_send_origin_ms": null,
+          "tail_since_last_receive_ms": null
+        },
+        "total_from_staging_ms": 45746.282,
+        "hashes": {
+          "staged_capture": "4acb8aafa98631785281a874c40e4921bb87b14a6486b9815b87a93b2511755b",
+          "rig": "b659cc6077d62ab469fa2aef8fb37514addea9ad0111cd3088ad84baa583dcf7",
+          "web_index": "ccb568ce261cdf7fac8968a8196a113ec6ef5c83aef03a061ded7944c0654a6a",
+          "final_spz": "7fb2fd7b59200b2fa41fb61ede31d242dfe3da63ad49903d075eec76950ee8a8"
+        }
+      }
+    ]
+  }
+}

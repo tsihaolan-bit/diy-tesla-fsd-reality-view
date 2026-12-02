@@ -1,0 +1,58 @@
+{
+  "source": {
+    "source_url": "https://github.com/introlab/rtabmap_ros/releases/download/0.23.13/stereo_outdoorA_bag.zip",
+    "archive_sha256": "051a368f897b3c539f44c7110e1f4856bec9ccbe2fe7b44ec8dafd7f6f8805a5",
+    "archive_bytes": 663758550,
+    "source_scene": "outdoor_mobile_robot",
+    "offset_s": 172,
+    "duration_s": 15,
+    "media_terms": "official RTAB-Map ROS example for local replay; no separate archive media license",
+    "sensor": "calibrated 640x480 Bayer stereo; same hardware header on both images and CameraInfo",
+    "native_matched_pairs": 240,
+    "selected_stride": 2,
+    "native_depth": false,
+    "native_lidar": false,
+    "depth_source": "left-right filtered stereo disparity; focal length times known baseline over disparity",
+    "pose_source": "metric stereo VO in first left optical camera's local FLU; no odometry frame alias assumed",
+    "wheel_motion_crosscheck_m": 7.4845579953946615,
+    "wheel_motion_basis": "az3_odom to az3_base_link only; no TF link to camera tree",
+    "holdout": "every fifth selected pair excluded from map pose state; pose derived from last prior mapping sample",
+    "opencv_cpu_version": "5.1.0"
+  },
+  "stereo_baseline_m": 0.11969166093790491,
+  "observed_frames": 96,
+  "evaluation_frames": 24,
+  "span_ns": "14873281956",
+  "max_gap_ns": "124991893",
+  "payload_bytes": 22639168,
+  "support_range": [
+    189282,
+    215576
+  ],
+  "stereo_vo_path_m": 7.318641225610862,
+  "min_pnp_inliers": 1271,
+  "median_pnp_reprojection_px": 0.13394193644816246,
+  "max_pnp_median_reprojection_px": 0.33675434000292587,
+  "indexes": {
+    "observed": "178a03761b469d8525e24354d0ddbb03af8b08c9e339271830ad75b5dd50c840",
+    "evaluation": "6beed7003fa244d51f84ac89c6ea168407e7f0c55f05f43c60da94b72cc61467"
+  },
+  "rig_index_sha256": "30de46d1ee8f356ee8a0db7aeb9a90b300a8ec70f3b15c7bf75a3ee79d99e6ab",
+  "rig": {
+    "scene_id": "rtabmap-outdoor-a",
+    "snapshot_id": "rtabmap-outdoor-a",
+    "frames": 96,
+    "camera_order": [
+      "front"
+    ],
+    "observed_until_ns": "1415737887674568892",
+    "native_master_frames": 96,
+    "native_scene_size": [
+      640,
+      480
+    ],
+    "exact_groups": 0,
+    "input_sha256": "178a03761b469d8525e24354d0ddbb03af8b08c9e339271830ad75b5dd50c840",
+    "contains_known_point": false
+  }
+}

@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "sample": "capture",
+  "hardware": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "visible_logical_cpus": 5,
+    "architecture": "x86_64",
+    "platform": "Linux",
+    "python": "3.12.14"
+  },
+  "input": "/workspace/scratch/diy-a-round6/outdoor-bitwise/observed",
+  "a_sha": "22326f2eaae49f4309cf5523541906f43f5e325c",
+  "a_repro_clean": true,
+  "clock": "same-host CLOCK_MONOTONIC; capture clock and wall duration separate",
+  "peers": {
+    "B": "38f209164a8915bd48eae9975c00770b5e985218",
+    "D": "97ef3c48cb1cc4dd1a5719993f14bba46d936777",
+    "E": "77ef8577551aafff98ece7505a8d54e1e36a2731"
+  },
+  "profile": "default",
+  "settings": {
+    "voxel": 0.08,
+    "dpr": 0.55,
+    "viewport": [
+      800,
+      560
+    ],
+    "pace": "source",
+    "algorithm": "live",
+    "budget_seconds": 115,
+    "fault": "normal",
+    "record_operation": false,
+    "added_delay_ms": null,
+    "b_timed_feed": true,
+    "history_during_input": false,
+    "warm_export": true,
+    "mapping_cameras": null,
+    "d_sample_limit": 12000,
+    "d_point_limit": 40000
+  },
+  "a_package_sha256": "12d46629f6f5c6952d8b462841b776531761c7b946d05eea512bf39378f6dd66",
+  "cases": [
+    {
+      "schema_version": 1,
+      "status": "passed",
+      "error": null,
+      "case": "capture-01",
+      "prefix_seconds": null,
+      "repeat": 1,
+      "stages": {
+        "unpack_stage": {
+          "start_ns": "9799914506362",
+          "exit_code": 0,
+          "end_ns": "9800667029577",
+          "elapsed_ms": 752.523
+        },
+        "b_sync": {
+          "start_ns": "9800667385358",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.sensors",
+            "build-recording",
+            "--manifest",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/capture/capture.json",
+            "--calibration",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/capture/calibration.json",
+            "--output",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/rig",
+            "--mode",
+            "diagnostic",
+            "--tolerance-ns",
+            "20000000"
+          ],
+          "cwd": "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/peers/B",
+          "log": "b_sync.log",
+          "end_ns": "9815795964029",
+          "elapsed_ms": 15128.579
+        },
+        "b_validate": {
+          "start_ns": "9815796251224",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.sensors",
+            "validate-recording",
+            "--data",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/rig"
+          ],
+          "cwd": "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/peers/B",
+          "log": "b_validate.log",
+          "end_ns": "9818290604113",
+          "elapsed_ms": 2494.353
+        },
+        "e_start": {
+          "start_ns": "9818295613279",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.viewer.serve",
+            "--offline",
+            "--port",
+            "0",
+            "--live-export",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/d",
+            "--b-capture",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/rig",
+            "--a-package",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/a-package",
+            "--final-cutoff-ns",
+            "1415737887674568892"
+          ],
+          "log": "e_live_server.log",
+          "end_ns": "9818398991528",
+          "elapsed_ms": 103.378
+        },
+        "d_live": {
+          "start_ns": "9820575651853",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "/workspace/scratch/diy-a-repro/cfsd/repro/demo_worker.py",
+            "--rig",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/rig",
+            "--inbox",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/packets",
+            "--session",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/d",
+            "--pace",
+            "source",
+            "--voxel",
+            "0.08",
+            "--samples",
+            "12000",
+            "--points",
+            "40000",
+            "--camera",
+            "front",
+            "--b-checkout",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/peers/B",
+            "--capture",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/capture",
+            "--fault",
+            "normal",
+            "--warm-export"
+          ],
+          "log": "d_live.log",
+          "cwd": "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/peers/D",
+          "end_ns": "9836295624269",
+          "elapsed_ms": 15719.972
+        },
+        "e_catchup": {
+          "start_ns": "9836299326729",
+          "exit_code": 0,
+          "end_ns": "9842176662346",
+          "elapsed_ms": 5877.336
+        },
+        "e_camera_switch": {
+          "start_ns": "9842176689019",
+          "exit_code": 0,
+          "end_ns": "9848128499817",
+          "elapsed_ms": 5951.811
+        },
+        "e_catalog": {
+          "start_ns": "9849154238772",
+          "exit_code": 0,
+          "argv": [
+            "/workspace/scratch/diy-a-round4/venv/bin/python",
+            "-B",
+            "-m",
+            "cfsd.viewer.serve",
+            "--d-export",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/d",
+            "--b-capture",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/capture-01/rig",
+            "--a-package",
+            "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/a-package",
+            "--offline",
+            "--inspect"
+          ],
+          "cwd": "/workspace/scratch/diy-a-round6/outdoor-bitwise-e2e/peers/E",
+          "log": "catalog.json",
+          "end_ns": "9849305972931",
+          "elapsed_ms": 151.734
+        }
+      },
+      "metrics_ms": {
+        "first_geometry_from_fusion_ms": 870.219,
+        "fusion_ms": 6765.728,
+        "d_stream_wall_ms": 15719.972,
+        "offline_to_complete_scene_ms": 36326.097,
+        "last_input_to_final_geometry_ms": 311.595,
+        "offline_to_first_viewer_frame_ms": 25641.103,
+        "first_pixel_lead_over_last_input_ms": 10373.399,
+        "last_input_to_catchup_ms": 6219.743,
+        "camera_switch_ms": 5061.349,
+        "offline_to_final_interactive_ms": 47337.323,
+        "unpack_stage_ms": 752.523,
+        "b_sync_ms": 15128.579,
+        "e_start_ms": 103.378
+      },
+      "offline_start_ns": "9799914485604",
+      "input": {
+        "scene_id": "rtabmap-outdoor-a",
+        "source": "public_dataset",
+        "source_snapshot_id": "rtabmap-outdoor-a",
+        "capture_provenance": {
+          "acquisition": "public_dataset",
+          "container": "rosbag2_sqlite3",
+          "nature": "real"
+        },
+        "clock_domain": "outdoorA_ros_header_ns",
+        "recording": null,
+        "recording_format": "1.0",
+        "original_checksums_sha256": "178a03761b469d8525e24354d0ddbb03af8b08c9e339271830ad75b5dd50c840",
+        "original_capture_sha256": "5008fe01a0c3fca0e1c5966bc71d561675f02c417ee134fc92d81ac5bdf6d431",
+        "prefix_sha256": "146b76879cd7a7f39cc60e9648daef518477487188d1aa8890187c97da1d483d",
+        "source_frames_total": 96,
+        "prefix_seconds": null,
+        "source_nominal_duration_ns": null,
+        "capture_wall_duration_ns": null,
+        "capture_wall_metadata": null,
+        "capture_wall_clock_domain": null,
+        "capture_wall_basis": null,
+        "capture_wall_start_ns": null,
+        "capture_wall_end_ns": null,
+        "capture_wall_to_host_offset_ns": null,
+        "source_descriptor": {
+          "source_url": "https://github.com/introlab/rtabmap_ros/releases/download/0.23.13/stereo_outdoorA_bag.zip",
+          "archive_sha256": "051a368f897b3c539f44c7110e1f4856bec9ccbe2fe7b44ec8dafd7f6f8805a5",
+          "source_scene": "outdoor_mobile_robot",
+          "sensor": "calibrated 640x480 Bayer stereo; same hardware header on both images and CameraInfo",
+          "depth_source": "left-right filtered stereo disparity; focal length times known baseline over disparity",
+          "pose_source": "metric stereo VO in first left optical camera's local FLU; no odometry frame alias assumed"
+        },
+        "source_variant": null,
+        "seed": null,
+        "window_origin_ns": "1415737872926272869",
+        "prefix_cutoff_ns": "1415737887674568892",
+        "earliest_exposure_ns": "1415737872926272869",
+        "latest_exposure_ns": "1415737887674568892",
+        "exposure_span_ns": "14748296023",
+        "camera_counts": {
+          "front": 96
+        },
+        "file_count": 290,
+        "resolutions": [
+          [
+            640,
+            480
+          ]
+        ]
+      },
+      "admission_selection": "diagnostic",
+      "admission": {
+        "schema_version": "2.0",
+        "mode": "diagnostic",
+        "published": true,
+        "capture_provenance": {
+          "acquisition": "public_dataset",
+          "container": "rosbag2_sqlite3",
+          "nature": "real",
+          "basis": "explicit"
+        },
+        "input_sha256": "146b76879cd7a7f39cc60e9648daef518477487188d1aa8890187c97da1d483d",
+        "readable_camera_ids": [
+          "front"
+        ],
+        "missing_camera_ids": [],
+        "multi_camera_synchronized": false,
+        "geometry_available": true,
+        "exact_groups": 0,
+        "tolerance_ns": "20000000",
+        "native_loader": {
+          "master_groups": 96,
+          "comparable_multicamera_groups": 0,
+          "exact_only": 0,
+          "native_only": 0
+        },
+        "skew_candidates": {},
+        "rejection_reasons": {}
+      },
+      "rig_observations_sha256": "bea1f9a026a0255afb03cf72ea5606e9159b8b741d967121103a8629bc7f9b0d",
+      "wait_screen_seen_ns": "9820551093844",
+      "e_adapter": "E native live session with Spark pixel checks",
+      "sampled_d_peak_rss_kib": 51812,
+      "browser_paint_events": [
+        {
+          "type": "geometry_first_paint",
+          "elapsed_ms": 5170,
+          "index": 0,
+          "clock_domain": "outdoorA_ros_header_ns",
+          "cutoff_ns": "1415737872926272869",
+          "geometry_id": "rtabmap-outdoor-a@1415737872926272869",
+          "geometry_cutoff_ns": "1415737872926272869",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "outdoor-a-0000",
+          "captured_at_ns": "1415737872926272869",
+          "view": "follow",
+          "selected_elapsed_ms": 1230.2000000011176,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 1174.2000000011176,
+            "http_headers_ms": 1222.2000000011176,
+            "http_parsed_ms": 1223.7000000011176,
+            "cold_renderer": true,
+            "original_decoded_ms": 1308.800000000745,
+            "frame_prepared_ms": 4375.5,
+            "static_init_started_ms": 1684.599853515625,
+            "static_decoded_ms": 1893.099853515625,
+            "renderer_started_ms": 1237.5999999996275,
+            "renderer_ready_ms": 1921.300000000745
+          },
+          "changed_pixels": 8684,
+          "width": 198,
+          "height": 123,
+          "static_splats": 4828,
+          "eye": [
+            -0.6499999999999999,
+            0.3499999999999998,
+            1.2552629691260368e-16
+          ],
+          "camera": "tesla",
+          "readback_ms": 214.89999999850988,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "rtabmap-outdoor-a@1415737872926272869",
+          "local_pose": {
+            "eye": [
+              -0.6499999999999999,
+              0.3499999999999998,
+              1.2552629691260368e-16
+            ],
+            "target": [
+              1.4,
+              0,
+              0
+            ]
+          },
+          "anchor": "camera",
+          "received_elapsed_ms": 1224.300000000745,
+          "host_observed_ns": "9825555588689"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 5171.800000000745,
+          "index": 0,
+          "clock_domain": "outdoorA_ros_header_ns",
+          "cutoff_ns": "1415737872926272869",
+          "geometry_id": "rtabmap-outdoor-a@1415737872926272869",
+          "geometry_cutoff_ns": "1415737872926272869",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "outdoor-a-0000",
+          "captured_at_ns": "1415737872926272869",
+          "view": "follow",
+          "selected_elapsed_ms": 1230.2000000011176,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 1174.2000000011176,
+            "http_headers_ms": 1222.2000000011176,
+            "http_parsed_ms": 1223.7000000011176,
+            "cold_renderer": true,
+            "original_decoded_ms": 1308.800000000745,
+            "frame_prepared_ms": 4375.5,
+            "static_init_started_ms": 1684.599853515625,
+            "static_decoded_ms": 1893.099853515625,
+            "renderer_started_ms": 1237.5999999996275,
+            "renderer_ready_ms": 1921.300000000745
+          },
+          "changed_pixels": 8684,
+          "width": 198,
+          "height": 123,
+          "static_splats": 4828,
+          "eye": [
+            -0.6499999999999999,
+            0.3499999999999998,
+            1.2552629691260368e-16
+          ],
+          "camera": "tesla",
+          "readback_ms": 214.89999999850988,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "rtabmap-outdoor-a@1415737872926272869",
+          "local_pose": {
+            "eye": [
+              -0.6499999999999999,
+              0.3499999999999998,
+              1.2552629691260368e-16
+            ],
+            "target": [
+              1.4,
+              0,
+              0
+            ]
+          },
+          "anchor": "camera",
+          "received_elapsed_ms": 1224.300000000745,
+          "host_observed_ns": "9825560586999"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 13657.099999999627,
+          "index": 53,
+          "clock_domain": "outdoorA_ros_header_ns",
+          "cutoff_ns": "1415737881175318956",
+          "geometry_id": "rtabmap-outdoor-a@1415737880550391912",
+          "geometry_cutoff_ns": "1415737880550391912",
+          "geometry_age_ns": "624927044",
+          "sensor_id": "front",
+          "frame_id": "outdoor-a-0066",
+          "captured_at_ns": "1415737881175318956",
+          "view": "follow",
+          "selected_elapsed_ms": 9167.900000000373,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 9144.800000000745,
+            "http_headers_ms": 9166.900000000373,
+            "http_parsed_ms": 9167.599999999627,
+            "cold_renderer": true,
+            "original_decoded_ms": 9194.900000000373,
+            "frame_prepared_ms": 9488.800000000745,
+            "static_init_started_ms": 9413.599951172248,
+            "static_decoded_ms": 9474.39995117113,
+            "renderer_started_ms": 9170.300000000745,
+            "renderer_ready_ms": 9475.800000000745
+          },
+          "changed_pixels": 22092,
+          "width": 198,
+          "height": 123,
+          "static_splats": 40000,
+          "eye": [
+            2.815629777049561,
+            1.6447299999999994,
+            0.2223051183481162
+          ],
+          "camera": "tesla",
+          "readback_ms": 1783.7999999988824,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "rtabmap-outdoor-a@1415737880550391912",
+          "local_pose": {
+            "eye": [
+              -0.6499999999999975,
+              0.3499999999999994,
+              2.7042224981530533e-16
+            ],
+            "target": [
+              1.4000000000000001,
+              0,
+              3.383711335823718e-17
+            ]
+          },
+          "anchor": "camera",
+          "received_elapsed_ms": 9167.700000001118,
+          "host_observed_ns": "9834041141409"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 21762.800000000745,
+          "index": 95,
+          "clock_domain": "outdoorA_ros_header_ns",
+          "cutoff_ns": "1415737887674568892",
+          "geometry_id": "rtabmap-outdoor-a@1415737887674568892",
+          "geometry_cutoff_ns": "1415737887674568892",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "outdoor-a-0118",
+          "captured_at_ns": "1415737887674568892",
+          "view": "follow",
+          "selected_elapsed_ms": 16124.5,
+          "view_input_elapsed_ms": null,
+          "stages": {
+            "request_started_ms": 16094,
+            "http_headers_ms": 16120,
+            "http_parsed_ms": 16124.300000000745,
+            "cold_renderer": true,
+            "original_decoded_ms": 16180.300000000745,
+            "frame_prepared_ms": 16590.099999999627,
+            "static_init_started_ms": 16450.099999999627,
+            "static_decoded_ms": 16560.800000000745,
+            "renderer_started_ms": 16149,
+            "renderer_ready_ms": 16582
+          },
+          "changed_pixels": 22191,
+          "width": 198,
+          "height": 123,
+          "static_splats": 40000,
+          "eye": [
+            6.09053689730431,
+            2.978439999999999,
+            0.4728122942980745
+          ],
+          "camera": "tesla",
+          "readback_ms": 2113.4000000003725,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "rtabmap-outdoor-a@1415737887674568892",
+          "local_pose": {
+            "eye": [
+              -0.6499999999999971,
+              0.3499999999999992,
+              3.2138462897901565e-16
+            ],
+            "target": [
+              1.4000000000000001,
+              0,
+              8.435092901937224e-17
+            ]
+          },
+          "anchor": "camera",
+          "received_elapsed_ms": 16124.300000000745,
+          "host_observed_ns": "9842148730685"
+        },
+        {
+          "type": "view_drawn",
+          "elapsed_ms": 26017,
+          "index": 95,
+          "clock_domain": "outdoorA_ros_header_ns",
+          "cutoff_ns": "1415737887674568892",
+          "geometry_id": "rtabmap-outdoor-a@1415737887674568892",
+          "geometry_cutoff_ns": "1415737887674568892",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "outdoor-a-0118",
+          "captured_at_ns": "1415737887674568892",
+          "view": "side",
+          "selected_elapsed_ms": 21879.5,
+          "view_input_elapsed_ms": 21879.099999999627,
+          "stages": {
+            "request_started_ms": 16094,
+            "http_headers_ms": 16120,
+            "http_parsed_ms": 16124.300000000745,
+            "cold_renderer": false,
+            "frame_prepared_ms": 21881.300000000745,
+            "original_decoded_ms": 21883.099999999627
+          },
+          "changed_pixels": 23538,
+          "width": 198,
+          "height": 123,
+          "static_splats": 40000,
+          "eye": [
+            6.112305279938699,
+            3.02844,
+            1.6269466614830574
+          ],
+          "camera": "side",
+          "readback_ms": 3189.9000000003725,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "rtabmap-outdoor-a@1415737887674568892",
+          "local_pose": {
+            "eye": [
+              -0.5499999999999978,
+              0.3999999999999999,
+              1.1499999999999995
+            ],
+            "target": [
+              1.2000000000000026,
+              0,
+              -2.2285775655439544e-16
+            ]
+          },
+          "anchor": "camera",
+          "received_elapsed_ms": 16124.300000000745,
+          "host_observed_ns": "9846400661272"
+        },
+        {
+          "type": "view_switch_drawn",
+          "elapsed_ms": 26017.700000001118,
+          "index": 95,
+          "clock_domain": "outdoorA_ros_header_ns",
+          "cutoff_ns": "1415737887674568892",
+          "geometry_id": "rtabmap-outdoor-a@1415737887674568892",
+          "geometry_cutoff_ns": "1415737887674568892",
+          "geometry_age_ns": "0",
+          "sensor_id": "front",
+          "frame_id": "outdoor-a-0118",
+          "captured_at_ns": "1415737887674568892",
+          "view": "side",
+          "selected_elapsed_ms": 21879.5,
+          "view_input_elapsed_ms": 21879.099999999627,
+          "stages": {
+            "request_started_ms": 16094,
+            "http_headers_ms": 16120,
+            "http_parsed_ms": 16124.300000000745,
+            "cold_renderer": false,
+            "frame_prepared_ms": 21881.300000000745,
+            "original_decoded_ms": 21883.099999999627
+          },
+          "changed_pixels": 23538,
+          "width": 198,
+          "height": 123,
+          "static_splats": 40000,
+          "eye": [
+            6.112305279938699,
+            3.02844,
+            1.6269466614830574
+          ],
+          "camera": "side",
+          "readback_ms": 3189.9000000003725,
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "method": "spark_framebuffer_difference",
+          "rendered_snapshot_id": "rtabmap-outdoor-a@1415737887674568892",
+          "local_pose": {
+            "eye": [
+              -0.5499999999999978,
+              0.3999999999999999,
+              1.1499999999999995
+            ],
+            "target": [
+              1.2000000000000026,
+              0,
+              -2.2285775655439544e-16
+            ]
+          },
+          "anchor": "camera",
+          "received_elapsed_ms": 16124.300000000745,
+          "host_observed_ns": "9846403902515"
+        }
+      ],
+      "first_geometry": {
+        "event": "applied",
+        "host_ns": "9821445870511",
+        "sequence": 0,
+        "cutoff_ns": "1415737872926272869",
+        "snapshot": {
+          "path": "s00000",
+          "observation_cutoff_ns": "1415737872926272869",
+          "snapshot_id": "rtabmap-outdoor-a@1415737872926272869"
+        },
+        "has_snapshot": true,
+        "sampled": 12000,
+        "valid_measurements": 202778,
+        "discarded_samples": 190778,
+        "evicted_voxels": 0,
+        "static_points": 4828,
+        "fusion_ms": 12.790040000254521,
+        "decode_backproject_ms": 79.08327799850667,
+        "build_export_ms": 142.3576220004179,
+        "snapshot_ms": 109.36012099955406,
+        "spz_web_ms": 32.99489200071548,
+        "index_ms": 0.5673209998349193,
+        "packed_voxel_keys": false,
+        "peak_rss_kib": 46380,
+        "coverage": {
+          "recorded_front": 0.0003352864583333333
+        },
+        "wall_ms": 247.60414400043373,
+        "ready_unix_ns": "1796179560114960771",
+        "packet_arrival_ns": "9821192664906"
+      },
+      "last_input": {
+        "event": "arrival",
+        "host_ns": "9835943718282",
+        "sequence": 95,
+        "observation_cutoff_ns": "1415737887674568892",
+        "arrival_ns": "9835928987522",
+        "scheduled_host_ns": "9835928788647",
+        "queued": 1,
+        "source_frame_ids": [
+          "outdoor-a-0118"
+        ],
+        "primary_missing": false,
+        "sent_ns": "9835928788647",
+        "planned_receive_ns": "9835928788647",
+        "duplicate": false
+      },
+      "final_geometry": {
+        "event": "applied",
+        "host_ns": "9836240582367",
+        "sequence": 95,
+        "cutoff_ns": "1415737887674568892",
+        "snapshot": {
+          "path": "s00095",
+          "observation_cutoff_ns": "1415737887674568892",
+          "snapshot_id": "rtabmap-outdoor-a@1415737887674568892"
+        },
+        "has_snapshot": true,
+        "sampled": 12000,
+        "valid_measurements": 191834,
+        "discarded_samples": 179834,
+        "evicted_voxels": 1803,
+        "static_points": 40000,
+        "fusion_ms": 65.349784999853,
+        "decode_backproject_ms": 30.611971000325866,
+        "build_export_ms": 177.83089699878474,
+        "snapshot_ms": 115.2297720000206,
+        "spz_web_ms": 62.599183000202174,
+        "index_ms": 9.143965999101056,
+        "packed_voxel_keys": false,
+        "peak_rss_kib": 51812,
+        "coverage": {
+          "recorded_front": 0.03671875
+        },
+        "wall_ms": 296.24535999937507,
+        "ready_unix_ns": "1796179574909275343",
+        "packet_arrival_ns": "9835928987522"
+      },
+      "d_summary": {
+        "received_batches": 96,
+        "applied_batches": 96,
+        "duplicates": 0,
+        "out_of_order": 0,
+        "missing_primary": 0,
+        "snapshots": 3,
+        "queue_peak": 1,
+        "max_process_rss_kib": 51812,
+        "input_schedule_span_ms": 14736.323,
+        "direct_source_origin": "1415737872926272869",
+        "d_fusion_total_ms": 6765.728,
+        "discarded_samples": 18170340,
+        "evicted_voxels": 103884
+      },
+      "first_valid_pixels": {
+        "type": "geometry_first_paint",
+        "elapsed_ms": 5170,
+        "index": 0,
+        "clock_domain": "outdoorA_ros_header_ns",
+        "cutoff_ns": "1415737872926272869",
+        "geometry_id": "rtabmap-outdoor-a@1415737872926272869",
+        "geometry_cutoff_ns": "1415737872926272869",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "outdoor-a-0000",
+        "captured_at_ns": "1415737872926272869",
+        "view": "follow",
+        "selected_elapsed_ms": 1230.2000000011176,
+        "view_input_elapsed_ms": null,
+        "stages": {
+          "request_started_ms": 1174.2000000011176,
+          "http_headers_ms": 1222.2000000011176,
+          "http_parsed_ms": 1223.7000000011176,
+          "cold_renderer": true,
+          "original_decoded_ms": 1308.800000000745,
+          "frame_prepared_ms": 4375.5,
+          "static_init_started_ms": 1684.599853515625,
+          "static_decoded_ms": 1893.099853515625,
+          "renderer_started_ms": 1237.5999999996275,
+          "renderer_ready_ms": 1921.300000000745
+        },
+        "changed_pixels": 8684,
+        "width": 198,
+        "height": 123,
+        "static_splats": 4828,
+        "eye": [
+          -0.6499999999999999,
+          0.3499999999999998,
+          1.2552629691260368e-16
+        ],
+        "camera": "tesla",
+        "readback_ms": 214.89999999850988,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "rtabmap-outdoor-a@1415737872926272869",
+        "local_pose": {
+          "eye": [
+            -0.6499999999999999,
+            0.3499999999999998,
+            1.2552629691260368e-16
+          ],
+          "target": [
+            1.4,
+            0,
+            0
+          ]
+        },
+        "anchor": "camera",
+        "received_elapsed_ms": 1224.300000000745,
+        "host_observed_ns": "9825555588689"
+      },
+      "final_valid_pixels": {
+        "type": "view_drawn",
+        "elapsed_ms": 21762.800000000745,
+        "index": 95,
+        "clock_domain": "outdoorA_ros_header_ns",
+        "cutoff_ns": "1415737887674568892",
+        "geometry_id": "rtabmap-outdoor-a@1415737887674568892",
+        "geometry_cutoff_ns": "1415737887674568892",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "outdoor-a-0118",
+        "captured_at_ns": "1415737887674568892",
+        "view": "follow",
+        "selected_elapsed_ms": 16124.5,
+        "view_input_elapsed_ms": null,
+        "stages": {
+          "request_started_ms": 16094,
+          "http_headers_ms": 16120,
+          "http_parsed_ms": 16124.300000000745,
+          "cold_renderer": true,
+          "original_decoded_ms": 16180.300000000745,
+          "frame_prepared_ms": 16590.099999999627,
+          "static_init_started_ms": 16450.099999999627,
+          "static_decoded_ms": 16560.800000000745,
+          "renderer_started_ms": 16149,
+          "renderer_ready_ms": 16582
+        },
+        "changed_pixels": 22191,
+        "width": 198,
+        "height": 123,
+        "static_splats": 40000,
+        "eye": [
+          6.09053689730431,
+          2.978439999999999,
+          0.4728122942980745
+        ],
+        "camera": "tesla",
+        "readback_ms": 2113.4000000003725,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "rtabmap-outdoor-a@1415737887674568892",
+        "local_pose": {
+          "eye": [
+            -0.6499999999999971,
+            0.3499999999999992,
+            3.2138462897901565e-16
+          ],
+          "target": [
+            1.4000000000000001,
+            0,
+            8.435092901937224e-17
+          ]
+        },
+        "anchor": "camera",
+        "received_elapsed_ms": 16124.300000000745,
+        "host_observed_ns": "9842148730685"
+      },
+      "first_pixels_before_last_input": true,
+      "first_pixels_from_first_chunk": true,
+      "camera_switch": {
+        "type": "view_switch_drawn",
+        "elapsed_ms": 26017.700000001118,
+        "index": 95,
+        "clock_domain": "outdoorA_ros_header_ns",
+        "cutoff_ns": "1415737887674568892",
+        "geometry_id": "rtabmap-outdoor-a@1415737887674568892",
+        "geometry_cutoff_ns": "1415737887674568892",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "outdoor-a-0118",
+        "captured_at_ns": "1415737887674568892",
+        "view": "side",
+        "selected_elapsed_ms": 21879.5,
+        "view_input_elapsed_ms": 21879.099999999627,
+        "stages": {
+          "request_started_ms": 16094,
+          "http_headers_ms": 16120,
+          "http_parsed_ms": 16124.300000000745,
+          "cold_renderer": false,
+          "frame_prepared_ms": 21881.300000000745,
+          "original_decoded_ms": 21883.099999999627
+        },
+        "changed_pixels": 23538,
+        "width": 198,
+        "height": 123,
+        "static_splats": 40000,
+        "eye": [
+          6.112305279938699,
+          3.02844,
+          1.6269466614830574
+        ],
+        "camera": "side",
+        "readback_ms": 3189.9000000003725,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "rtabmap-outdoor-a@1415737887674568892",
+        "local_pose": {
+          "eye": [
+            -0.5499999999999978,
+            0.3999999999999999,
+            1.1499999999999995
+          ],
+          "target": [
+            1.2000000000000026,
+            0,
+            -2.2285775655439544e-16
+          ]
+        },
+        "anchor": "camera",
+        "received_elapsed_ms": 16124.300000000745
+      },
+      "final_interaction_event": {
+        "type": "final_snapshot_interaction_ready",
+        "elapsed_ms": 26017.900000000373,
+        "index": 95,
+        "clock_domain": "outdoorA_ros_header_ns",
+        "cutoff_ns": "1415737887674568892",
+        "geometry_id": "rtabmap-outdoor-a@1415737887674568892",
+        "geometry_cutoff_ns": "1415737887674568892",
+        "geometry_age_ns": "0",
+        "sensor_id": "front",
+        "frame_id": "outdoor-a-0118",
+        "captured_at_ns": "1415737887674568892",
+        "view": "side",
+        "selected_elapsed_ms": 21879.5,
+        "view_input_elapsed_ms": 21879.099999999627,
+        "stages": {
+          "request_started_ms": 16094,
+          "http_headers_ms": 16120,
+          "http_parsed_ms": 16124.300000000745,
+          "cold_renderer": false,
+          "frame_prepared_ms": 21881.300000000745,
+          "original_decoded_ms": 21883.099999999627
+        },
+        "changed_pixels": 23538,
+        "width": 198,
+        "height": 123,
+        "static_splats": 40000,
+        "eye": [
+          6.112305279938699,
+          3.02844,
+          1.6269466614830574
+        ],
+        "camera": "side",
+        "readback_ms": 3189.9000000003725,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "method": "spark_framebuffer_difference",
+        "rendered_snapshot_id": "rtabmap-outdoor-a@1415737887674568892",
+        "local_pose": {
+          "eye": [
+            -0.5499999999999978,
+            0.3999999999999999,
+            1.1499999999999995
+          ],
+          "target": [
+            1.2000000000000026,
+            0,
+            -2.2285775655439544e-16
+          ]
+        },
+        "anchor": "camera",
+        "received_elapsed_ms": 16124.300000000745
+      },
+      "e_live_status": {
+        "live": true,
+        "realtime": true,
+        "transport_lost": false,
+        "final_ready": true,
+        "renderer_cache": 2,
+        "event_cache": 27,
+        "discarded": 0,
+        "sequence": 95,
+        "latest_cutoff_ns": "1415737887674568892"
+      },
+      "verified_original": {
+        "camera_id": "front",
+        "frame_id": "outdoor-a-0118",
+        "exposure_ns": "1415737887674568892",
+        "clock_domain": "outdoorA_ros_header_ns",
+        "rgb_sha256": "00ffdcbf8e70ce192730972ed19ba1daa1a9aa0e57735b4d4924630fdcf1cbed",
+        "display_rgba_sha256": "32a275d133bf4d5531128c2c20e77cbad749b851be9c4398b7d447157912f9cf",
+        "geometry_cutoff_ns": "1415737887674568892",
+        "replay_cutoff_ns": "1415737887674568892"
+      },
+      "service_shutdown_code": -15,
+      "index": "d/web/index.json",
+      "index_sha256": "123b4e7e9e9b2250b5093f4dbd4c59df9d12582ec7ffb6431ce8a2580b4a8c9e",
+      "snapshots": [
+        {
+          "path": "s00000",
+          "observation_cutoff_ns": "1415737872926272869",
+          "snapshot_id": "rtabmap-outdoor-a@1415737872926272869"
+        },
+        {
+          "path": "s00049",
+          "observation_cutoff_ns": "1415737880550391912",
+          "snapshot_id": "rtabmap-outdoor-a@1415737880550391912"
+        },
+        {
+          "path": "s00095",
+          "observation_cutoff_ns": "1415737887674568892",
+          "snapshot_id": "rtabmap-outdoor-a@1415737887674568892"
+        }
+      ],
+      "catalog_sha256": "05028c84f3eed213b7bc5faa4c5e0ecf9de3471394c5a43d724969f5f67a7041",
+      "offline_end_ns": "9849306339978",
+      "browser": {
+        "errors": [],
+        "external_requests": [],
+        "request_failures": [],
+        "chromium": "156.0.8078.79"
+      },
+      "partial_counts": {
+        "arrival": 96,
+        "applied": 96
+      },
+      "observed_d_peak_rss_kib": 51812,
+      "replay_file_count": 1142,
+      "replay_inventory_sha256": "376e19e9db9f07e644cec59fa304393ac8dd971244632a81688c311dddf52c56"
+    }
+  ],
+  "first_ms": {
+    "first_geometry_from_fusion_ms": 870.219,
+    "fusion_ms": 6765.728,
+    "d_stream_wall_ms": 15719.972,
+    "offline_to_complete_scene_ms": 36326.097,
+    "last_input_to_final_geometry_ms": 311.595,
+    "offline_to_first_viewer_frame_ms": 25641.103,
+    "first_pixel_lead_over_last_input_ms": 10373.399,
+    "last_input_to_catchup_ms": 6219.743,
+    "camera_switch_ms": 5061.349,
+    "offline_to_final_interactive_ms": 47337.323,
+    "unpack_stage_ms": 752.523,
+    "b_sync_ms": 15128.579,
+    "e_start_ms": 103.378
+  },
+  "median_ms": {
+    "b_sync_ms": 15128.579,
+    "camera_switch_ms": 5061.349,
+    "d_stream_wall_ms": 15719.972,
+    "e_start_ms": 103.378,
+    "first_geometry_from_fusion_ms": 870.219,
+    "first_pixel_lead_over_last_input_ms": 10373.399,
+    "fusion_ms": 6765.728,
+    "last_input_to_catchup_ms": 6219.743,
+    "last_input_to_final_geometry_ms": 311.595,
+    "offline_to_complete_scene_ms": 36326.097,
+    "offline_to_final_interactive_ms": 47337.323,
+    "offline_to_first_viewer_frame_ms": 25641.103,
+    "unpack_stage_ms": 752.523
+  }
+}

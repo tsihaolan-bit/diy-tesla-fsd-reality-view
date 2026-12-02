@@ -1,0 +1,18 @@
+usage: demo.py run [-h] --sample {redwood,synthetic,ros,episode,capture}
+                   --input INPUT --a-package A_PACKAGE --git-store GIT_STORE
+                   --b-sha B_SHA --d-sha D_SHA --e-sha E_SHA [--fetch]
+                   [--algorithm {whole,live}] [--pace {source,max}]
+                   [--fault {normal,missing-front,pause-resume,network-faults}]
+                   [--profile {default,high}] [--seconds SECONDS]
+                   [--bag-seconds {5,30}] [--repeats REPEATS]
+                   [--budget-seconds BUDGET_SECONDS]
+                   [--front-camera FRONT_CAMERA]
+                   [--cameras CAMERAS [CAMERAS ...]]
+                   [--sample-limit SAMPLE_LIMIT] [--point-limit POINT_LIMIT]
+                   [--voxel VOXEL]
+                   [--admission {auto,diagnostic,multi-required}]
+                   [--tolerance-ns TOLERANCE_NS] [--authorized-isaac]
+                   [--b-feed] [--delay-ms DELAY_MS] [--record-operation]
+                   [--defer-history] [--warm-export] --root ROOT
+                   [--chromium CHROMIUM]
+demo.py run: error: argument --bag-seconds: invalid choice: '1' (choose from 5, 30)
