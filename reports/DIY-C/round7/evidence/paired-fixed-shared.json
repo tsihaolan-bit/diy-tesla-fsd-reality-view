@@ -1,0 +1,807 @@
+{
+  "mode": "offline-map",
+  "camera": "CAM03",
+  "window_sha": "6fbdecc2dc79176bd8c7ea79849120855b1c2f18b74bdddc8d786648a7947f34",
+  "seconds": 1.132458214999133,
+  "common_diy": false,
+  "common_map": "tier-high",
+  "region_xyxy": {
+    "parked-car-outline": [
+      710,
+      156,
+      1135,
+      374
+    ],
+    "roadside-pole-and-curb": [
+      1150,
+      100,
+      1242,
+      370
+    ],
+    "store-sign-and-post": [
+      100,
+      80,
+      242,
+      244
+    ]
+  },
+  "summary": {
+    "all": {
+      "measured": 167557,
+      "depth_covered_count": 15394,
+      "coverage": 0.09187321329458036,
+      "depth_mae_m": 2.848346194493642,
+      "edge_pairs": 165625,
+      "tp": 9546,
+      "fp": 52996,
+      "fn": 12669,
+      "edge_f1": 0.22525573109005745,
+      "flicker_matches": 640,
+      "flicker_mae_255": 40.24947916666667,
+      "rgb_pixels": 168851,
+      "rgb_mae_255": 37.05373968765361
+    },
+    "parked-car-outline": {
+      "measured": 53321,
+      "depth_covered_count": 4799,
+      "coverage": 0.09000206297706345,
+      "depth_mae_m": 3.33771909478059,
+      "edge_pairs": 44314,
+      "tp": 1327,
+      "fp": 16114,
+      "fn": 1477,
+      "edge_f1": 0.13109409730797728,
+      "flicker_matches": 150,
+      "flicker_mae_255": 30.782222222222224,
+      "rgb_pixels": 53927,
+      "rgb_mae_255": 29.747485798703185
+    },
+    "roadside-pole-and-curb": {
+      "measured": 7854,
+      "depth_covered_count": 64,
+      "coverage": 0.008148714031066972,
+      "depth_mae_m": 3.61716840043664,
+      "edge_pairs": 74,
+      "tp": 1,
+      "fp": 20,
+      "fn": 0,
+      "edge_f1": 0.09090909090909091,
+      "flicker_matches": 0,
+      "flicker_mae_255": null,
+      "rgb_pixels": 1420,
+      "rgb_mae_255": 21.468309859154928
+    },
+    "store-sign-and-post": {
+      "measured": 7628,
+      "depth_covered_count": 84,
+      "coverage": 0.01101206082852648,
+      "depth_mae_m": 3.9948314258030484,
+      "edge_pairs": 128,
+      "tp": 12,
+      "fp": 58,
+      "fn": 7,
+      "edge_f1": 0.2696629213483146,
+      "flicker_matches": 1,
+      "flicker_mae_255": 63.666666666666664,
+      "rgb_pixels": 960,
+      "rgb_mae_255": 41.324305555555554
+    }
+  },
+  "columns": [
+    "measured",
+    "depth_hits",
+    "depth_abs_sum",
+    "neighbor_pairs",
+    "edge_tp",
+    "edge_fp",
+    "edge_fn",
+    "temporal_matches",
+    "temporal_rgb_abs_sum",
+    "rgb_pixels",
+    "rgb_abs_sum"
+  ],
+  "rows": [
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 17758,
+          "depth_hits": 547,
+          "depth_abs_sum": 4641.163097381592,
+          "rgb_hits": 547,
+          "rgb_abs_sum": 129728
+        },
+        "new_to_right": {
+          "measured": 442,
+          "depth_hits": 3,
+          "depth_abs_sum": 24.868541717529297,
+          "rgb_hits": 3,
+          "rgb_abs_sum": 635
+        }
+      },
+      "target": "cam03-0004",
+      "target_ns": "1317042505381086208",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "54dee3091665332fcb121b29dc7453827a581ef7783be368615eafed93256cf2",
+      "regions": {
+        "all": [
+          18200,
+          550,
+          4666.031639099121,
+          11522,
+          1438,
+          3059,
+          1879,
+          0,
+          0,
+          6469,
+          1505964
+        ],
+        "parked-car-outline": [
+          5170,
+          110,
+          1527.4364280700684,
+          1674,
+          165,
+          403,
+          250,
+          0,
+          0,
+          1061,
+          192198
+        ],
+        "roadside-pole-and-curb": [
+          797,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "store-sign-and-post": [
+          937,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 17335,
+          "depth_hits": 754,
+          "depth_abs_sum": 4588.81184387207,
+          "rgb_hits": 754,
+          "rgb_abs_sum": 166462
+        },
+        "new_to_right": {
+          "measured": 536,
+          "depth_hits": 0,
+          "depth_abs_sum": 0.0,
+          "rgb_hits": 0,
+          "rgb_abs_sum": 0
+        }
+      },
+      "target": "cam03-0009",
+      "target_ns": "1317042505898427392",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "33dd2d65f23f492a0b593ab59166693fc27ccaec869d41db50ac993c310e2253",
+      "regions": {
+        "all": [
+          17871,
+          754,
+          4588.81184387207,
+          14836,
+          1489,
+          4004,
+          2160,
+          48,
+          7161,
+          8498,
+          1886398
+        ],
+        "parked-car-outline": [
+          5512,
+          190,
+          1620.0590019226074,
+          3085,
+          169,
+          797,
+          254,
+          3,
+          369,
+          1899,
+          265883
+        ],
+        "roadside-pole-and-curb": [
+          655,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "store-sign-and-post": [
+          749,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 16768,
+          "depth_hits": 1134,
+          "depth_abs_sum": 5005.953405380249,
+          "rgb_hits": 1134,
+          "rgb_abs_sum": 213019
+        },
+        "new_to_right": {
+          "measured": 533,
+          "depth_hits": 0,
+          "depth_abs_sum": 0.0,
+          "rgb_hits": 0,
+          "rgb_abs_sum": 0
+        }
+      },
+      "target": "cam03-0014",
+      "target_ns": "1317042506415663872",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "abc1016d3bd656bdc1b139e79c6d56e8ecd3ca27dd20dda988e50deee14be7f8",
+      "regions": {
+        "all": [
+          17301,
+          1134,
+          5005.953405380249,
+          19666,
+          1623,
+          5659,
+          2493,
+          76,
+          11559,
+          11616,
+          2170732
+        ],
+        "parked-car-outline": [
+          5490,
+          307,
+          930.9602699279785,
+          4585,
+          150,
+          1353,
+          257,
+          24,
+          1711,
+          2914,
+          362010
+        ],
+        "roadside-pole-and-curb": [
+          577,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "store-sign-and-post": [
+          730,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 19005,
+          "depth_hits": 1684,
+          "depth_abs_sum": 6137.993492126465,
+          "rgb_hits": 1684,
+          "rgb_abs_sum": 209667
+        },
+        "new_to_right": {
+          "measured": 980,
+          "depth_hits": 0,
+          "depth_abs_sum": 0.0,
+          "rgb_hits": 0,
+          "rgb_abs_sum": 0
+        }
+      },
+      "target": "cam03-0019",
+      "target_ns": "1317042506933071872",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "32f6eb4f93b0d5d7b0f3efd315eda0c7202a9d2a59895d2619c23637c97677fd",
+      "regions": {
+        "all": [
+          19985,
+          1684,
+          6137.993492126465,
+          25247,
+          1318,
+          7884,
+          2021,
+          131,
+          22981,
+          16207,
+          2081756
+        ],
+        "parked-car-outline": [
+          6557,
+          470,
+          1262.9320278167725,
+          6205,
+          117,
+          1999,
+          135,
+          14,
+          1299,
+          4423,
+          393215
+        ],
+        "roadside-pole-and-curb": [
+          1167,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "store-sign-and-post": [
+          864,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 19179,
+          "depth_hits": 2326,
+          "depth_abs_sum": 7335.824935913086,
+          "rgb_hits": 2326,
+          "rgb_abs_sum": 271669
+        },
+        "new_to_right": {
+          "measured": 405,
+          "depth_hits": 4,
+          "depth_abs_sum": 117.04529762268066,
+          "rgb_hits": 4,
+          "rgb_abs_sum": 213
+        }
+      },
+      "target": "cam03-0024",
+      "target_ns": "1317042507450353408",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "98ad8d27b07fab10e0183e8efbbf05d1865a9c1b40e1e7f0a085bc7945255bd2",
+      "regions": {
+        "all": [
+          19584,
+          2330,
+          7452.870233535767,
+          28749,
+          1001,
+          9272,
+          1767,
+          160,
+          16606,
+          22236,
+          2622625
+        ],
+        "parked-car-outline": [
+          6476,
+          671,
+          1828.5733804702759,
+          7101,
+          122,
+          2540,
+          116,
+          34,
+          3464,
+          6576,
+          567128
+        ],
+        "roadside-pole-and-curb": [
+          970,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "store-sign-and-post": [
+          902,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          98
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 18913,
+          "depth_hits": 2707,
+          "depth_abs_sum": 5423.8902759552,
+          "rgb_hits": 2707,
+          "rgb_abs_sum": 229733
+        },
+        "new_to_right": {
+          "measured": 427,
+          "depth_hits": 8,
+          "depth_abs_sum": 58.111581802368164,
+          "rgb_hits": 8,
+          "rgb_abs_sum": 1064
+        }
+      },
+      "target": "cam03-0029",
+      "target_ns": "1317042507967636992",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "6b283945a07deaa3c942fba9634f27f92e9165963711b238b122e29a868aceb7",
+      "regions": {
+        "all": [
+          19340,
+          2715,
+          5482.001857757568,
+          27216,
+          1106,
+          8811,
+          1078,
+          55,
+          4841,
+          29068,
+          2512792
+        ],
+        "parked-car-outline": [
+          6429,
+          846,
+          1991.7263107299805,
+          7050,
+          141,
+          2711,
+          114,
+          28,
+          2790,
+          9470,
+          661376
+        ],
+        "roadside-pole-and-curb": [
+          943,
+          0,
+          0.0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "store-sign-and-post": [
+          821,
+          2,
+          6.307405471801758,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          810
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 18543,
+          "depth_hits": 2846,
+          "depth_abs_sum": 5518.544131755829,
+          "rgb_hits": 2846,
+          "rgb_abs_sum": 222696
+        },
+        "new_to_right": {
+          "measured": 456,
+          "depth_hits": 12,
+          "depth_abs_sum": 75.39766025543213,
+          "rgb_hits": 12,
+          "rgb_abs_sum": 899
+        }
+      },
+      "target": "cam03-0034",
+      "target_ns": "1317042508484668928",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "6780d277c8e7c312ee781baf67e07c3eec8484802e8b76ebfb42820641817445",
+      "regions": {
+        "all": [
+          19002,
+          2858,
+          5593.941792011261,
+          21654,
+          906,
+          7542,
+          795,
+          44,
+          4295,
+          32045,
+          2493118
+        ],
+        "parked-car-outline": [
+          6199,
+          982,
+          3559.5256781578064,
+          7024,
+          193,
+          2831,
+          188,
+          33,
+          2678,
+          11323,
+          831625
+        ],
+        "roadside-pole-and-curb": [
+          897,
+          18,
+          14.841612339019775,
+          10,
+          0,
+          2,
+          0,
+          0,
+          0,
+          398,
+          12823
+        ],
+        "store-sign-and-post": [
+          876,
+          34,
+          177.01329517364502,
+          45,
+          3,
+          26,
+          2,
+          0,
+          0,
+          300,
+          51105
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 17468,
+          "depth_hits": 1966,
+          "depth_abs_sum": 3336.492995738983,
+          "rgb_hits": 1966,
+          "rgb_abs_sum": 170564
+        },
+        "new_to_right": {
+          "measured": 779,
+          "depth_hits": 26,
+          "depth_abs_sum": 121.26735830307007,
+          "rgb_hits": 26,
+          "rgb_abs_sum": 1316
+        }
+      },
+      "target": "cam03-0039",
+      "target_ns": "1317042509001820160",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "de9ce7727bf6381ae8bee971cca3c9f098b734323afd93cd5d93b28c88de32e0",
+      "regions": {
+        "all": [
+          18247,
+          1992,
+          3457.760354042053,
+          12700,
+          501,
+          4995,
+          375,
+          85,
+          6404,
+          26100,
+          2192201
+        ],
+        "parked-car-outline": [
+          5389,
+          632,
+          2278.3902378082275,
+          5504,
+          189,
+          2490,
+          115,
+          9,
+          952,
+          9400,
+          980706
+        ],
+        "roadside-pole-and-curb": [
+          1122,
+          39,
+          205.6258680820465,
+          59,
+          1,
+          16,
+          0,
+          0,
+          0,
+          859,
+          44138
+        ],
+        "store-sign-and-post": [
+          921,
+          31,
+          95.93719673156738,
+          67,
+          8,
+          28,
+          4,
+          1,
+          191,
+          403,
+          45014
+        ]
+      }
+    },
+    {
+      "visibility": {
+        "left_and_right": {
+          "measured": 17657,
+          "depth_hits": 1368,
+          "depth_abs_sum": 1440.5693626403809,
+          "rgb_hits": 1368,
+          "rgb_abs_sum": 113101
+        },
+        "new_to_right": {
+          "measured": 370,
+          "depth_hits": 9,
+          "depth_abs_sum": 21.50733757019043,
+          "rgb_hits": 9,
+          "rgb_abs_sum": 1643
+        }
+      },
+      "target": "cam03-0044",
+      "target_ns": "1317042509518982656",
+      "time_holdout": true,
+      "origin": "s00040",
+      "geometry_source_ready_ns": "1317042510149705771",
+      "truth_sha": "6256f39a34ae5cbb9a990202d87cf43d5f7914e46ed60dda3059e39630467544",
+      "regions": {
+        "all": [
+          18027,
+          1377,
+          1462.0767002105713,
+          4035,
+          164,
+          1770,
+          101,
+          41,
+          3432,
+          16612,
+          1304097
+        ],
+        "parked-car-outline": [
+          6099,
+          591,
+          1018.1106009483337,
+          2086,
+          81,
+          990,
+          48,
+          5,
+          589,
+          6861,
+          558437
+        ],
+        "roadside-pole-and-curb": [
+          726,
+          7,
+          11.031297206878662,
+          5,
+          0,
+          2,
+          0,
+          0,
+          0,
+          163,
+          34494
+        ],
+        "store-sign-and-post": [
+          828,
+          17,
+          56.307942390441895,
+          15,
+          1,
+          4,
+          1,
+          0,
+          0,
+          237,
+          21987
+        ]
+      }
+    }
+  ]
+}

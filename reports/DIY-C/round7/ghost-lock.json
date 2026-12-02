@@ -1,0 +1,24 @@
+{
+  "scene": "kitti-odometry-04",
+  "snapshots": {
+    "s00000": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+    "s00020": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+    "s00040": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+  },
+  "canvas": [960, 420],
+  "eye_world_flu": [34, -70, 15],
+  "target_world_flu": [48, 0, 0.2],
+  "van_seed_xyxy": [590, 176, 621, 198],
+  "van_extent_xyxy": [566, 154, 642, 220],
+  "surface_tolerance_m": 1.25,
+  "protect_current_m": 3,
+  "annotation": "White van rear, tracks sampled only from source exposures. Verified vacated sites require current LiDAR rays that see beyond old van surface. Test support at old sites uses independent held-out rays when available. No virtual side-view RGB truth.",
+  "control_rois": {
+    "lane": [285, 271, 476, 342],
+    "wall_or_fence": [86, 156, 356, 200],
+    "forecourt_cars_frame0_only": [0, 189, 85, 232]
+  },
+  "control_note": "Image controls are mixed-content crops. Frame 0 left-side forecourt cars are parked candidates without instance IDs. Do not carry their image box to later exposures.",
+  "heldout_pairs": [[0, 4], [25, 29], [50, 49]],
+  "last_pair_note": "49 is independently withheld but precedes 50. Retrospective comparison only."
+}

@@ -1,0 +1,43 @@
+{
+  "upstream": "11b7189e81087017265a72777a409896ea9f4098",
+  "window_sha": "6fbdecc2dc79176bd8c7ea79849120855b1c2f18b74bdddc8d786648a7947f34",
+  "method": "anyview",
+  "count": 9,
+  "camera": "CAM03",
+  "selection": "DIY",
+  "fallback_sha": "c560c8659f888350342ca8a673c6deec0dd5facc9bdddb9c3a36177497bc6b19",
+  "reader": {
+    "entry": "scripts.infer.load_episode + reanchor_world2cam + anyview.cameras.plucker_video",
+    "source_decode_lossless": true,
+    "scale": 0.0625,
+    "sizes": {
+      "target": {
+        "native": [
+          375,
+          1242
+        ],
+        "render": [
+          160,
+          576
+        ]
+      },
+      "source": {
+        "native": [
+          375,
+          1242
+        ],
+        "render": [
+          160,
+          576
+        ]
+      }
+    },
+    "rays_bf16_sha256": {
+      "target": "1227d21aaf28c200707af5133ccabf734cabec8e12c4750c72384b934bbb92cf",
+      "source": "bd38908c296ae2ce0f1a263a4ad9b6408035d33788e60d696ce9bbfec7b1db7c"
+    },
+    "max_witness_error": 0.001918751943028374,
+    "witnesses": 54,
+    "invalid_length_error": "<episode> has 9 frames, need 10"
+  }
+}
