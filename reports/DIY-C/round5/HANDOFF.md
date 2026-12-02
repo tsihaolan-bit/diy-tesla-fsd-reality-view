@@ -7,3 +7,11 @@
 D 投影实现固定 2efeabbad02b3212e1bec7cf2fb1a2e7a8d34ade。两次 Pittsburgh 实车 LiDAR 曝光相隔 100.196 ms，使用各扫实测位姿，先将首扫投到次扫相机，再以独立次扫评测。全图 3,174,400 像素，共同观测 72 个。此项用于下游检查稀疏深度与未知掩码。连续 RGB 序列另行验收。
 
 强度预览由 © Argo AI, LLC 的 Argoverse 2 Sensor 数据生成，以 CC BY-NC-SA 4.0 提供。改动包括配准、投影、强度映射、显示池化和文字标注。显示时间为慢放。未包含原始扫描。[数据](https://github.com/argoverse/av2-api/tree/b7321d1f71f6ce0ecdd151f4f2b648338c191edd/tests/unit/test_data/sensor/test/7fab2350-7eaf-3b7e-a39d-6937a4c1bede) · [许可](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## 连续手持 RGB-D 实录
+
+运行 `bash cfsd/enhance/round5_diy.sh "$(mktemp -d)/c5"`，依赖 Python、NumPy、SciPy、Pillow。左为建图曝光，中为它在稍后目标位姿的 D 最近深度投影，右为独立留出曝光。共 49 对，留出窗口 12.804 秒，RGB 时间索引步长 8、同一 Kinect 的目标晚 3 次采集。脚本还复跑 B 的合成前／前加侧对照。每个目标有原生像素坐标的限采样损失掩码。
+
+[连续手持实录预览](handheld/replay.gif) · [逐曝光质量](handheld/quality.json) · [199 个输入文件指纹](handheld/sources.json)
+
+原始数据为 J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers 的 TUM RGB-D Benchmark，Freiburg 1 XYZ，CC BY 3.0。此处派生 GIF 经过抽帧、校正、下采样、投影和拼接，以同一许可提供。传感器为室内手持 Kinect，位姿来自光学动捕。使用公开镜像的固定提交逐文件取样。[原始论文与许可](https://cvg.cit.tum.de/_media/spezial/bib/sturm12iros.pdf) · [数据说明](https://webshare.cvg.cit.tum.de/g/rgbd/dataset/) · [镜像](https://github.com/xixu-me/rgbd-slam/tree/3acc1508e3c8a70274b569a9caf98910ce10ca77/dataset/rgbd_dataset_freiburg1_xyz) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
