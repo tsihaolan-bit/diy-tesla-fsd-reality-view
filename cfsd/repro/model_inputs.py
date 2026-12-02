@@ -106,7 +106,7 @@ def prepare(robot, out):
         "scope": "offline temporal proof; later mapping context may affect a generated clip",
         "variants": {
             "DIY": {"geometry_source": "mapping RGB-D and wheel odometry/TF only"},
-            "DIY+StreetNVS": {"admission": "missing separately observed reference-camera condition for this real segment",
+            "DIY+StreetNVS": {"admission": "D has a separate causal-reference condition example; same target/trajectory pairing still required",
                               "native_window": 49, "evaluation_target_rgb_is_input": False},
             "DIY+AnyView-DVS": {"admission": "camera+source CPU input prepared", "native_window": 41,
                                 "evaluation_target_rgb_is_input": False},
