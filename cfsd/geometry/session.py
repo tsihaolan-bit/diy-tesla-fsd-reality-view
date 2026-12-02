@@ -220,6 +220,7 @@ def apply(
     points=150000,
     pixels=1048576,
     max_batches=1200,
+    packed=False,
 ):
     start = time.perf_counter()
     check(path.stat().st_size <= 1024 * 1024, "packet metadata exceeds 1 MiB")
@@ -287,7 +288,9 @@ def apply(
             return dict(
                 status="duplicate" if seq < expect else "recovered", sequence=seq
             )
+        decode_start = time.perf_counter()
         batch, rows, current, raw = measurements(packet, path.parent, limits)
+        decode_ms = (time.perf_counter() - decode_start) * 1000
         ids_dir = out / "exposures"
         ids_dir.mkdir(exist_ok=True)
         for row in rows:
@@ -317,7 +320,7 @@ def apply(
                 previous = tuple(d[k] for k in ("xyz", "rgb", "w"))
         else:
             previous = empty_cloud()
-        static = fused(previous, current[0], current[1], voxel)
+        static = fused(previous, current[0], current[1], voxel, packed=packed)
         excess = max(0, len(static[0]) - points)
         if excess:
             # Deterministically retain the closest occupied voxels to the arriving sensor.
@@ -326,6 +329,7 @@ def apply(
                 :points
             ]
             static = tuple(v[keep] for v in static)
+        export_ms = 0.0
         fuse_ms = 1000 * (time.perf_counter() - tick)
         key = f"s{seq:05d}"
         snap = None
@@ -404,6 +408,7 @@ def apply(
                     clock_domain=header["clock_domain"],
                     requested_cutoff_ns=str(cut),
                 )
+                export_start = time.perf_counter()
                 meta = snapshot(
                     stage / "build" / key,
                     scene,
@@ -449,6 +454,7 @@ def apply(
                     write(stage / "build" / key / "source.json", meta)
                 write(stage / "build/index.json", dict(index, snapshots=[snap]))
                 export(stage / "build", stage / "web")
+                export_ms = (time.perf_counter() - export_start) * 1000
                 if "registered_measurements" in meta:
                     shutil.copytree(
                         stage / "build" / key / "measured",
@@ -481,6 +487,9 @@ def apply(
                 evicted_voxels=excess,
                 static_points=len(static[0]),
                 fusion_ms=fuse_ms,
+                decode_backproject_ms=decode_ms,
+                build_export_ms=export_ms,
+                packed_voxel_keys=packed,
                 peak_rss_kib=usage.getrusage(usage.RUSAGE_SELF).ru_maxrss,
                 coverage={k: v["coverage"] for k, v in meta["views"].items()}
                 if snap
@@ -528,12 +537,18 @@ def main():
     p.add_argument("packet", type=Path)
     p.add_argument("--voxel", type=float, default=0.12)
     p.add_argument("--samples", type=int, default=400000)
+    p.add_argument("--packed", action="store_true")
     p.add_argument("--points", type=int, default=150000)
     a = p.parse_args()
     print(
         json.dumps(
             apply(
-                a.session, a.packet, voxel=a.voxel, samples=a.samples, points=a.points
+                a.session,
+                a.packet,
+                voxel=a.voxel,
+                samples=a.samples,
+                points=a.points,
+                packed=a.packed,
             )
         ),
         flush=True,

@@ -8,7 +8,9 @@ from .inputs import check, ns, read, resource, write
 from .session import apply, digest
 
 
-def follow(feed, out, *, voxel=0.12, samples=400000, points=150000, window=32):
+def follow(
+    feed, out, *, voxel=0.12, samples=400000, points=150000, window=32, packed=False
+):
     check(window > 0, "invalid reorder window")
     pending = {}
     offset = count = duplicates = peak = deferred = 0
@@ -20,7 +22,9 @@ def follow(feed, out, *, voxel=0.12, samples=400000, points=150000, window=32):
 
     def deliver(packet):
         nonlocal expected, duplicates, first_ms
-        result = apply(out, packet, voxel=voxel, samples=samples, points=points)
+        result = apply(
+            out, packet, voxel=voxel, samples=samples, points=points, packed=packed
+        )
         seq = result["sequence"]
         if seq < expected:
             duplicates += 1
@@ -106,5 +110,6 @@ if __name__ == "__main__":
     p.add_argument("--voxel", type=float, default=0.12)
     p.add_argument("--samples", type=int, default=400000)
     p.add_argument("--points", type=int, default=150000)
+    p.add_argument("--packed", action="store_true")
     p.add_argument("--window", type=int, default=32)
     print(json.dumps(follow(**vars(p.parse_args()))))

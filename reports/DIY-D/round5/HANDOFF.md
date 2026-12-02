@@ -28,3 +28,15 @@ git -C "$w/street" checkout -q fd002eafa62589bd84d44f87e4fc8461fcec3354
 PYTHONPATH="$w/street" python -B -m cfsd.geometry.tests.street_readback "$w/scene" s00049 "$w/conditions" "$w/verified.json"
 cmp "$w/verified.json" reports/DIY-D/round5/street-synthetic.json
 ```
+
+## 连续实录交接给 E、C
+
+B 的 fc6f12640153fb78994b221aff4d00dba42a335d 提供 AZIMUT-3 室内机器人单相机记录。已用同一输入实跑 198 个建图批次、29.987 秒，导出 7 个含相机原片、米制 PLY/SPZ、历史截止、支持掩码和位姿的快照。首、中、末分别有 7,133、65,000、65,000 个点。[逐快照源与 SPZ 哈希](robot-frames.json)
+
+从 D 检出根目录运行以下命令。打开生成的 mapped/demo/preview.gif；要查看输入细节可打开 mapped/scene/build/s00098/source.json。E 的实时入口可指向 mapped/live，离线消费者使用 mapped/scene。C 的独立时间留出在 robot/evaluation。映射时仅传 robot/rig。该公开 ROS 示例包未声明媒体再分发许可，实录原片、派生图像与地图由命令在本地生成。[官方示例](https://github.com/introlab/rtabmap_ros/releases/tag/0.23.13)
+
+```bash
+w=$(mktemp -d)/r5
+bash cfsd/geometry/round5_robot.sh "$w"
+# 已有示例包时，可在命令末尾附上 /path/to/demo_mapping_bag.zip
+```

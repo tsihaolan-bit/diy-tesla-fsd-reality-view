@@ -91,11 +91,18 @@ def observation(root, f):
     return np.concatenate(points), np.concatenate(colors), np.concatenate(dynamics)
 
 
-def reduce_voxels(xyz, rgb, weights, voxel):
+def reduce_voxels(xyz, rgb, weights, voxel, packed=False):
     """NumPy equivalent of rv.memory.PointMemory._reduce; safe signed voxel tuples."""
-    _, inv = np.unique(
-        np.floor(xyz / voxel).astype(np.int64), axis=0, return_inverse=True
-    )
+    cells = np.floor(xyz / voxel).astype(np.int64)
+    keys = cells
+    if packed and len(cells):
+        lower = cells.min(axis=0)
+        # Python integers keep the span check exact even for a very wide scene.
+        nx, ny, nz = [int(hi) - int(lo) + 1 for lo, hi in zip(lower, cells.max(axis=0))]
+        if nx * ny * nz <= np.iinfo(np.int64).max:
+            x, y, z = (cells - lower).T
+            keys = (x * ny + y) * nz + z
+    _, inv = np.unique(keys, axis=0 if keys.ndim == 2 else None, return_inverse=True)
     w = np.bincount(inv, weights=weights)
 
     def mean(values):
@@ -106,16 +113,17 @@ def reduce_voxels(xyz, rgb, weights, voxel):
     return mean(xyz), np.rint(mean(rgb)).astype(np.uint8), w
 
 
-def fused(previous, xyz, rgb, voxel):
+def fused(previous, xyz, rgb, voxel, packed=False):
     if not len(xyz):
         return previous
-    x, c, w = reduce_voxels(xyz, rgb, np.ones(len(xyz)), voxel)
+    x, c, w = reduce_voxels(xyz, rgb, np.ones(len(xyz)), voxel, packed)
     px, pc, pw = previous
     return reduce_voxels(
         np.vstack((px, x)),
         np.vstack((pc, c)),
         np.r_[np.minimum(pw, 8), np.ones(len(w))],
         voxel,
+        packed,
     )
 
 

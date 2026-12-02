@@ -7,11 +7,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .cloud import project
-from .inputs import read, write
+from .inputs import K_edge, read, write
 from .session import digest
 
 
-def render(scene, output):
+def render(scene, output, packets=None):
     output.mkdir(parents=True, exist_ok=False)
     index = read(scene / "build/index.json")
     frames = []
@@ -23,7 +23,18 @@ def render(scene, output):
         if not images:
             continue
         photo = next((p for p in images if p.get("direction") == "front"), images[0])
-        cam = next(iter(source["views"].values()))
+        if packets:
+            packet = read(packets / (item["path"] + ".json"))
+            frame = next(
+                f for f in packet["frames"] if f["frame_id"] == photo["frame_id"]
+            )
+            cam = dict(
+                size=[frame["image_width"], frame["image_height"]],
+                K=K_edge(frame["K"], packet["header"]["pixel_center"]),
+                T_world_camera=photo["T_world_camera"],
+            )
+        else:
+            cam = next(iter(source["views"].values()))
         with np.load(folder / "bundle/static.npz") as cloud:
             xyz, rgb = cloud["xyz"], cloud["rgb"]
         width, height = cam["size"]
@@ -99,5 +110,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("scene", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument(
+        "--packets",
+        type=Path,
+        help="render the calibrated original viewpoint at each snapshot",
+    )
     a = p.parse_args()
-    render(a.scene, a.output)
+    render(a.scene, a.output, a.packets)
