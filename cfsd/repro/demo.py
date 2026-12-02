@@ -153,7 +153,8 @@ def run(args):
             "voxel": args.voxel, "dpr": args.dpr, "viewport": args.viewport, "pace": args.pace,
             "algorithm": args.algorithm, "budget_seconds": args.budget_seconds, "fault": args.fault,
             "record_operation": args.record_operation, "added_delay_ms": args.delay_ms, "b_timed_feed": args.b_feed,
-            "history_during_input": not args.defer_history, "warm_export": args.warm_export,
+            "history_during_input": not args.defer_history, "verify_history": args.verify_history,
+            "warm_export": args.warm_export,
             "mapping_cameras": args.cameras, "d_sample_limit": args.sample_limit, "d_point_limit": args.point_limit,
         }, "a_package_sha256": digest(args.root / "a-package/package_manifest.json"),
     }
@@ -256,6 +257,7 @@ def main():
     run_cli.add_argument("--delay-ms", type=int, help="fixed sensor transport delay in the 1× comparison")
     run_cli.add_argument("--record-operation", action="store_true", help="capture a separate live operation run")
     run_cli.add_argument("--defer-history", action="store_true", help="measure without interrupts from history controls")
+    run_cli.add_argument("--verify-history", action="store_true", help="verify history and live resume after timed catch-up")
     run_cli.add_argument("--warm-export", action="store_true", help="use the pinned D build's persistent SPZ exporter")
     replay_cli = commands.add_parser("replay")
     replay_cli.add_argument("--case", required=True)
@@ -277,6 +279,9 @@ def main():
         parser.error("The warm exporter requires live B timed replay")
     if args.operation == "run" and args.record_operation and (args.algorithm != "live" or args.repeats != 1):
         parser.error("Use a single separate live run for operation video")
+    if args.operation == "run" and args.verify_history and (
+            args.algorithm != "live" or not args.defer_history or args.record_operation):
+        parser.error("Verify history after live timing, with --defer-history and without recording")
     try:
         return (run if args.operation == "run" else replay)(args)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:

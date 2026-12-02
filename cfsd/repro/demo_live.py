@@ -277,6 +277,11 @@ def run_live(args, case, seconds, repeat, *, stage_input):
                         watched_session(args, case, report, page, origin, browser_report)
                 else:
                     watched_session(args, case, report, page, origin, browser_report)
+                    if args.verify_history:
+                        from .demo_live_video import verify_history
+                        with phase(report, "e_history"):
+                            verify_history(page, case, report, history_after_input=True)
+                        report["metrics_ms"]["history_side_switch_ms"] = report["history_operation"]["switch_ms"]
         index = case / "d/web/index.json"
         report["index"] = "d/web/index.json"
         report["index_sha256"] = digest(index)
