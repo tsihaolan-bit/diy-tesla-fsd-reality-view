@@ -35,7 +35,7 @@ def generate(work, repo, out, readback):
         ).strip()
         != expected
         or subprocess.run(
-            ["git", "-C", repo, "diff", "--quiet", "HEAD", "--"]
+            ["git", "-C", repo, "diff", "--quiet", "HEAD", "--"], check=False
         ).returncode
     ):
         raise ValueError(

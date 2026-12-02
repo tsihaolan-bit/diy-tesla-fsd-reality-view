@@ -1,0 +1,911 @@
+{
+  "scene": "kitti-odometry-04",
+  "lock_sha": "7ba7dbd707f2103bebe423cb3861260ccd00b8907b1e06639ee4a75e6c8c95ff",
+  "raw_manifest": "b03787c814552d4cebf7124bdf398f32409e5ea95675ef5316318a523aedb6f7",
+  "demo_manifest": "2f311b5d69ce66cd7203f3e630101807acdaf3df461f44cb03566610eff6c49c",
+  "recorded_unique_epochs": 9,
+  "source_association_m": 0.15,
+  "rows": [
+    {
+      "snapshot": "s00000",
+      "current": 0,
+      "cutoff_ns": "0",
+      "before_sha": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "after_sha": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "points": 12910,
+      "kept": 12910,
+      "source_associated_old_splats_before": 0,
+      "old_splats_after": 0,
+      "current_body_splats_before": 218,
+      "current_body_splats_after": 218,
+      "independent_vacated_envelopes_before": {
+        "splats": 0,
+        "nearest_center_pixels": 0
+      },
+      "independent_vacated_envelopes_after": {
+        "splats": 0,
+        "nearest_center_pixels": 0
+      },
+      "source_epochs": [
+        0
+      ],
+      "source_track_world_centers_m": [
+        [
+          21.892340594089458,
+          0.05754454449375737,
+          -0.3075242971046361
+        ]
+      ],
+      "old_splats_with_later_measured_free_ray": 0,
+      "old_splats_with_independent_free_ray": 0,
+      "measurements": {
+        "current": {
+          "frame": 0,
+          "photo_sha": "49762026d09a509b226367b356f754e4812aeb83e3f60fb9dee8582a5a372731",
+          "regions": {
+            "all": {
+              "measured": 19880,
+              "before": {
+                "supported": 12883,
+                "paired": 10221,
+                "within_025m": 10220,
+                "mae_m": 0.0013164663909450232
+              },
+              "after": {
+                "supported": 12883,
+                "paired": 10221,
+                "within_025m": 10220,
+                "mae_m": 0.0013164663909450232
+              },
+              "changed_depth_pixels": 0
+            },
+            "van": {
+              "measured": 415,
+              "before": {
+                "supported": 337,
+                "paired": 278,
+                "within_025m": 278,
+                "mae_m": 0.0007455132690573765
+              },
+              "after": {
+                "supported": 337,
+                "paired": 278,
+                "within_025m": 278,
+                "mae_m": 0.0007455132690573765
+              },
+              "changed_depth_pixels": 0
+            },
+            "lane": {
+              "measured": 934,
+              "before": {
+                "supported": 331,
+                "paired": 172,
+                "within_025m": 172,
+                "mae_m": 0.004266016566215113
+              },
+              "after": {
+                "supported": 331,
+                "paired": 172,
+                "within_025m": 172,
+                "mae_m": 0.004266016566215113
+              },
+              "changed_depth_pixels": 0
+            },
+            "wall_or_fence": {
+              "measured": 681,
+              "before": {
+                "supported": 676,
+                "paired": 675,
+                "within_025m": 675,
+                "mae_m": 0.0006325698839935756
+              },
+              "after": {
+                "supported": 676,
+                "paired": 675,
+                "within_025m": 675,
+                "mae_m": 0.0006325698839935756
+              },
+              "changed_depth_pixels": 0
+            },
+            "forecourt_cars_frame0_only": {
+              "measured": 143,
+              "before": {
+                "supported": 140,
+                "paired": 138,
+                "within_025m": 138,
+                "mae_m": 0.0006765617880021746
+              },
+              "after": {
+                "supported": 140,
+                "paired": 138,
+                "within_025m": 138,
+                "mae_m": 0.0006765617880021746
+              },
+              "changed_depth_pixels": 0
+            }
+          }
+        },
+        "independent": {
+          "frame": 4,
+          "photo_sha": "6b796daf0a9c062c61b4f46db22ab26e4268f11a8631634b91bdb2a5beccb8f1",
+          "regions": {
+            "all": {
+              "measured": 19914,
+              "before": {
+                "supported": 8499,
+                "paired": 758,
+                "within_025m": 508,
+                "mae_m": 2.1579529587510256
+              },
+              "after": {
+                "supported": 8499,
+                "paired": 758,
+                "within_025m": 508,
+                "mae_m": 2.1579529587510256
+              },
+              "changed_depth_pixels": 0
+            },
+            "van": {
+              "measured": 427,
+              "before": {
+                "supported": 249,
+                "paired": 18,
+                "within_025m": 0,
+                "mae_m": 8.820504220577059
+              },
+              "after": {
+                "supported": 249,
+                "paired": 18,
+                "within_025m": 0,
+                "mae_m": 8.820504220577059
+              },
+              "changed_depth_pixels": 0
+            },
+            "lane": {
+              "measured": 932,
+              "before": {
+                "supported": 195,
+                "paired": 18,
+                "within_025m": 18,
+                "mae_m": 0.06941826660768743
+              },
+              "after": {
+                "supported": 195,
+                "paired": 18,
+                "within_025m": 18,
+                "mae_m": 0.06941826660768743
+              },
+              "changed_depth_pixels": 0
+            },
+            "wall_or_fence": {
+              "measured": 717,
+              "before": {
+                "supported": 550,
+                "paired": 45,
+                "within_025m": 36,
+                "mae_m": 0.9368896823980416
+              },
+              "after": {
+                "supported": 550,
+                "paired": 45,
+                "within_025m": 36,
+                "mae_m": 0.9368896823980416
+              },
+              "changed_depth_pixels": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "s00020",
+      "current": 25,
+      "cutoff_ns": "2604383000",
+      "before_sha": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "after_sha": "943bb1b5ed8c849ee87118b4cefc6c95132aedfc04e820cc5c0d99457f7802b6",
+      "points": 120000,
+      "kept": 115627,
+      "source_associated_old_splats_before": 4373,
+      "old_splats_after": 0,
+      "current_body_splats_before": 224,
+      "current_body_splats_after": 224,
+      "independent_vacated_envelopes_before": {
+        "splats": 1950,
+        "nearest_center_pixels": 159
+      },
+      "independent_vacated_envelopes_after": {
+        "splats": 437,
+        "nearest_center_pixels": 81
+      },
+      "source_epochs": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25
+      ],
+      "source_track_world_centers_m": [
+        [
+          21.892340594089458,
+          0.05754454449375737,
+          -0.3075242971046361
+        ],
+        [
+          23.210650047858106,
+          0.0923772145533241,
+          -0.44209021578298807
+        ],
+        [
+          24.528832163198118,
+          0.10088147690566249,
+          -0.42953776079458944
+        ],
+        [
+          25.85006659017803,
+          0.07205641201094407,
+          -0.2545488112835061
+        ],
+        [
+          28.475524626911042,
+          0.04985142739618336,
+          -0.23900487483759641
+        ],
+        [
+          29.79259765781847,
+          0.059945844239586425,
+          -0.3705228929449329
+        ],
+        [
+          31.10925098977042,
+          0.03428367461464081,
+          -0.2500841670306416
+        ],
+        [
+          32.40819997562325,
+          0.04060621678848466,
+          -0.19500281469737185
+        ],
+        [
+          35.0426309250851,
+          -0.025604096750877443,
+          -0.21508537907947187
+        ],
+        [
+          36.3548186304146,
+          -0.05310988754368112,
+          -0.19812369474839425
+        ],
+        [
+          37.66482929204379,
+          -0.02488008565101374,
+          -0.18844950310754535
+        ],
+        [
+          38.968313289301676,
+          -0.03141116860107113,
+          -0.10992092362226669
+        ],
+        [
+          41.60338847607426,
+          -0.03764891510911503,
+          -0.1945467341001512
+        ],
+        [
+          42.92521074631187,
+          -0.06304784280571896,
+          0.027601509678671615
+        ],
+        [
+          44.25753674858633,
+          -0.0730218596853506,
+          -0.05786043942203922
+        ],
+        [
+          45.57191283465124,
+          -0.08327028609455263,
+          0.09148146098355558
+        ],
+        [
+          48.21973983129883,
+          -0.10940197756011837,
+          -0.0019792968147512024
+        ],
+        [
+          49.5613395610631,
+          -0.10382518948867006,
+          0.05736323895978718
+        ],
+        [
+          50.88035154173837,
+          -0.10650249710590465,
+          0.13015700766352328
+        ],
+        [
+          52.21146660422051,
+          -0.11830959302561926,
+          0.13484773592324004
+        ],
+        [
+          54.88861677693649,
+          -0.11501584887571718,
+          0.16853032099304974
+        ]
+      ],
+      "old_splats_with_later_measured_free_ray": 207,
+      "old_splats_with_independent_free_ray": 910,
+      "measurements": {
+        "current": {
+          "frame": 25,
+          "photo_sha": "f548c7ab3b93fd8890efd15ecd9b791b03313c599bee69bb4467de05aeb9a90e",
+          "regions": {
+            "all": {
+              "measured": 20207,
+              "before": {
+                "supported": 27139,
+                "paired": 4897,
+                "within_025m": 4273,
+                "mae_m": 0.7593053325880078
+              },
+              "after": {
+                "supported": 25224,
+                "paired": 4761,
+                "within_025m": 4334,
+                "mae_m": 0.32587069419285747
+              },
+              "changed_depth_pixels": 2127
+            },
+            "van": {
+              "measured": 423,
+              "before": {
+                "supported": 1314,
+                "paired": 243,
+                "within_025m": 123,
+                "mae_m": 4.992066921780148
+              },
+              "after": {
+                "supported": 712,
+                "paired": 208,
+                "within_025m": 148,
+                "mae_m": 2.2532977574330397
+              },
+              "changed_depth_pixels": 671
+            },
+            "lane": {
+              "measured": 934,
+              "before": {
+                "supported": 1165,
+                "paired": 176,
+                "within_025m": 171,
+                "mae_m": 0.11626383667963411
+              },
+              "after": {
+                "supported": 1155,
+                "paired": 176,
+                "within_025m": 173,
+                "mae_m": 0.055879485383447385
+              },
+              "changed_depth_pixels": 12
+            },
+            "wall_or_fence": {
+              "measured": 905,
+              "before": {
+                "supported": 0,
+                "paired": 0,
+                "within_025m": 0,
+                "mae_m": null
+              },
+              "after": {
+                "supported": 0,
+                "paired": 0,
+                "within_025m": 0,
+                "mae_m": null
+              },
+              "changed_depth_pixels": 0
+            }
+          }
+        },
+        "independent": {
+          "frame": 29,
+          "photo_sha": "766b5e73fe001f36c75922ad1d8349b0ac8983267f70f441016519320d428689",
+          "regions": {
+            "all": {
+              "measured": 20297,
+              "before": {
+                "supported": 14177,
+                "paired": 1004,
+                "within_025m": 575,
+                "mae_m": 2.7238348338259484
+              },
+              "after": {
+                "supported": 12819,
+                "paired": 878,
+                "within_025m": 575,
+                "mae_m": 1.4875029616324082
+              },
+              "changed_depth_pixels": 1412
+            },
+            "van": {
+              "measured": 432,
+              "before": {
+                "supported": 671,
+                "paired": 50,
+                "within_025m": 0,
+                "mae_m": 13.371623655002125
+              },
+              "after": {
+                "supported": 492,
+                "paired": 40,
+                "within_025m": 0,
+                "mae_m": 11.978879313552532
+              },
+              "changed_depth_pixels": 197
+            },
+            "lane": {
+              "measured": 929,
+              "before": {
+                "supported": 800,
+                "paired": 40,
+                "within_025m": 31,
+                "mae_m": 0.3469671116862603
+              },
+              "after": {
+                "supported": 790,
+                "paired": 39,
+                "within_025m": 31,
+                "mae_m": 0.17567603492810846
+              },
+              "changed_depth_pixels": 11
+            },
+            "wall_or_fence": {
+              "measured": 859,
+              "before": {
+                "supported": 3,
+                "paired": 0,
+                "within_025m": 0,
+                "mae_m": null
+              },
+              "after": {
+                "supported": 3,
+                "paired": 0,
+                "within_025m": 0,
+                "mae_m": null
+              },
+              "changed_depth_pixels": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "s00040",
+      "current": 50,
+      "cutoff_ns": "5207869000",
+      "before_sha": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+      "after_sha": "5fb1b170c2e68879e6cbcc59ffe97de067ceffe10264ba342efba27de60b5d61",
+      "points": 120000,
+      "kept": 113896,
+      "source_associated_old_splats_before": 6104,
+      "old_splats_after": 0,
+      "current_body_splats_before": 240,
+      "current_body_splats_after": 240,
+      "independent_vacated_envelopes_before": {
+        "splats": 2658,
+        "nearest_center_pixels": 193
+      },
+      "independent_vacated_envelopes_after": {
+        "splats": 381,
+        "nearest_center_pixels": 73
+      },
+      "source_epochs": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        48,
+        50
+      ],
+      "source_track_world_centers_m": [
+        [
+          21.892340594089458,
+          0.05754454449375737,
+          -0.3075242971046361
+        ],
+        [
+          23.210650047858106,
+          0.0923772145533241,
+          -0.44209021578298807
+        ],
+        [
+          24.528832163198118,
+          0.10088147690566249,
+          -0.42953776079458944
+        ],
+        [
+          25.85006659017803,
+          0.07205641201094407,
+          -0.2545488112835061
+        ],
+        [
+          28.475524626911042,
+          0.04985142739618336,
+          -0.23900487483759641
+        ],
+        [
+          29.79259765781847,
+          0.059945844239586425,
+          -0.3705228929449329
+        ],
+        [
+          31.10925098977042,
+          0.03428367461464081,
+          -0.2500841670306416
+        ],
+        [
+          32.40819997562325,
+          0.04060621678848466,
+          -0.19500281469737185
+        ],
+        [
+          35.0426309250851,
+          -0.025604096750877443,
+          -0.21508537907947187
+        ],
+        [
+          36.3548186304146,
+          -0.05310988754368112,
+          -0.19812369474839425
+        ],
+        [
+          37.66482929204379,
+          -0.02488008565101374,
+          -0.18844950310754535
+        ],
+        [
+          38.968313289301676,
+          -0.03141116860107113,
+          -0.10992092362226669
+        ],
+        [
+          41.60338847607426,
+          -0.03764891510911503,
+          -0.1945467341001512
+        ],
+        [
+          42.92521074631187,
+          -0.06304784280571896,
+          0.027601509678671615
+        ],
+        [
+          44.25753674858633,
+          -0.0730218596853506,
+          -0.05786043942203922
+        ],
+        [
+          45.57191283465124,
+          -0.08327028609455263,
+          0.09148146098355558
+        ],
+        [
+          48.21973983129883,
+          -0.10940197756011837,
+          -0.0019792968147512024
+        ],
+        [
+          49.5613395610631,
+          -0.10382518948867006,
+          0.05736323895978718
+        ],
+        [
+          50.88035154173837,
+          -0.10650249710590465,
+          0.13015700766352328
+        ],
+        [
+          52.21146660422051,
+          -0.11830959302561926,
+          0.13484773592324004
+        ],
+        [
+          54.88861677693649,
+          -0.11501584887571718,
+          0.16853032099304974
+        ],
+        [
+          56.22865531952766,
+          -0.11581269880427567,
+          0.21028356307064916
+        ],
+        [
+          57.571992863105194,
+          -0.08517569818707134,
+          0.1947446579666054
+        ],
+        [
+          58.89762226647141,
+          -0.12577730314562532,
+          0.1879493676393548
+        ],
+        [
+          61.589683170371835,
+          -0.10215470868659549,
+          0.24664013405156998
+        ],
+        [
+          62.932432998833136,
+          -0.09065705198600976,
+          0.26538292478525927
+        ],
+        [
+          64.28380611308972,
+          -0.0904494277312782,
+          0.28366867253481054
+        ],
+        [
+          65.63292316534148,
+          -0.08346899647396323,
+          0.34565926424833593
+        ],
+        [
+          68.3328911841379,
+          -0.05444737269910659,
+          0.38762980906671124
+        ],
+        [
+          69.68379356157894,
+          -0.060454868121009975,
+          0.3959467207424099
+        ],
+        [
+          71.04726498533054,
+          -0.034880370557417224,
+          0.41308418404423625
+        ],
+        [
+          72.39836434133444,
+          -0.03502517527180069,
+          0.4428129812806333
+        ],
+        [
+          75.10486656144309,
+          -0.021377617733511996,
+          0.43904734126042866
+        ],
+        [
+          76.4698315048924,
+          -0.0019082791386838133,
+          0.46137335701713567
+        ],
+        [
+          77.84249956685659,
+          -0.013032301296322327,
+          0.4919902471203462
+        ],
+        [
+          79.20943366931706,
+          0.020792052027895584,
+          0.5017981320103918
+        ],
+        [
+          81.93773748766607,
+          0.012382765311197058,
+          0.5195339427871655
+        ],
+        [
+          83.31240093337686,
+          0.010736893618815153,
+          0.5525086990394525
+        ],
+        [
+          84.67640739706981,
+          0.03192627728353571,
+          0.5896571031294193
+        ],
+        [
+          86.03971280006289,
+          0.05018456371676589,
+          0.6229533493084785
+        ],
+        [
+          88.79760894766939,
+          0.06277474826277307,
+          0.6444881696503023
+        ]
+      ],
+      "old_splats_with_later_measured_free_ray": 190,
+      "old_splats_with_independent_free_ray": 1268,
+      "measurements": {
+        "current": {
+          "frame": 50,
+          "photo_sha": "efba08adef27e8878655e86ef61ed51e617b4551f270b2af3dd507c7d7ebacc7",
+          "regions": {
+            "all": {
+              "measured": 20361,
+              "before": {
+                "supported": 22417,
+                "paired": 5759,
+                "within_025m": 5364,
+                "mae_m": 0.5352285801175833
+              },
+              "after": {
+                "supported": 20675,
+                "paired": 5627,
+                "within_025m": 5417,
+                "mae_m": 0.17403101521082473
+              },
+              "changed_depth_pixels": 1928
+            },
+            "van": {
+              "measured": 449,
+              "before": {
+                "supported": 1315,
+                "paired": 266,
+                "within_025m": 167,
+                "mae_m": 3.4482763894632993
+              },
+              "after": {
+                "supported": 787,
+                "paired": 238,
+                "within_025m": 190,
+                "mae_m": 1.6334111246172387
+              },
+              "changed_depth_pixels": 596
+            },
+            "lane": {
+              "measured": 928,
+              "before": {
+                "supported": 1117,
+                "paired": 198,
+                "within_025m": 193,
+                "mae_m": 0.0581186734512897
+              },
+              "after": {
+                "supported": 1101,
+                "paired": 197,
+                "within_025m": 193,
+                "mae_m": 0.032471992217015314
+              },
+              "changed_depth_pixels": 16
+            },
+            "wall_or_fence": {
+              "measured": 847,
+              "before": {
+                "supported": 99,
+                "paired": 99,
+                "within_025m": 99,
+                "mae_m": 0.0005056976426979187
+              },
+              "after": {
+                "supported": 99,
+                "paired": 99,
+                "within_025m": 99,
+                "mae_m": 0.0005056976426979187
+              },
+              "changed_depth_pixels": 0
+            }
+          }
+        },
+        "independent": {
+          "frame": 49,
+          "photo_sha": "f6d13041827461560752f26cf85558c95836afebdb33c0a856dad810ce6758cb",
+          "regions": {
+            "all": {
+              "measured": 20336,
+              "before": {
+                "supported": 25554,
+                "paired": 2179,
+                "within_025m": 1561,
+                "mae_m": 1.4172509382471317
+              },
+              "after": {
+                "supported": 23659,
+                "paired": 2017,
+                "within_025m": 1581,
+                "mae_m": 0.5466750735917157
+              },
+              "changed_depth_pixels": 2129
+            },
+            "van": {
+              "measured": 446,
+              "before": {
+                "supported": 1418,
+                "paired": 125,
+                "within_025m": 0,
+                "mae_m": 6.9885507295198686
+              },
+              "after": {
+                "supported": 802,
+                "paired": 74,
+                "within_025m": 0,
+                "mae_m": 3.325337866416227
+              },
+              "changed_depth_pixels": 697
+            },
+            "lane": {
+              "measured": 933,
+              "before": {
+                "supported": 1240,
+                "paired": 101,
+                "within_025m": 95,
+                "mae_m": 0.16386324949287445
+              },
+              "after": {
+                "supported": 1226,
+                "paired": 100,
+                "within_025m": 95,
+                "mae_m": 0.08781169504566771
+              },
+              "changed_depth_pixels": 16
+            },
+            "wall_or_fence": {
+              "measured": 852,
+              "before": {
+                "supported": 199,
+                "paired": 8,
+                "within_025m": 8,
+                "mae_m": 0.03515446739637129
+              },
+              "after": {
+                "supported": 199,
+                "paired": 8,
+                "within_025m": 8,
+                "mae_m": 0.03515446739637129
+              },
+              "changed_depth_pixels": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}
