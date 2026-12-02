@@ -2,6 +2,8 @@
 
 ## 正式交付 · 修复训练后画面缺失与严重拖影
 
+在 F 笔记本上可以[直接用浏览器打开正式修复地图](http://127.0.0.1:8765/KITTI-0009-repaired.html)。已在 Codex 浏览器中打开并看到道路、树和 1,135,488 个静态高斯的加载提示。离线入口为本机 `f-private/kitti-v75/site/KITTI-0009-repaired.html`。页面内嵌相同的 SPZ 和浏览器渲染依赖，支持拖动、缩放、全景和俯视。用本机已有的离线地图模板和正式导出重新生成该页面的命令为 `f-private\kitti-v75\env\Scripts\python.exe -B agent-f\cfsd\neural-graphics\kitti0009_repaired_web.py f-private`。
+
 本轮沿用 KITTI Raw 0009 的已建地图、1,500 步 checkpoint、51 次传感器曝光和 151 个原跟车机位。正式输入为 D 的保覆盖导出 `390a80dd8276501da220368207aee081790fa02b` 与 E 的原生时序捕获 `1c59c12abb9a3b3a89f2a5568549f4ceba93f342`。F 在 Windows RTX 5070 Ti Laptop 上编译并运行。成果分支 `exec/diy-f-neural-graphics`，任务提交 `289a9f072e7ce97df898a416cc3c56178fbe01b6`，基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。
 
 **[播放 0–5 秒正常速度对照，全程左为训练前 sky-fix、右为正式修复](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@e0b039d805d75e2c64904570b510f2e1bff88855/reports/DIY-F/round7/media/KITTI-0009-fixed-follow-1x.mp4)** · [同一修复地图，左原生、右 DLSS SR Quality](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@e0b039d805d75e2c64904570b510f2e1bff88855/reports/DIY-F/round7/media/KITTI-0009-fixed-native-sr-1x.mp4) · [1.833 秒训练前、旧训练、新修复的同机位裁图](media/KITTI-0009-fixed-road.jpg)
