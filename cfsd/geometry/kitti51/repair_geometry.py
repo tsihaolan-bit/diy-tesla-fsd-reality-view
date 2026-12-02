@@ -75,7 +75,7 @@ def project(xyz, camera, K, shape):
 
 
 class Observations:
-    def __init__(self, archive):
+    def __init__(self, archive, cache_root=None):
         self.rig = archive / "rig"
         self.meta = json.loads((self.rig / "capture.json").read_bytes())
         self.rows = self.meta["frames"]
@@ -86,7 +86,7 @@ class Observations:
             raise ValueError("Expected F's 51 front stereo exposures")
         self.cache = {}
         for cam in self.meta["color_cameras"]:
-            folder = archive / "cache/v3_kitti-0009-multisensor_S_768"
+            folder = (cache_root or archive / "cache") / "v3_kitti-0009-multisensor_S_768"
             self.cache[cam] = [
                 np.load(folder / f"{cam}.{k}.npy", mmap_mode="r")
                 for k in ("depth", "mask")

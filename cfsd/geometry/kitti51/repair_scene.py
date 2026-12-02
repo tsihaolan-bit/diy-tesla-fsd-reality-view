@@ -17,6 +17,90 @@ from repair_objects import CurrentObjects
 from train_export import F_SPZ, F_TIMELINE, digest, read, write
 
 
+def repair_current(old, bundle, base, dest, tl, obs, tmp, stage, audit):
+    worker = None
+    if not tl.get("tracks"):
+        # The original tracker writes scratch residuals. Never edit F's fused bundle.
+        trackdir = Path(tmp) / "candidates"
+        trackdir.mkdir()
+        with (stage / "tracker.log").open("wb") as log:
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(old / "diy/tools/track_objects.py"),
+                    str(bundle),
+                    "--out",
+                    str(trackdir),
+                ],
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                check=False,
+            )
+        if proc.returncode == 0:
+            worker = CurrentObjects(read(trackdir / "tracks.json"))
+        audit["tracker"] = {
+            "exit": proc.returncode,
+            "log": "tracker.log",
+            "fallback": "current observation",
+        }
+    sys.path.insert(0, str(old / "diy/tools"))
+    from export_web3d import encode_spz
+
+    peak = 0
+    done = {}
+    for i, frame in enumerate(tl["frames"]):
+        name = frame.get("objects")
+        if not name or name in done:
+            continue
+        # The export may repeat the nearest object's name; use its true exposure.
+        match = re.fullmatch(r"objects/f(\d+)\.spz", name)
+        if not match:
+            raise ValueError(f"Unexpected object path {name}")
+        j = int(match[1])
+        item = Splat(base / name)
+        keep, radii, report = clean(item, obs.evidence(item.xyz, [j]), False)
+        point_count = int(keep.sum())
+        fused = 0
+        if worker and point_count:
+            xyz, color, radius, fused = worker.apply(
+                j,
+                tl["frames"][j]["t"],
+                item.xyz[keep],
+                item.rgb[keep],
+                radii[keep].max(1),
+            )
+            if fused:
+                (dest / name).write_bytes(
+                    encode_spz(
+                        xyz,
+                        np.rint(255 * color).astype(np.uint8),
+                        tl["obj_sigma"],
+                        scales=np.repeat(radius[:, None], 3, axis=1),
+                        quats=np.tile([1.0, 0, 0, 0], (len(xyz), 1)),
+                        alphas=np.full(
+                            len(xyz), float(np.median(item.fields[1])) / 255
+                        ),
+                    )
+                )
+                point_count = len(xyz)
+        if not fused:
+            item.write(dest / name, keep, radii)
+        done[name] = point_count
+        peak = max(peak, point_count)
+        audit["frames"].append(
+            dict(
+                report,
+                file=name,
+                exposure=j,
+                sha256=digest(dest / name),
+                tracked_instances=fused,
+                output=point_count,
+            )
+        )
+    tl["obj_cap"] = peak
+
+
 def repair(root, sky_map=None):
     root = Path(root).resolve()
     archive, old = root / "kitti-v77", root / "kitti-v75"
@@ -158,87 +242,7 @@ def repair(root, sky_map=None):
                 layer.xyz[keep].min(axis=0).tolist(),
                 layer.xyz[keep].max(axis=0).tolist(),
             ]
-            worker = None
-            if not tl.get("tracks"):
-                # The original tracker writes scratch residuals. Never edit F's fused bundle.
-                trackdir = Path(tmp) / "candidates"
-                trackdir.mkdir()
-                with (stage / "tracker.log").open("wb") as log:
-                    proc = subprocess.run(
-                        [
-                            sys.executable,
-                            "-B",
-                            str(old / "diy/tools/track_objects.py"),
-                            str(archive / "bundle"),
-                            "--out",
-                            str(trackdir),
-                        ],
-                        stdout=log,
-                        stderr=subprocess.STDOUT,
-                        check=False,
-                    )
-                if proc.returncode == 0:
-                    worker = CurrentObjects(read(trackdir / "tracks.json"))
-                audit["tracker"] = {
-                    "exit": proc.returncode,
-                    "log": "tracker.log",
-                    "fallback": "current observation",
-                }
-            sys.path.insert(0, str(old / "diy/tools"))
-            from export_web3d import encode_spz
-
-            peak = 0
-            done = {}
-            for i, frame in enumerate(tl["frames"]):
-                name = frame.get("objects")
-                if not name or name in done:
-                    continue
-                # The export may repeat the nearest object's name; use its true exposure.
-                match = re.fullmatch(r"objects/f(\d+)\.spz", name)
-                if not match:
-                    raise ValueError(f"Unexpected object path {name}")
-                j = int(match[1])
-                item = Splat(base / name)
-                keep, radii, report = clean(item, obs.evidence(item.xyz, [j]), False)
-                point_count = int(keep.sum())
-                fused = 0
-                if worker and point_count:
-                    xyz, color, radius, fused = worker.apply(
-                        j,
-                        tl["frames"][j]["t"],
-                        item.xyz[keep],
-                        item.rgb[keep],
-                        radii[keep].max(1),
-                    )
-                    if fused:
-                        (dest / name).write_bytes(
-                            encode_spz(
-                                xyz,
-                                np.rint(255 * color).astype(np.uint8),
-                                tl["obj_sigma"],
-                                scales=np.repeat(radius[:, None], 3, axis=1),
-                                quats=np.tile([1.0, 0, 0, 0], (len(xyz), 1)),
-                                alphas=np.full(
-                                    len(xyz), float(np.median(item.fields[1])) / 255
-                                ),
-                            )
-                        )
-                        point_count = len(xyz)
-                if not fused:
-                    item.write(dest / name, keep, radii)
-                done[name] = point_count
-                peak = max(peak, point_count)
-                audit["frames"].append(
-                    dict(
-                        report,
-                        file=name,
-                        exposure=j,
-                        sha256=digest(dest / name),
-                        tracked_instances=fused,
-                        output=point_count,
-                    )
-                )
-            tl["obj_cap"] = peak
+            repair_current(old, archive / "bundle", base, dest, tl, obs, Path(tmp), stage, audit)
             write(dest / "timeline.json", tl)
             shutil.copyfile(old / "diy/viewer/viewer3d.html", site / "viewer3d.html")
             shutil.copytree(old / "diy/assets", site / "assets")

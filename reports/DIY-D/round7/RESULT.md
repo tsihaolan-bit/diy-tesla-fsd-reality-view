@@ -1,3 +1,7 @@
+# Agent D · 训练后画面缺失与严重拖影
+
+已从 F 的同机位实机录像复现 2.500 秒路面缺失，并交付直接复用 sky-fix 与第 1,500 步 checkpoint 的保覆盖导出。CPU 回归中 23,303 个静态点全部保留，2,815 点外观更新。修复后实机录制入口已随包提供。[下载可运行包](coverage/KITTI-coverage.zip) · [原片对照、复跑命令与未测项](coverage/RESULT.md)
+
 # Agent D · v7.9 追加 · 修复当前 KITTI 成片
 
 F 已发布 KITTI 0009 的正常速度实机对照。D 核对完整 29 帧，2.500 秒同机位的浅色区域计数减少 96.67%。D 的分层和几何修复包已跑通 51 帧 CPU 导出及 E 原生工程打包。[播放实机对照 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@9769dc1ae1ffabd5c80075d0e68ffc107c5e0777/reports/DIY-F/round7/media/KITTI-0009-sky-repair-1x.mp4) · [运行包](film-fix/KITTI-film-fix.zip) · [命令、数据和未测项](film-fix/RESULT.md)
