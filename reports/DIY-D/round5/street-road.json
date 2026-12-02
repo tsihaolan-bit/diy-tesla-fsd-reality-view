@@ -1,0 +1,82 @@
+{
+  "loader": "streetnvs.data.load_sample",
+  "frames": 49,
+  "reference_ids": [
+    "ref0"
+  ],
+  "shapes": {
+    "camera_w2cs": [
+      49,
+      4,
+      4
+    ],
+    "camera_Ks": [
+      49,
+      4,
+      4
+    ],
+    "camref_images_w2cs": [
+      1,
+      4,
+      4
+    ],
+    "camref_images_Ks": [
+      1,
+      4,
+      4
+    ]
+  },
+  "known_rays": [
+    {
+      "frame": 0,
+      "uv": [
+        175,
+        61
+      ],
+      "colliding_points": 13,
+      "near_m": 7.906536670987174,
+      "far_m": 20.52594761012602,
+      "saved_m": 7.90653657913208,
+      "visible_pixels": 12596
+    },
+    {
+      "frame": 24,
+      "uv": [
+        172,
+        61
+      ],
+      "colliding_points": 13,
+      "near_m": 4.354741479038435,
+      "far_m": 20.528002857149097,
+      "saved_m": 4.35474157333374,
+      "visible_pixels": 12615
+    },
+    {
+      "frame": 48,
+      "uv": [
+        215,
+        48
+      ],
+      "colliding_points": 13,
+      "near_m": 16.677647157217518,
+      "far_m": 19.13697943441407,
+      "saved_m": 16.67764663696289,
+      "visible_pixels": 12572
+    }
+  ],
+  "target_video": false,
+  "depth_and_support_frames_verified": 49,
+  "cutoff_ns": "2604383000",
+  "input_hashes": {
+    "anchor.png": "da94d106aad653b1d2fb52448504a6a20b5ed85d9a3aaefd11513eb03c45ccba",
+    "camera_data.json": "3d9723675fd983dd1596c8f947e30458ff4b707eace18e45af4e2076ccc9c1bb",
+    "cond_depth.mp4": "b3a4dda051580eb991ddb188eba8de9e29a8dfdf8263bb3b13b4b9191c3c5c69",
+    "cond_mask.mp4": "404bac494c9fb2a9af8ee16719500323337b1722a8f4b836a6aced48fb8c6925",
+    "cond_rgb.mp4": "a1443725c8f76c68b275859565317c0d321a0d3c07162e7b6865c9edb9907c47",
+    "condition.json": "0ef2efe9e5b69777efbc358d4a6d5b699090aecf60c4a89d93456d82c97793c1",
+    "depth_normalization.json": "3a56cc69b003e17abb2815ac4f033e812cea0f9b5d77cb2e8ffdbcddaed07bff",
+    "metadata_cond.csv": "57bceb63644e18d73c8ae9b0a39fa1d4d5f8041b9c0d7a4a758b6912a608e629",
+    "metric.npz": "519221125dbcd450e9b1b41a653418856e62545c19800f8c8a62760f47b121f3",
+    "ref0.mp4": "9b780491462847a3fd89978fe44fdc0aeca1423fcde535993dca332942819475"
+  }
+}

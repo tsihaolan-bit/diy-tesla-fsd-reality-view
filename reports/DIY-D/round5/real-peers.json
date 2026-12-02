@@ -1,0 +1,1068 @@
+{
+  "input": {
+    "source": {
+      "source_url": "https://github.com/introlab/rtabmap_ros/releases/download/0.23.13/demo_mapping_bag.zip",
+      "archive_sha256": "efed08b29c3196e095f5e54d1bb0020c25b7126b2cf5b6c52f4db79d9ac53b8b",
+      "source_scene": "indoor_mobile_robot",
+      "source_license": "official example for local reproduction; bag has no explicit media redistribution license",
+      "code_license": "RTAB-Map ROS code BSD-3-Clause, independent of demo media",
+      "sensor": "registered OpenNI RGB-D with recorded CameraInfo; separate onboard 2D LaserScan not used",
+      "depth_source": "measured registered OpenNI optical Z: ROS 32FC1 inverse-depth PNG to uint16 mm",
+      "pose_source": "causal wheel odometry and recorded head TF chain in odom, not ground truth",
+      "robot": "IntRoLab AZIMUT-3 indoor demonstration",
+      "capture_time": "original ROS headers, never assigned from nominal FPS",
+      "window": {
+        "offset_s": 60,
+        "duration_s": 30,
+        "start_ns": "1368730063392822853",
+        "end_exclusive_ns": "1368730093392822853"
+      }
+    },
+    "requested_rgb": 247,
+    "accepted_observations": 247,
+    "rejected": {},
+    "observed_frames": 198,
+    "evaluation_frames": 49,
+    "earliest_exposure_ns": "1368730063392822853",
+    "last_exposure_ns": "1368730093379389460",
+    "accepted_span_ns": "29986566607",
+    "largest_rgb_gap_ns_before_holdout": "168010037",
+    "max_rgb_depth_skew_ns": 18670649,
+    "max_odometry_age_ns": 20689087,
+    "source_body_path_length_m_mapping_only": 12.433207194842087,
+    "observed_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+    "evaluation_index_sha256": "9286a5952c0567ac386935cb24ef2af4909ea97d6b0c1501361230624f0c11b0",
+    "rig_index_sha256": "69663f10f54290572afb89c63e57fc9301c13b4181bffc1b416bc9d798ba86ab"
+  },
+  "D": {
+    "mapping_frames": 198,
+    "modified_future": 0,
+    "rig_observations_sha256": "bed1b8b5e143c5a3f8af5e0a17f5db0593209ce258cb45f9412a879aa526c0a2",
+    "index_sha256": "3862dffeb3d361908e4b0f1e20a90a09a58649ddee596e7f12894243fc5422ab",
+    "trajectory_sha256": "635cc17e7f994efd4d89f8e826d792d6685f4e9a738fc795a487047aca9662ca"
+  },
+  "E": {
+    "status": "live",
+    "sequence": 197,
+    "snapshots": 7,
+    "originals": 198,
+    "ticks": 201,
+    "final_id": "rtabmap-az3-60s-30s@1368730093379422240",
+    "discarded": 0
+  },
+  "mutation": {
+    "changed_frames": 99,
+    "prefix_trees": {
+      "web/s00000": "c326c49b5a565d04dfcd957113a8a92064fd1b30eae5e603254ec778ff41d729",
+      "build/s00000": "2cd0e8a2a1aae7cc2d79ceec7261548fcf058b7ff6b15730713bd2adaa1a9111",
+      "web/s00033": "f41f5505a3697d9f5611e8308b11dbe89948ac9144005c88c33e718d4f229578",
+      "build/s00033": "a1a7d737631498b8b4d0bef13422fb96f4adfde93072dee7035a283b0e464abe",
+      "web/s00066": "f3033594d446a1323583e00d0cca717cda26994d210f609751d0bf9655b09eaa",
+      "build/s00066": "fe44c6c66318b19c803ee8a23abe8200f87fa0abc998d841ea85d6af46ba7c6c",
+      "web/s00098": "87c161e749654162473a304be672159a0565e1c759fec2b087f49d63a039f74b",
+      "build/s00098": "275df47158ca7bf040dd4cef2672f95415b306dafeed9686ff701f7bbeeb2c2d"
+    },
+    "cutoff_ns": "1368730078515252220",
+    "original_last_spz": "5fbfd858e58573293175e338c8b18d7b10c25b1f16f99796b4af3cb36663338f",
+    "modified_last_spz": "7219a8b2a25d904668a9cada783439d8d512bb1cbfffaad5f37a93a2c006eee6"
+  },
+  "C": {
+    "frames": 49,
+    "pixels": 15052800,
+    "totals": {
+      "support": 585082,
+      "unknown": 14467718,
+      "valid_reference": 11376419,
+      "intersection": 512467,
+      "agreement": 158598,
+      "occluded": 159753,
+      "foreground_conflict": 194116,
+      "edge": 35699
+    },
+    "known_fraction": 0.03886864902210884,
+    "depth_mae_m": 0.15293381045455492,
+    "rgb_mae": 19.948055842294888,
+    "per_target": [
+      {
+        "frame": "az3-0004",
+        "stamp_ns": "1368730063896257873",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "b606ffcf682836d108c4f7f5012c950cebc5f8b39f01c8b7a04f0aaa31c92592",
+        "counts": {
+          "support": 7076,
+          "unknown": 300124,
+          "valid_reference": 225850,
+          "intersection": 6572,
+          "agreement": 3439,
+          "occluded": 1243,
+          "foreground_conflict": 1890,
+          "edge": 246
+        },
+        "depth_abs_sum_m": 683.014100692749,
+        "rgb_mae": 9.556908094948266,
+        "depth_p95_m": 0.3659236068725585
+      },
+      {
+        "frame": "az3-0009",
+        "stamp_ns": "1368730064528566600",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "c80149d90a3000853f878dbe5b5d22627bbd695a13c7818b2aef0f6d44257b28",
+        "counts": {
+          "support": 6767,
+          "unknown": 300433,
+          "valid_reference": 223594,
+          "intersection": 6150,
+          "agreement": 3069,
+          "occluded": 1024,
+          "foreground_conflict": 2057,
+          "edge": 288
+        },
+        "depth_abs_sum_m": 492.97349861049673,
+        "rgb_mae": 8.607750677506775,
+        "depth_p95_m": 0.22719087409973165
+      },
+      {
+        "frame": "az3-0014",
+        "stamp_ns": "1368730065128610855",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "2b582e770361b0518099d709ef734a1e947c96364950e2ebb735469eeabdf6df",
+        "counts": {
+          "support": 6568,
+          "unknown": 300632,
+          "valid_reference": 222468,
+          "intersection": 5723,
+          "agreement": 2611,
+          "occluded": 909,
+          "foreground_conflict": 2203,
+          "edge": 321
+        },
+        "depth_abs_sum_m": 673.1616916446687,
+        "rgb_mae": 10.98986545518085,
+        "depth_p95_m": 0.3997232913970945
+      },
+      {
+        "frame": "az3-0019",
+        "stamp_ns": "1368730065728021654",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "0096b8948e6ee1f928980cf060fe744de8675372938e389834d98c1aca10053f",
+        "counts": {
+          "support": 6230,
+          "unknown": 300970,
+          "valid_reference": 220173,
+          "intersection": 5294,
+          "agreement": 2525,
+          "occluded": 719,
+          "foreground_conflict": 2050,
+          "edge": 279
+        },
+        "depth_abs_sum_m": 582.4912925844194,
+        "rgb_mae": 10.928157662762876,
+        "depth_p95_m": 0.3778830051422119
+      },
+      {
+        "frame": "az3-0024",
+        "stamp_ns": "1368730066319297561",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "9fa37fbdcd005587041f2df874c9bde621cfe07bf9f78cb224660c9e4d783157",
+        "counts": {
+          "support": 5762,
+          "unknown": 301438,
+          "valid_reference": 220165,
+          "intersection": 4903,
+          "agreement": 2219,
+          "occluded": 631,
+          "foreground_conflict": 2053,
+          "edge": 309
+        },
+        "depth_abs_sum_m": 472.9875621776583,
+        "rgb_mae": 11.75328030457543,
+        "depth_p95_m": 0.30732273864746135
+      },
+      {
+        "frame": "az3-0029",
+        "stamp_ns": "1368730066919012935",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "a121fa52cba0ba5a00f1336b763a226fd9f16e27f467e646579cff67a555bcc8",
+        "counts": {
+          "support": 5219,
+          "unknown": 301981,
+          "valid_reference": 222323,
+          "intersection": 4484,
+          "agreement": 2160,
+          "occluded": 614,
+          "foreground_conflict": 1710,
+          "edge": 698
+        },
+        "depth_abs_sum_m": 386.2860407171251,
+        "rgb_mae": 13.029140648230745,
+        "depth_p95_m": 0.29237724876403776
+      },
+      {
+        "frame": "az3-0034",
+        "stamp_ns": "1368730067586426908",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "4800d8954067057613eb11c2c60f36a9751e05877ff545dc19af3b33087591bc",
+        "counts": {
+          "support": 4585,
+          "unknown": 302615,
+          "valid_reference": 220594,
+          "intersection": 3914,
+          "agreement": 1428,
+          "occluded": 428,
+          "foreground_conflict": 2058,
+          "edge": 583
+        },
+        "depth_abs_sum_m": 425.84919962120074,
+        "rgb_mae": 15.633197070345767,
+        "depth_p95_m": 0.3415010201454163
+      },
+      {
+        "frame": "az3-0039",
+        "stamp_ns": "1368730068218119341",
+        "cutoff_ns": "1368730063392850739",
+        "snapshot": "s00000",
+        "reference_sha256": "f2705a53570f6bb751325a25b61e32a07cac47a3f14cd9b88d04f1ee2567395f",
+        "counts": {
+          "support": 4070,
+          "unknown": 303130,
+          "valid_reference": 219893,
+          "intersection": 3423,
+          "agreement": 1062,
+          "occluded": 360,
+          "foreground_conflict": 2001,
+          "edge": 654
+        },
+        "depth_abs_sum_m": 412.6822911252977,
+        "rgb_mae": 18.633557308403933,
+        "depth_p95_m": 0.367900380134582
+      },
+      {
+        "frame": "az3-0044",
+        "stamp_ns": "1368730068853655878",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "5eca81125576beeb27e09cade6e11b43c377f6bafaa50c79633451e152437c48",
+        "counts": {
+          "support": 24274,
+          "unknown": 282926,
+          "valid_reference": 219637,
+          "intersection": 20775,
+          "agreement": 6805,
+          "occluded": 4742,
+          "foreground_conflict": 9228,
+          "edge": 845
+        },
+        "depth_abs_sum_m": 3684.3274354505547,
+        "rgb_mae": 12.293028479743281,
+        "depth_p95_m": 0.6335929897308348
+      },
+      {
+        "frame": "az3-0049",
+        "stamp_ns": "1368730069517003651",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "9a919caaab8832d0bce5b81a689f406b6d6466ba7422b60d8765fb93479bcc1d",
+        "counts": {
+          "support": 22730,
+          "unknown": 284470,
+          "valid_reference": 219691,
+          "intersection": 20174,
+          "agreement": 6531,
+          "occluded": 6813,
+          "foreground_conflict": 6830,
+          "edge": 1012
+        },
+        "depth_abs_sum_m": 3485.633763676643,
+        "rgb_mae": 14.086348765738078,
+        "depth_p95_m": 0.6084229675292969
+      },
+      {
+        "frame": "az3-0054",
+        "stamp_ns": "1368730070184924669",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "06147a113912c313a1fc4597a000c873374beff863413222c4d6e687998450c8",
+        "counts": {
+          "support": 21403,
+          "unknown": 285797,
+          "valid_reference": 217491,
+          "intersection": 19085,
+          "agreement": 5913,
+          "occluded": 6616,
+          "foreground_conflict": 6556,
+          "edge": 1254
+        },
+        "depth_abs_sum_m": 3396.9724158172608,
+        "rgb_mae": 16.12398917125142,
+        "depth_p95_m": 0.639106604003906
+      },
+      {
+        "frame": "az3-0059",
+        "stamp_ns": "1368730070752432212",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "aeafcbb8e9c78f84a1c54fa25c2b74df78a0b9f39881e0d2010133136c14d89b",
+        "counts": {
+          "support": 20255,
+          "unknown": 286945,
+          "valid_reference": 217474,
+          "intersection": 18145,
+          "agreement": 4655,
+          "occluded": 8048,
+          "foreground_conflict": 5442,
+          "edge": 1720
+        },
+        "depth_abs_sum_m": 3904.5191980714794,
+        "rgb_mae": 20.812565445026177,
+        "depth_p95_m": 0.7174322425842284
+      },
+      {
+        "frame": "az3-0064",
+        "stamp_ns": "1368730071352189054",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "5dff64a5f2a4f31baa7c8679610536e6ede9ac6f58f4936d5915e06960b2e24a",
+        "counts": {
+          "support": 19127,
+          "unknown": 288073,
+          "valid_reference": 217333,
+          "intersection": 17136,
+          "agreement": 3708,
+          "occluded": 8976,
+          "foreground_conflict": 4452,
+          "edge": 1952
+        },
+        "depth_abs_sum_m": 4214.485268784523,
+        "rgb_mae": 21.935768751945222,
+        "depth_p95_m": 0.7645454959869387
+      },
+      {
+        "frame": "az3-0069",
+        "stamp_ns": "1368730071983445964",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "6352ebff968c24d34992015450631a4760d387c992929a465636359c81d6eaef",
+        "counts": {
+          "support": 17564,
+          "unknown": 289636,
+          "valid_reference": 214833,
+          "intersection": 15617,
+          "agreement": 3879,
+          "occluded": 7123,
+          "foreground_conflict": 4615,
+          "edge": 1812
+        },
+        "depth_abs_sum_m": 2986.7809943199154,
+        "rgb_mae": 19.064950588034407,
+        "depth_p95_m": 0.6133016395568843
+      },
+      {
+        "frame": "az3-0074",
+        "stamp_ns": "1368730072583303612",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "26cff539ce403fa6607c4c63fddff3336cb6dc5999ed43bcd7e960c9ca5cd3c5",
+        "counts": {
+          "support": 16276,
+          "unknown": 290924,
+          "valid_reference": 213459,
+          "intersection": 14229,
+          "agreement": 3915,
+          "occluded": 5859,
+          "foreground_conflict": 4455,
+          "edge": 1280
+        },
+        "depth_abs_sum_m": 2431.937403482437,
+        "rgb_mae": 20.029001803827864,
+        "depth_p95_m": 0.5318203071594227
+      },
+      {
+        "frame": "az3-0079",
+        "stamp_ns": "1368730073214994396",
+        "cutoff_ns": "1368730068465504402",
+        "snapshot": "s00033",
+        "reference_sha256": "2e648502e51adaeea732b7e0ad2e3291c6a3d9f337ffcf28898d41ed031b4daf",
+        "counts": {
+          "support": 14606,
+          "unknown": 292594,
+          "valid_reference": 218983,
+          "intersection": 13081,
+          "agreement": 3646,
+          "occluded": 5607,
+          "foreground_conflict": 3828,
+          "edge": 1381
+        },
+        "depth_abs_sum_m": 2189.8719096088407,
+        "rgb_mae": 21.756950284127104,
+        "depth_p95_m": 0.5189678649902341
+      },
+      {
+        "frame": "az3-0084",
+        "stamp_ns": "1368730073850547423",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "3fe178ef4529b8e7a8e03d2c3b57702bb54f8dc36d090fb2e19d49b1677c3ea5",
+        "counts": {
+          "support": 28785,
+          "unknown": 278415,
+          "valid_reference": 223293,
+          "intersection": 25739,
+          "agreement": 6938,
+          "occluded": 9228,
+          "foreground_conflict": 9573,
+          "edge": 1590
+        },
+        "depth_abs_sum_m": 4874.655918575288,
+        "rgb_mae": 13.213554010127304,
+        "depth_p95_m": 0.6694097084045397
+      },
+      {
+        "frame": "az3-0089",
+        "stamp_ns": "1368730074482061747",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "2f40c9972f7a0db6ffd8aebacf02ed20a98be8aba12468628ade4a246197a733",
+        "counts": {
+          "support": 26872,
+          "unknown": 280328,
+          "valid_reference": 223369,
+          "intersection": 23557,
+          "agreement": 5760,
+          "occluded": 8625,
+          "foreground_conflict": 9172,
+          "edge": 938
+        },
+        "depth_abs_sum_m": 4144.640467407227,
+        "rgb_mae": 13.869125949823832,
+        "depth_p95_m": 0.5706553916931156
+      },
+      {
+        "frame": "az3-0094",
+        "stamp_ns": "1368730075081664582",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "8c24fb7b4d1239347deed540ce4a4c6ecac006bc57cdd563a8e13264f3b6eaf6",
+        "counts": {
+          "support": 24846,
+          "unknown": 282354,
+          "valid_reference": 223120,
+          "intersection": 21889,
+          "agreement": 5506,
+          "occluded": 8762,
+          "foreground_conflict": 7621,
+          "edge": 418
+        },
+        "depth_abs_sum_m": 3459.530750329018,
+        "rgb_mae": 14.714879619900406,
+        "depth_p95_m": 0.47140846138000475
+      },
+      {
+        "frame": "az3-0099",
+        "stamp_ns": "1368730075717321416",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "c62a46d77d900e98d94c4e4cd9fc7f503a066251c3d6dc5900b5b487607e6927",
+        "counts": {
+          "support": 22706,
+          "unknown": 284494,
+          "valid_reference": 226729,
+          "intersection": 20218,
+          "agreement": 5300,
+          "occluded": 8369,
+          "foreground_conflict": 6549,
+          "edge": 268
+        },
+        "depth_abs_sum_m": 3090.432915389061,
+        "rgb_mae": 16.879430870181686,
+        "depth_p95_m": 0.45636856918334784
+      },
+      {
+        "frame": "az3-0104",
+        "stamp_ns": "1368730076280965189",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "55a80295abcff49e286dfacdcecec195e33e1d27fef9df8482043f166b8cbe3b",
+        "counts": {
+          "support": 21079,
+          "unknown": 286121,
+          "valid_reference": 229351,
+          "intersection": 18858,
+          "agreement": 5072,
+          "occluded": 7948,
+          "foreground_conflict": 5838,
+          "edge": 212
+        },
+        "depth_abs_sum_m": 2826.6578923864363,
+        "rgb_mae": 18.95801958496836,
+        "depth_p95_m": 0.445776416110992
+      },
+      {
+        "frame": "az3-0109",
+        "stamp_ns": "1368730076948648266",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "136593aa20e0b6a56a6b87b5befa76f5931de341277fa9ebc42d5e37f632ac87",
+        "counts": {
+          "support": 19305,
+          "unknown": 287895,
+          "valid_reference": 235745,
+          "intersection": 17563,
+          "agreement": 4429,
+          "occluded": 5861,
+          "foreground_conflict": 7273,
+          "edge": 306
+        },
+        "depth_abs_sum_m": 2825.479721022606,
+        "rgb_mae": 21.12941980299493,
+        "depth_p95_m": 0.4800189090728761
+      },
+      {
+        "frame": "az3-0114",
+        "stamp_ns": "1368730077548234634",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "4b1808958ffa3bed845c7616c726bf935eb7b9c450c803a0959f32f60fceeece",
+        "counts": {
+          "support": 18064,
+          "unknown": 289136,
+          "valid_reference": 239446,
+          "intersection": 16269,
+          "agreement": 3736,
+          "occluded": 5345,
+          "foreground_conflict": 7188,
+          "edge": 225
+        },
+        "depth_abs_sum_m": 2817.9289960775377,
+        "rgb_mae": 22.974491363943695,
+        "depth_p95_m": 0.4949124771118164
+      },
+      {
+        "frame": "az3-0119",
+        "stamp_ns": "1368730078148192386",
+        "cutoff_ns": "1368730073650710629",
+        "snapshot": "s00066",
+        "reference_sha256": "bf01c47a20ed0b8b8d95842d3b187614882180d2110a3c146d30811dcaab2169",
+        "counts": {
+          "support": 16765,
+          "unknown": 290435,
+          "valid_reference": 240397,
+          "intersection": 15033,
+          "agreement": 3165,
+          "occluded": 5466,
+          "foreground_conflict": 6402,
+          "edge": 349
+        },
+        "depth_abs_sum_m": 2625.317815677643,
+        "rgb_mae": 23.694583028448523,
+        "depth_p95_m": 0.48113083267211887
+      },
+      {
+        "frame": "az3-0124",
+        "stamp_ns": "1368730078779129140",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "965cc854ee74e6a4fb01ed1c1b4299ab6bd9991ef25f9fce93b14be5dfe5388b",
+        "counts": {
+          "support": 19519,
+          "unknown": 287681,
+          "valid_reference": 242306,
+          "intersection": 17645,
+          "agreement": 5462,
+          "occluded": 5160,
+          "foreground_conflict": 7023,
+          "edge": 328
+        },
+        "depth_abs_sum_m": 2485.0016375484465,
+        "rgb_mae": 14.111608576556154,
+        "depth_p95_m": 0.4024049308776851
+      },
+      {
+        "frame": "az3-0129",
+        "stamp_ns": "1368730079379062917",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "b3e0dcd3eedba2243a0395a7b8d2cb0131799dd264949d0c6878c7d248c9d821",
+        "counts": {
+          "support": 17525,
+          "unknown": 289675,
+          "valid_reference": 243974,
+          "intersection": 15782,
+          "agreement": 4674,
+          "occluded": 4544,
+          "foreground_conflict": 6564,
+          "edge": 468
+        },
+        "depth_abs_sum_m": 2192.740177482605,
+        "rgb_mae": 14.74540615891522,
+        "depth_p95_m": 0.39046088018417335
+      },
+      {
+        "frame": "az3-0134",
+        "stamp_ns": "1368730079978583824",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "697fb06e815d0baf2b02fcfd6fe18731871755b658cc9c0bbcc25a4ba2d66696",
+        "counts": {
+          "support": 15650,
+          "unknown": 291550,
+          "valid_reference": 244897,
+          "intersection": 13958,
+          "agreement": 3355,
+          "occluded": 3979,
+          "foreground_conflict": 6624,
+          "edge": 659
+        },
+        "depth_abs_sum_m": 2151.668796802521,
+        "rgb_mae": 16.74681186416392,
+        "depth_p95_m": 0.4113608410835268
+      },
+      {
+        "frame": "az3-0139",
+        "stamp_ns": "1368730080582286902",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "319c3fb67030da56f9837f8986375d3f4457b43278e54c39d421c0bb86dc6bb7",
+        "counts": {
+          "support": 13709,
+          "unknown": 293491,
+          "valid_reference": 245124,
+          "intersection": 12127,
+          "agreement": 2321,
+          "occluded": 3502,
+          "foreground_conflict": 6304,
+          "edge": 547
+        },
+        "depth_abs_sum_m": 2047.0830234107975,
+        "rgb_mae": 18.267529754542206,
+        "depth_p95_m": 0.424757680892944
+      },
+      {
+        "frame": "az3-0144",
+        "stamp_ns": "1368730081181581615",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "0e3f522e23d08ebeed8e6b54f54a2a94c677a7435ceba19cf85166245ba0696e",
+        "counts": {
+          "support": 11952,
+          "unknown": 295248,
+          "valid_reference": 245267,
+          "intersection": 10413,
+          "agreement": 1626,
+          "occluded": 3271,
+          "foreground_conflict": 5516,
+          "edge": 621
+        },
+        "depth_abs_sum_m": 1756.3702206144335,
+        "rgb_mae": 19.822849643074363,
+        "depth_p95_m": 0.400259534072876
+      },
+      {
+        "frame": "az3-0149",
+        "stamp_ns": "1368730081845493667",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "74cf1799340cfb6936371b060db7e171aff048db5329d44c39891633d6e13822",
+        "counts": {
+          "support": 10127,
+          "unknown": 297073,
+          "valid_reference": 246117,
+          "intersection": 8680,
+          "agreement": 898,
+          "occluded": 2950,
+          "foreground_conflict": 4832,
+          "edge": 682
+        },
+        "depth_abs_sum_m": 1695.5455138406755,
+        "rgb_mae": 21.956490015360984,
+        "depth_p95_m": 0.4339491432189941
+      },
+      {
+        "frame": "az3-0154",
+        "stamp_ns": "1368730082445204218",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "eabd26b739342d81d5e305d817293c7d33aa27b351ce61886cff0a31178367c3",
+        "counts": {
+          "support": 8584,
+          "unknown": 298616,
+          "valid_reference": 245237,
+          "intersection": 7104,
+          "agreement": 609,
+          "occluded": 2483,
+          "foreground_conflict": 4012,
+          "edge": 606
+        },
+        "depth_abs_sum_m": 1448.4481646671297,
+        "rgb_mae": 24.727430555555557,
+        "depth_p95_m": 0.4276097508430479
+      },
+      {
+        "frame": "az3-0159",
+        "stamp_ns": "1368730083044805645",
+        "cutoff_ns": "1368730078515252220",
+        "snapshot": "s00098",
+        "reference_sha256": "bb9deec6190dbee3ede25916145580a7aac2246fcc30db051666a9ea47f04ccc",
+        "counts": {
+          "support": 6966,
+          "unknown": 300234,
+          "valid_reference": 245095,
+          "intersection": 5519,
+          "agreement": 296,
+          "occluded": 2112,
+          "foreground_conflict": 3111,
+          "edge": 678
+        },
+        "depth_abs_sum_m": 1155.3425139589308,
+        "rgb_mae": 27.409011294316603,
+        "depth_p95_m": 0.4211068345069886
+      },
+      {
+        "frame": "az3-0164",
+        "stamp_ns": "1368730083680367859",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "ed6d30aa4ad006b0d14fa35bacf88c830a5ee28fb903e62d8716a6183e79ba0d",
+        "counts": {
+          "support": 10795,
+          "unknown": 296405,
+          "valid_reference": 245206,
+          "intersection": 9044,
+          "agreement": 4351,
+          "occluded": 1923,
+          "foreground_conflict": 2770,
+          "edge": 776
+        },
+        "depth_abs_sum_m": 898.4032464456559,
+        "rgb_mae": 14.501842842400118,
+        "depth_p95_m": 0.32154415378570567
+      },
+      {
+        "frame": "az3-0169",
+        "stamp_ns": "1368730084244479710",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "23833b6c5f15cbe4a7f2a2e36aebb1555c949f6051b8f8cc8d6ba32fffbddab9",
+        "counts": {
+          "support": 8823,
+          "unknown": 298377,
+          "valid_reference": 244883,
+          "intersection": 7104,
+          "agreement": 3417,
+          "occluded": 1318,
+          "foreground_conflict": 2369,
+          "edge": 769
+        },
+        "depth_abs_sum_m": 646.9513148841858,
+        "rgb_mae": 15.651745495495495,
+        "depth_p95_m": 0.29680250391960145
+      },
+      {
+        "frame": "az3-0174",
+        "stamp_ns": "1368730084843706360",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "c817f3737175fe4cf024fabc5de1ee3738affe089b3f9e2d7aba3ee76de032ef",
+        "counts": {
+          "support": 6940,
+          "unknown": 300260,
+          "valid_reference": 245484,
+          "intersection": 5385,
+          "agreement": 3095,
+          "occluded": 502,
+          "foreground_conflict": 1788,
+          "edge": 910
+        },
+        "depth_abs_sum_m": 377.37965460491193,
+        "rgb_mae": 13.522748375116063,
+        "depth_p95_m": 0.2502689044952394
+      },
+      {
+        "frame": "az3-0179",
+        "stamp_ns": "1368730085442947831",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "ecc1d986a95f30cae29126f5f98a37f04a3775ded215b66690c3fc69b740ee68",
+        "counts": {
+          "support": 5165,
+          "unknown": 302035,
+          "valid_reference": 245885,
+          "intersection": 4154,
+          "agreement": 2561,
+          "occluded": 79,
+          "foreground_conflict": 1514,
+          "edge": 1001
+        },
+        "depth_abs_sum_m": 256.44699256229416,
+        "rgb_mae": 12.525357085540042,
+        "depth_p95_m": 0.21841776809692381
+      },
+      {
+        "frame": "az3-0184",
+        "stamp_ns": "1368730086042663585",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "81a5092c9a4805d5a6ef60a1b758e7be4ed5740f57bbb495a3a5b4f2c647d49b",
+        "counts": {
+          "support": 3901,
+          "unknown": 303299,
+          "valid_reference": 247585,
+          "intersection": 3049,
+          "agreement": 1727,
+          "occluded": 20,
+          "foreground_conflict": 1302,
+          "edge": 1037
+        },
+        "depth_abs_sum_m": 183.74187951755536,
+        "rgb_mae": 13.467803651470428,
+        "depth_p95_m": 0.1953060331344603
+      },
+      {
+        "frame": "az3-0189",
+        "stamp_ns": "1368730086610611885",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "50bb5bb852c7d5c6c9301ea8ba3f6b6c7b8d886dd158635b4260c92dcfe16db9",
+        "counts": {
+          "support": 2824,
+          "unknown": 304376,
+          "valid_reference": 245978,
+          "intersection": 2146,
+          "agreement": 1216,
+          "occluded": 12,
+          "foreground_conflict": 918,
+          "edge": 1072
+        },
+        "depth_abs_sum_m": 121.71099567031868,
+        "rgb_mae": 14.419850885368128,
+        "depth_p95_m": 0.16265836834907538
+      },
+      {
+        "frame": "az3-0194",
+        "stamp_ns": "1368730087178227415",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "d387d6070a396cdc159ed5c6e19d652a692aa170c42a969e1040dcac2474052e",
+        "counts": {
+          "support": 1974,
+          "unknown": 305226,
+          "valid_reference": 244548,
+          "intersection": 1312,
+          "agreement": 825,
+          "occluded": 13,
+          "foreground_conflict": 474,
+          "edge": 905
+        },
+        "depth_abs_sum_m": 61.725906155586294,
+        "rgb_mae": 14.142784552845528,
+        "depth_p95_m": 0.10473424196243313
+      },
+      {
+        "frame": "az3-0199",
+        "stamp_ns": "1368730087777700901",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "6b38bcdcbe4f57491e01c61df7690d4a6f82aec4479f930d68dc9aeaf24aaf2c",
+        "counts": {
+          "support": 1135,
+          "unknown": 306065,
+          "valid_reference": 241791,
+          "intersection": 811,
+          "agreement": 567,
+          "occluded": 3,
+          "foreground_conflict": 241,
+          "edge": 827
+        },
+        "depth_abs_sum_m": 32.992969638824505,
+        "rgb_mae": 12.391286477599671,
+        "depth_p95_m": 0.09221347141265879
+      },
+      {
+        "frame": "az3-0204",
+        "stamp_ns": "1368730088377410302",
+        "cutoff_ns": "1368730083544518815",
+        "snapshot": "s00131",
+        "reference_sha256": "ce7a6cb13e24621090a4a06c34288a50b5d19c20274318df4c3571f8b873e64b",
+        "counts": {
+          "support": 604,
+          "unknown": 306596,
+          "valid_reference": 237880,
+          "intersection": 391,
+          "agreement": 196,
+          "occluded": 0,
+          "foreground_conflict": 195,
+          "edge": 985
+        },
+        "depth_abs_sum_m": 20.02206263160707,
+        "rgb_mae": 18.546462063086103,
+        "depth_p95_m": 0.09600173664093026
+      },
+      {
+        "frame": "az3-0209",
+        "stamp_ns": "1368730088945118896",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "6252d901a9f1a5261096f6ad9974444917e48ac9f3d660006fa807f224f03a4d",
+        "counts": {
+          "support": 10436,
+          "unknown": 296764,
+          "valid_reference": 232407,
+          "intersection": 9081,
+          "agreement": 4816,
+          "occluded": 686,
+          "foreground_conflict": 3579,
+          "edge": 1035
+        },
+        "depth_abs_sum_m": 783.5638372201925,
+        "rgb_mae": 51.29468120251074,
+        "depth_p95_m": 0.22566069030761726
+      },
+      {
+        "frame": "az3-0214",
+        "stamp_ns": "1368730089544694848",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "1f556b0457115b6624b2bf880d159fdfa320547bfed4d720e8462c84ff225dde",
+        "counts": {
+          "support": 9222,
+          "unknown": 297978,
+          "valid_reference": 228779,
+          "intersection": 8232,
+          "agreement": 3996,
+          "occluded": 934,
+          "foreground_conflict": 3302,
+          "edge": 1089
+        },
+        "depth_abs_sum_m": 716.6238864517213,
+        "rgb_mae": 65.52563168124392,
+        "depth_p95_m": 0.2053771041870119
+      },
+      {
+        "frame": "az3-0219",
+        "stamp_ns": "1368730090144192454",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "1f1637b7a7a29fa7e43f760b3cc15710c776714d8a4283ebc7316dca6683f1a7",
+        "counts": {
+          "support": 8299,
+          "unknown": 298901,
+          "valid_reference": 225024,
+          "intersection": 7553,
+          "agreement": 3806,
+          "occluded": 863,
+          "foreground_conflict": 2884,
+          "edge": 554
+        },
+        "depth_abs_sum_m": 500.3721308231355,
+        "rgb_mae": 40.749680038836665,
+        "depth_p95_m": 0.16663902740478514
+      },
+      {
+        "frame": "az3-0224",
+        "stamp_ns": "1368730090743950653",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "2c9944325e7032e77dd2ef433102e9f156aa5c6dcf36c4c19c02c7ca7d19f0ac",
+        "counts": {
+          "support": 7730,
+          "unknown": 299470,
+          "valid_reference": 227694,
+          "intersection": 6925,
+          "agreement": 3106,
+          "occluded": 1099,
+          "foreground_conflict": 2720,
+          "edge": 366
+        },
+        "depth_abs_sum_m": 509.13055462265015,
+        "rgb_mae": 40.97756919374248,
+        "depth_p95_m": 0.18622495803833017
+      },
+      {
+        "frame": "az3-0229",
+        "stamp_ns": "1368730091375500953",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "f0ea9e87a013d9014d164a01a89e5051a9749c15d38faa507bdd9d45fc142362",
+        "counts": {
+          "support": 7041,
+          "unknown": 300159,
+          "valid_reference": 230067,
+          "intersection": 5916,
+          "agreement": 2646,
+          "occluded": 1170,
+          "foreground_conflict": 2100,
+          "edge": 293
+        },
+        "depth_abs_sum_m": 423.7179234046937,
+        "rgb_mae": 41.664300202839755,
+        "depth_p95_m": 0.1783326730728152
+      },
+      {
+        "frame": "az3-0234",
+        "stamp_ns": "1368730091975148102",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "b3fe063e659fd1042c5d3d3c8a1f3689bb058ca879263bdd2d1c43cd3e739750",
+        "counts": {
+          "support": 6088,
+          "unknown": 301112,
+          "valid_reference": 235124,
+          "intersection": 4874,
+          "agreement": 2233,
+          "occluded": 1199,
+          "foreground_conflict": 1442,
+          "edge": 287
+        },
+        "depth_abs_sum_m": 327.73115236473086,
+        "rgb_mae": 42.087197373820274,
+        "depth_p95_m": 0.15759300613403313
+      },
+      {
+        "frame": "az3-0239",
+        "stamp_ns": "1368730092543964308",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "1921bcd40eb40c5d05684be3d547138f741f7db49c84339d0fd315244087c300",
+        "counts": {
+          "support": 5103,
+          "unknown": 302097,
+          "valid_reference": 238754,
+          "intersection": 4098,
+          "agreement": 1859,
+          "occluded": 1282,
+          "foreground_conflict": 957,
+          "edge": 187
+        },
+        "depth_abs_sum_m": 274.3973638286591,
+        "rgb_mae": 40.9690906133073,
+        "depth_p95_m": 0.1526044945716859
+      },
+      {
+        "frame": "az3-0244",
+        "stamp_ns": "1368730093179662789",
+        "cutoff_ns": "1368730088477422344",
+        "snapshot": "s00164",
+        "reference_sha256": "ef2bde09ef484210a4d6dae52e04cdc1c734bdf611345d4fd79c2b79b24886bf",
+        "counts": {
+          "support": 4036,
+          "unknown": 303164,
+          "valid_reference": 245902,
+          "intersection": 3333,
+          "agreement": 1469,
+          "occluded": 1333,
+          "foreground_conflict": 531,
+          "edge": 77
+        },
+        "depth_abs_sum_m": 217.80057981204982,
+        "rgb_mae": 40.81148114811481,
+        "depth_p95_m": 0.14710614585876464
+      }
+    ]
+  }
+}

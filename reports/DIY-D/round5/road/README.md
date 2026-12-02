@@ -15,3 +15,5 @@ cmp "$w/out/raw-hashes.json" reports/DIY-D/round5/road/raw-hashes.json
 cmp "$w/out/demo/frames.json" reports/DIY-D/round5/road/frames.json
 cmp "$w/out/evaluation.json" reports/DIY-D/round5/road/evaluation.json
 ```
+
+[直接下载首中末几何交换包](checkpoints.zip)。每个目录给出相机原片、彩色米制 PLY、SPZ、输入包标定、位姿及截止、该曝光 LiDAR 的米制轴向深度和布尔支持图。测量目录仅对应当前曝光；融合地图累积到该目录标明的历史截止。完整九快照 E 场景仍由上面的命令生成。可直接用 `cmp "$w/out/checkpoints.zip" reports/DIY-D/round5/road/checkpoints.zip` 检查发布包。

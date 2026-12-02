@@ -85,7 +85,15 @@ def verify(scene, name, conditions, output):
         zs = m["depth_m"]
         mask = m["support"]
     witnesses = []
-    d = meta["depth_video"]
+    d = read(conditions / "depth_normalization.json")
+    assert d["normalization_mode"] == "per_sequence"
+    np.testing.assert_allclose(
+        [d["depth_min"], d["depth_max"]], [zs[mask].min(), zs[mask].max()]
+    )
+    assert (d["scale"], d["offset"]) == (
+        meta["depth_video"]["scale"],
+        meta["depth_video"]["offset"],
+    )
     for i in range(n):
         extent = poses[i]
         opt = (xyz - extent[:3, 3]) @ extent[:3, :3]

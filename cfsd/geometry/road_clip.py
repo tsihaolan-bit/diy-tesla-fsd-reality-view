@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import numpy as np
 from PIL import Image
 from .cloud import project
@@ -39,6 +40,41 @@ def acquire(root):
 
     with ThreadPoolExecutor(5) as pool:
         return dict(pool.map(get, files))
+
+
+def package(out):
+    """Bundle the actual road checkpoints for consumers who do not need the raw scans."""
+    index = read(out / "scene/build/index.json")["snapshots"]
+    with ZipFile(out / "checkpoints.zip", "w") as archive:
+
+        def include(name, data):
+            archive.writestr(
+                ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=6
+            )
+
+        include(
+            "NOTICE.txt",
+            b"KITTI Vision Benchmark Suite, Andreas Geiger, Philip Lenz, Christoph Stiller, Raquel Urtasun et al. https://www.cvlibs.net/datasets/kitti/ . KITTI-derived camera images, coloured geometry, sparse registered depth and masks: CC BY-NC-SA 3.0 https://creativecommons.org/licenses/by-nc-sa/3.0/ . Changes: frame selection, calibration, projection, fusion and export. Source mirror: "
+            + MIRROR.encode(),
+        )
+        for r in (index[0], index[len(index) // 2], index[-1]):
+            key = r["path"]
+            base = out / "scene/build" / key
+            for name in (
+                "source.json",
+                "static.ply",
+                "originals/c00.png",
+                "measured/camera-0/optical-z.npy",
+                "measured/camera-0/support.png",
+            ):
+                include(key + "/" + name, (base / name).read_bytes())
+            include(
+                key + "/static.spz",
+                (out / "scene/web" / key / "static.spz").read_bytes(),
+            )
+            include(
+                key + "/packet.json", (out / "bindings" / (key + ".json")).read_bytes()
+            )
 
 
 def build(raw, out):
@@ -162,6 +198,7 @@ def build(raw, out):
                 write(out / "bindings" / (key + ".json"), packet)
     seal(out / "live", out / "scene")
     render(out / "scene", out / "demo", out / "bindings")
+    package(out)
     val = []
     snapshots = read(out / "scene/web/index.json")["snapshots"]
     for i in range(4, 51, 5):

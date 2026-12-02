@@ -1,0 +1,53 @@
+{
+  "entry": "scripts.infer.load_episode + reanchor_world2cam + anyview.cameras.plucker_video",
+  "source_decode_lossless": true,
+  "scale": 0.125,
+  "sizes": {
+    "target": {
+      "native": [
+        480,
+        640
+      ],
+      "render": [
+        432,
+        576
+      ]
+    },
+    "source": {
+      "native": [
+        480,
+        640
+      ],
+      "render": [
+        432,
+        576
+      ]
+    }
+  },
+  "rays_bf16_sha256": {
+    "target": "8383d3b27f8a6023f7c6dceb5ac6b19c932a436d508299137c92c1052d70d192",
+    "source": "3a16f8ca8278f6b6865be1106da6fe074855296ac20bbb0974aeb34e55815015"
+  },
+  "max_witness_error": 0.0019490247596618548,
+  "witnesses": 246,
+  "invalid_length_error": "<episode> has 41 frames, need 42",
+  "upstream": "11b7189e81087017265a72777a409896ea9f4098",
+  "method": "anyview",
+  "frame_count": 41,
+  "window_sha256": "b6ce60f04ca21c53de9eb59fd0e707438def4570d1d017f362abb21d8d0be57b",
+  "weights_missing": [
+    "checkpoints/anyview_dvs_2b.pt",
+    "checkpoints/tokenizer.pth",
+    "checkpoints/default_text_emb.pt"
+  ],
+  "selection": "DIY",
+  "active_output_sha256": "bb934a9fb5931705f4d0633686bbc3accc0b9823c9172402c6df88fe6f62c13e",
+  "generated_layers": [],
+  "model_quality": null,
+  "model_inference_seconds": null,
+  "cpu_versions": {
+    "torch": "2.6.0+cpu",
+    "av": "19.0.2",
+    "imageio": "2.37.2"
+  }
+}

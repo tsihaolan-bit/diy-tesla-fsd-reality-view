@@ -73,6 +73,7 @@ def build(scene, name, packet_path, out, count=49, fps=10, offset_m=0.6, max_wid
         "packet source/clock mismatch",
     )
     available = [f for f in meta["originals"] if f["available"]]
+    check(bool(available), "snapshot has no available camera image")
     captures = {f["frame_id"]: f for f in packet["frames"]}
     check(
         set(captures) == {f["frame_id"] for f in available},
@@ -217,6 +218,16 @@ def build(scene, name, packet_path, out, count=49, fps=10, offset_m=0.6, max_wid
                 )
             )
         write(d / "camera_data.json", {"0": cameras})
+        write(
+            d / "depth_normalization.json",
+            dict(
+                depth_min=low,
+                depth_max=high,
+                offset=base,
+                scale=span,
+                normalization_mode="per_sequence",
+            ),
+        )
         with (d / "metadata_cond.csv").open("w", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=fields)
             writer.writeheader()

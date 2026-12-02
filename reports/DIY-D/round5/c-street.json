@@ -1,0 +1,46 @@
+{
+  "entry": "streetnvs.data.load_sample",
+  "frames": 49,
+  "render_wh": [
+    832,
+    480
+  ],
+  "reference_count": 1,
+  "target_rgb_absent": true,
+  "translation_scale": 0.1,
+  "normalized_K_checked": true,
+  "invalid_length_error": "Supported clip lengths are 49 and 81 frames",
+  "condition_hashes": {
+    "camera_data.json": "4434adf8cf6eac07c32ddd8fe2ce016dfdec20e8750e1ba8d1362d45c219dc28",
+    "cond.mp4": "3f950297b1dba5b41f0d263c4bd44669882745b62a5e78086361dd20271039ac",
+    "depth.mp4": "ad2103bdb67e424371791f1f63ffa4fa789bd0e9001fc8f2651a8f2510fd4a15",
+    "depth_normalization.json": "1a3ea53c8fd1e9a891c295f5fc5df5aff96433c697199c10bdf06ec5c22e7e70",
+    "first.png": "d62593f8af46fa86e747f19280f3e76ff9c2acb9b5ecd7c5b04ca06c0d0d38be",
+    "metadata_cond.csv": "65bb88ef2307030438e888f323a3aca06addb28f2944aabbc6b2f6af3ca1a69b",
+    "references.mp4": "0e351d12dd45b957132d4fe9f15bbc9f46ecfa42d898f524344054b42e6c5c59",
+    "unknown.mp4": "c94df794754a2e720b1d4425e2f6743fbe14498ac9483ab7f2b0abe43d71cfd5"
+  },
+  "upstream": "fd002eafa62589bd84d44f87e4fc8461fcec3354",
+  "method": "street",
+  "frame_count": 49,
+  "window_sha256": "5799590e9c311947024e29cc8ab538743a2e2d5f3b7fbb66f84b877de41f7ad4",
+  "weights_missing": [
+    "models/StreetNVS/streetnvs.safetensors",
+    "models/Wan2.2-TI2V-5B/models_t5_umt5-xxl-enc-bf16.pth",
+    "models/Wan2.2-TI2V-5B/Wan2.2_VAE.pth",
+    "models/Wan2.2-TI2V-5B/google/umt5-xxl/special_tokens_map.json",
+    "models/Wan2.2-TI2V-5B/google/umt5-xxl/spiece.model",
+    "models/Wan2.2-TI2V-5B/google/umt5-xxl/tokenizer.json",
+    "models/Wan2.2-TI2V-5B/google/umt5-xxl/tokenizer_config.json"
+  ],
+  "selection": "DIY",
+  "active_output_sha256": "bb934a9fb5931705f4d0633686bbc3accc0b9823c9172402c6df88fe6f62c13e",
+  "generated_layers": [],
+  "model_quality": null,
+  "model_inference_seconds": null,
+  "cpu_versions": {
+    "torch": "2.6.0+cpu",
+    "av": "19.0.2",
+    "imageio": "2.37.2"
+  }
+}
