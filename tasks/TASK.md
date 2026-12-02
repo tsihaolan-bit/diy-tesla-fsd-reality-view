@@ -1,10 +1,10 @@
 # DIY-P0-D-007 · KITTI 自建地图及 DLSS 实测
 
-正式 v7.5，唯一执行者 Agent D。任务分支 taskD，成果分支 exec/diy-d-geometry。开发与审核基线 `97ef3c48cb1cc4dd1a5719993f14bba46d936777`。仅可写 cfsd/geometry/ 和 reports/DIY-D/round7/，本轮交付入口 reports/DIY-D/round7/RESULT.md。
+正式 v7.6，唯一执行者 Agent D。任务分支 taskD，成果分支 exec/diy-d-geometry。开发与审核基线 `97ef3c48cb1cc4dd1a5719993f14bba46d936777`。仅可写 cfsd/geometry/ 和 reports/DIY-D/round7/，本轮交付入口 reports/DIY-D/round7/RESULT.md。
 
 ## 本组执行
 
-支持 F 将 B 的训练 rig 直接接入原版 run.py rig，检查原版动态掩码、逐帧对象层、静态融合、train_gs.py --kind rig、跟踪与 SPZ 导出，给出可运行命令、输入输出和资源需求；先让 F 生成可加载地图。建图产物与 DLSS 显示独立，保护原版实现。
+把已有 KITTI 0009 交接整理为 F 能从干净上游直接运行的单一入口或命令清单。复用 B 的 rig 与索引，复用已有结果。B 的实测 Velodyne 缓存命令仅验证输入和导出，它使用 --live none --static points；作者质量路径用独立模型缓存，核实 Depth Pro 2、--memory fuse --static gs --segment 1 --live objects 的真实执行、逐帧对象及静态地图。按上游配置交训练、track_objects、verify_tracks --kind rig、导出与加载命令，区分训练前后，标明官方权重、依赖、磁盘、显存或已知阻塞；手工车框结果留作回归。GPU 交 F，云端可验证命令、输入和中间结构。
 
 ## 共同目标与保护
 
