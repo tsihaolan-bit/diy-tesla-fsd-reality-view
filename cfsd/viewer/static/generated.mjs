@@ -2,7 +2,7 @@ const assetLabels = {
   original: "独立目标原片",
   diy: "纯 DIY · 同机位",
   generated: "可选结果",
-  valid_mask: "可选结果有效掩码",
+  valid_mask: "可选结果有效掩码 · 白色有效",
 };
 const modelNames = { streetnvs: "StreetNVS", "anyview-dvs": "AnyView-DVS" };
 
@@ -81,6 +81,11 @@ export function generatedReview({ emit, timeoutMs }) {
         return figure;
       }));
       if (task !== controller || controller.signal.aborted) return;
+      const [original, ...others] = figures.map((figure) => figure.firstElementChild);
+      if (others.some((image) => image.naturalWidth !== original.naturalWidth ||
+          image.naturalHeight !== original.naturalHeight)) {
+        throw new Error("旁路图像和有效掩码须使用同一目标像素网格");
+      }
       const label = row.model.mode === "protocol_mock" ? "协议模拟 · 未运行模型" : "旁路推理产物";
       status.textContent = `${modelNames[name]} · ${label}`;
       info.textContent = `${row.scene_id} · ${row.snapshot_id} · ${row.sources.map((x) => x.camera_id).join(", ")} → ${row.target_camera_id}/${row.target_frame_id} · ${row.target_time_ns} ns · ${row.model.commit}`;

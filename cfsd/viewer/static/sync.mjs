@@ -2,7 +2,13 @@ import { generatedReview } from "/generated.mjs";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const afterPaint = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+const afterPaint = () => new Promise((resolve) => {
+  const fallback = setTimeout(resolve, 150);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    clearTimeout(fallback);
+    resolve();
+  }));
+});
 const geometryById = new Map();
 const slots = new Map();
 const events = [];

@@ -180,6 +180,16 @@ async function main() {
     if (error) throw error;
     const final = await drawn(page, "view_drawn", { geometry_cutoff_ns: process.env.DIY_R5_FINAL, view: "follow" });
     assert.equal((await current(page)).geometry_id, final.geometry_id);
+    const samples = (await readFile(trace, "utf8")).trim().split("\n").map(JSON.parse);
+    const base = { delay, quiet, clock, first, final, ...measurements(clock, samples, await events(page)) };
+    await writeFile(join(root, "timing.json"), JSON.stringify(base, null, 2) + "\n");
+    if (process.env.DIY_R5_MEASURE_ONLY === "1") {
+      assert.deepEqual(external, []);
+      assert.deepEqual(errors, []);
+      await writeFile(join(root, "result.json"), JSON.stringify({ ...base, end_clock: await calibrate(page),
+        events: await events(page) }, null, 2) + "\n");
+      return;
+    }
     const { ready, attempts } = await viewAttempts(page, final, "final_snapshot_interaction_ready");
     await page.locator("#live-mode").click();
     const historical = await page.evaluate((id) => fetch("/live.json").then((r) => r.json())
@@ -203,12 +213,10 @@ async function main() {
     assert(viewState.renderer_cache <= 2);
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
-    const samples = (await readFile(trace, "utf8")).trim().split("\n").map(JSON.parse);
     const renderEvents = await events(page);
-    const numbers = measurements(clock, samples, renderEvents);
-    const summary = { delay, quiet, quiet_render_start: quiet, clock,
+    const summary = { ...base,
       end_clock: await calibrate(page), historical_input_to_pixel_ms: historyWallMs,
-      first, final, ready, final_switch_attempts: attempts, historical_switch: history, cache: viewState, ...numbers };
+      ready, final_switch_attempts: attempts, historical_switch: history, cache: viewState };
     await writeFile(join(root, "result.json"), JSON.stringify({ ...summary, events: renderEvents }, null, 2) + "\n");
     console.log(JSON.stringify({ ...summary, first: first.elapsed_ms, final: final.elapsed_ms, ready: ready?.elapsed_ms }));
   } catch (error) {

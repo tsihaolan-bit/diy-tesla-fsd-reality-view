@@ -89,6 +89,12 @@ async function main() {
       await writeFile(process.env.DIY_GENERATED_OUT, JSON.stringify(result, null, 2) + "\n");
     }
     console.log(JSON.stringify(result));
+  } catch (error) {
+    const diagnostic = { error: error.message, pageErrors: errors, current: await state(page).catch(() => null),
+      status: await page.locator("#generated-status").textContent().catch(() => null),
+      events: (await seen(page).catch(() => [])).slice(-15) };
+    console.error(JSON.stringify(diagnostic));
+    throw error;
   } finally {
     await browser.close();
   }

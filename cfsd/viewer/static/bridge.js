@@ -41,7 +41,7 @@ async function prepareFrame(index) {
     throw new Error("Renderer or DIY frame is unavailable");
   }
   const file = tl.frames[index].objects;
-  if (!file) return;
+  if (!file || (qs.get("quiet") === "1" && objCap === 0)) return;
   const cached = objCache.get(file);
   if (cached?.state === "ready") {
     objCache.delete(file);
@@ -70,7 +70,7 @@ async function prepareFrame(index) {
 function preparedFrame(index) {
   if (!dbg.ready || !tl.frames[index]) return false;
   const file = tl.frames[index].objects;
-  return !file || objCache.get(file)?.state === "ready";
+  return !file || (qs.get("quiet") === "1" && objCap === 0) || objCache.get(file)?.state === "ready";
 }
 
 function activateFrame(index) {
