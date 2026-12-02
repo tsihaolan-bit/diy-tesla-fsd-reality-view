@@ -68,6 +68,13 @@ def exercise_history(page, report, anchor):
                 return state?.index === 0 && state.geometry_active && state.original_decoded &&
                        state.view === "follow" && !window.diySyncReplay.liveStatus().realtime;
             }""", timeout=20)
+            # A catalog update can restore the old slider position while the first seek settles.
+            # Re-issue the selection once the confirmed display is at the historical cutoff.
+            if page.locator("#timeline").input_value() != "0":
+                page.locator("#timeline").evaluate("""slider => {
+                    slider.value = 0; slider.dispatchEvent(new Event('input'));
+                }""")
+            wait_until(page, "() => document.querySelector('#timeline').value === '0'", timeout=8)
             before = sync_state(page)["current"]
             start, end, result = select_sync_side(page)
             if result["geometry_id"] != before["geometry_id"] or page.evaluate("window.diySyncReplay.liveStatus().realtime"):
