@@ -17,6 +17,6 @@ python3 -B -m cfsd.viewer.serve --offline --port 18858 --a-package "$A_PACKAGE" 
 curl -fsS http://127.0.0.1:18858/live.json
 ```
 
-Viewer 入口为 `http://127.0.0.1:18858/sync?live=1&quiet=1`。建图索引 SHA-256 `d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba`，Rig 索引 `e6dab7161a9dd2e5c09cecaa49f773c39eacfd20a7c0f397fec2e2002c7a0fa0`，留出索引 `f5bae12c617ef7e9d64142a470ebad7d54cfba3fc9a8998f60bd7d78dd5cbdea`，E 复跑的 D Web 索引 `49ccc78fc3e6b9ff4b649f0590ef4cb53af67b6d2deb855cfc089c1344cf9fc6`，末块 SPZ `5dfd9fa29fa37d06864e92931e39e4c1882bcf1d376bae9b063bad237b7c2f1c`。
+Viewer 入口为 `http://127.0.0.1:18858/sync?live=1&quiet=1&anchor=vehicle&dpr=.25`。建图索引 SHA-256 `d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba`，Rig 索引 `e6dab7161a9dd2e5c09cecaa49f773c39eacfd20a7c0f397fec2e2002c7a0fa0`，留出索引 `f5bae12c617ef7e9d64142a470ebad7d54cfba3fc9a8998f60bd7d78dd5cbdea`，E 复跑的 D Web 索引 `49ccc78fc3e6b9ff4b649f0590ef4cb53af67b6d2deb855cfc089c1344cf9fc6`，末块 SPZ `5dfd9fa29fa37d06864e92931e39e4c1882bcf1d376bae9b063bad237b7c2f1c`。
 
 直接用该 D 版本的 `session_replay` 返回 `ValueError: observation precedes session origin`。首个激光扫描比相机时钟原点早 10.615950 ms。交接命令只在临时数据包里把会话原点移到首批最早测量，保留原传感器时刻、位姿及素材。原始和派生媒体在私有目录生成。KITTI 数据使用 CC BY-NC-SA 3.0 及官方条件。[KITTI 官方数据与条款](https://www.cvlibs.net/datasets/kitti/)

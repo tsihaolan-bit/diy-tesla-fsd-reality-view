@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/diy-e-r5-road/D/cfsd/geometry/session_replay.py", line 53, in <module>
+    replay(**vars(p.parse_args()))
+  File "/workspace/scratch/diy-e-r5-road/D/cfsd/geometry/session_replay.py", line 35, in replay
+    row = apply(out, path, voxel=voxel, samples=samples, points=points)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/diy-e-r5-road/D/cfsd/geometry/session.py", line 307, in apply
+    check(
+  File "/workspace/scratch/diy-e-r5-road/D/cfsd/geometry/inputs.py", line 17, in check
+    raise ValueError(message)
+ValueError: observation precedes session origin

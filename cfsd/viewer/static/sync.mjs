@@ -19,6 +19,7 @@ const labels = { follow: "跟随", side: "侧视", bev: "俯视" };
 const settings = new URLSearchParams(location.search);
 const live = settings.get("live") === "1";
 const quiet = settings.get("quiet") === "1";
+const specifiedAnchor = settings.get("anchor");
 const received = new Map();
 const httpStages = new Map();
 const MAX_EVENTS = 2048;
@@ -32,6 +33,7 @@ let playbackGeneration = 0;
 let liveState, realtime = true, loadingHead = false, transportLost = false;
 let finalReady = false;
 let reviewsEnabled = false, reviewPanel = null, reviewMode = "off";
+let cameraAnchor = false;
 const generatedTimeout = Number(settings.get("generated_timeout_ms") ?? 2000);
 const generated = generatedReview({ emit, timeoutMs: Number.isFinite(generatedTimeout) ?
   Math.max(100, Math.min(15000, generatedTimeout)) : 2000 });
@@ -77,7 +79,7 @@ async function prepareGeometry(geometry, isCurrent) {
       d: `/bundles/${geometry.bundle}`, car: "0", traffic: "0", play: "0",
       ground: "0", scope: "cutoff", view: presets[view], dpr: String(dpr),
     });
-    if (replay.source.legacy_source === "public_dataset" || settings.get("anchor") === "camera") args.set("anchor", "camera");
+    if (cameraAnchor) args.set("anchor", "camera");
     if (quiet) args.set("quiet", "1");
     frame.src = `/render/viewer3d.html?${args}`;
     $("geometry").append(frame);
@@ -181,9 +183,11 @@ function updateReview() {
 
 async function recordGeometry(slot, selection, previous, isCurrent) {
   const deadline = performance.now() + 12000;
+  const canProbe = () => isCurrent() && slot === active;
   await afterPaint();
-  while (isCurrent() && slot === active && performance.now() < deadline) {
-    const pixels = slot.bridge.probeGeometry();
+  while (canProbe() && performance.now() < deadline) {
+    const pixels = await slot.bridge.probeGeometry(canProbe, deadline);
+    if (!canProbe()) return;
     if (pixels) {
       const rendered = slot.bridge.info();
       if (live && (rendered.snapshot !== selection.geometry_id ||
@@ -215,7 +219,7 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
     // Let the software renderer's asynchronous sort finish between readbacks.
     await wait(180);
   }
-  if (isCurrent() && slot === active) {
+  if (canProbe()) {
     emit("geometry_unproven", selection);
     $("status").textContent = "该视角未检测到可见几何像素";
   }
@@ -267,6 +271,18 @@ async function select(next, { forceProbe = false, inputAt = null, supersedable =
     if (generation === revision && superseded()) emit("geometry_superseded", selection);
     return false;
   }
+  const error = geometryError ?? imageError;
+  if (error && live && current) {
+    index = replay.ticks.findIndex((item) => item.cutoff_ns === current.cutoff_ns);
+    if (index < 0) index = current.index;
+    $("timeline").value = index;
+    $("status").textContent = error.message;
+    emit("asset_error", { ...selection, stages, error: error.message });
+    return false;
+  }
+  const displayIndex = replay.ticks.findIndex((item) => item.cutoff_ns === selection.cutoff_ns);
+  if (displayIndex >= 0) selection.index = index = displayIndex;
+  $("timeline").value = index;
   const previous = current;
   const changed = showGeometry(slot, geometry, orientation);
   $("original").querySelector("img")?.remove();
@@ -286,10 +302,9 @@ async function select(next, { forceProbe = false, inputAt = null, supersedable =
   current = { ...selection, original_decoded: Boolean(image), geometry_active: Boolean(slot) };
   updateReview();
   generated.select(current);
-  const error = geometryError ?? imageError;
   $("status").textContent = error ? error.message : "已显示所选回放时刻";
-  if (error) emit("asset_error", { ...current, error: error.message });
-  else emit("selection_committed", current);
+  if (error) emit("asset_error", { ...current, stages, error: error.message });
+  else emit("selection_committed", { ...current, stages });
   if (slot && (changed || forceProbe || !drawn.get(selection.geometry_id)?.[orientation])) {
     await recordGeometry(slot, { ...selection, stages }, previous, isCurrent);
   }
@@ -395,6 +410,8 @@ window.diySyncReplay = {
 function setReplay(scene, timing) {
   const initial = !replay;
   replay = scene.sensor_replay;
+  cameraAnchor = specifiedAnchor === "camera" ||
+    (specifiedAnchor !== "vehicle" && replay.source.legacy_source === "public_dataset");
   generated.catalog(scene);
   const at = performance.now();
   for (const geometry of scene.snapshots) {
@@ -412,7 +429,7 @@ function setReplay(scene, timing) {
   $("source").textContent = [replay.recording_id, replay.source.nature, replay.source.acquisition,
     replay.source.container, replay.input_sha256].filter(Boolean).join(" · ");
   if (replay.source.legacy_source === "public_dataset") {
-    $("source").textContent += " · 相机坐标标记";
+    $("source").textContent += cameraAnchor ? " · 相机坐标标记" : " · 车体视角";
     if (replay.source.container === "redwood_rgbd_zip") {
       $("source").textContent += " · 10 Hz 演示时钟";
       $("captured-label").textContent = "演示时刻（原采集时间未知）";
@@ -454,7 +471,11 @@ async function followHead() {
       const first = !current && replay.ticks.findIndex((tick) => tick.geometry_id);
       const target = Number.isInteger(first) && first >= 0 ? first : replay.ticks.length - 1;
       const tick = replay.ticks[target];
-      if (current?.cutoff_ns === tick.cutoff_ns && current.geometry_id === tick.geometry_id) break;
+      const camera = $("camera").value;
+      if (current?.cutoff_ns === tick.cutoff_ns && current.geometry_id === tick.geometry_id &&
+          current.sensor_id === camera &&
+          (!tick.geometry_id || current.geometry_active) &&
+          (!tick.originals[camera] || current.original_decoded)) break;
       if (!await select(target, { supersedable: quiet && firstPaint }) &&
           (!quiet || replay.ticks.at(-1).geometry_id === tick.geometry_id)) break;
     }
@@ -499,7 +520,7 @@ async function poll() {
       // Accepted media and history remain stable across producer generations.
       liveState = state;
       if (changed && state.scene) {
-        const chosen = current?.cutoff_ns;
+        const chosen = replay?.ticks[index]?.cutoff_ns ?? current?.cutoff_ns;
         setReplay(state.scene, { request_started_ms: requested, http_headers_ms: headers, http_parsed_ms: parsed });
         if (!realtime && chosen) {
           const historical = replay.ticks.findIndex((tick) => tick.cutoff_ns === chosen);

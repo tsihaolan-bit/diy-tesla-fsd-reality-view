@@ -118,32 +118,65 @@ if (qs.get("scope") === "cutoff") pathOn = false;
 const gl = renderer.getContext();
 const rendererDebug = gl.getExtension("WEBGL_debug_renderer_info");
 
-// Compare the displayed framebuffer with the same view without Spark. A decoded
-// file, a render call, or Spark's padded active count alone cannot prove pixels.
-function probeGeometry() {
-  if (!dbg.ready || tween || !spark.visible || !spark.activeSplats || gl.isContextLost()) return null;
-  const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
-  if (!width || !height) return null;
-  const without = new Uint8Array(width * height * 4);
-  const withGeometry = new Uint8Array(without.length);
+function capturePixels(width, height, size) {
+  gl.bufferData(gl.PIXEL_PACK_BUFFER, size * 2, gl.STREAM_READ);
   try {
     spark.visible = false;
     renderer.render(scene, camera);
-    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, without);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, 0);
   } finally {
     spark.visible = true;
     renderer.render(scene, camera);
   }
-  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, withGeometry);
+  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, size);
+}
+
+// Read both views after the graphics queue completes so proof cannot block
+// index polling or a user selecting a different timestamp.
+async function probeGeometry(isCurrent, deadline) {
+  if (!dbg.ready || tween || !spark.visible || !spark.activeSplats || gl.isContextLost()) return null;
+  const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+  if (!width || !height) return null;
+  const size = width * height * 4;
+  const eye = camera.position.toArray();
+  const readbackStarted = parentTime();
+  const buffer = gl.createBuffer();
+  if (!buffer) return null;
+  let fence;
+  const pixels = new Uint8Array(size * 2);
+  try {
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, buffer);
+    capturePixels(width, height, size);
+    fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    if (!fence) return null;
+    gl.flush();
+    while (isCurrent() && parentTime() < deadline && !gl.isContextLost()) {
+      const status = gl.clientWaitSync(fence, 0, 0);
+      if (status === gl.WAIT_FAILED) return null;
+      if (status === gl.TIMEOUT_EXPIRED) {
+        await new Promise((resolve) => setTimeout(resolve, 35));
+        continue;
+      }
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, buffer);
+      gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, pixels);
+      break;
+    }
+  } finally {
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    if (fence) gl.deleteSync(fence);
+    gl.deleteBuffer(buffer);
+  }
+  if (!isCurrent()) return null;
   let changed = 0;
-  for (let offset = 0; offset < without.length; offset += 4) {
-    if (Math.abs(without[offset] - withGeometry[offset]) > 1 ||
-        Math.abs(without[offset + 1] - withGeometry[offset + 1]) > 1 ||
-        Math.abs(without[offset + 2] - withGeometry[offset + 2]) > 1) changed++;
+  for (let offset = 0; offset < size; offset += 4) {
+    if (Math.abs(pixels[offset] - pixels[size + offset]) > 1 ||
+        Math.abs(pixels[offset + 1] - pixels[size + offset + 1]) > 1 ||
+        Math.abs(pixels[offset + 2] - pixels[size + offset + 2]) > 1) changed++;
   }
   if (!changed) return null;
   return { changed_pixels: changed, width, height, static_splats: dbg.nStatic,
-    eye: camera.position.toArray(), camera: dbg.observerCamera,
+    eye, camera: dbg.observerCamera, readback_ms: parentTime() - readbackStarted,
     renderer: rendererDebug ? gl.getParameter(rendererDebug.UNMASKED_RENDERER_WEBGL) : null };
 }
 

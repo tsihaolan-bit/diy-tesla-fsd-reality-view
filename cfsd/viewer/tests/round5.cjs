@@ -45,11 +45,11 @@ async function calibrate(page) {
   return samples.sort((a, b) => a.uncertainty_ms - b.uncertainty_ms)[0];
 }
 
-async function drawn(page, type, expected = {}, offset = 0) {
+async function drawn(page, type, expected = {}, offset = 0, timeout = 75000) {
   const handle = await page.waitForFunction(({ type, expected, offset }) =>
     window.diySyncReplay?.events().slice(offset).find((e) => e.type === type &&
       Object.entries(expected).every(([key, value]) => e[key] === value)),
-  { type, expected, offset }, { timeout: 75000 });
+  { type, expected, offset }, { timeout });
   const proof = await handle.jsonValue();
   await handle.dispose();
   assert(proof.changed_pixels > 0);
@@ -176,12 +176,26 @@ async function main() {
     const producer = finished.then(() => null, (error) => error);
     const first = await Promise.race([drawn(page, "geometry_first_paint"), producer.then((error) =>
       error ? Promise.reject(error) : new Promise(() => {}))]);
+    let pausedWhileReceiving = null;
+    if (process.env.DIY_R5_HOLD_DURING_FEED === "1") {
+      await page.locator("#live-mode").click();
+      const held = await current(page);
+      const status = () => page.evaluate(() => window.diySyncReplay.liveStatus());
+      const before = await status();
+      assert(!before.realtime);
+      await page.waitForFunction((sequence) => window.diySyncReplay.liveStatus().sequence > sequence, before.sequence);
+      assert.deepEqual(await current(page), held);
+      pausedWhileReceiving = { held, before, after: await status() };
+      await page.locator("#live-mode").click();
+    }
     const error = await producer;
     if (error) throw error;
-    const final = await drawn(page, "view_drawn", { geometry_cutoff_ns: process.env.DIY_R5_FINAL, view: "follow" });
+    const final = await drawn(page, "view_drawn", { geometry_cutoff_ns: process.env.DIY_R5_FINAL, view: "follow" },
+      0, Number(process.env.DIY_R5_FINAL_TIMEOUT_MS || 75000));
     assert.equal((await current(page)).geometry_id, final.geometry_id);
     const samples = (await readFile(trace, "utf8")).trim().split("\n").map(JSON.parse);
-    const base = { delay, quiet, clock, first, final, ...measurements(clock, samples, await events(page)) };
+    const base = { delay, quiet, clock, first, final, paused_while_receiving: pausedWhileReceiving,
+      ...measurements(clock, samples, await events(page)) };
     await writeFile(join(root, "timing.json"), JSON.stringify(base, null, 2) + "\n");
     if (process.env.DIY_R5_MEASURE_ONLY === "1") {
       assert.deepEqual(external, []);
@@ -208,6 +222,16 @@ async function main() {
       assert.equal(history.ready.frame_id, held.frame_id);
       assert.equal(history.ready.cutoff_ns, held.cutoff_ns);
     }
+    let resumed = null;
+    if (process.env.DIY_R5_RESUME === "1") {
+      const offset = (await events(page)).length;
+      await page.locator("[data-view=follow]").click();
+      await drawn(page, "view_drawn", { geometry_id: first.geometry_id, view: "follow" }, offset);
+      const resumeOffset = (await events(page)).length;
+      await page.locator("#live-mode").click();
+      resumed = await drawn(page, "view_drawn", { geometry_id: final.geometry_id, frame_id: final.frame_id,
+        view: "follow" }, resumeOffset);
+    }
     const historyWallMs = history.ready ? history.ready.elapsed_ms - history.ready.view_input_elapsed_ms : null;
     const viewState = await page.evaluate(() => window.diySyncReplay.liveStatus());
     assert(viewState.renderer_cache <= 2);
@@ -216,7 +240,7 @@ async function main() {
     const renderEvents = await events(page);
     const summary = { ...base,
       end_clock: await calibrate(page), historical_input_to_pixel_ms: historyWallMs,
-      ready, final_switch_attempts: attempts, historical_switch: history, cache: viewState };
+      ready, final_switch_attempts: attempts, historical_switch: history, resumed, cache: viewState };
     await writeFile(join(root, "result.json"), JSON.stringify({ ...summary, events: renderEvents }, null, 2) + "\n");
     console.log(JSON.stringify({ ...summary, first: first.elapsed_ms, final: final.elapsed_ms, ready: ready?.elapsed_ms }));
   } catch (error) {
