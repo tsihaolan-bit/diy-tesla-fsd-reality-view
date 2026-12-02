@@ -4,6 +4,45 @@
   "raw_manifest": "b03787c814552d4cebf7124bdf398f32409e5ea95675ef5316318a523aedb6f7",
   "demo_manifest": "2f311b5d69ce66cd7203f3e630101807acdaf3df461f44cb03566610eff6c49c",
   "recorded_unique_epochs": 9,
+  "gif_sha": "a413791154c19b0d3f6955bee658f7690b5f6bbd11fb8c954e28a1635968ad6e",
+  "decoded_gif": [
+    {
+      "rgba_sha": "cd46fd5d6d8c1206e0459403ac004dbc8e6772534d1afa1008a276cb1424e452",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "f5f6ed49210aba254d56f3dd13a3749cc365a80c553863028467d0743c5799dd",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "3b2fbff4f72ebc146155bf8d728f59cbd8f5761a1aff26f0389a2e800481566e",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "20e45b084cc3dad69e7496ab29097f338a10854caa07e888ba281e28a658e8ad",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "72eab0bb4facebcd81ef3629978de4852e174bb6dc3896c4c41dfd40bca94cba",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "05899df2c261b40ac7ec819716476a0ba64667173b6d106b57b291be9da737e7",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "40e486fdd90aa5069283166b05972d874dce9708f5a6fd4912b2dc6a23a40409",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "e37d1032cdac055e6b9b9b8bd7c0d8226ebe81ddebe9a0fafd14d0edef5bf4ac",
+      "duration_ms": 650
+    },
+    {
+      "rgba_sha": "d0731dd7fb3f8218498ca8f5fdf278bc218c8bc0f07441bde80f68f66e6099e5",
+      "duration_ms": 650
+    }
+  ],
   "source_association_m": 0.15,
   "rows": [
     {
@@ -45,6 +84,11 @@
           "regions": {
             "all": {
               "measured": 19880,
+              "common_pairs": 10221,
+              "common_mae_m": [
+                0.0013164663909450232,
+                0.0013164663909450232
+              ],
               "before": {
                 "supported": 12883,
                 "paired": 10221,
@@ -61,6 +105,11 @@
             },
             "van": {
               "measured": 415,
+              "common_pairs": 278,
+              "common_mae_m": [
+                0.0007455132690573765,
+                0.0007455132690573765
+              ],
               "before": {
                 "supported": 337,
                 "paired": 278,
@@ -77,6 +126,11 @@
             },
             "lane": {
               "measured": 934,
+              "common_pairs": 172,
+              "common_mae_m": [
+                0.004266016566215113,
+                0.004266016566215113
+              ],
               "before": {
                 "supported": 331,
                 "paired": 172,
@@ -93,6 +147,11 @@
             },
             "wall_or_fence": {
               "measured": 681,
+              "common_pairs": 675,
+              "common_mae_m": [
+                0.0006325698839935756,
+                0.0006325698839935756
+              ],
               "before": {
                 "supported": 676,
                 "paired": 675,
@@ -109,6 +168,11 @@
             },
             "forecourt_cars_frame0_only": {
               "measured": 143,
+              "common_pairs": 138,
+              "common_mae_m": [
+                0.0006765617880021746,
+                0.0006765617880021746
+              ],
               "before": {
                 "supported": 140,
                 "paired": 138,
@@ -131,6 +195,11 @@
           "regions": {
             "all": {
               "measured": 19914,
+              "common_pairs": 758,
+              "common_mae_m": [
+                2.1579529587510256,
+                2.1579529587510256
+              ],
               "before": {
                 "supported": 8499,
                 "paired": 758,
@@ -147,6 +216,11 @@
             },
             "van": {
               "measured": 427,
+              "common_pairs": 18,
+              "common_mae_m": [
+                8.820504220577059,
+                8.820504220577059
+              ],
               "before": {
                 "supported": 249,
                 "paired": 18,
@@ -163,6 +237,11 @@
             },
             "lane": {
               "measured": 932,
+              "common_pairs": 18,
+              "common_mae_m": [
+                0.06941826660768743,
+                0.06941826660768743
+              ],
               "before": {
                 "supported": 195,
                 "paired": 18,
@@ -179,6 +258,11 @@
             },
             "wall_or_fence": {
               "measured": 717,
+              "common_pairs": 45,
+              "common_mae_m": [
+                0.9368896823980416,
+                0.9368896823980416
+              ],
               "before": {
                 "supported": 550,
                 "paired": 45,
@@ -356,6 +440,11 @@
           "regions": {
             "all": {
               "measured": 20207,
+              "common_pairs": 4761,
+              "common_mae_m": [
+                0.4277296143690783,
+                0.32587069419285747
+              ],
               "before": {
                 "supported": 27139,
                 "paired": 4897,
@@ -372,6 +461,11 @@
             },
             "van": {
               "measured": 423,
+              "common_pairs": 208,
+              "common_mae_m": [
+                3.3841477164576426,
+                2.2532977574330397
+              ],
               "before": {
                 "supported": 1314,
                 "paired": 243,
@@ -388,6 +482,11 @@
             },
             "lane": {
               "measured": 934,
+              "common_pairs": 176,
+              "common_mae_m": [
+                0.11626383667963411,
+                0.055879485383447385
+              ],
               "before": {
                 "supported": 1165,
                 "paired": 176,
@@ -404,6 +503,11 @@
             },
             "wall_or_fence": {
               "measured": 905,
+              "common_pairs": 0,
+              "common_mae_m": [
+                null,
+                null
+              ],
               "before": {
                 "supported": 0,
                 "paired": 0,
@@ -426,6 +530,11 @@
           "regions": {
             "all": {
               "measured": 20297,
+              "common_pairs": 878,
+              "common_mae_m": [
+                1.4982467092373866,
+                1.4875029616324082
+              ],
               "before": {
                 "supported": 14177,
                 "paired": 1004,
@@ -442,6 +551,11 @@
             },
             "van": {
               "measured": 432,
+              "common_pairs": 40,
+              "common_mae_m": [
+                12.179554838392239,
+                11.978879313552532
+              ],
               "before": {
                 "supported": 671,
                 "paired": 50,
@@ -458,6 +572,11 @@
             },
             "lane": {
               "measured": 929,
+              "common_pairs": 39,
+              "common_mae_m": [
+                0.17567603492810846,
+                0.17567603492810846
+              ],
               "before": {
                 "supported": 800,
                 "paired": 40,
@@ -474,6 +593,11 @@
             },
             "wall_or_fence": {
               "measured": 859,
+              "common_pairs": 0,
+              "common_mae_m": [
+                null,
+                null
+              ],
               "before": {
                 "supported": 3,
                 "paired": 0,
@@ -771,6 +895,11 @@
           "regions": {
             "all": {
               "measured": 20361,
+              "common_pairs": 5627,
+              "common_mae_m": [
+                0.249390142007902,
+                0.17403101521082473
+              ],
               "before": {
                 "supported": 22417,
                 "paired": 5759,
@@ -787,6 +916,11 @@
             },
             "van": {
               "measured": 449,
+              "common_pairs": 238,
+              "common_mae_m": [
+                2.31241938387259,
+                1.6334111246172387
+              ],
               "before": {
                 "supported": 1315,
                 "paired": 266,
@@ -803,6 +937,11 @@
             },
             "lane": {
               "measured": 928,
+              "common_pairs": 197,
+              "common_mae_m": [
+                0.032471992217015314,
+                0.032471992217015314
+              ],
               "before": {
                 "supported": 1117,
                 "paired": 198,
@@ -819,6 +958,11 @@
             },
             "wall_or_fence": {
               "measured": 847,
+              "common_pairs": 99,
+              "common_mae_m": [
+                0.0005056976426979187,
+                0.0005056976426979187
+              ],
               "before": {
                 "supported": 99,
                 "paired": 99,
@@ -841,6 +985,11 @@
           "regions": {
             "all": {
               "measured": 20336,
+              "common_pairs": 2017,
+              "common_mae_m": [
+                0.6323465134324728,
+                0.5466750735917157
+              ],
               "before": {
                 "supported": 25554,
                 "paired": 2179,
@@ -857,6 +1006,11 @@
             },
             "van": {
               "measured": 446,
+              "common_pairs": 74,
+              "common_mae_m": [
+                3.588475479496828,
+                3.325337866416227
+              ],
               "before": {
                 "supported": 1418,
                 "paired": 125,
@@ -873,6 +1027,11 @@
             },
             "lane": {
               "measured": 933,
+              "common_pairs": 100,
+              "common_mae_m": [
+                0.08781169504566771,
+                0.08781169504566771
+              ],
               "before": {
                 "supported": 1240,
                 "paired": 101,
@@ -889,6 +1048,11 @@
             },
             "wall_or_fence": {
               "measured": 852,
+              "common_pairs": 8,
+              "common_mae_m": [
+                0.03515446739637129,
+                0.03515446739637129
+              ],
               "before": {
                 "supported": 199,
                 "paired": 8,

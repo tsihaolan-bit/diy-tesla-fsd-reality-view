@@ -16,6 +16,20 @@ def compare(before, after, out):
     images = {}
     for role, folder in (("before", before), ("after", after)):
         rows[role] = {r["label"]: r for r in read_json(folder / "audit.json")["rows"]}
+        required = {
+            "single-0",
+            "single-1",
+            "single-2",
+            "switch-0",
+            "switch-1",
+            "switch-2",
+            "history-1",
+            "resume-2",
+        }
+        if not required.issubset(rows[role]):
+            raise ValueError(
+                f"incomplete {role} browser trials: {sorted(required - rows[role].keys())}"
+            )
         images[role] = {}
         for label, r in rows[role].items():
             p = folder / (label + ".png")
@@ -53,9 +67,10 @@ def compare(before, after, out):
             a["camera_world"], b["camera_world"], atol=1e-7, rtol=0
         )
         np.testing.assert_allclose(a["projection"], b["projection"], atol=1e-8, rtol=0)
+        selected = b["selected"] if "selected" in b else b["current"]
         if (a["selected"]["cutoff_ns"], a["selected"]["frame_id"], a["ego_pose"]) != (
-            b["current"]["cutoff_ns"],
-            b["current"]["frame_id"],
+            selected["cutoff_ns"],
+            selected["frame_id"],
             b["ego_pose"],
         ):
             raise ValueError("before/after clocks or original differ")
@@ -108,11 +123,17 @@ def compare(before, after, out):
             fill="#272727",
         )
         page.save(out / (name + ".png"))
+        static_only = after / (name + "-static.png")
+        vehicle_pixels = None
+        if static_only.exists():
+            clean = np.asarray(Image.open(static_only).convert("RGB")).astype(np.int16)
+            vehicle_pixels = int((np.abs(right - clean).max(axis=2) > 2).sum())
         paired.append(
             {
-                "frame": b["current"]["frame_id"],
-                "cutoff_ns": b["current"]["cutoff_ns"],
+                "frame": selected["frame_id"],
+                "cutoff_ns": selected["cutoff_ns"],
                 "changed_pixels": int((delta > 0).sum()),
+                "vehicle_toggle_over_2": vehicle_pixels,
                 "over_2": int((delta > 2).sum()),
                 "crop_xyxy": box,
                 "before_png": a["png_sha256"],

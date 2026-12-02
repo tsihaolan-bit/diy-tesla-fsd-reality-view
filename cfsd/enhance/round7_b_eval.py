@@ -11,10 +11,18 @@ from .frames import read_json, write_json
 EVALUATION = "985a6ec3428ff6b6fbda8458833e895a2de43000f940df14b13e7b1f9379211d"
 
 
-def bind(package, out, independent=None):
+def verify_partition(package):
     if digest(package / "SHA256SUMS") != EVALUATION:
         raise ValueError("unrecognized B right-camera partition")
-    ref = read_json(package / "reference.json")
+    for line in (package / "SHA256SUMS").read_text().splitlines():
+        expected, name = line.split("  ", 1)
+        if digest(package / name) != expected:
+            raise ValueError(f"B evaluation file changed: {name}")
+    return read_json(package / "reference.json")
+
+
+def bind(package, out, independent=None):
+    ref = verify_partition(package)
     rows = []
     out.mkdir(parents=True, exist_ok=False)
     for b in ref["frames"]:

@@ -35,3 +35,9 @@ bash cfsd/enhance/round7_ghost_replay.sh /tmp/c7-side "$NODE_MODULES"
 ## KITTI Raw 0009 回归
 
 复跑 D 的 41 包 CAM02 与 fixed/high 两档（48,000/120,000）。三份静态和三份当前车辆 SPZ 均逐档匹配发布哈希。固定档末帧保留原静态文件，另有 62 点当前车辆层。独立 CAM03 第 40 帧停放车辆框两档均 0 个深度像素变化，固定档保留 989 个配对、MAE 2.365 m，高密档保留 1,425 个、MAE 3.065 m。第 20 帧杆与路缘在固定档无深度配对。9 个双重留出时刻上，把末帧两层回投所有时刻的固定档深度 MAE 为 2.7971 → 2.8038 m，高密档为 2.9284 → 2.9282 m。第 50 帧位于严格共有窗外，单列为端点诊断。B 的独立同步/运动见证程序也已在同一批原始文件实跑，输出与 B 发布项哈希一致（b5678e08bf39a27802d04afc64ea659458061b0dfafecaf6377d554d4af946bc）；两段各 41 张建图 RGB、41 份扫描，重复数均为 0。[双档 CAM03 结果](evidence/09-quality.json) · [B 见证与轨迹](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/68b23f033cb7a7f611b20634dc1c7fb1477e5c50/reports/DIY-B/round7/SIDE.md)
+
+在同一组深度配对上，04 的 4/29/49 号留出分别有 747、809、1,931 个可比较像素。首组前后 MAE 同为 2.096 m，中组从 0.576 到 0.535 m，末组从 0.505 到 0.381 m。B 的同步校验在两段均复现，04 白色前车首末移动 66.91 m，0009 停车对照的表面中心变化 0.52 m。第五轮交付的 preview.gif 在 C 本机逐帧解码，9 张 RGBA 哈希各异，每张显示 650 ms；固定截止的新页面本身就能看到多个旧车位，独立于 GIF 播放。G 原录像的 PTS、源片段、SPZ 和机位仍待核实。[逐帧 GIF 哈希](evidence/c-ablation.json) · [同步校验](evidence/sensor-replay.json)
+
+E 的最终 04 世界机位读回共 18 张，原版、分层版各 9 张。C 复验了单独加载、依次切入、回看中帧、重复中帧与恢复末帧，记录详情及未通过的早期逐像素对照见 [RESULT.md](RESULT.md#单载切换和录像归因)。[首帧同机位前后图](side/kitti04/single-0.png) · [中帧](side/kitti04/single-1.png) · [末帧](side/kitti04/single-2.png)
+
+末帧原始 framebuffer 未裁切文件也随报告发布。逐像素开关当前物体层保留同一静态地图，可用来辨认可归到当前车辆的部分。[原版](side/kitti04/last-before.png) · [修复后](side/kitti04/last-after.png) · [修复后关闭当前车辆层](side/kitti04/last-vehicle-off.png)

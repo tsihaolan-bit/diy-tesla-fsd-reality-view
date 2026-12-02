@@ -2,12 +2,13 @@
 
 import argparse
 import gzip
+import hashlib
 import itertools
 import struct
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageSequence
 from scipy.spatial import cKDTree
 
 from .d_export import digest
@@ -115,8 +116,14 @@ def compare(pred, after, ref, roi):
             "mae_m": float(np.abs(z[hit] - r[hit]).mean()) if hit.any() else None,
         }
 
+    shared = (r > 0) & (p > 0) & (a > 0)
     return {
         "measured": int((r > 0).sum()),
+        "common_pairs": int(shared.sum()),
+        "common_mae_m": [
+            float(np.abs(z[shared] - r[shared]).mean()) if shared.any() else None
+            for z in (p, a)
+        ],
         "before": one(p),
         "after": one(a),
         "changed_depth_pixels": int((p != a).sum()),
@@ -178,6 +185,19 @@ def measure(raw, export, lockfile, out):
         if digest(raw / rel) != hashes[rel]:
             raise ValueError("changed calibration/odometry")
     frames = read_json(export / "demo/frames.json")["snapshots"]
+    movie = export / "demo/preview.gif"
+    with Image.open(movie) as im:
+        rendered = [
+            {
+                "rgba_sha": hashlib.sha256(f.convert("RGBA").tobytes()).hexdigest(),
+                "duration_ms": f.info["duration"],
+            }
+            for f in ImageSequence.Iterator(im)
+        ]
+    if len(rendered) != len(frames) or len({f["rgba_sha"] for f in rendered}) != len(
+        frames
+    ):
+        raise ValueError("duplicate or missing frame in the packaged road preview")
     cutoffs = [int(f["cutoff_ns"]) for f in frames]
     if not all(b > a for a, b in itertools.pairwise(cutoffs)) or len(
         {f["source_sha256"] for f in frames}
@@ -285,6 +305,8 @@ def measure(raw, export, lockfile, out):
             "raw_manifest": digest(export / "raw-hashes.json"),
             "demo_manifest": digest(export / "demo/frames.json"),
             "recorded_unique_epochs": len(cutoffs),
+            "gif_sha": digest(movie),
+            "decoded_gif": rendered,
             "source_association_m": RADIUS,
             "rows": report,
         },

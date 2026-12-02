@@ -9,14 +9,19 @@ from cfsd.geometry.cloud import project
 from .clip_quality import camera
 from .d_export import digest
 from .frames import read_json, write_json
-from .round7_b_eval import EVALUATION
+from .round7_b_eval import EVALUATION, verify_partition
 from .round7_ghost import compare, pixel_slice, xyz_blocks
 
 
+def view(xyz, cam, truth):
+    _, v, u, z = project(xyz, cam)
+    grid = np.zeros_like(truth)
+    grid[v, u] = z
+    return grid
+
+
 def evaluate(evaluation, old, new, output):
-    if digest(evaluation / "SHA256SUMS") != EVALUATION:
-        raise ValueError("wrong independent camera partition")
-    ref = read_json(evaluation / "reference.json")
+    ref = verify_partition(evaluation)
     result = {}
     for tier, before in (("fixed", old / "cutoff-r6/live"), ("high", old / "high")):
         key = "s00040"
@@ -42,13 +47,7 @@ def evaluate(evaluation, old, new, output):
             cam["T_world_camera"] = np.linalg.solve(tf, cam["T_world_camera"])
             truth = np.load(evaluation / r["depth_path"])
 
-            def view(xyz):
-                _, v, u, z = project(xyz, cam)
-                grid = np.zeros_like(truth)
-                grid[v, u] = z
-                return grid
-
-            pre, post = view(a), view(c)
+            pre, post = view(a, cam, truth), view(c, cam, truth)
             rois = {
                 crop["id"]: crop["bounds_xyxy_exclusive"]
                 for crop in ref["crops"]

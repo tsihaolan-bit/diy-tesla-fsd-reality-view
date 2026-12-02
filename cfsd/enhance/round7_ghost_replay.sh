@@ -10,7 +10,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 CUDA_V
 d5=6713726fbb082ab544e92b2d177e1016c53b369d
 d7=9a07e49876101cbbf52f2f5ef5182085baa70940
 d71=e42156fbdf9e6289bc2487bb76687cdf4531e3c4
-e71=f0cd987f984ea52f0b6042cdc6881da372c08243
+e71=bbdc45e3f3aa69bb1c9b721215f4af021bae5dbd
 b=38f209164a8915bd48eae9975c00770b5e985218
 gdir=$(git rev-parse --absolute-git-dir)
 extract() {
@@ -47,11 +47,13 @@ audit() (
     trap 'kill "$pid" 2>/dev/null || true' EXIT
     local url="http://127.0.0.1:$port"
     for i in {1..60}; do if curl -fsS "$url/live.json" >/dev/null 2>&1; then break; fi; sleep .25; done
-    if [[ $harness == single ]]; then
-        node "$w/E/cfsd/viewer/tests/side_ghost.cjs" --url "$url" --lock "$config" --out "$w/$dest"
-    else
-        node cfsd/enhance/round7_layers.cjs "$url" "$config" "$w/$dest"
+    local maps=()
+    if [[ $harness == layers ]]; then
+        local expected
+        expected=$(python -c 'import json,sys;print(",".join(r["static_sha"] for r in json.load(open(sys.argv[1]))["layers"].values()))' "$config")
+        maps=(--maps "$expected")
     fi
+    node "$w/E/cfsd/viewer/tests/side_ghost.cjs" --url "$url" --lock "$config" "${maps[@]}" --out "$w/$dest"
 )
 audit "$r5/out/scene" 5207869000 "$lock/ghost-lock.json" before04 single
 audit "$w/d04/scene" 5207869000 "$w/layers/layers-04.json" after04 layers
