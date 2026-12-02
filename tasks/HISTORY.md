@@ -25,3 +25,7 @@
 ## 第五轮 · 云端收尾与融合准备
 
 从第四轮已审成果 `c8b81fe22e1a5e211602f05be996fa2842e7cee6` 接续。v5.0 已发布，待领取。[上一轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/06752827c68f83cefa0011836efd4bfeecf3689d/tasks/TASK.md)。
+
+## v5.1 · 单向高延时对照
+
+追加 0 与 2,000 ms 单向链路模拟和对应验收，保留第五轮进度。
