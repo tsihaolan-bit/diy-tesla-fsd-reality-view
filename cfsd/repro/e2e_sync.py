@@ -66,6 +66,24 @@ def verify_sync_original(page, case, current, catalog, b_frames, rig):
             "replay_cutoff_ns": current["cutoff_ns"]}
 
 
+def select_paired_tick(page, scene, *, latest):
+    replay = scene["sensor_replay"]
+    camera = replay["primary_camera_id"]
+    choices = [index for index, tick in enumerate(replay["ticks"])
+               if tick.get("geometry_id") and tick["originals"].get(camera) in replay["originals"]]
+    if not choices:
+        raise ValueError("E catalog exposes no shared original and geometry tick")
+    index = choices[-1] if latest else choices[0]
+    page.locator("#timeline").evaluate("""(slider, index) => {
+      slider.value = index; slider.dispatchEvent(new Event('input'));
+    }""", index)
+    wait_until(page, """target => {
+      const state = window.diySyncReplay.inspect().current;
+      return state?.index === target && state.geometry_active && state.original_decoded;
+    }""", arg=index, timeout=40)
+    return sync_state(page)["current"]
+
+
 def rig_frames(case):
     b = read_json(case / "rig/snapshot.json")
     return {frame["frame_id"]: frame for frame in b["frames"]}, read_json(case / "rig/rig.json")

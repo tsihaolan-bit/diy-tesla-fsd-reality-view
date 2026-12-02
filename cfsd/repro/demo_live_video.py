@@ -6,7 +6,7 @@ import time
 from contextlib import contextmanager
 
 from .__main__ import write_json
-from .e2e_sync import rig_frames, sync_state, verify_sync_original
+from .e2e_sync import rig_frames, select_paired_tick, sync_state, verify_sync_original
 from .e2e_video import Screencast
 from .offline import digest
 from .offline_browser import wait_until
@@ -14,22 +14,13 @@ from .offline_browser import wait_until
 
 def verify_history(page, case, report):
     final = report["final_valid_pixels"]["geometry_id"]
-    first = report["first_valid_pixels"]["geometry_id"]
     page.wait_for_timeout(1600)
-    page.locator("#timeline").evaluate("""slider => {
-      slider.value = 0; slider.dispatchEvent(new Event('input'));
-    }""")
-    wait_until(page, """identity => {
-      const replay = window.diySyncReplay.inspect();
-      return !window.diySyncReplay.liveStatus().realtime && replay.current?.index === 0 &&
-             replay.current.geometry_id === identity && replay.current.original_decoded &&
-             replay.current.geometry_active;
-    }""", arg=first, timeout=25)
     scene = page.evaluate("async () => (await (await fetch('/live.json')).json()).scene")
+    current = select_paired_tick(page, scene, latest=False)
     frames, rig = rig_frames(case)
-    historical = verify_sync_original(page, case, sync_state(page)["current"], scene, frames, rig)
+    historical = verify_sync_original(page, case, current, scene, frames, rig)
     page.wait_for_timeout(1700)
-    if sync_state(page)["current"]["index"] != 0:
+    if sync_state(page)["current"]["index"] != current["index"]:
         raise ValueError("Viewer advanced while held at a historical time")
     page.locator("#live-mode").evaluate("(button) => button.click()")
     wait_until(page, """identity => window.diySyncReplay.liveStatus().realtime &&

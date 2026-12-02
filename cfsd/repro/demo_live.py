@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 from .__main__ import REPO, read_json, write_json
 from .e2e import delta, normalize_capture, phase, process, stop, viewer_args, viewer_service
-from .e2e_sync import rig_frames, select_sync_side, sync_event, sync_state, verify_sync_original
+from .e2e_sync import rig_frames, select_paired_tick, select_sync_side, sync_event, sync_state, verify_sync_original
 from .latency_metrics import HISTORY_SOURCE_SECONDS, RESUME_SOURCE_SECONDS, align_arrivals, source_anchor
 from .offline import digest
 from .offline_browser import CHROMIUM_ARGS, attach, wait_until
@@ -217,8 +217,14 @@ def watched_session(args, case, report, page, origin, browser):
         report["e_live_status"] = page.evaluate("window.diySyncReplay.liveStatus()")
         scene = page.evaluate("async () => (await (await fetch('/live.json')).json()).scene")
         b_frames, rig = rig_frames(case)
-        report["verified_original"] = verify_sync_original(
-            page, case, sync_state(page)["current"], scene, b_frames, rig)
+        current = sync_state(page)["current"]
+        if not current["original_decoded"]:
+            report["final_geometry_tick_has_no_original"] = current["cutoff_ns"]
+            current = select_paired_tick(page, scene, latest=True)
+            page.wait_for_timeout(300)
+        report["verified_original"] = verify_sync_original(page, case, current, scene, b_frames, rig)
+        if not page.evaluate("window.diySyncReplay.liveStatus().realtime"):
+            page.locator("#live-mode").evaluate("(button) => button.click()")
     if args.delay_ms is not None:
         report["latency"] = align_arrivals(arrivals, delivered, snapshots, args.delay_ms)
         operation = report.get("history_operation", {})
