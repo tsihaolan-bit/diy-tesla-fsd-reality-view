@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 import hashlib
+import heapq
 import json
 import math
 from pathlib import Path
@@ -18,7 +19,7 @@ from .rig import FLU_FROM_RDF
 
 
 CASES = ("normal", "missing-front", "pause-resume", "network-faults")
-MEDIA = ("rgb_path", "depth_path", "lidar_path")
+MEDIA = ("rgb_path", "depth_path", "lidar_path", "support_path")
 
 
 @dataclass(frozen=True)
@@ -51,14 +52,16 @@ def _input(source):
         require(_sha((source / metadata).read_bytes()) == assets.get(metadata),
                 f"Source checksum mismatch: {metadata}")
     groups = defaultdict(list)
-    for row in rows:
+    grouping = capture.get("replay_grouping", "fixed_10hz")
+    require(grouping in {"fixed_10hz", "individual"}, "Unknown replay grouping")
+    for index, row in enumerate(rows):
         stamp = int(row["timestamp_ns"])
         require(row["frame_id"] not in stamps, "Duplicate source frame ID")
         stamps[row["frame_id"]] = stamp
         sensor_times = [int_ns(row[key], key) for key in ("depth_timestamp_ns", "lidar_timestamp_ns")
                         if row.get(key) is not None]
         ready = max(stamp, *sensor_times) if sensor_times else stamp
-        group = (stamp - first) // PERIOD_NS
+        group = index if grouping == "individual" else (stamp - first) // PERIOD_NS
         require(not any(peer["camera_id"] == row["camera_id"] for _, peer in groups[group]),
                 f"More than one exposure per camera in 10 Hz slot {group}")
         c2w = pose(row["T_world_ego"], "T_world_ego") @ mounts[row["camera_id"]]
@@ -130,86 +133,135 @@ def _wait_until(deadline):
         time.sleep(remaining / 1e9)
 
 
-def replay(source, output, case, rate=1.0):
+def _copy_media(source, staged, frames, asset_index):
+    hashes = {}
+    for frame in frames:
+        for key in MEDIA:
+            relative = frame.get(key)
+            if relative is not None and relative not in hashes:
+                data = source_file(source, relative).read_bytes()
+                digest = _sha(data)
+                require(digest == asset_index.get(relative), f"Source checksum mismatch: {relative}")
+                path = staged / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+                hashes[relative] = digest
+    return hashes
+
+
+def _stage(source, staged, asset_index, slot, frames, capture, calibration, header, local_from_source,
+           geometry_sequences, keyframes):
+    staged.mkdir()
+    hashes = _copy_media(source, staged, frames, asset_index)
+    segment = {**capture, "snapshot_id": f"{capture['snapshot_id']}-slot-{slot.sequence}",
+               "observation_cutoff_ns": str(slot.ready_ns), "frames": frames, "view_requests": []}
+    write_json(staged / "capture.json", segment)
+    write_json(staged / "calibration.json", calibration)
+    hashes.update({item: _sha((staged / item).read_bytes()) for item in ("capture.json", "calibration.json")})
+    geometry = [frame for frame in frames if frame.get("depth_path")]
+    packet = None
+    if geometry:
+        packet = "packet.json"
+        write_json(staged / packet, _d_packet(header, local_from_source, calibration["cameras"], geometry,
+                                            hashes, geometry_sequences[slot.sequence], slot.sequence in keyframes))
+        hashes[packet] = _sha((staged / packet).read_bytes())
+    return {
+        "chunk_id": f"slot-{slot.sequence:06d}", "capture_sequence": slot.sequence,
+        "capture_ready_ns": str(slot.ready_ns), "capture_clock_domain": capture["clock_domain"],
+        "source_frame_ids": [row["frame_id"] for row in frames],
+        "primary_missing": not any(row["camera_id"] == header["front_camera_id"] for row in frames),
+        "assets_sha256": hashes, "d_geometry_packet": packet,
+    }
+
+
+def _record(stream, row):
+    stream.write(json.dumps(row) + "\n")
+
+
+def _transport(schedule, root, output, sends, receipts, start, rate, delay_ns, make_chunk):
+    events = iter(enumerate(schedule))
+    sending = next(events, None)
+    queue = []
+    received_count = 0
+    peak_in_flight = 0
+    while sending is not None or queue:
+        send_due = start + math.ceil(sending[1][0] / rate) if sending is not None else None
+        if queue and (send_due is None or queue[0][0] <= send_due):
+            arrival, _, path, chunk, event = heapq.heappop(queue)
+            _wait_until(arrival)
+            name = f"chunk-{received_count:06d}"
+            write_json(path / "chunk.json", {**chunk, "delivery_sequence": received_count})
+            digest = _sha((path / "chunk.json").read_bytes())
+            path.rename(output / name)
+            received, wall = time.monotonic_ns(), time.time_ns()
+            _record(receipts, {**event, "path": f"{name}/chunk.json", "chunk_sha256": digest,
+                               "delivery_sequence": received_count, "scheduled_monotonic_ns": str(arrival),
+                               "received_monotonic_ns": str(received), "received_wall_ns": str(wall),
+                               "send_to_receive_ns": str(received - int(event["sent_monotonic_ns"]))})
+            received_count += 1
+            continue
+        sequence, (_, slot, frames, duplicate) = sending
+        _wait_until(send_due)
+        path = root / f"send-{sequence:06d}"
+        chunk = make_chunk(path, slot, frames)
+        chunk["duplicate"] = duplicate
+        sent = time.monotonic_ns()
+        arrival = sent + delay_ns
+        event = {key: chunk[key] for key in ("chunk_id", "capture_sequence", "capture_ready_ns", "source_frame_ids")}
+        event.update(send_sequence=sequence, scheduled_send_monotonic_ns=str(send_due), sent_monotonic_ns=str(sent),
+                     planned_arrival_monotonic_ns=str(arrival))
+        _record(sends, event)
+        heapq.heappush(queue, (arrival, sequence, path, chunk, event))
+        peak_in_flight = max(peak_in_flight, len(queue))
+        sending = next(events, None)
+    return received_count, peak_in_flight
+
+
+def replay(source, output, case, rate=1.0, one_way_delay_ms=0):
     source, output = Path(source).resolve(), Path(output).resolve()
     require(not output.exists() and not output.is_relative_to(source)
             and not source.is_relative_to(output), "Choose a new feed outside the private source")
     require(case in CASES and math.isfinite(rate) and rate > 0, "Invalid replay case or rate")
+    require(type(one_way_delay_ms) is int and 0 <= one_way_delay_ms <= 3_600_000,
+            "One-way delay must be a nonnegative integer of at most 3600000 ms")
+    delay_ns = one_way_delay_ms * 1_000_000
     capture, calibration, first, slots, asset_index = _input(source)
     primary = calibration["camera_order"][0]
     schedule = sorted(_schedule(slots, first, primary, case), key=lambda item: item[0])
-    available = {slot.sequence for _, slot, frames, _ in schedule if any(row.get("depth_path") for row in frames)}
-    geometry_sequences = {slot: sequence for sequence, slot in enumerate(sorted(available))}
+    available = sorted({slot.sequence for _, slot, frames, _ in schedule
+                        if any(row.get("depth_path") for row in frames)})
+    geometry_sequences = {slot: sequence for sequence, slot in enumerate(available)}
+    keyframes = {49, 124, 136, 179, 182}
+    if available:
+        keyframes.update((available[0], available[-1]))
     header, local_from_source = _d_header(capture, calibration, first, primary, slots[0].frames[0])
+
+    def make_chunk(path, slot, frames):
+        return _stage(source, path, asset_index, slot, frames, capture, calibration, header, local_from_source,
+                      geometry_sequences, keyframes)
+
     output.mkdir(parents=True)
-    events_path = output / "receipts.jsonl"
-    complete = 0
+    send_path, receipt_path = (output / name for name in ("sends.jsonl", "receipts.jsonl"))
     with TemporaryDirectory(prefix=".replay-staging-", dir=output.parent) as tmp, \
-            events_path.open("x", encoding="utf-8", buffering=1) as log:
+            send_path.open("x", encoding="utf-8", buffering=1) as sends, \
+            receipt_path.open("x", encoding="utf-8", buffering=1) as receipts:
         start = time.monotonic_ns()
         write_json(output / "feed.json", {
             "schema_version": "1.0", "case": case, "rate": rate, "primary_camera_id": primary,
-            "capture_clock_domain": capture["clock_domain"], "first_capture_ns": str(first),
-            "replay_start_monotonic_ns": str(start), "publish_clock_domain": "same_host_monotonic_ns",
-            "publish_wall_clock_domain": "unix_epoch_ns", "receipt_log": "receipts.jsonl",
+            "one_way_delay_ns": str(delay_ns), "capture_clock_domain": capture["clock_domain"],
+            "first_capture_ns": str(first), "replay_start_monotonic_ns": str(start),
+            "publish_clock_domain": "same_host_monotonic_ns", "publish_wall_clock_domain": "unix_epoch_ns",
+            "send_log": "sends.jsonl", "receipt_log": "receipts.jsonl",
         })
-        for delivery, (due, slot, frames, duplicate) in enumerate(schedule):
-            deadline = start + math.ceil(due / rate)
-            _wait_until(deadline)
-            name = f"chunk-{delivery:06d}"
-            staged = Path(tmp) / name
-            staged.mkdir()
-            hashes = {}
-            for frame in frames:
-                for key in MEDIA:
-                    relative = frame.get(key)
-                    if relative is not None and relative not in hashes:
-                        data = source_file(source, relative).read_bytes()
-                        digest = _sha(data)
-                        require(digest == asset_index.get(relative), f"Source checksum mismatch: {relative}")
-                        path = staged / relative
-                        path.parent.mkdir(parents=True, exist_ok=True)
-                        path.write_bytes(data)
-                        hashes[relative] = digest
-            segment = {**capture, "snapshot_id": f"{capture['snapshot_id']}-slot-{slot.sequence}",
-                       "observation_cutoff_ns": str(slot.ready_ns), "frames": frames,
-                       "view_requests": []}
-            write_json(staged / "capture.json", segment)
-            write_json(staged / "calibration.json", calibration)
-            hashes.update({item: _sha((staged / item).read_bytes())
-                           for item in ("capture.json", "calibration.json")})
-            geometry = [frame for frame in frames if frame.get("depth_path")]
-            packet = None
-            if geometry:
-                packet = "packet.json"
-                keyframe = slot.sequence in {min(available), max(available), 49, 124, 136, 179, 182}
-                write_json(staged / packet, _d_packet(header, local_from_source, calibration["cameras"],
-                                                    geometry, hashes, geometry_sequences[slot.sequence], keyframe))
-                hashes[packet] = _sha((staged / packet).read_bytes())
-            write_json(staged / "chunk.json", {
-                "chunk_id": f"slot-{slot.sequence:06d}", "capture_sequence": slot.sequence,
-                "delivery_sequence": delivery, "duplicate": duplicate, "capture_clock_domain": capture["clock_domain"],
-                "capture_ready_ns": str(slot.ready_ns), "source_frame_ids": [row["frame_id"] for row in frames],
-                "primary_missing": not any(row["camera_id"] == primary for row in frames),
-                "assets_sha256": hashes, "d_geometry_packet": packet,
-            })
-            digest = _sha((staged / "chunk.json").read_bytes())
-            staged.rename(output / name)
-            received, wall = time.monotonic_ns(), time.time_ns()
-            log.write(json.dumps({
-                "path": f"{name}/chunk.json", "chunk_sha256": digest,
-                "capture_sequence": slot.sequence, "delivery_sequence": delivery,
-                "capture_ready_ns": str(slot.ready_ns), "scheduled_monotonic_ns": str(deadline),
-                "received_monotonic_ns": str(received), "received_wall_ns": str(wall),
-            }) + "\n")
-            complete += 1
-        closing = max((slots[-1].sequence + 1) * PERIOD_NS, schedule[-1][0])
+        count, peak = _transport(schedule, Path(tmp), output, sends, receipts, start, rate, delay_ns, make_chunk)
+        duration = int_ns(capture.get("replay_duration_ns", (slots[-1].sequence + 1) * PERIOD_NS), "replay duration")
         if case == "pause-resume":
-            closing = max(closing, (slots[-1].sequence + 1) * PERIOD_NS + 400_000_000)
-        _wait_until(start + math.ceil(closing / rate))
-    summary = {"case": case, "delivery_count": complete, "source_slots": len(slots), "rate": rate,
+            duration += 400_000_000
+        _wait_until(start + math.ceil(max(duration, schedule[-1][0]) / rate) + delay_ns)
+    summary = {"case": case, "delivery_count": count, "source_slots": len(slots), "rate": rate,
+               "one_way_delay_ms": one_way_delay_ms, "peak_in_flight": peak,
                "source_index_sha256": _sha((source / "SHA256SUMS").read_bytes()),
-               "receipts_sha256": _sha(events_path.read_bytes()),
+               "sends_sha256": _sha(send_path.read_bytes()), "receipts_sha256": _sha(receipt_path.read_bytes()),
                "elapsed_monotonic_ns": str(time.monotonic_ns() - start)}
     write_json(output / "complete.json", summary)
     return summary
@@ -221,8 +273,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--case", choices=CASES, default="normal")
     parser.add_argument("--rate", type=float, default=1.)
+    parser.add_argument("--one-way-delay-ms", type=int, default=0)
     args = parser.parse_args()
-    print(json.dumps(replay(args.input, args.output, args.case, args.rate)))
+    print(json.dumps(replay(args.input, args.output, args.case, args.rate, args.one_way_delay_ms)))
 
 
 if __name__ == "__main__":
