@@ -1,0 +1,211 @@
+"""Reconstruct the first 51 synchronized exposures in KITTI odometry sequence 04."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
+import numpy as np
+from PIL import Image
+from .cloud import project
+from .demo import render
+from .inputs import K_edge, read, write
+from .session import apply, digest
+from .session_export import seal
+
+MIRROR = "https://raw.githubusercontent.com/aziz-hamadi/3D-scene-reconstruction-using-camera-Lidar-with-KITTI-dataset/00bc059cab648642c9862d2070f3069460d6c45e/KITTI_SAMPLE/ODOMETRY/"
+SEQ = "sequences/04/"
+OPT_TO_FLU = np.array([[0, 0, 1, 0], [-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 0, 1.0]])
+
+
+def acquire(root):
+    files = ["poses/04.txt", SEQ + "calib.txt", SEQ + "times.txt"] + [
+        SEQ + f"{kind}/{i:06d}.{ext}"
+        for i in range(51)
+        for kind, ext in [("image_2", "png"), ("velodyne", "bin")]
+    ]
+
+    def get(name):
+        p = root / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if not p.exists():
+            with urlopen(MIRROR + name, timeout=45) as src:
+                data = src.read(2_100_001)
+            if len(data) > 2_100_000:
+                raise ValueError("unexpected source size")
+            p.write_bytes(data)
+        return name, digest(p)
+
+    with ThreadPoolExecutor(5) as pool:
+        return dict(pool.map(get, files))
+
+
+def build(raw, out):
+    hashes = acquire(raw)
+    out.mkdir(parents=True)
+    (out / "bindings").mkdir()
+    write(out / "raw-hashes.json", hashes)
+    calib = {
+        k: np.fromstring(v, sep=" ").reshape(3, 4)
+        for k, v in (
+            l.split(":", 1)
+            for l in (raw / SEQ / "calib.txt").read_text().splitlines()
+            if l.strip()
+        )
+    }
+    K = calib["P2"][:, :3]
+    shift = np.linalg.solve(K, calib["P2"][:, 3])
+    cam0_from_color = np.eye(4)
+    cam0_from_color[:3, 3] = -shift
+    poses = np.loadtxt(raw / "poses/04.txt").reshape(-1, 3, 4)
+    times = [
+        str(int(Decimal(v) * 10**9))
+        for v in (raw / SEQ / "times.txt").read_text().split()
+    ]
+    edge_k = K_edge(K.tolist(), "integer")
+
+    def exposure(i):
+        photo = raw / SEQ / f"image_2/{i:06d}.png"
+        scan = raw / SEQ / f"velodyne/{i:06d}.bin"
+        with Image.open(photo) as im:
+            w, h = im.size
+        lidar = np.fromfile(scan, dtype="<f4").reshape(-1, 4)[:, :3]
+        optical = lidar @ calib["Tr"][:, :3].T + calib["Tr"][:, 3] + shift
+        _, v, u, z = project(
+            optical,
+            dict(T_world_camera=np.eye(4), K=edge_k, image_width=w, image_height=h),
+        )
+        depth = np.zeros((h, w), np.float32)
+        depth[v, u] = z
+        return photo, depth, np.vstack((poses[i], [0, 0, 0, 1]))
+
+    used = [i for i in range(51) if i % 5 != 4]
+    with TemporaryDirectory(dir=out) as tmp:
+        tmp = Path(tmp)
+        for seq, i in enumerate(used):
+            photo, depth, pose0 = exposure(i)
+            h, w = depth.shape
+            name = f"kitti04-{i:06d}"
+            key = f"s{seq:05d}"
+            photopath = tmp / "rgb.png"
+            photopath.write_bytes(photo.read_bytes())
+            dp = tmp / "depth.npy"
+            np.save(dp, depth)
+            header = dict(
+                scene_id="kitti-odometry-04",
+                snapshot_id="kitti04-first51",
+                origin_ns=times[0],
+                clock_domain="kitti_odometry_sequence_relative_ns",
+                world_origin_m=[0, 0, 0],
+                rig_translation_subtracted_m=[0, 0, 0],
+                T_source_world_local=OPT_TO_FLU.T.tolist(),
+                source_world_frame="sequence04_first_camera0_RDF",
+                source="public_dataset",
+                source_descriptor=dict(
+                    acquisition="public_dataset",
+                    container="directory_sequence",
+                    nature="real",
+                ),
+                front_camera_id="front",
+                camera_directions={"front": "front"},
+                pixel_center="integer",
+                views=[
+                    dict(
+                        request_id="start",
+                        view_type="follow",
+                        K=K.tolist(),
+                        T_world_camera=(OPT_TO_FLU @ cam0_from_color).tolist(),
+                        image_width=w,
+                        image_height=h,
+                    )
+                ],
+                depth_sampling="sparse_lidar_zbuffer",
+                projection_filter="z_buffer",
+            )
+            frame = dict(
+                frame_id=name,
+                camera_id="front",
+                K=K.tolist(),
+                image_width=w,
+                image_height=h,
+                T_we=(OPT_TO_FLU @ pose0 @ OPT_TO_FLU.T).tolist(),
+                T_ego_camera=(OPT_TO_FLU @ cam0_from_color).tolist(),
+                timestamp_ns=times[i],
+                depth_timestamp_ns=times[i],
+                depth_unit="m",
+                depth_registration="rgb_aligned_optical_z",
+                depth_invalid_value=0,
+                rgb_path=photopath.name,
+                rgb_sha256=digest(photopath),
+                depth_path=dp.name,
+                depth_sha256=digest(dp),
+            )
+            packet = dict(
+                format="diy-d-batch/1",
+                sequence=seq,
+                header=header,
+                keyframe=seq % 5 == 0,
+                frames=[frame],
+            )
+            path = tmp / "packet.json"
+            write(path, packet)
+            ack = apply(
+                out / "live",
+                path,
+                voxel=0.10,
+                samples=40000,
+                points=120000,
+                packed=True,
+            )
+            if ack["snapshot"]:
+                write(out / "bindings" / (key + ".json"), packet)
+    seal(out / "live", out / "scene")
+    render(out / "scene", out / "demo", out / "bindings")
+    val = []
+    snapshots = read(out / "scene/web/index.json")["snapshots"]
+    for i in range(4, 51, 5):
+        _, measured, pose0 = exposure(i)
+        twcam = OPT_TO_FLU @ pose0 @ cam0_from_color
+        snap = next(
+            r
+            for r in reversed(snapshots)
+            if int(r["observation_cutoff_ns"]) < int(times[i])
+        )
+        with np.load(out / "scene/build" / snap["path"] / "bundle/static.npz") as cloud:
+            _, v, u, z = project(
+                cloud["xyz"],
+                dict(K=edge_k, T_world_camera=twcam, image_width=w, image_height=h),
+            )
+        ref = measured[v, u]
+        errors = abs(z[ref > 0] - ref[ref > 0])
+        val.append(
+            dict(
+                frame=i,
+                timestamp_ns=times[i],
+                snapshot=snap["path"],
+                cutoff_ns=snap["observation_cutoff_ns"],
+                measured=int((measured > 0).sum()),
+                map_supported=len(z),
+                unknown=w * h - len(z),
+                paired=len(errors),
+                mae_m=float(errors.mean()) if len(errors) else None,
+                p95_m=float(np.percentile(errors, 95)) if len(errors) else None,
+            )
+        )
+    write(
+        out / "evaluation.json",
+        dict(
+            holdout=val,
+            K=K.tolist(),
+            size=[w, h],
+            sensor_span_ns=str(int(times[50]) - int(times[0])),
+        ),
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("raw", type=Path)
+    p.add_argument("out", type=Path)
+    build(**vars(p.parse_args()))
