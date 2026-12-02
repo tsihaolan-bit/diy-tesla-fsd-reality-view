@@ -1,15 +1,13 @@
-# DIY-P0-A-007 · 作者原版端到端复现
+# DIY-P0-A-007 · KITTI 自建地图及 DLSS 实测
 
-正式 v7.4，唯一执行者 Agent A。任务分支 taskA，成果分支 exec/diy-a-repro。开发与审核基线 `676a9931a360d4a5451c441d6aac95606b6ccfe6`。仅可写 cfsd/repro/ 和 reports/DIY-A/round7/，本轮交付入口 reports/DIY-A/round7/RESULT.md。
+正式 v7.5，唯一执行者 Agent A。任务分支 taskA，成果分支 exec/diy-a-repro。开发与审核基线 `676a9931a360d4a5451c441d6aac95606b6ccfe6`。仅可写 cfsd/repro/ 和 reports/DIY-A/round7/，本轮交付入口 reports/DIY-A/round7/RESULT.md。
 
-## 本组交付
+## 本组执行
 
-统筹并首先交作者场景在官方 Viewer 的实际操作 MP4、路径和版本。第二份为 F 用原始观测重建后的同视角操作对照，分别标注素材、环境与生成阶段。
+汇总 F 自建 KITTI 地图和 DLSS 开关两组实际输出、相同机位及采样参数。用同一段跟随/侧视转移检查流畅、边缘、稳定性、前车残影和新显露处。第一交付为地图位置、加载命令和原生基线。F 已有的实际输出优先直接使用。
 
-## 统一路线和保护范围
+## 共同目标与保护
 
-本任务单替代 v7.0–v7.2 的当前执行清单，已有工作原样保存在本组分支。现在只做作者原版效果复现。使用 faceninjahq/diy-tesla-fsd-reality-view 的干净检出 f85a15bfb09632c1699358f60fde584cc8795bbe，依据该提交 README 和 REPRODUCE.md。
-先按 Way A 打开作者成品，优先用正式静态包及校验，亦可用作者公开 Lab 页面；记录入口与实际来源，尽早交出同场景实际操作录像。再按 Way B 用 Pittsburgh 对应 Argoverse 2 val log 04994d08-156c-3018-9717-ba0e29be8153 和作者发布权重，从原始观测到原版画面；分别标明浏览器训练地图和 GPU fixer 服务。下载成品回放及从原始数据重建分别验收。作者录制的视频仅作参照。运行阶段用作者源码、Viewer 和模型，禁止为本次重跑另写或替换算法。允许配置隔离运行环境、挂载路径、选择单卡、录屏与记录日志。遇到确实需要源码改动的兼容性问题，先交原样命令、错误和影响。已做的 KITTI 快速地图、常驻渲染器、第三方模型融合及 Isaac 转入待续；本轮无需从头训练作者已发布的神经网络权重。
-项目保护沿用。上游干净检出与其他组成果只读，核验其 Git 状态。领取时记录任务、成果基线与执行环境。逐次提交工作只在本组原授权目录，缓存与素材放独立目录；审核完整 diff、越权、删除、合并、环境和冻结哈希。禁止修改或合并 main、原 Challenger_localVLM 研发和共享环境。
-
-本轮本机首测与 GPU 执行交 F（Windows RTX 5070 Ti）。A/E 共用 F 的本机官方成品录像，B/D 将输入和命令给 F，C 据 F 实绩验收。服务器任务暂缓。
+本轮目标是在用户 Windows RTX 5070 Ti 上，用项目已找到的真实 KITTI Raw 0009 数据和原版 DIY 方法自建地图，再试 DLSS 对该地图的实时显示能带来多少收益。参考观感为 FSD v15 Reality，验收使用相同镜头、可重复的画质和性能证据。取消 v7.4 的 Pittsburgh 成品和官方 Demo 录像交付。G 服务器继续暂缓，Isaac 后续另排。
+读取 B 的固定交接 https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/51d306c9edbbcd811ca4d123d21ba2d20f81d299/reports/DIY-B/round7/HANDOFF.md 。DIY 的干净上游版本为 f85a15bfb09632c1699358f60fde584cc8795bbe；数据适配和独立 DLSS 显示接入是本轮范围，地图继续由原版算法生成。优先复用原版和 NVIDIA 官方工具，无 GPU 的组准备输入与验收。使用硬件支持的官方接口实际评估 SR；GPU 可用、浏览器视频超分或 SDK 样例成功不能替代实际场景结果。若深度、运动矢量或 API 互操作尚不具备，明确待补项并保留原生结果。输出数据、模型、显存、依赖及磁盘按实测登记。
+沿用原分支、授权目录及保护要求，第三方源码只读，缓存、权重和录像放私有目录。不得修改 main、Challenger_localVLM、共享前端或全局环境。按基线审核完整 diff、逐提交、删除、越权、合并及冻结哈希，正式集成须负责人明确批准。
