@@ -32,6 +32,7 @@ async function seek(page, index) {
 function assertPaint(entry) {
   assert.equal(entry.rendered_snapshot_id, entry.geometry_id);
   assert.equal(entry.anchor, anchor);
+  if (process.env.DIY_RENDERER) assert.equal(entry.render_path, process.env.DIY_RENDERER);
   assert(entry.changed_pixels > 0);
   assert.match(entry.renderer, /SwiftShader/);
 }
@@ -54,6 +55,7 @@ async function main() {
   });
   try {
     const query = new URLSearchParams({ live: "1", quiet: "1", anchor, dpr: pixelRatio });
+    if (process.env.DIY_RENDERER) query.set("renderer", process.env.DIY_RENDERER);
     await page.goto(new URL(`/sync?${query}`, origin).href);
     const { scene, final_snapshot_id: finalId } = await page.evaluate(async () =>
       (await (await fetch("/live.json")).json()));

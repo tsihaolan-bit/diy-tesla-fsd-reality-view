@@ -163,7 +163,7 @@ async function main() {
     page = await context.newPage();
     page.setDefaultTimeout(75000);
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`${origin}/sync?live=1&dpr=.55&quiet=${Number(quiet)}`);
+    await page.goto(`${origin}/sync?live=1&dpr=.55&quiet=${Number(quiet)}&renderer=${process.env.DIY_RENDERER || "bundle"}`);
     await page.getByText("等待 D 发布首块").waitFor();
     assert.equal(await page.locator("iframe.active").count(), 0);
     assert.match(await page.locator("#link-delay").textContent(), new RegExp(` ${delay} ms`));
@@ -193,6 +193,7 @@ async function main() {
     const final = await drawn(page, "view_drawn", { geometry_cutoff_ns: process.env.DIY_R5_FINAL, view: "follow" },
       0, Number(process.env.DIY_R5_FINAL_TIMEOUT_MS || 75000));
     assert.equal((await current(page)).geometry_id, final.geometry_id);
+    if (process.env.DIY_RENDERER) assert.equal(final.render_path, process.env.DIY_RENDERER);
     const samples = (await readFile(trace, "utf8")).trim().split("\n").map(JSON.parse);
     const base = { delay, quiet, clock, first, final, paused_while_receiving: pausedWhileReceiving,
       ...measurements(clock, samples, await events(page)) };

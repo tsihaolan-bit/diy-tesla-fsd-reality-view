@@ -3,6 +3,8 @@ const preparingObjects = new Map();
 const bridgeCacheLimit = 12;
 let drawBudget = 0;
 let lastDraw = -Infinity;
+let measureMotion = false;
+const renderInterval = qs.get("hz") === "60" ? 1000 / 60 - 1 : 65;
 const startupStages = {};
 const parentTime = () => performance.timeOrigin - parent.performance.timeOrigin + performance.now();
 
@@ -30,10 +32,20 @@ controls.addEventListener("change", requestDraw);
 addEventListener("resize", requestDraw);
 
 function observerFrame(now) {
-  if (now - lastDraw < 65 || (dbg.ready && spark.activeSplats > 0 && !tween && drawBudget === 0)) return;
+  if (now - lastDraw < renderInterval || (!measureMotion && dbg.ready && spark.activeSplats > 0 && !tween && drawBudget === 0)) return;
+  if (measureMotion) {
+    const previous = Number.isFinite(lastDraw) ? lastDraw : now;
+    const delta = .12 * (Math.sin(now / 1400) - Math.sin(previous / 1400));
+    camera.position.sub(controls.target).applyAxisAngle(UP, delta).add(controls.target);
+  }
   lastDraw = now;
   if (drawBudget > 0) drawBudget--;
   frame(now);
+  if (measureMotion && frameElement?.classList.contains("active")) {
+    parent.dispatchEvent(new CustomEvent("diy:motion_frame", { detail: {
+      time_ms: parentTime(), snapshot: tl.title, eye: camera.position.toArray(),
+    } }));
+  }
 }
 
 async function prepareFrame(index) {
@@ -134,6 +146,7 @@ function capturePixels(width, height, size) {
 // Read both views after the graphics queue completes so proof cannot block
 // index polling or a user selecting a different timestamp.
 async function probeGeometry(isCurrent, deadline) {
+  if (frontMap && !displayed(frontMap)) { requestDraw(); return null; }
   if (!dbg.ready || tween || !spark.visible || !spark.activeSplats || gl.isContextLost()) return null;
   const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
   if (!width || !height) return null;
@@ -183,6 +196,8 @@ async function probeGeometry(isCurrent, deadline) {
 window.diyObserverBridge = {
   ready: () => dbg.ready,
   error: () => $("msg").classList.contains("err") ? $("msgText").textContent : null,
+  stageCutoff, activateCutoff,
+  measureMotion(enabled) { measureMotion = enabled; requestDraw(); },
   prepareFrame, preparedFrame, activateFrame, selectCamera, probeGeometry, localCameraPose, retainCameraPose,
   setRendering(enabled) {
     if (enabled) requestDraw();
@@ -190,6 +205,8 @@ window.diyObserverBridge = {
   },
   info: () => ({
     renderer: rendererDebug ? gl.getParameter(rendererDebug.UNMASKED_RENDERER_WEBGL) : null,
+    resident_meshes: Number(Boolean(frontMap?.mesh)) + Number(Boolean(backMap?.mesh)),
+    disposed_meshes: disposedMeshes,
     webgl: gl.getParameter(gl.VERSION),
     staticSplats: dbg.nStatic, activeSplats: spark.activeSplats, frames: dbg.frames,
     object: objShown, camera: dbg.observerCamera, eye: camera.position.toArray(), t,

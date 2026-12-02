@@ -101,8 +101,12 @@ def extended_viewer(upstream, local_dependencies):
   car.add(carShadow(tl.car || {}));""")
     text = replace_once(text, '    .catch((e) => { dbg.errors.push("car glb: " + e); });',
                         '    .catch((e) => { dbg.errors.push("car glb: " + e); });\n  }')
+    text = replace_once(text, "const spark = new SparkRenderer", "let spark = new SparkRenderer")
+    text = replace_once(text, "  world.add(stat);", """  world.add(stat);
+  if (qs.get("resident") === "1") frontMap = { mesh: stat, spark, timeline: tl };""")
     # All geometry views use the parent's explicit snapshots and the original presets.
     text = replace_once(text, "boot().catch(fail);",
+                        (STATIC / "resident.js").read_text(encoding="utf-8") + "\n" +
                         (STATIC / "bridge.js").read_text(encoding="utf-8") + "\nboot().catch(fail);")
     return text.encode()
 

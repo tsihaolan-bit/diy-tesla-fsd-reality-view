@@ -19,6 +19,8 @@ const labels = { follow: "跟随", side: "侧视", bev: "俯视" };
 const settings = new URLSearchParams(location.search);
 const live = settings.get("live") === "1";
 const quiet = settings.get("quiet") === "1";
+let motionTest = false;
+let resident = live && settings.get("renderer") === "resident";
 const specifiedAnchor = settings.get("anchor");
 const received = new Map();
 const httpStages = new Map();
@@ -62,7 +64,8 @@ async function loadOriginal(photo) {
 
 async function prepareGeometry(geometry, isCurrent) {
   if (!geometry) return null;
-  let slot = slots.get(geometry.bundle);
+  const key = resident ? "resident" : geometry.bundle;
+  let slot = slots.get(key);
   if (!slot) {
     for (const [bundle, cached] of slots) {
       if (slots.size < 2) break;
@@ -79,12 +82,14 @@ async function prepareGeometry(geometry, isCurrent) {
       d: `/bundles/${geometry.bundle}`, car: "0", traffic: "0", play: "0",
       ground: "0", scope: "cutoff", view: presets[view], dpr: String(dpr),
     });
+    if (settings.get("hz") === "60") args.set("hz", "60");
+    if (resident) args.set("resident", "1");
     if (cameraAnchor) args.set("anchor", "camera");
     if (quiet) args.set("quiet", "1");
     frame.src = `/render/viewer3d.html?${args}`;
     $("geometry").append(frame);
     slot = { frame, bridge: null, geometry: null, view: null, renderer_started_ms: performance.now() };
-    slots.set(geometry.bundle, slot);
+    slots.set(key, slot);
   }
   const deadline = performance.now() + 25000;
   while (!slot.bridge && isCurrent() && performance.now() < deadline) {
@@ -98,6 +103,18 @@ async function prepareGeometry(geometry, isCurrent) {
   }
   if (!isCurrent()) return null;
   if (!slot.bridge) throw new Error("三维几何加载超时");
+  if (resident && slot.bridge.info().snapshot !== geometry.snapshot_id) {
+    try {
+      await slot.bridge.stageCutoff(geometry.bundle, geometry.snapshot_id, geometry.frame_index, isCurrent);
+    } catch (error) {
+      if (!isCurrent()) return null;
+      if (error.message !== "bundle-renderer-required") throw error;
+      resident = false;
+      emit("renderer_fallback", { geometry_id: geometry.snapshot_id, reason: error.message });
+      return prepareGeometry(geometry, isCurrent);
+    }
+    return isCurrent() ? slot : null;
+  }
   if (live && slot.bridge.info().snapshot !== geometry.snapshot_id) throw new Error("渲染器快照身份不符");
   await slot.bridge.prepareFrame(geometry.frame_index);
   return slot;
@@ -105,7 +122,7 @@ async function prepareGeometry(geometry, isCurrent) {
 
 function showGeometry(slot, geometry, orientation) {
   const newlyActive = active !== slot;
-  const pose = live && newlyActive && active?.view === orientation ? active.bridge.localCameraPose() : null;
+  const pose = live && (newlyActive || (resident && active?.geometry !== geometry)) && active?.view === orientation ? active.bridge.localCameraPose() : null;
   if (active && active !== slot) {
     active.frame.classList.remove("active");
     active.bridge.setRendering(false);
@@ -115,12 +132,18 @@ function showGeometry(slot, geometry, orientation) {
   if (!slot) return false;
   slot.frame.classList.add("active");
   const changed = slot.geometry !== geometry || slot.view !== orientation;
-  if (slot.geometry !== geometry) slot.bridge.activateFrame(geometry.frame_index);
+  if (slot.geometry !== geometry) {
+    if (resident) slot.bridge.activateCutoff(geometry.snapshot_id);
+    slot.bridge.activateFrame(geometry.frame_index);
+  }
   if (pose) slot.bridge.retainCameraPose(presets[orientation], pose);
   else if (slot.view !== orientation) slot.bridge.selectCamera(presets[orientation]);
   slot.geometry = geometry;
   slot.view = orientation;
-  if (newlyActive) slot.bridge.setRendering(true);
+  if (newlyActive) {
+    slot.bridge.measureMotion(motionTest);
+    slot.bridge.setRendering(true);
+  }
   return newlyActive || changed;
 }
 
@@ -192,7 +215,7 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
       const rendered = slot.bridge.info();
       if (live && (rendered.snapshot !== selection.geometry_id ||
           rendered.frame_index !== geometryById.get(selection.geometry_id)?.frame_index)) return;
-      const detail = { ...selection, ...pixels, method: "spark_framebuffer_difference",
+      const detail = { ...selection, ...pixels, render_path: resident ? "resident" : "bundle", method: "spark_framebuffer_difference",
         rendered_snapshot_id: rendered.snapshot, local_pose: slot.bridge.localCameraPose(), anchor: rendered.anchor,
         received_elapsed_ms: received.get(selection.geometry_id) ?? null };
       if (!firstPaint) {
@@ -237,7 +260,7 @@ async function select(next, { forceProbe = false, inputAt = null, supersedable =
   const photo = replay.originals[tick.originals[camera]];
   const geometry = geometryById.get(tick.geometry_id);
   const geometryAge = geometry ? BigInt(tick.cutoff_ns) - BigInt(geometry.cutoff.ns) : null;
-  const cold = geometry && !slots.get(geometry.bundle)?.bridge;
+  const cold = geometry && !slots.get(resident ? "resident" : geometry.bundle)?.bridge;
   const selection = {
     index, clock_domain: replay.clock_domain, cutoff_ns: tick.cutoff_ns,
     geometry_id: geometry?.snapshot_id ?? null, geometry_cutoff_ns: geometry?.cutoff.ns ?? null,
@@ -401,6 +424,10 @@ window.diySyncReplay = {
   inspect: () => ({ current, connected, playing, ready, recording_id: replay?.recording_id,
     originals_decoded: loadedOriginals.size, geometries_drawn: drawn.size }),
   events: () => structuredClone(events),
+  measureMotion(enabled) {
+    motionTest = Boolean(enabled);
+    active?.bridge.measureMotion(motionTest);
+  },
   verifySequence,
   liveStatus: () => ({ live, realtime, transport_lost: transportLost, final_ready: finalReady,
     renderer_cache: slots.size, event_cache: events.length, discarded: liveState?.discarded ?? 0,
