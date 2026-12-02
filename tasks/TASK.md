@@ -1,10 +1,10 @@
 # DIY-P0-F-007 · KITTI 自建地图及 DLSS 实测
 
-正式 v7.5，唯一执行者 Agent F，首测设备为用户 Windows 电脑上的 RTX 5070 Ti。任务分支 taskF，成果分支 exec/diy-f-neural-graphics，远端审核基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。先登记本机分支、HEAD 和已有工作，必要时用独立检出保留现场。本轮报告 reports/DIY-F/round7/RESULT.md；本人授权目录为 cfsd/neural-graphics/ 与 reports/DIY-F/round7/。
+正式 v7.6，唯一执行者 Agent F，首测设备为用户 Windows 电脑上的 RTX 5070 Ti。任务分支 taskF，成果分支 exec/diy-f-neural-graphics，远端审核基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。先登记本机分支、HEAD 和已有工作，必要时用独立检出保留现场。本轮报告 reports/DIY-F/round7/RESULT.md；本人授权目录为 cfsd/neural-graphics/ 与 reports/DIY-F/round7/。
 
 ## 本组执行
 
-你是唯一硬件执行端。用 Windows RTX 5070 Ti，在已有兼容隔离环境中从 KITTI 0009 原始观测实跑作者源码。B 的交接见共同入口。先用 run.py rig --rig 指向含 rig.json 的目录，按官方 recipe 开启动静分流；按 REPRODUCE.md 适用顺序训练高斯、处理车辆轨迹、导出新地图。交付自己生成的 bundle/SPZ、哈希、本机可打开路径和命令。随后在同一地图上验证 DLSS。查本机既有原生渲染项目，优先复用可读相同地图的 D3D12 或 Vulkan 后端和 NVIDIA 官方 SDK/示例。仅在 F 授权目录做最小显示桥接。先验证原生关闭 DLSS 与 DIY Viewer 的视角/几何一致，并对照原生目标分辨率、低分辨率普通放大、同输入同目标尺寸 DLSS Super Resolution Quality。提供颜色、深度、运动矢量、抖动与相机切换时历史重置；检查移动车辆矢量与透明 splat 的深度/运动一致性。记录 SDK 实际执行、renderer/显卡、内外分辨率、同轨迹逐帧输出、GPU 帧时间 P50/P95、峰值显存及建图墙钟。基础 SR 成功后，若仍受渲染帧率限制，另行单测 Frame Generation，分别记真实和生成帧率及延迟。已有工作或样例只能作接入验证，最终 A/B 必须用本次自己建的同一份地图。若本机工具链或资源阻塞，先交已生成地图、实跑阶段和具体错误。
+优先取得第一份自己的地图。使用 B 的 41 帧 CAM02 rig、D 的作者源码命令，在本机 Windows RTX 5070 Ti 从原始观测运行；可以直接开工，不用等云端更新。独立缓存，核实原版深度推理、动态掩码及训练是否真实运行。能打开的首个地图立即交路径、命令、哈希、配置与原生跟随/侧视样图，明确训练前或后；随后交原版训练和车辆处理后的同机位结果，检查当前车、旧车位、路面及围墙。若已执行这些步骤，直接交已有实物。首图与后续 DLSS 解耦。使用同一固定地图和轨迹，先核对原生后端的无 DLSS 画面与原版 Viewer，再在同一原生后端测原分辨率、低分辨率普通放大、同内外分辨率的 DLSS SR Quality。交真实 SDK 执行证据和帧时间；将 GPU 帧时间与整段生成用时分别报告。若原版阶段阻塞，记录确切步骤；若原生桥接尚缺能力，先交 DIY 图和缺口，E 并行协助。不把视频后处理或第五轮快图列为本场景 DLSS 结果。
 
 ## 共同目标与保护
 
