@@ -1,0 +1,28 @@
+{
+  "dataset": "Stanford Lounge RGB-D",
+  "data_class": "public real handheld indoor RGB-D",
+  "source_url": "https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/LoungeRGBDImages.zip",
+  "dataset_terms_url": "https://qianyi.info/scenedata.html",
+  "source_clock_origin_ns": "0",
+  "capture_wall_duration_ns": null,
+  "capture_wall_to_host_offset_ns": null,
+  "source_timestamp_basis": "published frame number at documented 30 Hz; no per-frame sensor timestamps in ZIP",
+  "sensor": "ASUS Xtion Pro Live, registered optical Z in millimetres",
+  "pose_source": "published estimated camera-to-world trajectory, rounded rotations projected to SO(3); author default intrinsics",
+  "rights": "dataset authors permit use with attribution; Qianyi Zhou and Vladlen Koltun, SIGGRAPH 2013",
+  "native_frames_verified": 301,
+  "observed_stride": 5,
+  "evaluation_indices": [
+    153,
+    233,
+    293
+  ],
+  "archive_directory_sha256": "37aac2e2e1424dfd55815ccb39d0e1b2794cd82ed4bdb7374d4ceea4a8f5b4d6",
+  "source_trajectory_sha256": "45010f2147e9bf13b7483441e5dbe157748fd655157ff8e814119ca82cfb725d",
+  "mapping_frames": 61,
+  "withheld_frames": 3,
+  "nominal_observation_span_ns": "10000000000",
+  "observed_sha256": "134b90d758dd2e259148b7256b87d1b73eccfc31968e16449845f7204f00a56b",
+  "evaluation_sha256": "607b3d2daa68d9ab54e175c3462ec3f79226794c919b5359886a50377e8805b5",
+  "compressed_media_bytes": 38690590
+}

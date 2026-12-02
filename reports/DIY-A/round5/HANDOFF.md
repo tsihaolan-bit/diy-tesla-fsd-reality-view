@@ -16,3 +16,9 @@ OPENBLAS_NUM_THREADS=1 "$py" -B -m cfsd.repro.offline prepare --profile original
 ```
 
 连续真实输入仍在核对数据来源、许可和时间。各组可以先用本包验证纯 DIY 离线、显示器和录屏环境。
+
+## 真实室内观测交接
+
+从 A 目录运行 `python -B -m cfsd.repro.lounge --out "$(mktemp -d)/lounge"`。只按 HTTP Range 读取 Open3D 发布的 ZIP 目录、位姿和选定的 61 对导航观测及 3 对时间留出。范围覆盖第 1–301 帧的连续真实手持室内扫描，按原作者记载 30 Hz 对应名义 10.0 秒。下载 ZIP 没有单帧硬件曝光时间，因此将索引推算时钟标为名义时间。原始点云不进入输入。
+
+`observed/SHA256SUMS` 的 SHA-256 为 `134b90d758dd2e259148b7256b87d1b73eccfc31968e16449845f7204f00a56b`。`evaluation/SHA256SUMS` 为 `607b3d2daa68d9ab54e175c3462ec3f79226794c919b5359886a50377e8805b5`，仅交评测。映射输入含 ASUS Xtion Pro Live 注册毫米光轴深度、原作者默认 K 与估计相机到世界轨迹。Git 交命令和哈希。 [生成回执](evidence/lounge-source.json) · [数据与使用条款](https://qianyi.info/scenedata.html)
