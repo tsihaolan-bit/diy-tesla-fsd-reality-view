@@ -1,4 +1,5 @@
 """Prepare the frozen CAM02-only offline 3DGS input. Run from repo root with -m."""
+
 import argparse
 import hashlib
 import json
@@ -39,7 +40,9 @@ def prepare(observed, snapshot, out):
     index_path = observed / "SHA256SUMS"
     if digest(index_path) != OBSERVED:
         raise ValueError("expected B round 6 KITTI 0009 observed-only index")
-    index = dict(line.split("  ", 1)[::-1] for line in index_path.read_text().splitlines())
+    index = dict(
+        line.split("  ", 1)[::-1] for line in index_path.read_text().splitlines()
+    )
     capture = json.loads(checked(observed, index, "capture.json").read_text())
     calibration = json.loads(checked(observed, index, "calibration.json").read_text())
     frames = capture["frames"]
@@ -49,7 +52,9 @@ def prepare(observed, snapshot, out):
     with np.load(snapshot / "bundle/static.npz", allow_pickle=False) as seed:
         arrays = {k: seed[k] for k in ("xyz", "rgb", "w", "sigma")}
     points = len(arrays["xyz"])
-    seed_hash = hashlib.sha256(b"".join(v.tobytes() for v in arrays.values())).hexdigest()
+    seed_hash = hashlib.sha256(
+        b"".join(v.tobytes() for v in arrays.values())
+    ).hexdigest()
     if seed_hash != SEEDS.get(points):
         raise ValueError("R6 map initializer differs from fixed point budget")
     out.mkdir(parents=True, exist_ok=False)
@@ -81,14 +86,28 @@ def prepare(observed, snapshot, out):
         near = ego[(ego[:, 0] > 2) & (ego[:, 0] < 8) & (abs(ego[:, 1]) < 1.8)]
         ground = float(np.percentile(near @ pose[2, :3] + pose[2, 3], 10))
         timeline.append(dict(t=t, T_we=pose.tolist(), ground=ground))
-        source_rows.append(dict(id=f["frame_id"], exposure_ns=f["timestamp_ns"],
-                                rgb_sha256=index[f["rgb_path"]]))
-    camera = dict(K=K_edge.tolist(), size=[frames[0]["image_width"], frames[0]["image_height"]],
-                  T_ego_cam=cam["T_ego_cam"])
-    put(rig / "rig.json", dict(name="offline-full-kitti-0009-cam02", cams={"CAM02": camera},
-                               frames={"CAM02": rig_frames}))
+        source_rows.append(
+            dict(
+                id=f["frame_id"],
+                exposure_ns=f["timestamp_ns"],
+                rgb_sha256=index[f["rgb_path"]],
+            )
+        )
+    camera = dict(
+        K=K_edge.tolist(),
+        size=[frames[0]["image_width"], frames[0]["image_height"]],
+        T_ego_cam=cam["T_ego_cam"],
+    )
+    put(
+        rig / "rig.json",
+        dict(
+            name="offline-full-kitti-0009-cam02",
+            cams={"CAM02": camera},
+            frames={"CAM02": rig_frames},
+        ),
+    )
     scene = load_rig(str(rig))
-    max_pose, max_pixel, max_depth, samples = 0., 0., 0., 0
+    max_pose, max_pixel, max_depth, samples = 0.0, 0.0, 0.0, 0
     for f, cf in zip(frames, scene.frames["CAM02"], strict=True):
         ref = np.array(f["T_source_world_camera"])
         pose = cf.T_world_ego @ cf.T_ego_cam
@@ -97,28 +116,58 @@ def prepare(observed, snapshot, out):
         y, x = np.nonzero(depth)
         y, x = y[::83], x[::83]
         z = depth[y, x]
-        optical = (np.column_stack((x, y, np.ones(len(x)))) @ np.linalg.inv(K).T) * z[:, None]
+        optical = (np.column_stack((x, y, np.ones(len(x)))) @ np.linalg.inv(K).T) * z[
+            :, None
+        ]
         world = optical @ ref[:3, :3].T + ref[:3, 3]
-        cw = inv_T(pose)  # exact upstream training transform, including its transpose convention
+        cw = inv_T(
+            pose
+        )  # exact upstream training transform, including its transpose convention
         pc = world @ cw[:3, :3].T + cw[:3, 3]
         uv = (pc @ cf.K.T)[:, :2] / pc[:, 2:3]
-        max_pixel = max(max_pixel, float(abs(uv - np.column_stack((x, y)) - .5).max()))
+        max_pixel = max(max_pixel, float(abs(uv - np.column_stack((x, y)) - 0.5).max()))
         max_depth = max(max_depth, float(abs(pc[:, 2] - z).max()))
         samples += len(x)
-    if max_pose > 1e-6 or max_pixel > .002 or max_depth > .001:
-        raise ValueError(f"CAM02 alignment failed: {max_pose}, {max_pixel}, {max_depth}")
-    np.savez(bundle / "static.npz", **arrays, voxel=np.float32(.075))
-    put(bundle / "timeline.json", dict(title=f"offline-full-CAM02-{points}", frames=timeline,
-        car=dict(length=4.65, width=1.9, height=1.47, rear_overhang=1.0)))
+    if max_pose > 1e-6 or max_pixel > 0.002 or max_depth > 0.001:
+        raise ValueError(
+            f"CAM02 alignment failed: {max_pose}, {max_pixel}, {max_depth}"
+        )
+    np.savez(bundle / "static.npz", **arrays, voxel=np.float32(0.075))
+    put(
+        bundle / "timeline.json",
+        dict(
+            title=f"offline-full-CAM02-{points}",
+            frames=timeline,
+            car=dict(length=4.65, width=1.9, height=1.47, rear_overhang=1.0),
+        ),
+    )
     geometry = out / "geometry-web"
-    subprocess.run([sys.executable, str(ROOT / "tools/export_web3d.py"), str(bundle), str(geometry),
-                    "--max-static", str(points)], check=True)
-    receipt = dict(observed_index_sha256=OBSERVED, budget=points, seed_arrays_sha256=seed_hash,
-        input_npz_sha256=digest(bundle / "static.npz"), rig_sha256=digest(rig / "rig.json"),
-        timeline_sha256=digest(bundle / "timeline.json"), geometry_spz_sha256=digest(geometry / "static.spz"),
-        geometry_spz_bytes=(geometry / "static.spz").stat().st_size, checked_depth_samples=samples,
-        max_pose_element_error=max_pose, max_pixel_error=max_pixel, max_z_error_m=max_depth,
-        frames=source_rows)
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "tools/export_web3d.py"),
+            str(bundle),
+            str(geometry),
+            "--max-static",
+            str(points),
+        ],
+        check=True,
+    )
+    receipt = dict(
+        observed_index_sha256=OBSERVED,
+        budget=points,
+        seed_arrays_sha256=seed_hash,
+        input_npz_sha256=digest(bundle / "static.npz"),
+        rig_sha256=digest(rig / "rig.json"),
+        timeline_sha256=digest(bundle / "timeline.json"),
+        geometry_spz_sha256=digest(geometry / "static.spz"),
+        geometry_spz_bytes=(geometry / "static.spz").stat().st_size,
+        checked_depth_samples=samples,
+        max_pose_element_error=max_pose,
+        max_pixel_error=max_pixel,
+        max_z_error_m=max_depth,
+        frames=source_rows,
+    )
     put(out / "input.json", receipt)
 
 

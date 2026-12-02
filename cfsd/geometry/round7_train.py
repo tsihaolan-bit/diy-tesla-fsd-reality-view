@@ -1,4 +1,5 @@
 """G only. Launch the original rig trainer on a local RTX 4090."""
+
 import argparse
 import importlib.metadata
 import json
@@ -17,14 +18,28 @@ from .round7_rig import ROOT, SEEDS, digest, put
 
 def train(package, output):
     import torch
-    from huggingface_hub import snapshot_download
 
     receipt = json.loads((package / "input.json").read_text())
     budget = receipt["budget"]
     if budget not in SEEDS or receipt["seed_arrays_sha256"] != SEEDS[budget]:
         raise ValueError("unknown point initializer")
-    for filename, key in (("rig/rig.json", "rig_sha256"), ("bundle/static.npz", "input_npz_sha256"),
-                          ("bundle/timeline.json", "timeline_sha256")):
+    tier = {48000: "fixed", 120000: "high"}[budget]
+    frozen = json.loads((ROOT / f"reports/DIY-D/round7/input-{tier}.json").read_text())
+    for key in (
+        "observed_index_sha256",
+        "seed_arrays_sha256",
+        "frames",
+        "rig_sha256",
+        "input_npz_sha256",
+        "timeline_sha256",
+    ):
+        if receipt[key] != frozen[key]:
+            raise ValueError(f"training package differs from frozen {key}")
+    for filename, key in (
+        ("rig/rig.json", "rig_sha256"),
+        ("bundle/static.npz", "input_npz_sha256"),
+        ("bundle/timeline.json", "timeline_sha256"),
+    ):
         if digest(package / filename) != receipt[key]:
             raise ValueError(f"changed training input {filename}")
     for row in receipt["frames"]:
@@ -32,16 +47,48 @@ def train(package, output):
             raise ValueError(f"changed training photo {row['id']}")
     if not torch.cuda.is_available() or "4090" not in torch.cuda.get_device_name():
         raise RuntimeError("requires G's designated RTX 4090")
-    model = snapshot_download("nvidia/segformer-b3-finetuned-ade-512-512", local_files_only=True)
+    from huggingface_hub import snapshot_download
+
+    model = snapshot_download(
+        "nvidia/segformer-b3-finetuned-ade-512-512", local_files_only=True
+    )
     output.mkdir(parents=True, exist_ok=False)
     trained = output / "trained"
-    args = ["--kind", "rig", "--src", str(package / "rig"), "--bundle", str(package / "bundle"),
-            "--out", str(trained), "--init", str(budget), "--cap", str(budget), "--steps", "1500",
-            "--rounds", "0", "--scale", "0.5", "--test-every", "10"]
-    record = dict(command=args, input_sha256=digest(package / "input.json"), seed=0,
-                  device=torch.cuda.get_device_name(), cuda=torch.version.cuda, python=platform.python_version(),
-                  model_cache_revision=Path(model).name, dependencies={n: importlib.metadata.version(n)
-                  for n in ("torch", "gsplat", "transformers", "numpy", "huggingface-hub")})
+    args = [
+        "--kind",
+        "rig",
+        "--src",
+        str(package / "rig"),
+        "--bundle",
+        str(package / "bundle"),
+        "--out",
+        str(trained),
+        "--init",
+        str(budget),
+        "--cap",
+        str(budget),
+        "--steps",
+        "1500",
+        "--rounds",
+        "0",
+        "--scale",
+        "0.5",
+        "--test-every",
+        "10",
+    ]
+    record = dict(
+        command=args,
+        input_sha256=digest(package / "input.json"),
+        seed=0,
+        device=torch.cuda.get_device_name(),
+        cuda=torch.version.cuda,
+        python=platform.python_version(),
+        model_cache_revision=Path(model).name,
+        dependencies={
+            n: importlib.metadata.version(n)
+            for n in ("torch", "gsplat", "transformers", "numpy", "huggingface-hub")
+        },
+    )
     put(output / "launch.json", record)
     np.random.seed(0)  # upstream sets torch seed; also fix training-view selection
     torch.cuda.reset_peak_memory_stats()
@@ -52,13 +99,44 @@ def train(package, output):
         runpy.run_path(path, run_name="__main__")
         torch.cuda.synchronize()
     finally:
-        put(output / "training-resources.json", dict(wall_s=time.monotonic() - start,
-            peak_allocated_bytes=torch.cuda.max_memory_allocated(), peak_reserved_bytes=torch.cuda.max_memory_reserved()))
+        put(
+            output / "training-resources.json",
+            dict(
+                wall_s=time.monotonic() - start,
+                peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+                peak_reserved_bytes=torch.cuda.max_memory_reserved(),
+            ),
+        )
     web = output / "trained-web"
-    subprocess.run([sys.executable, str(ROOT / "tools/export_web3d.py"), str(trained), str(web),
-                    "--max-static", str(budget), "--max-scale", ".6", "--crop", "36"], check=True)
-    put(output / "delivery.json", {name: dict(bytes=(output / name).stat().st_size, sha256=digest(output / name))
-        for name in ("trained/static.npz", "trained/train_gs.json", "trained-web/static.spz", "trained-web/timeline.json")})
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "tools/export_web3d.py"),
+            str(trained),
+            str(web),
+            "--max-static",
+            str(budget),
+            "--max-scale",
+            ".6",
+            "--crop",
+            "36",
+        ],
+        check=True,
+    )
+    put(
+        output / "delivery.json",
+        {
+            name: dict(
+                bytes=(output / name).stat().st_size, sha256=digest(output / name)
+            )
+            for name in (
+                "trained/static.npz",
+                "trained/train_gs.json",
+                "trained-web/static.spz",
+                "trained-web/timeline.json",
+            )
+        },
+    )
 
 
 if __name__ == "__main__":

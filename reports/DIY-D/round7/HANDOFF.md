@@ -15,10 +15,30 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 set -o pipefail
 w=/tmp/d7-input
 for tier in fixed high; do
-  timeout --kill-after=30s 30m python -m cfsd.geometry.round7_train "$w/offline-$tier" "$w/4090-$tier" 2>&1 | tee "$w/4090-$tier.log" || break
+  timeout --kill-after=30s 30m python -m cfsd.geometry.round7_train "$w/offline-$tier" "$w/4090-$tier" 2>&1 | tee "$w/4090-$tier.log" || exit 1
 done
 ```
 
 每档输出 trained/static.npz（米、线性三轴尺度、wxyz 四元数、概率 opacity），trained-web/static.spz、trained-web/timeline.json、掩码预览、内部验证图和训练 JSON。launch.json 含版本与实参；training-resources.json 含墙钟和 PyTorch 峰值显存；delivery.json 含精确大小、摘要。导出固定 0.6 m 最大尺度、距轨迹 36 m、原版自车走廊裁剪。训练后低 opacity 可被剔除，因此按初始预算和最终保留数分别报告。训练同时更新位置、尺度、旋转、颜色和不透明度；同预算训练差值代表整套拟合效果。
 
 失败时保留日志与部分目录，使用本目录对应 geometry-*/static.spz 和 timeline.json 接续；重试另取新输出目录。保存 G 的训练提交和硬件渲染证据供 C 同视角评测，原片与米制历史地图独立保留。数据来自 KITTI CAM02、Velodyne HDL-64E、OXTS 同号位姿，无逐点去畸变，数据及衍生地图遵循 [KITTI 非商业许可](KITTI-NOTICE.txt)。项目代码 Apache-2.0；SegFormer 仅用于非商业遮罩，遵循仓库 LICENSES.md。
+
+## G 同视角四组对照
+
+以下命令在两档训练均成功后运行，用下载到本提交的 [19 个只含标定和位姿的查询](target-poses.json)。这份查询从训练完成后才用于评估；无需向 G 传右相机图像、留出图像、深度或掩码。原生分辨率 1242×375，原版 gsplat classic、SH0、相同灰底、输出含 alpha 和期望光轴深度。直接比较初始与训练后 NPZ，免受网页导出裁剪干扰。中间渲染留在私有目录。A 的 4090 浏览器实录与 D 的这组离线渲染分别计时。
+
+```bash
+set -e
+w=/tmp/d7-input
+mkdir "$w/paired"
+for tier in fixed high; do
+  python -Bm cfsd.geometry.round7_views "$w/offline-$tier/bundle/static.npz" reports/DIY-D/round7/target-poses.json "$w/paired/$tier-init"
+  python -Bm cfsd.geometry.round7_views "$w/4090-$tier/trained/static.npz" reports/DIY-D/round7/target-poses.json "$w/paired/$tier-trained"
+done
+```
+
+在评测机，运行 RESULT.md 中的 round7_verify.sh 得到 eval/private-truth。取回 G 的 paired/，运行下式。输出每档支持比例和四组共同支持上的 RGB PSNR、米制深度 MAE。已测激光像素且四个 alpha 均大于 0.3 才进入共同支持误差；未知区在支持率中体现。比较同一档前后得到离线优化的综合收益，比较两个初始档得到点预算的收益。按相同档位另查看训练/导出点数、SPZ 和前车／细杆样例。
+
+```bash
+python -Bm cfsd.geometry.round7_score_views /tmp/d7-qa/eval /path/from-G/paired /tmp/d7-qa/paired-scores.json
+```
