@@ -17,6 +17,7 @@ RESOURCES = {
     "depth_path": (".npy", ".png"),
     "lidar_path": (".npy", ".npz"),
     "valid_path": (".png",),
+    "support_path": (".png",),
     "validity_path": (".png",),
     "rgb_valid_mask_path": (".png",),
     "dynamic_path": (".png",),
@@ -25,6 +26,7 @@ RESOURCES = {
 AUXILIARY_CLOCKS = {
     "depth_path": "depth_timestamp_ns", "lidar_path": "lidar_timestamp_ns",
     "valid_path": "valid_timestamp_ns", "validity_path": "validity_timestamp_ns",
+    "support_path": "support_timestamp_ns",
     "rgb_valid_mask_path": "rgb_valid_mask_timestamp_ns", "dynamic_path": "dynamic_timestamp_ns",
     "dynamic_mask_path": "dynamic_mask_timestamp_ns",
 }
@@ -112,6 +114,8 @@ def prefix(access, output, seconds, *, authorized_isaac=False, episode=None):
     raw_calibration = read_entry(access, "calibration.json")
     recording_raw = read_entry(access, "recording.json", optional=True)
     recording = json.loads(recording_raw) if recording_raw else {}
+    source_raw = read_entry(access, "source.json", optional=True)
+    provenance = json.loads(source_raw) if source_raw else {}
     sums = read_entry(access, "SHA256SUMS", optional=True)
     expected = {}
     if sums is not None:
@@ -121,7 +125,7 @@ def prefix(access, output, seconds, *, authorized_isaac=False, episode=None):
                 raise ValueError(f"Invalid source checksum entry: {name}")
             expected[name] = value
         for name, data in (("capture.json", raw_capture), ("calibration.json", raw_calibration),
-                           ("recording.json", recording_raw)):
+                           ("recording.json", recording_raw), ("source.json", source_raw)):
             if data is not None and hashlib.sha256(data).hexdigest() != expected.get(name):
                 raise ValueError(f"Source checksum differs for {name}")
 
@@ -184,9 +188,10 @@ def prefix(access, output, seconds, *, authorized_isaac=False, episode=None):
         "prefix_sha256": digest(checksum), "source_frames_total": len(frames),
         "prefix_seconds": seconds, "source_nominal_duration_ns": nominal,
         **wall_clock(recording, (episode or {}).get("recording")),
-        "source_descriptor": {key: recording[key] for key in (
-            "data_class", "source_url", "archive_sha256", "sensor", "pose_source", "source_timestamp_basis", "rights",
-        ) if key in recording},
+        "source_descriptor": {key: value for key, value in {**recording, **provenance}.items() if key in {
+            "data_class", "source_url", "archive_sha256", "sensor", "pose_source", "source_timestamp_basis",
+            "rights", "source_license", "depth_source", "source_scene", "robot",
+        }},
         "source_variant": recording.get("variant"),
         "seed": recording.get("seed"), "window_origin_ns": str(start),
         "prefix_cutoff_ns": str(cutoff), "earliest_exposure_ns": str(min(sensor_times)),
