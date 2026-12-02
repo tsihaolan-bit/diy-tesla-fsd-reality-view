@@ -75,6 +75,7 @@ function stageCutoff(bundle, id, index, isCurrent) {
     releaseMesh(backMap);
     backMap.timeline = null;
     const mesh = new SplatMesh({ fileBytes: bytes, fileName: filename, extSplats: true, raycastable: false });
+    mesh.userData.snapshotId = id;
     backMap.mesh = mesh;
     try {
       await mesh.initialized;

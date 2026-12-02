@@ -194,10 +194,77 @@ async function probeGeometry(isCurrent, deadline) {
     renderer: rendererDebug ? gl.getParameter(rendererDebug.UNMASKED_RENDERER_WEBGL) : null };
 }
 
+// Explicit diagnostic at a fixed pose. Read the actual color buffer in the same
+// turn as the draw, including the auxiliary pass with only Spark hidden.
+async function auditSideView(pose) {
+  if (!dbg.ready || playing || measureMotion) throw new Error("Pause playback before the side-view audit");
+  const state = spark;
+  const originalAutoUpdate = state.autoUpdate;
+  try {
+    state.autoUpdate = false;
+    const asLocal = ([x, y, z]) => toLocal(new THREE.Vector3(x, z, -y), new THREE.Vector3()).toArray();
+    retainCameraPose("side", pose.basis === "world_flu" ?
+      { eye: asLocal(pose.eye), target: asLocal(pose.target) } : pose);
+    updateCutaway();
+    scene.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+    const deadline = performance.now() + 30000;
+    async function settle() {
+      while (state.sorting || state.updateTimeoutId !== undefined || state.sortTimeoutId !== undefined) {
+        if (performance.now() > deadline) throw new Error("Side-view sort did not settle");
+        await new Promise((resolve) => setTimeout(resolve, 16));
+      }
+    }
+    await settle();
+    await state.update({ scene, camera });
+    await settle();
+    if (state !== spark) throw new Error("Map changed during the side-view audit");
+    const mounted = [], renderers = [], visibleObjects = {};
+    scene.traverseVisible((node) => {
+      visibleObjects[node.type] = (visibleObjects[node.type] || 0) + 1;
+      if (node instanceof SparkRenderer) renderers.push(node.uuid);
+      if (node instanceof SplatMesh) mounted.push({ uuid: node.uuid, layer: node === objMesh ? "dynamic" : "static",
+        snapshot: node.userData.snapshotId ?? null, splats: node.numSplats });
+    });
+    const mapping = state.display.mapping.filter((entry) => entry.count > 0).map((entry) => ({
+      uuid: entry.node.uuid, snapshot: entry.node.userData.snapshotId ?? null, count: entry.count,
+    }));
+    const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+    function readFrame() {
+      renderer.render(scene, camera);
+      const bytes = new Uint8Array(width * height * 4);
+      gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext("2d"), pixels = ctx.createImageData(width, height);
+      const stride = width * 4;
+      for (let row = 0; row < height; row++) {
+        pixels.data.set(bytes.subarray(row * stride, (row + 1) * stride), (height - 1 - row) * stride);
+      }
+      ctx.putImageData(pixels, 0, 0);
+      return canvas.toDataURL("image/png").split(",")[1];
+    }
+    let background;
+    try {
+      state.visible = false;
+      background = readFrame();
+    } finally {
+      state.visible = true;
+    }
+    return { image: readFrame(), background, snapshot: tl.title, frame_index: fi,
+      width, height, mounted, mapping, renderers, visibleObjects, local_pose: localCameraPose(),
+      camera_world: camera.matrixWorld.toArray(), projection: camera.projectionMatrix.toArray(),
+      ego_pose: tl.frames[fi].T_we, active_splats: state.activeSplats, renderer: window.diyObserverBridge.info().renderer };
+  } finally {
+    state.autoUpdate = originalAutoUpdate;
+    requestDraw();
+  }
+}
+
 window.diyObserverBridge = {
   ready: () => dbg.ready,
   error: () => $("msg").classList.contains("err") ? $("msgText").textContent : null,
-  stageCutoff, activateCutoff,
+  stageCutoff, activateCutoff, auditSideView,
   measureMotion(enabled) { measureMotion = enabled; requestDraw(); },
   prepareFrame, preparedFrame, activateFrame, selectCamera, probeGeometry, localCameraPose, retainCameraPose,
   setRendering(enabled) {
