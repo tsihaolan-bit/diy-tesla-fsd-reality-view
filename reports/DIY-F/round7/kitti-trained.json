@@ -1,0 +1,97 @@
+{
+  "steps": 1500,
+  "rounds": 0,
+  "splats": 75427,
+  "frames": 51,
+  "preserved_files": 102,
+  "static_sha256": "0960a41601da9fd303cb08f496950ce1b7ba08caf74ff793b558d8a07c534ed5",
+  "timeline_sha256": "8114b6ec94b0c799293ff055fe9ac80fb3874a186a17c4ae2fa1612517c9daa3",
+  "input_spz_sha256": "2e96c0350c130c06ce3c4df4d1b7f9806803fa0e00fb48934f8cca1f913d02bb",
+  "metrics": {
+    "test_psnr_start": 13.196634769439697,
+    "test_psnr_end": 17.573826789855957,
+    "splats": 81259,
+    "steps": 1500,
+    "rounds": 0,
+    "seconds": 299
+  },
+  "checkpoint_sha256": "37094d21d3af6391fc5e13bcc5b3e1445606a680a2a510e30163905e932b1b57",
+  "checkpoint_bytes": 20195922,
+  "gsplat_extension_sha256": "b460f83873cb8a544e7c25297d33b30523fc139ec884df5ab169a87ade349230",
+  "training_bundle_seed_sha256": "0bb7d6226c9e31f676c94275666a46451bb75a5876a1791b2bf07a7b9bc4c573",
+  "trained_bundle_sha256": "369ddf08c185c45cb64ca26b1e0ebc81823d96142aa2b349dc32bd28f92b3222",
+  "checkpoint_steps": 1500,
+  "private_map_bytes": 896538,
+  "pure_rt": {
+    "pipeline": 2,
+    "project": "2cd55b9b190311c5071a1c4b97e19403f8cba81a64b2522f7559e1ebfcddec15",
+    "trajectory": "af652c3b7944e20074a77394622cd4a5f16a0828b163717ec281bca958d283fb",
+    "map": "0960a41601da9fd303cb08f496950ce1b7ba08caf74ff793b558d8a07c534ed5",
+    "modes": {
+      "native": {
+        "n": 29,
+        "mean_ms": 3.195944827586207,
+        "p50_ms": 2.68602,
+        "p95_ms": 4.587788,
+        "log": "15e4bbabe5be94c9bf9b3b1ce0587d01ac7d2b2c73dcdbfb0d2a7f79329abf16",
+        "config": "be58742dfef88dddefe96df00ad961c45da050fb7f306e5afb97d103bf8bfe38"
+      },
+      "srq": {
+        "n": 29,
+        "mean_ms": 2.2106399999999997,
+        "p50_ms": 1.82461,
+        "p95_ms": 3.915304,
+        "log": "3ec6d953910ef94bde5b7fc6ac6b15c633ad2763101140e0c7bb5b5b2e2703c0",
+        "config": "7d680caf55775b37ae47d893ca01085a8fd621d03821a203f1fd867652cb061d"
+      }
+    }
+  },
+  "road": {
+    "crop_xyxy_exclusive": [
+      100,
+      510,
+      620,
+      625
+    ],
+    "pairs": 28,
+    "units": "8-bit grayscale",
+    "before": {
+      "common_samples": 1468624,
+      "mean": 15.635119676649708,
+      "p95": 91.0
+    },
+    "after": {
+      "common_samples": 1468624,
+      "mean": 10.588295574633126,
+      "p95": 30.0
+    }
+  },
+  "tree_edge": {
+    "xyxy_exclusive": [
+      720,
+      20,
+      1160,
+      230
+    ],
+    "max_channel_dark_le": 8,
+    "max_channel_bright_gt": 32,
+    "edge_radius_px": 4,
+    "all": {
+      "pairs": 29,
+      "native_dark_edge": 257836,
+      "became_bright": 51939
+    },
+    "at_2p5": {
+      "native_dark_edge": 8115,
+      "became_bright": 1414
+    }
+  },
+  "media": {
+    "KITTI-0009-trained-follow-1x.mp4": "227bf422464e21026980361e7149de7bc2449c5410e2b93984997ae58007246f",
+    "KITTI-0009-trained-repair-1x.mp4": "cd01a0a8c6102109e6998db8449f3fa893f1f647fba27b4e3bbeaf0694b8904e",
+    "KITTI-0009-trained-repair-2p5.jpg": "ab23cb3120284c3a0266352490c0f3a7abbb786395eead87e6fdc064f43d6cc9",
+    "KITTI-0009-trained-RTX-SRQ-1x.mp4": "211a227b27784a3c2dcdb0661e78e561f905ca96fd72c8913a66f203d4bb5efd",
+    "KITTI-0009-trained-RTX-SRQ-2p5.jpg": "99cb65fccaf5babc0fcc0f494a16d68332d9e847b5b6af36758149bc8f17cf9e",
+    "KITTI-0009-trained-RTX-SRQ-trees.png": "9ba94d56f1e025374f0a3111ca37a37f76dbcddc97c6844536acafc8fae4f548"
+  }
+}

@@ -18,7 +18,7 @@ def sha(path):
 
 
 def benchmark(native, output, exe, count, load_frames=None, view="side", start=1.5,
-              modes=("native", "linear", "srq"), reference=None):
+              modes=("native", "linear", "srq"), reference=None, pipeline=3):
     output.mkdir(parents=True, exist_ok=False)
     trajectory = json.loads((native/"trajectory.json").read_bytes())
     source_view = "tesla" if view == "follow-rear" else view
@@ -63,9 +63,11 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
     for layer in project["splatSets"]:
         layer["path"]=Path(os.path.relpath(native/layer["path"],output)).as_posix()
     scene=output/"survey.vkgs"
+    if pipeline == 2:
+        project["renderer"]["pipeline"] = pipeline
     scene.write_text(json.dumps(project,separators=(",",":")),encoding="utf-8")
     (output/"frames.json").write_text(json.dumps(rows,indent=2),encoding="utf-8")
-    receipt={"map":sha(static),"exe":sha(exe),"project":sha(scene),"trajectory":sha(native/"trajectory.json"),
+    receipt={"pipeline":pipeline,"map":sha(static),"exe":sha(exe),"project":sha(scene),"trajectory":sha(native/"trajectory.json"),
              "sampled_trajectory":sha(output/"frames.json"),"object_layers":len(objects),"modes":{}}
     for name,enable,linear in (("native",0,0),("linear",1,1),("srq",1,0)):
         if name not in modes:
@@ -73,7 +75,7 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
         work=output/name
         work.mkdir()
         commands=['SEQUENCE "load"','--inputProject "../survey.vkgs"',f'--sequenceframes {load_frames or 3*len(objects)+8}','--sequenceaverages 1',
-                  'SEQUENCE "warmup"','--pipeline 3',f'--srBilinear {linear}',f'--dlssEnable {enable}',
+                  'SEQUENCE "warmup"',f'--pipeline {pipeline}',f'--srBilinear {linear}',f'--dlssEnable {enable}',
                   '--updateData','--sequenceframes 16']
         for i,row in enumerate(rows):
             commands.extend([f'SEQUENCE "pose {i}"'])
@@ -114,7 +116,8 @@ if __name__=="__main__":
     ap.add_argument("--start", type=float, default=1.5)
     ap.add_argument("--view", choices=["side", "tesla", "follow-rear"], default="side")
     ap.add_argument("--mode", choices=["native","linear","srq"], action="append")
+    ap.add_argument("--pipeline", type=int, choices=(2,3), default=3, help="2: primary-ray 3DGRT; 3: hybrid 3DGS+3DGRT")
     ap.add_argument("--reference", type=Path, help="Freeze exact cameras from a past frames.json")
     args=ap.parse_args()
     benchmark(args.native.resolve(),args.output.resolve(),args.exe.resolve(),args.count,args.load_frames,
-              args.view,args.start,args.mode or ("native","linear","srq"),args.reference)
+              args.view,args.start,args.mode or ("native","linear","srq"),args.reference,args.pipeline)

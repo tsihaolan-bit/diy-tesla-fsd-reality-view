@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import shutil
 import sys
 import tempfile
 
@@ -66,7 +67,18 @@ def train(private):
                         "--init", "120000", "--cap", "120000", "--steps", "1500", "--rounds", "0"]
             runpy.run_path(str(trainer), run_name="__main__")
     if not (out / "site/result.json").is_file():
-        print(json.dumps(publish(diy, repair / "scene", destination, out), indent=2))
+        with tempfile.TemporaryDirectory(dir=out) as tmp:
+            release = diy
+            if not (diy / "assets").is_dir():
+                # The baseline kept the viewer's private assets in site/, alongside its HTML.
+                release = Path(tmp)
+                for relative in ("tools/export_web3d.py", "viewer/viewer3d.html"):
+                    target = release / relative
+                    target.parent.mkdir(exist_ok=True)
+                    shutil.copy2(diy / relative, target)
+                shutil.copytree(old / "site/assets", release / "assets")
+                os.environ["PYTHONPATH"] = os.pathsep.join((str(diy), os.environ.get("PYTHONPATH", "")))
+            print(json.dumps(publish(release, repair / "scene", destination, out), indent=2))
 
 
 if __name__ == "__main__":

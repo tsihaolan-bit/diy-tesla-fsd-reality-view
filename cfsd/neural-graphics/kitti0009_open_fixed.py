@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 
-def open_map(private, mode, stage, t):
+def open_map(private, mode, stage, t, pipeline="rt"):
     repair = private / "kitti-v77/sky-fix"
     trained = repair / "native-trained"
     native = trained if stage == "trained" or (stage == "auto" and (trained / "replay.json").is_file()) else repair / "native"
@@ -25,7 +25,7 @@ def open_map(private, mode, stage, t):
                 break
     project["camera"] = camera
     project["cameras"] = [camera]
-    project["renderer"].update(pipeline=3, dlssEnabled=mode == "sr", dlssSizeMode=1)
+    project["renderer"].update(pipeline=2 if pipeline == "rt" else 3, dlssEnabled=mode == "sr", dlssSizeMode=1)
     exe = private / "kitti-v75/sr-work/_bin/Release/vk_gaussian_splatting.exe"
     with tempfile.NamedTemporaryFile(dir=native, suffix=".vkgs", mode="w",
                                      delete_on_close=False, encoding="utf8") as tmp:
@@ -41,5 +41,6 @@ if __name__ == "__main__":
     parser.add_argument("--mode", choices=["sr", "native"], default="sr")
     parser.add_argument("--stage", choices=["auto", "fusion", "trained"], default="auto")
     parser.add_argument("--time", type=float, default=2.5)
+    parser.add_argument("--pipeline", choices=["rt", "hybrid"], default="rt")
     args = parser.parse_args()
-    open_map(args.private.resolve(), args.mode, args.stage, args.time)
+    open_map(args.private.resolve(), args.mode, args.stage, args.time, args.pipeline)

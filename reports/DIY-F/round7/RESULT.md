@@ -1,5 +1,44 @@
 # KITTI Raw 0009 本机地图与原生显示
 
+## 训练后地图与全光追测试
+
+**实测通过：同一张训练后地图可以同时开启全光追 3DGRT 和 DLSS Super Resolution Quality。** 在 2.5 秒树冠放大图上，右边的颗粒比左边少，树梢上几处偏青白的斑块仍然可见。两侧黑色是查看器的空背景。现有结果可以支持显示更平滑，树木和天空的完整分离仍未达到。
+
+| 实机结果 | 固定版本直链 |
+|---|---|
+| 同一地图、同一时间，左全光追，右全光追加 SR Quality | [正常速度播放](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@df14038a00d0fde28298b6eddbe4d2a4e8f07ad7/reports/DIY-F/round7/media/KITTI-0009-trained-RTX-SRQ-1x.mp4) · [2.5 秒树冠放大图](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@df14038a00d0fde28298b6eddbe4d2a4e8f07ad7/reports/DIY-F/round7/media/KITTI-0009-trained-RTX-SRQ-trees.png) |
+| 同为混合渲染加 SR，左旧地图，右修复并训练后的地图 | [同机位正常速度播放](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@df14038a00d0fde28298b6eddbe4d2a4e8f07ad7/reports/DIY-F/round7/media/KITTI-0009-trained-repair-1x.mp4) · [上轮半速原片](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4) |
+| 训练后的全段跟车至侧后，混合渲染加 SR | [151 帧，30 fps，1 倍速](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@df14038a00d0fde28298b6eddbe4d2a4e8f07ad7/reports/DIY-F/round7/media/KITTI-0009-trained-follow-1x.mp4) |
+
+全光追开关实验的两次着色器日志均有 `PIPELINE = 2` 与 TLAS 构建记录；SR 开启一侧还记录了 NGX SuperSampling Quality 实际评估成功。原生分辨率为 1280×720，SR 从 853×480 输出到同样的 1280×720。两边地图 SHA256 均为 `0960a41601da9fd303cb08f496950ce1b7ba08caf74ff793b558d8a07c534ed5`。相同 29 帧的原生 / SR GPU 时间平均为 3.20 / 2.21 ms，P95 为 4.59 / 3.92 ms。另一路录制与这次采样有重叠，这些数字仅描述本次运行。对照未叠加 Ray Reconstruction。
+
+对 2.5 秒的树冠裁切图，在原生图中取与顶部背景相连的暗像素（RGB 最大值 ≤8），只保留距亮像素（最大值 >32）4 像素以内的部分。8,115 个这样的边缘像素中，1,414 个在 SR 输出中超过亮度门限。这个计数描述两种渲染输出的边缘变化，既包含随机光追采样差异，也包含时序重建；没有将其作为树叶分割准确率。
+
+在同一台 RTX 5070 Ti Laptop 上，F 以过滤天空后的融合地图为起点，调用 D 的训练、断点保存和导出逻辑。92 张照片用于优化，10 张照片留作原相机位评估。1,500 步和原版评估共用 299 秒，Difix 轮数为 0。训练输出 81,259 个可见高斯，原版导出器剔除过大的高斯以及落在自车行驶空间内的高斯后，最终静态地图含 75,427 个高斯，SPZ 为 896,538 字节。原来的 51 帧照片和 51 帧动态车流均按时间保留。E 的回放入口已绑定训练地图；录制沿用 E 的相机轨迹和曝光索引，由 F 的 Vulkan 查看器逐帧抓取。
+
+相机位评估在有初始覆盖的静态区域计算，PSNR 从 13.20 dB 升至 17.57 dB。融合起点使用了全部 51 次采集，10 张照片只从本轮外观优化中留出。对旧片数据时间 2.5 秒的侧视，远处红车仍可辨认，近处仍有浮团和拉长的斑块。路面局部经运动补偿的 28 对帧，旧图与训练图共同有效的像素对为 1,468,624，亮度残差均值从 15.64 降到 10.59，P95 从 91 降到 30。侧视机位没有对应真实相机，树枝轮廓和车尾拖影的绝对误差未测。[训练、地图与 checkpoint 哈希](kitti-trained.json)
+
+本机静态地图位于 `f-private/kitti-v77/sky-fix/optimization/site/trained/static.spz`，checkpoint 位于 `f-private/kitti-v77/sky-fix/optimization/checkpoint.pt`。本机重开命令如下。树冠对照使用全光追 3DGRT（pipeline 2）。跟车录像使用混合 3DGS+3DGRT（pipeline 3），切换模式时均保留同一地图。没有开启帧生成。
+
+```powershell
+.\agent-f\cfsd\neural-graphics\Open-KITTI-0009-fixed.cmd --stage trained --time 2.5 --pipeline rt --mode sr
+.\agent-f\cfsd\neural-graphics\Open-KITTI-0009-fixed.cmd --stage trained --time 2.5 --pipeline rt --mode native
+```
+
+本机复跑采用下一节所列的 `$w`、`$old`、`$src`、`$p`、`$exe`、`$e` 和 `$ff`。原任务依赖在 F 私有目录，未安装全局 SDK。CUDA 13.2 编译 GPU 目标，使用现有私有 MSVC、与 PyTorch 2.12.1+cu130 对应的头文件和导入库，链接 gsplat 1.5.3 的 CPython 3.13 扩展。D 的补丁与源文件在临时目录内统一为 LF。导出复用了已缓存于 `kitti-v75/site/assets` 的查看器资产。
+
+```powershell
+$fix="$w/sky-fix"
+$env:KITTI_GSPLAT_EXTENSION="$w/torch-ext/link-private/gsplat_cuda.pyd"
+& $p -B "$src/kitti0009_train_repair.py" (Resolve-Path f-private)
+& $p -B "$e/bind.py" "$fix/optimization/site/trained" "$fix/native-trained-rerun" --stage trained
+& $p -B "$e/vk_sr/play.py" "$fix/optimization/site/trained" --prepare "$fix/drive-trained-rerun"
+& $p -B "$src/kitti0009_srq.py" "$fix/native-trained-rerun" "$fix/rt-rerun" $exe --pipeline 2 --count 45 --reference "$w/compare51/frames.json" --mode native --mode srq
+& $p -B "$src/kitti0009_repair_film.py" "$fix/rt-rerun" "$fix/rt-rerun" "$fix/media-rerun" $ff --matching-window "$w/compare51/summary.json" --slug KITTI-0009-trained-RTX-SRQ --tree-crop
+& $p -B "$src/kitti0009_tree_edge.py" "$fix/rt-rerun" "$fix/media-rerun/tree-edge.json"
+& $p -B "$src/kitti0009_srq.py" "$fix/native-trained-rerun" "$fix/follow-trained-rerun" $exe --start 0 --count 151 --view follow-rear --mode srq
+```
+
 ## 追加修复：KITTI 0009 天空融色与正常速度回放
 
 旧片数据时间 2.5 秒，画面中央的大块白色遮住了远处的树和街边车辆。修正版在融合前分离天空，用双目、相邻曝光和激光约束保留的深度。相同机位上现在可以看到后方红车和建筑边缘。近处仍有成团的深色高斯，部分车身边缘也仍然发虚。
