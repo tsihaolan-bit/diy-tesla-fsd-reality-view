@@ -29,3 +29,7 @@
 ## v5.1 · 单向高延时对照
 
 追加 0 与 2,000 ms 单向链路模拟和对应验收，保留第五轮进度。
+
+## 第六轮 · 真实道路清晰度
+
+正式 v6.0，成果基线 `5a56f957273922d3e5ea8e4bce3e8a9b521df60e`。已发布，待领取。[上一轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/b0d58f572fd14a33d901437fa571cc12cb7cf84f/tasks/TASK.md)。
