@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/diy-b-round5-road/peer/D/cfsd/geometry/session_follow.py", line 115, in <module>
+    print(json.dumps(follow(**vars(p.parse_args()))))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/diy-b-round5-road/peer/D/cfsd/geometry/session_follow.py", line 81, in follow
+    deliver(path)
+  File "/workspace/scratch/diy-b-round5-road/peer/D/cfsd/geometry/session_follow.py", line 25, in deliver
+    result = apply(
+             ^^^^^^
+  File "/workspace/scratch/diy-b-round5-road/peer/D/cfsd/geometry/session.py", line 307, in apply
+    check(
+  File "/workspace/scratch/diy-b-round5-road/peer/D/cfsd/geometry/inputs.py", line 17, in check
+    raise ValueError(message)
+ValueError: observation precedes session origin

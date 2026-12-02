@@ -1,0 +1,57 @@
+rosbag2_bagfile_information:
+  compression_format: ''
+  compression_mode: ''
+  custom_data: {}
+  duration:
+    nanoseconds: 235752954489
+  files:
+  - duration:
+      nanoseconds: 235752954489
+    message_count: 54083
+    path: stereo_outdoorA.db3
+    starting_time:
+      nanoseconds_since_epoch: 1415737700901452537
+  message_count: 54083
+  relative_file_paths:
+  - stereo_outdoorA.db3
+  ros_distro: rosbags
+  starting_time:
+    nanoseconds_since_epoch: 1415737700901452537
+  storage_identifier: sqlite3
+  topics_with_message_count:
+  - message_count: 39103
+    topic_metadata:
+      name: /tf
+      offered_qos_profiles: ''
+      serialization_format: cdr
+      type: tf2_msgs/msg/TFMessage
+      type_description_hash: RIHS01_e369d0f05a23ae52508854b66f6aa0437f3449d652e8cbf22d5abe85d020f087
+  - message_count: 3753
+    topic_metadata:
+      name: /stereo_camera/left/image_raw_throttle/compressed
+      offered_qos_profiles: ''
+      serialization_format: cdr
+      type: sensor_msgs/msg/CompressedImage
+      type_description_hash: RIHS01_15640771531571185e2efc8a100baf923961a4d15d5569652e6cb6691e8e371a
+  - message_count: 3745
+    topic_metadata:
+      name: /stereo_camera/right/image_raw_throttle/compressed
+      offered_qos_profiles: ''
+      serialization_format: cdr
+      type: sensor_msgs/msg/CompressedImage
+      type_description_hash: RIHS01_15640771531571185e2efc8a100baf923961a4d15d5569652e6cb6691e8e371a
+  - message_count: 3741
+    topic_metadata:
+      name: /stereo_camera/left/camera_info_throttle
+      offered_qos_profiles: "- avoid_ros_namespace_conventions: false\n  deadline: {nsec: 0, sec: 0}\n  depth: 10\n  durability: 1\n  history: 1\n  lifespan: {nsec: 0, sec: 0}\n  liveliness: 1\n  liveliness_lease_duration: {nsec: 0, sec: 0}\n  reliability: 1\n"
+      serialization_format: cdr
+      type: sensor_msgs/msg/CameraInfo
+      type_description_hash: RIHS01_b3dfd68ff46c9d56c80fd3bd4ed22c7a4ddce8c8348f2f59c299e73118e7e275
+  - message_count: 3741
+    topic_metadata:
+      name: /stereo_camera/right/camera_info_throttle
+      offered_qos_profiles: "- avoid_ros_namespace_conventions: false\n  deadline: {nsec: 0, sec: 0}\n  depth: 10\n  durability: 1\n  history: 1\n  lifespan: {nsec: 0, sec: 0}\n  liveliness: 1\n  liveliness_lease_duration: {nsec: 0, sec: 0}\n  reliability: 1\n"
+      serialization_format: cdr
+      type: sensor_msgs/msg/CameraInfo
+      type_description_hash: RIHS01_b3dfd68ff46c9d56c80fd3bd4ed22c7a4ddce8c8348f2f59c299e73118e7e275
+  version: 8

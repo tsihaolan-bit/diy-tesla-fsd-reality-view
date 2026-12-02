@@ -1,0 +1,140 @@
+{
+  "kitti": {
+    "e_status": "live",
+    "e_snapshot_count": 2,
+    "e_frames": 41,
+    "d_result": {
+      "deliveries": 41,
+      "accepted_total": 41,
+      "duplicates": 0,
+      "deferred": 0,
+      "peak_pending": 0,
+      "window": 32,
+      "feed_start_to_first_ready_ms": 702.936968,
+      "source": {
+        "case": "normal",
+        "delivery_count": 41,
+        "source_slots": 41,
+        "rate": 1.0,
+        "one_way_delay_ms": 0,
+        "peak_in_flight": 1,
+        "source_index_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+        "sends_sha256": "8be575080a0a2ab4e15036e07ea8d6ddc1ca2148f3e4ad98195ac4e8385c9ab7",
+        "receipts_sha256": "3a34137db779299a4645562a5e41279205dd7c2d89e9056c7096f59e4a65885b",
+        "elapsed_monotonic_ns": "5204443443"
+      }
+    },
+    "d_last": {
+      "sequence": 40,
+      "cutoff_ns": "1317042510139874304",
+      "snapshot": {
+        "path": "s00040",
+        "observation_cutoff_ns": "1317042510139874304",
+        "snapshot_id": "kitti-raw-0009-mirror-51@1317042510139874304"
+      },
+      "has_snapshot": true,
+      "sampled": 7000,
+      "valid_measurements": 17874,
+      "discarded_samples": 10874,
+      "evicted_voxels": 5054,
+      "static_points": 48000,
+      "fusion_ms": 23.73008700033097,
+      "decode_backproject_ms": 38.333657999828574,
+      "build_export_ms": 450.9173610003927,
+      "packed_voxel_keys": true,
+      "peak_rss_kib": 50720,
+      "coverage": {
+        "recorded_front": 0.01196135265700483
+      },
+      "wall_ms": 542.1353920000911,
+      "ready_unix_ns": "1796175492301932906"
+    },
+    "d_web_index_sha256": "eed1f11aa36d9d1b298d1f8c0734384705f8cf5574e6c0146dc92e51d5d6b2b7",
+    "c_manifest_sha256": "ec6096f5af3ef94a5c9f354f3389ff788a2d177fdd9cf2047614e4b86a5f112d",
+    "c_inputs": {
+      "mapping": "4acb8aafa98631785281a874c40e4921bb87b14a6486b9815b87a93b2511755b",
+      "evaluation": "708eb09864712b164f4210bd91eb92a1a97660d93aabbc35665747743f78f77b",
+      "diy_sha256": "1fe1b1548af8c6259de33b89a5969b58954d893985b65b5a1b4dfd26bd317f9f"
+    },
+    "c_frame_count": 10,
+    "c_summary": {
+      "1cam-s1": {
+        "common_pixels_median": 1196.0,
+        "median_of_depth_mae_m": 0.07476818561553955
+      },
+      "1cam-s2": {
+        "common_pixels_median": 300.5,
+        "median_of_depth_mae_m": 0.08301067352294922
+      }
+    }
+  },
+  "outdoorA": {
+    "e_status": "live",
+    "e_snapshot_count": 3,
+    "e_frames": 96,
+    "d_result": {
+      "deliveries": 96,
+      "accepted_total": 96,
+      "duplicates": 0,
+      "deferred": 0,
+      "peak_pending": 0,
+      "window": 32,
+      "feed_start_to_first_ready_ms": 520.016535,
+      "source": {
+        "case": "normal",
+        "delivery_count": 96,
+        "source_slots": 96,
+        "rate": 3.0,
+        "one_way_delay_ms": 0,
+        "peak_in_flight": 1,
+        "source_index_sha256": "178a03761b469d8525e24354d0ddbb03af8b08c9e339271830ad75b5dd50c840",
+        "sends_sha256": "1bb603b050caf66751c5d022640a9bda36a2f9d51aae1abc130d22eb528ecf01",
+        "receipts_sha256": "16e03378b520430e26bc40c8b0cba2b435ea149dfa6f3796b3b1ead7cef2dbbf",
+        "elapsed_monotonic_ns": "4925283669"
+      }
+    },
+    "d_last": {
+      "sequence": 95,
+      "cutoff_ns": "1415737887674568892",
+      "snapshot": {
+        "path": "s00095",
+        "observation_cutoff_ns": "1415737887674568892",
+        "snapshot_id": "rtabmap-outdoor-a@1415737887674568892"
+      },
+      "has_snapshot": true,
+      "sampled": 7000,
+      "valid_measurements": 191834,
+      "discarded_samples": 184834,
+      "evicted_voxels": 328,
+      "static_points": 48000,
+      "fusion_ms": 18.920183999398432,
+      "decode_backproject_ms": 31.54599900062749,
+      "build_export_ms": 665.3693070002191,
+      "packed_voxel_keys": true,
+      "peak_rss_kib": 47164,
+      "coverage": {
+        "recorded_front": 0.021832682291666666
+      },
+      "wall_ms": 769.28583300014,
+      "ready_unix_ns": "1796175366629246539"
+    },
+    "d_web_index_sha256": "123b4e7e9e9b2250b5093f4dbd4c59df9d12582ec7ffb6431ce8a2580b4a8c9e",
+    "c_manifest_sha256": "237b44f2372adad40a78f11fdcecb9813cf744eca32c398e6902fdb2ef0b565e",
+    "c_inputs": {
+      "mapping": "5008fe01a0c3fca0e1c5966bc71d561675f02c417ee134fc92d81ac5bdf6d431",
+      "evaluation": "08371eb75a09d3a77c71ac42643c9ec89b364a60a04189d568511245d020e45c",
+      "diy_sha256": "1546257ce994717918c3696eba02672ee39e96110a0d49d2cf099062ca583bae"
+    },
+    "c_frame_count": 24,
+    "c_summary": {
+      "1cam-s1": {
+        "common_pixels_median": 185389.5,
+        "median_of_depth_mae_m": 0.01751074194908142
+      },
+      "1cam-s2": {
+        "common_pixels_median": 46484.5,
+        "median_of_depth_mae_m": 0.01758459210395813
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+
+# valid
+{"case": "valid", "pose_mode": "tf", "source": "synthetic", "ros_messages": 43, "last_exposure_sim_ns": "1307000123"}
+{"scene_id": "isaac-ros-synthetic-protocol", "snapshot_id": "valid-tf-5s", "source": "synthetic", "input_sha256": "cd699994150a1e3d000dad555bf407091d0260ef571fc8a69d48136647873520", "package_manifest_sha256": "e8c2d7edc6dc4516aa915432afb688463249deeac6b1e474146cd44b39cdfb6b", "dur_s": 5, "mapping_batches": 4, "geometry_available": true, "mapping_cameras": ["front"], "evaluation_cameras": ["left"], "observations": "rig/observations.json"}
+converter_exit=0
+{"verified": true, "source": "synthetic", "package_manifest_sha256": "e8c2d7edc6dc4516aa915432afb688463249deeac6b1e474146cd44b39cdfb6b", "mapping_batches": 4, "mapping_cameras": ["front"], "evaluation_cameras": ["left"], "observation_resource": "rig/observations.json"}
+bag/bag.db3: OK
+config.json: OK
+recording.json: OK
+
+# missing-front
+{"case": "missing-front", "pose_mode": "tf", "source": "synthetic", "ros_messages": 40, "last_exposure_sim_ns": "1307000123"}
+{"scene_id": "isaac-ros-synthetic-protocol", "snapshot_id": "missing-front-tf-5s", "source": "synthetic", "input_sha256": "22513a97e85d8febdcaf7809a75fb0476b391a5a57bef0348827d253d96f6549", "package_manifest_sha256": "5e3e010c231cd5eda72a26315d8938f7c148c9cbe207e603efa03cea0fd01315", "dur_s": 5, "mapping_batches": 3, "geometry_available": true, "mapping_cameras": ["front"], "evaluation_cameras": ["left"], "observations": "rig/observations.json"}
+converter_exit=0
+{"verified": true, "source": "synthetic", "package_manifest_sha256": "5e3e010c231cd5eda72a26315d8938f7c148c9cbe207e603efa03cea0fd01315", "mapping_batches": 3, "mapping_cameras": ["front"], "evaluation_cameras": ["left"], "observation_resource": "rig/observations.json"}
+bag/bag.db3: OK
+config.json: OK
+recording.json: OK
+
+# late-depth
+{"case": "late-depth", "pose_mode": "tf", "source": "synthetic", "ros_messages": 43, "last_exposure_sim_ns": "1307000123"}
+{"scene_id": "isaac-ros-synthetic-protocol", "snapshot_id": "late-depth-tf-5s", "source": "synthetic", "input_sha256": "4efcfd2af1a34e783832cf42cff98c279e77e7a132ed44eff900bec7a512ab62", "package_manifest_sha256": "e5d1012d8d13f6ec4c57ab48b926769aea7c68d36a71f0b968cd13c9db6859dd", "dur_s": 5, "mapping_batches": 4, "geometry_available": true, "mapping_cameras": ["front"], "evaluation_cameras": ["left"], "observations": "rig/observations.json"}
+converter_exit=0
+{"verified": true, "source": "synthetic", "package_manifest_sha256": "e5d1012d8d13f6ec4c57ab48b926769aea7c68d36a71f0b968cd13c9db6859dd", "mapping_batches": 4, "mapping_cameras": ["front"], "evaluation_cameras": ["left"], "observation_resource": "rig/observations.json"}
+bag/bag.db3: OK
+config.json: OK
+recording.json: OK
+
+# clock-reset
+{"case": "clock-reset", "pose_mode": "tf", "source": "synthetic", "ros_messages": 44, "last_exposure_sim_ns": "1307000123"}
+cfsd.sensors.isaac_convert: Source /clock reset: 1307000123 -> 1000000122 at receipt 1800000001000000123. Record a new episode.
+converter_exit=1
+bag/bag.db3: OK
+config.json: OK
+recording.json: OK
+
+# bad-depth-unit
+{"case": "bad-depth-unit", "pose_mode": "tf", "source": "synthetic", "ros_messages": 43, "last_exposure_sim_ns": "1307000123"}
+cfsd.sensors.isaac_convert: Depth encoding and declared unit differ
+converter_exit=1
+bag/bag.db3: OK
+config.json: OK
+recording.json: OK

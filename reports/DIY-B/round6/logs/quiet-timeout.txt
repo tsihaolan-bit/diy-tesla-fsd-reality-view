@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/diy-b/diy/reports/DIY-B/round6/watch_latest.py", line 91, in <module>
+    run(**vars(parser.parse_args()))
+  File "/workspace/scratch/diy-b/diy/reports/DIY-B/round6/watch_latest.py", line 43, in run
+    wait_until(page, """cutoff => {
+  File "/workspace/scratch/diy-b-round5-road/quiet-trials/A/cfsd/repro/offline_browser.py", line 60, in wait_until
+    raise TimeoutError(f"Browser condition exceeded {timeout}s: {function}")
+TimeoutError: Browser condition exceeded 95s: cutoff => {
+                    const state = window.diySyncReplay.inspect().current;
+                    return state?.geometry_cutoff_ns === cutoff && state.original_decoded &&
+                        window.diySyncReplay.liveStatus().realtime &&
+                        window.diySyncReplay.events().some(e => e.type === "view_drawn" &&
+                            e.geometry_cutoff_ns === cutoff && e.changed_pixels > 0);
+                }

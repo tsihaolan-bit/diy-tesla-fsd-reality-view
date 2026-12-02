@@ -1,0 +1,35 @@
+$ curl -fsSI --max-time 10 https://www.nuscenes.org/nuscenes
+curl: (22) The requested URL returned error: 403
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Wed, 02 Dec 2026 01:41:47 GMT
+server: envoy
+connection: close
+
+exit=22
+
+$ curl -fsSI --max-time 10 https://www.nuscenes.org/data/v1.0-mini.tgz
+curl: (22) The requested URL returned error: 403
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Wed, 02 Dec 2026 01:41:47 GMT
+server: envoy
+connection: close
+
+exit=22
+
+$ curl -fsSI --max-time 10 https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0009/2011_09_26_drive_0009_sync.zip
+curl: (22) The requested URL returned error: 403
+HTTP/1.1 403 Forbidden
+content-length: 16
+content-type: text/plain
+date: Wed, 02 Dec 2026 01:41:47 GMT
+server: envoy
+connection: close
+
+exit=22
+
+$ curl -fsSL --max-time 12 --max-filesize 130000 -r -65536 https://github.com/introlab/rtabmap_ros/releases/download/0.23.13/stereo_outdoorA_bag.zip
+curl: (22) The requested URL returned error: 501

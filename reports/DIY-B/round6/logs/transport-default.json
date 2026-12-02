@@ -1,0 +1,532 @@
+{
+  "az3": {
+    "payload_and_order_identical": true,
+    "0": {
+      "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+      "receipt_sha256": "9821db6bd12711d6c48ed5fb2b373f3f405d500e5f371824a6a094352385c900",
+      "sends_sha256": "9da4e715ee4dc00e7bb7573c0f34accf24c105cbeb6ed2bee41efbe58f8984f3",
+      "configured_delay_ms": 0.0,
+      "batches": 198,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 1,
+      "observable_max_backlog": 1,
+      "actual_send_to_readable": {
+        "median_ms": 0.2235385,
+        "p95_ms": 0.642784,
+        "max_ms": 1.892359
+      },
+      "sender_schedule_late": {
+        "median_ms": 6.648897,
+        "p95_ms": 16.878959,
+        "max_ms": 57.446355
+      },
+      "playback_and_drain_ms": 30000.572598,
+      "last_readable_since_start_ms": 29990.314162,
+      "last_frame_ids": [
+        "az3-0246"
+      ],
+      "last_capture_ready_ns": "1368730093379422240",
+      "final_drain_confirmed": true
+    },
+    "2000": {
+      "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+      "receipt_sha256": "8d05734b8904c6701d6d91b8e7392cbf6004d1c73f7c6bba0d152ba491cc1077",
+      "sends_sha256": "851da5dfe1a2ca0f6b788268c418bba38517bd0d508d61f2377bc46100fe259f",
+      "configured_delay_ms": 2000.0,
+      "batches": 198,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 15,
+      "observable_max_backlog": 15,
+      "actual_send_to_readable": {
+        "median_ms": 2000.4686465,
+        "p95_ms": 2001.537188,
+        "max_ms": 2028.869079
+      },
+      "sender_schedule_late": {
+        "median_ms": 4.4000845,
+        "p95_ms": 7.922796,
+        "max_ms": 43.396058
+      },
+      "playback_and_drain_ms": 32000.649757,
+      "last_readable_since_start_ms": 31992.764122,
+      "last_frame_ids": [
+        "az3-0246"
+      ],
+      "last_capture_ready_ns": "1368730093379422240",
+      "final_drain_confirmed": true
+    }
+  },
+  "sim": {
+    "payload_and_order_identical": true,
+    "0": {
+      "source_index_sha256": "51cda24d6318fbd17dbc1557b3dd63450fd48525e03ede4312f2504306d71034",
+      "receipt_sha256": "182f5e47ed224bd7d6f171f0e2e4209d037a406847eaffd10ab92b4f37be5008",
+      "sends_sha256": "4d26eaf43c8967c3ff2fe7805aa3a02ea5e6a82a4f8893207f91d60f1b1c09d6",
+      "configured_delay_ms": 0.0,
+      "batches": 300,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 1,
+      "observable_max_backlog": 1,
+      "actual_send_to_readable": {
+        "median_ms": 0.2544825,
+        "p95_ms": 0.601788,
+        "max_ms": 9.815466
+      },
+      "sender_schedule_late": {
+        "median_ms": 2.6817975,
+        "p95_ms": 6.799124,
+        "max_ms": 158.44015
+      },
+      "playback_and_drain_ms": 30000.750456,
+      "last_readable_since_start_ms": 29910.645703,
+      "last_frame_ids": [
+        "front-0299",
+        "left-0299"
+      ],
+      "last_capture_ready_ns": "1800000028907000123",
+      "final_drain_confirmed": true
+    },
+    "2000": {
+      "source_index_sha256": "51cda24d6318fbd17dbc1557b3dd63450fd48525e03ede4312f2504306d71034",
+      "receipt_sha256": "7c2b1b890be29ba51ee5911081f4a8e588752140da5ddaa2a016c13f780345d1",
+      "sends_sha256": "a55b336d39c4e9f21b956897b5828adab111ce35066327f5a925a0a2ed083327",
+      "configured_delay_ms": 2000.0,
+      "batches": 300,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 22,
+      "observable_max_backlog": 22,
+      "actual_send_to_readable": {
+        "median_ms": 2000.5429415,
+        "p95_ms": 2004.355621,
+        "max_ms": 2161.835049
+      },
+      "sender_schedule_late": {
+        "median_ms": 3.967856,
+        "p95_ms": 7.812544,
+        "max_ms": 165.141419
+      },
+      "playback_and_drain_ms": 32004.395051,
+      "last_readable_since_start_ms": 31910.366849,
+      "last_frame_ids": [
+        "front-0299",
+        "left-0299"
+      ],
+      "last_capture_ready_ns": "1800000028907000123",
+      "final_drain_confirmed": true
+    }
+  },
+  "az3-prefix": {
+    "payload_and_order_identical": true,
+    "0": {
+      "source_index_sha256": "d1d7b87169588e90caf4e2b75ee34edafcc700c9f47277762d630369116d3d82",
+      "receipt_sha256": "4dfd38479e1ca818a655d393ea323c660485c826b336a040605eb9f8875499ad",
+      "sends_sha256": "bd83507c3453b967834a10ed4632dfe858f1b78be4973961d0958bfa92cb131e",
+      "configured_delay_ms": 0.0,
+      "batches": 33,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 1,
+      "observable_max_backlog": 1,
+      "actual_send_to_readable": {
+        "median_ms": 0.222972,
+        "p95_ms": 0.730969,
+        "max_ms": 4.003072
+      },
+      "sender_schedule_late": {
+        "median_ms": 5.892737,
+        "p95_ms": 20.668747,
+        "max_ms": 39.29565
+      },
+      "playback_and_drain_ms": 5001.102193,
+      "last_readable_since_start_ms": 4942.75973,
+      "last_frame_ids": [
+        "az3-0040"
+      ],
+      "last_capture_ready_ns": "1368730068330417030",
+      "final_drain_confirmed": true
+    },
+    "2000": {
+      "source_index_sha256": "d1d7b87169588e90caf4e2b75ee34edafcc700c9f47277762d630369116d3d82",
+      "receipt_sha256": "d64d7f01a334f7a461e7fb4565c5d85b85463e7352199169c8bfc6734bd922fc",
+      "sends_sha256": "a7fd5b0506e4752fb4c318a581710ca6247707902b742f2809a6fb2f47ed0561",
+      "configured_delay_ms": 2000.0,
+      "batches": 33,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 15,
+      "observable_max_backlog": 15,
+      "actual_send_to_readable": {
+        "median_ms": 2000.630075,
+        "p95_ms": 2003.218491,
+        "max_ms": 2010.915295
+      },
+      "sender_schedule_late": {
+        "median_ms": 4.25989,
+        "p95_ms": 8.424875,
+        "max_ms": 9.757912
+      },
+      "playback_and_drain_ms": 7001.286256,
+      "last_readable_since_start_ms": 6946.026803,
+      "last_frame_ids": [
+        "az3-0040"
+      ],
+      "last_capture_ready_ns": "1368730068330417030",
+      "final_drain_confirmed": true
+    }
+  },
+  "sim-prefix": {
+    "payload_and_order_identical": true,
+    "0": {
+      "source_index_sha256": "818739b4ae57e487708210d488872aa0ccdbba520c15fdad1c7eb601012090b3",
+      "receipt_sha256": "01d6097595563e8775c8d0413bd86ab3bab75f94324751e50c174382bdb8a17a",
+      "sends_sha256": "dc49dbb6f2f1bd7166a399927450c75d777f1aae9492e9febf1f7f7c61206117",
+      "configured_delay_ms": 0.0,
+      "batches": 50,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 1,
+      "observable_max_backlog": 1,
+      "actual_send_to_readable": {
+        "median_ms": 0.302935,
+        "p95_ms": 0.630652,
+        "max_ms": 1.856506
+      },
+      "sender_schedule_late": {
+        "median_ms": 13.499042,
+        "p95_ms": 17.899915,
+        "max_ms": 21.656603
+      },
+      "playback_and_drain_ms": 5004.06381,
+      "last_readable_since_start_ms": 4909.893767,
+      "last_frame_ids": [
+        "front-0049",
+        "left-0049"
+      ],
+      "last_capture_ready_ns": "1800000003907000123",
+      "final_drain_confirmed": true
+    },
+    "2000": {
+      "source_index_sha256": "818739b4ae57e487708210d488872aa0ccdbba520c15fdad1c7eb601012090b3",
+      "receipt_sha256": "5127c21f7edcbd4909b6faf8ae1d28e9e4f81340a41cc4e9666d17e5c67f1c17",
+      "sends_sha256": "fa2fee5d3e850d96f7a34a26e62c84e7b7b2e42d1bb97050c057eb12014ddc7f",
+      "configured_delay_ms": 2000.0,
+      "batches": 50,
+      "lost": 0,
+      "duplicates": 0,
+      "recorded_peak_in_flight": 21,
+      "observable_max_backlog": 21,
+      "actual_send_to_readable": {
+        "median_ms": 2000.6484405,
+        "p95_ms": 2006.045737,
+        "max_ms": 2008.357459
+      },
+      "sender_schedule_late": {
+        "median_ms": 4.8271805,
+        "p95_ms": 8.18675,
+        "max_ms": 10.320851
+      },
+      "playback_and_drain_ms": 7000.909078,
+      "last_readable_since_start_ms": 6912.782542,
+      "last_frame_ids": [
+        "front-0049",
+        "left-0049"
+      ],
+      "last_capture_ready_ns": "1800000003907000123",
+      "final_drain_confirmed": true
+    }
+  },
+  "browser": {
+    "0-1": {
+      "status": "passed",
+      "first_paint": {
+        "cutoff_ns": "1368730063392850739",
+        "frame_ids": [
+          "az3-0000"
+        ],
+        "displayed_original_frame_id": "az3-0000",
+        "replay_start_to_paint_ms": 3946.595373,
+        "send_to_paint_ms": 3943.858649,
+        "readable_to_paint_ms": 3943.697889,
+        "d_queue_ms": 24.981448,
+        "d_apply_and_export_ms": 304.589013,
+        "d_ready_to_paint_ms": 3614.127428,
+        "pixel_changes": 2622
+      },
+      "last_automatic_paint": {
+        "cutoff_ns": "1368730093379422240",
+        "frame_ids": [
+          "az3-0246"
+        ],
+        "displayed_original_frame_id": "az3-0246",
+        "replay_start_to_paint_ms": 56810.195373,
+        "send_to_paint_ms": 26818.266063,
+        "readable_to_paint_ms": 26818.062984,
+        "d_queue_ms": 341.87828,
+        "d_apply_and_export_ms": 629.561924,
+        "d_ready_to_paint_ms": 25846.62278,
+        "pixel_changes": 8979
+      },
+      "b": {
+        "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "receipt_sha256": "64e00da4f30145839c0b3ee0a8edd86f3a5cd4e2a6e723d17abe2598a9e50f23",
+        "sends_sha256": "adbd90dab4a72b19c9d6b1a4880bab6df79431dc432fca12d9f2f858c6509cfb",
+        "configured_delay_ms": 0.0,
+        "batches": 198,
+        "lost": 0,
+        "duplicates": 0,
+        "recorded_peak_in_flight": 1,
+        "observable_max_backlog": 1,
+        "actual_send_to_readable": {
+          "median_ms": 0.221978,
+          "p95_ms": 0.616591,
+          "max_ms": 30.447746
+        },
+        "sender_schedule_late": {
+          "median_ms": 6.1438585,
+          "p95_ms": 27.027862,
+          "max_ms": 66.022042
+        },
+        "playback_and_drain_ms": 30000.67646,
+        "last_readable_since_start_ms": 29992.132389,
+        "last_frame_ids": [
+          "az3-0246"
+        ],
+        "last_capture_ready_ns": "1368730093379422240",
+        "final_drain_confirmed": true
+      },
+      "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+      "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+      "e_checkpoint": {
+        "live": true,
+        "realtime": true,
+        "transport_lost": false,
+        "final_ready": false,
+        "renderer_cache": 2,
+        "event_cache": 41,
+        "discarded": 0,
+        "sequence": 197,
+        "latest_cutoff_ns": "1368730093379422240"
+      }
+    },
+    "0-2": {
+      "status": "passed",
+      "first_paint": {
+        "cutoff_ns": "1368730063392850739",
+        "frame_ids": [
+          "az3-0000"
+        ],
+        "displayed_original_frame_id": "az3-0000",
+        "replay_start_to_paint_ms": 4516.000737,
+        "send_to_paint_ms": 4510.924171,
+        "readable_to_paint_ms": 4510.755284,
+        "d_queue_ms": 5.570568,
+        "d_apply_and_export_ms": 309.995889,
+        "d_ready_to_paint_ms": 4195.188827,
+        "pixel_changes": 2622
+      },
+      "last_automatic_paint": {
+        "cutoff_ns": "1368730093379422240",
+        "frame_ids": [
+          "az3-0246"
+        ],
+        "displayed_original_frame_id": "az3-0246",
+        "replay_start_to_paint_ms": 57100.700737,
+        "send_to_paint_ms": 27108.045853,
+        "readable_to_paint_ms": 27107.790276,
+        "d_queue_ms": 4.515625,
+        "d_apply_and_export_ms": 547.409892,
+        "d_ready_to_paint_ms": 26555.864759,
+        "pixel_changes": 8979
+      },
+      "b": {
+        "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "receipt_sha256": "c90dfa4126e80e20ac348eb24b41de755417f0ebc861944e2b5ec826767aaa45",
+        "sends_sha256": "1fef68fba22a00efdfd686dc99c07354f2a95c49641f5be911f91b23ca26ebd8",
+        "configured_delay_ms": 0.0,
+        "batches": 198,
+        "lost": 0,
+        "duplicates": 0,
+        "recorded_peak_in_flight": 1,
+        "observable_max_backlog": 1,
+        "actual_send_to_readable": {
+          "median_ms": 0.230184,
+          "p95_ms": 0.542045,
+          "max_ms": 28.451677
+        },
+        "sender_schedule_late": {
+          "median_ms": 6.225733,
+          "p95_ms": 22.947,
+          "max_ms": 73.157637
+        },
+        "playback_and_drain_ms": 30002.748302,
+        "last_readable_since_start_ms": 29992.910461,
+        "last_frame_ids": [
+          "az3-0246"
+        ],
+        "last_capture_ready_ns": "1368730093379422240",
+        "final_drain_confirmed": true
+      },
+      "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+      "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+      "e_checkpoint": {
+        "live": true,
+        "realtime": true,
+        "transport_lost": true,
+        "final_ready": false,
+        "renderer_cache": 2,
+        "event_cache": 38,
+        "discarded": 0,
+        "sequence": 197,
+        "latest_cutoff_ns": "1368730093379422240"
+      }
+    },
+    "0-3": {
+      "status": "passed",
+      "first_paint": {
+        "cutoff_ns": "1368730063392850739",
+        "frame_ids": [
+          "az3-0000"
+        ],
+        "displayed_original_frame_id": "az3-0000",
+        "replay_start_to_paint_ms": 4046.914744,
+        "send_to_paint_ms": 4041.46813,
+        "readable_to_paint_ms": 4041.245418,
+        "d_queue_ms": 6.695488,
+        "d_apply_and_export_ms": 259.139466,
+        "d_ready_to_paint_ms": 3775.410464,
+        "pixel_changes": 2622
+      },
+      "last_automatic_paint": {
+        "cutoff_ns": "1368730093379422240",
+        "frame_ids": [
+          "az3-0246"
+        ],
+        "displayed_original_frame_id": "az3-0246",
+        "replay_start_to_paint_ms": 54935.814744,
+        "send_to_paint_ms": 24945.509561,
+        "readable_to_paint_ms": 24945.354095,
+        "d_queue_ms": 4.00523,
+        "d_apply_and_export_ms": 511.716274,
+        "d_ready_to_paint_ms": 24429.632591,
+        "pixel_changes": 8979
+      },
+      "b": {
+        "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "receipt_sha256": "31485a214dfe8a776bf5ee098124ebe9430841fbfd815367112df4ba2a9d625e",
+        "sends_sha256": "6815b48a369d765e4b3896119e3281223d8ba72820db599ff8ceadaca2835cb6",
+        "configured_delay_ms": 0.0,
+        "batches": 198,
+        "lost": 0,
+        "duplicates": 0,
+        "recorded_peak_in_flight": 1,
+        "observable_max_backlog": 1,
+        "actual_send_to_readable": {
+          "median_ms": 0.2105685,
+          "p95_ms": 0.567689,
+          "max_ms": 8.562657
+        },
+        "sender_schedule_late": {
+          "median_ms": 3.9535965,
+          "p95_ms": 13.047411,
+          "max_ms": 120.135122
+        },
+        "playback_and_drain_ms": 30000.762815,
+        "last_readable_since_start_ms": 29990.460649,
+        "last_frame_ids": [
+          "az3-0246"
+        ],
+        "last_capture_ready_ns": "1368730093379422240",
+        "final_drain_confirmed": true
+      },
+      "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+      "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+      "e_checkpoint": {
+        "live": true,
+        "realtime": true,
+        "transport_lost": true,
+        "final_ready": false,
+        "renderer_cache": 2,
+        "event_cache": 37,
+        "discarded": 0,
+        "sequence": 197,
+        "latest_cutoff_ns": "1368730093379422240"
+      }
+    },
+    "2000-1": {
+      "status": "passed",
+      "first_paint": {
+        "cutoff_ns": "1368730063392850739",
+        "frame_ids": [
+          "az3-0000"
+        ],
+        "displayed_original_frame_id": "az3-0000",
+        "replay_start_to_paint_ms": 5992.275646,
+        "send_to_paint_ms": 5987.171711,
+        "readable_to_paint_ms": 3986.643833,
+        "d_queue_ms": 4.295824,
+        "d_apply_and_export_ms": 229.072241,
+        "d_ready_to_paint_ms": 3753.275768,
+        "pixel_changes": 2622
+      },
+      "last_automatic_paint": {
+        "cutoff_ns": "1368730093379422240",
+        "frame_ids": [
+          "az3-0246"
+        ],
+        "displayed_original_frame_id": "az3-0246",
+        "replay_start_to_paint_ms": 76800.475646,
+        "send_to_paint_ms": 46725.99724,
+        "readable_to_paint_ms": 44690.610885,
+        "d_queue_ms": 2.654622,
+        "d_apply_and_export_ms": 657.504223,
+        "d_ready_to_paint_ms": 44030.45204,
+        "pixel_changes": 8979
+      },
+      "b": {
+        "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+        "receipt_sha256": "56a0340c29a5e6ab45d97e68edaca5cc12b80ba0537ebb28c4cde0adc64d28e7",
+        "sends_sha256": "cb6ce3a50af6755774498f906813d5cf0d64c604d913322def7a1879f835b0f2",
+        "configured_delay_ms": 2000.0,
+        "batches": 198,
+        "lost": 0,
+        "duplicates": 0,
+        "recorded_peak_in_flight": 15,
+        "observable_max_backlog": 15,
+        "actual_send_to_readable": {
+          "median_ms": 2000.5102195,
+          "p95_ms": 2008.780892,
+          "max_ms": 2035.386355
+        },
+        "sender_schedule_late": {
+          "median_ms": 4.0575125,
+          "p95_ms": 12.726492,
+          "max_ms": 87.879019
+        },
+        "playback_and_drain_ms": 32111.964472,
+        "last_readable_since_start_ms": 32109.864761,
+        "last_frame_ids": [
+          "az3-0246"
+        ],
+        "last_capture_ready_ns": "1368730093379422240",
+        "final_drain_confirmed": true
+      },
+      "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+      "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+      "e_checkpoint": {
+        "live": true,
+        "realtime": true,
+        "transport_lost": false,
+        "final_ready": false,
+        "renderer_cache": 2,
+        "event_cache": 39,
+        "discarded": 0,
+        "sequence": 197,
+        "latest_cutoff_ns": "1368730093379422240"
+      }
+    }
+  }
+}
