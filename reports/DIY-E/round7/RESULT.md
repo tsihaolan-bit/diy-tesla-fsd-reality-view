@@ -1,6 +1,8 @@
 # DIY-P0-E-007 · v7.9 连续跟车回放
 
-[播放正常速度的实机片段、下载 Windows 跟车入口并查看实测](replay/README.md)
+[下载当前 KITTI 时序修复启动包](https://raw.githubusercontent.com/tsihaolan-bit/diy-tesla-fsd-reality-view/35ee3f3fcda7cd552afad8f63aeaaebaa53a9fb8/reports/DIY-E/round7/replay/CFSD-KITTI-Replay.zip) · [实测、哈希与复跑命令](replay/README.md) · [播放 F 的同机位天空修复对照](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@9769dc1ae1ffabd5c80075d0e68ffc107c5e0777/reports/DIY-F/round7/media/KITTI-0009-sky-repair-1x.mp4)
+
+本轮 E 实现 `35ee3f3` 在同一原生入口将每像素运动、深度与显露区域接入 DLSS SR。云端验证了 41 曝光实录地图、16 个受控像素用例、单曝光当前车辆和全量原生编译。F 的视频记录了天空过滤地图；E 新时序路径的 5070 Ti 对照仍待实机。
 
 ## v7.6 KITTI 0009 原生显示
 
