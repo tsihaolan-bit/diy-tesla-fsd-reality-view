@@ -1,0 +1,27 @@
+--- a/tools/train_gs.py
++++ b/tools/train_gs.py
+@@ -262,0 +263,3 @@
++    from checkpoint import restore, save
++    from kitti51_runtime import KITTI
++    masks = {c: np.load(KITTI["cache"] / (c + ".mask.npy"), mmap_mode="r") for c in sc.cams}
+@@ -266,0 +270,3 @@
++        mask = masks[v["cam"]][sc.master[v["i"]][1][v["cam"]]]
++        mask = cv2.resize(mask.astype(np.uint8), (v["W"], v["H"]), interpolation=cv2.INTER_NEAREST)
++        v["code"][torch.from_numpy(mask != 0).to(DEV)] = 2
+@@ -336 +342,3 @@
+-    for step in range(a.steps):
++    first = restore(KITTI["checkpoint"], KITTI["key"], p, opt, expo, opt_e, sstate)
++    log(f"completed optimizer steps at start: {first}")
++    for step in range(first, a.steps):
+@@ -378,0 +387,2 @@
++        if (step + 1) % 100 == 0 or step + 1 == a.steps:
++            save(KITTI["checkpoint"], KITTI["key"], step + 1, p, opt, expo, opt_e, sstate)
+@@ -408,2 +418,6 @@
+-        if not os.path.lexists(dst):
+-            os.symlink(os.path.abspath(os.path.join(a.bundle, name)), dst)
++        import shutil
++        src = os.path.join(a.bundle, name)
++        if os.path.isdir(src):
++            shutil.copytree(src, dst, dirs_exist_ok=True)
++        else:
++            shutil.copy2(src, dst)
