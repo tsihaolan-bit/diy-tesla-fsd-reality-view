@@ -91,7 +91,7 @@ function activateFrame(index) {
   setTime(t);
   stepCamera(performance.now());
   controls.update();
-  renderer.render(scene, camera);
+  if (!frontMap) renderer.render(scene, camera);
   requestDraw();
 }
 
@@ -152,6 +152,7 @@ async function probeGeometry(isCurrent, deadline) {
   if (!width || !height) return null;
   const size = width * height * 4;
   const eye = camera.position.toArray();
+  const poseAtReadback = localCameraPose();
   const readbackStarted = parentTime();
   const buffer = gl.createBuffer();
   if (!buffer) return null;
@@ -189,7 +190,7 @@ async function probeGeometry(isCurrent, deadline) {
   }
   if (!changed) return null;
   return { changed_pixels: changed, width, height, static_splats: dbg.nStatic,
-    eye, camera: dbg.observerCamera, readback_ms: parentTime() - readbackStarted,
+    eye, local_pose: poseAtReadback, camera: dbg.observerCamera, readback_ms: parentTime() - readbackStarted,
     renderer: rendererDebug ? gl.getParameter(rendererDebug.UNMASKED_RENDERER_WEBGL) : null };
 }
 
@@ -206,11 +207,11 @@ window.diyObserverBridge = {
   info: () => ({
     renderer: rendererDebug ? gl.getParameter(rendererDebug.UNMASKED_RENDERER_WEBGL) : null,
     resident_meshes: Number(Boolean(frontMap?.mesh)) + Number(Boolean(backMap?.mesh)),
-    disposed_meshes: disposedMeshes,
+    disposed_meshes: disposedMeshes, skipped_stages: skippedStages, waiting_stages: Number(Boolean(waitingStage)),
     webgl: gl.getParameter(gl.VERSION),
     staticSplats: dbg.nStatic, activeSplats: spark.activeSplats, frames: dbg.frames,
     object: objShown, camera: dbg.observerCamera, eye: camera.position.toArray(), t,
-    snapshot: tl?.title ?? null, frame_index: fi, anchor: qs.get("anchor") ?? "vehicle",
+    snapshot: tl?.title ?? null, frame_index: fi, ego_pose: tl?.frames[fi]?.T_we, anchor: qs.get("anchor") ?? "vehicle",
     startup_stages: { ...startupStages },
     errors: [...dbg.errors], carGlb: Boolean(dbg.carGlb),
   }),

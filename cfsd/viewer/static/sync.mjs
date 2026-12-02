@@ -126,6 +126,10 @@ function showGeometry(slot, geometry, orientation) {
   if (active && active !== slot) {
     active.frame.classList.remove("active");
     active.bridge.setRendering(false);
+    if (!resident && active === slots.get("resident")) {
+      active.frame.remove();
+      slots.delete("resident");
+    }
   }
   active = slot;
   $("geometry-message").hidden = Boolean(slot);
@@ -216,7 +220,8 @@ async function recordGeometry(slot, selection, previous, isCurrent) {
       if (live && (rendered.snapshot !== selection.geometry_id ||
           rendered.frame_index !== geometryById.get(selection.geometry_id)?.frame_index)) return;
       const detail = { ...selection, ...pixels, render_path: resident ? "resident" : "bundle", method: "spark_framebuffer_difference",
-        rendered_snapshot_id: rendered.snapshot, local_pose: slot.bridge.localCameraPose(), anchor: rendered.anchor,
+        rendered_snapshot_id: rendered.snapshot, rendered_frame_index: rendered.frame_index,
+        rendered_ego_pose: rendered.ego_pose, local_pose: pixels.local_pose ?? slot.bridge.localCameraPose(), anchor: rendered.anchor,
         received_elapsed_ms: received.get(selection.geometry_id) ?? null };
       if (!firstPaint) {
         firstPaint = true;
@@ -536,12 +541,18 @@ async function poll() {
       const response = await fetch("/live.json", { cache: "no-store", signal: AbortSignal.timeout(3500) });
       if (!response.ok) throw new Error(`本地发布接口 HTTP ${response.status}`);
       const headers = performance.now();
-      const state = await response.json();
+      let state = await response.json();
       const parsed = performance.now();
       if (transportLost) emit("transport_reconnected");
       transportLost = false;
       if (state.discarded > (liveState?.discarded ?? 0)) {
         emit("update_discarded", { count: state.discarded, error: state.error });
+      }
+      if (resident && state.scene && state.scene.scene_id === liveState?.scene?.scene_id &&
+          state.cutoff_ns != null && liveState.cutoff_ns != null &&
+          BigInt(state.cutoff_ns) < BigInt(liveState.cutoff_ns)) {
+        emit("stale_publication", { sequence: state.sequence, cutoff_ns: state.cutoff_ns });
+        state = liveState;
       }
       const changed = state.revision !== liveState?.revision;
       // Accepted media and history remain stable across producer generations.

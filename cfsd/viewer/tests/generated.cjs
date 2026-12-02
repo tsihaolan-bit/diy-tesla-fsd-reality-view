@@ -40,7 +40,9 @@ async function main() {
     await route.continue().catch((error) => { if (blocked !== url.pathname) throw error; });
   });
   try {
-    await page.goto(new URL("/sync?live=1&dpr=.35&generated_timeout_ms=1000", origin).href);
+    const query = new URLSearchParams({ live: "1", dpr: ".35", generated_timeout_ms: "1000" });
+    if (process.env.DIY_RENDERER) query.set("renderer", process.env.DIY_RENDERER);
+    await page.goto(new URL("/sync?" + query, origin).href);
     await event(page, "geometry_first_paint");
     await page.locator("#live-mode").click();
     const catalog = await page.evaluate(async () => (await (await fetch("/live.json")).json()).scene);

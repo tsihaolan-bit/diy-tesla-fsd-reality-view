@@ -14,13 +14,13 @@ python -B -m cfsd.viewer.serve --offline --port 18972 --a-package "$A_PACKAGE" \
 人工入口为 `http://127.0.0.1:18972/sync?live=1&quiet=1&renderer=resident&anchor=vehicle`。在 E 根目录的另一终端运行下面的命令。Node 需要 Playwright 和 Chromium。可用 `--chromium "/path/to/chrome"` 指定本机浏览器。Windows PowerShell 可以分别为三个路径传入带引号的实际值。
 
 ```bash
-node cfsd/viewer/tests/render_ladder.cjs --hardware --out ./private-r7-4090
+node cfsd/viewer/tests/render_ladder.cjs --hardware --out ../private-r7-4090
 ```
 
-该命令逐字节核对六个 SPZ，对相同发布节奏依次运行 bundle 和 resident 两种路径。目标绘制缓冲依次为 640×360、1280×720、1920×1080、2560×1440；两条路径均启用 60 Hz 调度上限与持续相机移动。按 `--sizes 1280x720` 可单独复跑一档。每次清空浏览器进程，在 `--out` 输出每档 JSON 和通过硬件校验的末帧几何 PNG。JSON 记录 WebGL 实际 renderer、原片/快照 ID、释放地图及读回墙钟、实际绘制尺寸、变化像素、移动帧间隔和阶段样本。每秒取 nvidia-smi 整卡显存，包含桌面及其他进程。硬件标记须通过 RTX 4090 WebGL 和设备检查。CPU 对照命令如下。
+该命令逐字节核对六个 SPZ，对相同发布节奏依次运行 bundle 和 resident 两种路径。目标绘制缓冲依次为 640×360、1280×720、1920×1080、2560×1440；两条路径均启用 60 Hz 调度上限与持续相机移动。按 `--sizes 1280x720` 可单独复跑一档。每次清空浏览器进程，在 `--out` 输出每档 JSON 和通过硬件校验的末帧几何 PNG。JSON 记录 WebGL 实际 renderer、原片/快照 ID、释放地图及读回墙钟、实际绘制尺寸、变化像素、移动帧间隔和阶段样本。每秒取 nvidia-smi 整卡显存，包含桌面及其他进程。硬件标记须通过 RTX 4090 WebGL 和设备检查。每个通过的快照还检查 Chromium 实际接收的 SPZ 响应 SHA、源时间线的帧序号和车体矩阵。帧间隔是连续移动车位时两次实际渲染提交之间的墙钟间隔。CPU 对照命令如下。
 
 ```bash
-node cfsd/viewer/tests/render_ladder.cjs --sizes 320x180 --out ./private-r7-cpu
+node cfsd/viewer/tests/render_ladder.cjs --sizes 320x180 --out ../private-r7-cpu
 ```
 
 失败轮保留错误和页面事件。查看 `/sync?live=1&quiet=1&renderer=bundle&anchor=vehicle` 可恢复逐 bundle iframe。常驻路径针对第六轮静态截止导出；动态对象容量或车体配置不兼容时自动恢复逐 bundle 加载。E 的首轮软件浏览器已验证 41 张真实原片、首中末截止、侧视、资源失败重试、断线和历史恢复。[软件读回](evidence/road.json)

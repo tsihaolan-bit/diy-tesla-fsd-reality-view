@@ -57,8 +57,9 @@ async function main() {
     const query = new URLSearchParams({ live: "1", quiet: "1", anchor, dpr: pixelRatio });
     if (process.env.DIY_RENDERER) query.set("renderer", process.env.DIY_RENDERER);
     await page.goto(new URL(`/sync?${query}`, origin).href);
-    const { scene, final_snapshot_id: finalId } = await page.evaluate(async () =>
+    const publication = await page.evaluate(async () =>
       (await (await fetch("/live.json")).json()));
+    const { scene, final_snapshot_id: finalId } = publication;
     const replay = scene.sensor_replay;
     const camera = replay.primary_camera_id;
     const ids = Object.keys(replay.originals);
@@ -107,6 +108,53 @@ async function main() {
       assert.equal(await page.locator("#timeline").inputValue(), String(held.index));
       await context.unroute(url);
     }
+    let stress = null;
+    if (process.env.DIY_ROAD_STRESS === "1") {
+      const held = await current(page);
+      const prior = scene.snapshots[1], target = scene.snapshots[2];
+      const targetIndex = (snap) => replay.ticks.findIndex((t) => t.geometry_id === snap.snapshot_id);
+      const spz = (snap) => new URL("/bundles/" + snap.bundle + "/static.spz", origin).href;
+      const old = { ...publication, cutoff_ns: prior.cutoff.ns, sequence: 8, revision: publication.revision + 1 };
+      await context.route("**/live.json", (route) => route.fulfill({ json: old }), { times: 1 });
+      await event(page, "stale_publication", { cutoff_ns: prior.cutoff.ns });
+      assert.deepEqual(await current(page), held);
+      assert.equal(await page.evaluate(() => window.diySyncReplay.liveStatus().latest_cutoff_ns), lastTick.cutoff_ns);
+
+      await context.route(spz(prior), (route) => route.fulfill({ status: 503, body: "test unavailable" }), { times: 1 });
+      await seek(page, targetIndex(prior));
+      const failed = await event(page, "asset_error", { geometry_id: prior.snapshot_id });
+      assert.deepEqual(await current(page), held);
+
+      let unblock;
+      const gate = new Promise((resolve) => { unblock = resolve; });
+      const delayed = page.waitForRequest(spz(prior));
+      await context.route(spz(prior), async (route) => {
+        await gate;
+        await route.continue().catch(() => {});
+      }, { times: 1 });
+      await seek(page, targetIndex(prior));
+      await delayed;
+      const offset = (await events(page)).length;
+      const jumps = Array.from({ length: 32 }, (_, i) => i % 2 ? targetIndex(target) : index);
+      await page.locator("#timeline").evaluate((slider, jumps) => {
+        for (const index of jumps) {
+          slider.value = index;
+          slider.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }, jumps);
+      unblock();
+      const accepted = await event(page, "view_drawn", { geometry_id: target.snapshot_id }, offset);
+      assertPaint(accepted);
+      const committed = (await events(page)).slice(offset).filter((e) => e.type === "selection_committed");
+      assert.deepEqual(committed.map((e) => e.geometry_id), [target.snapshot_id]);
+      assert.equal(await page.locator("#geometry iframe").count(), 1);
+      for (const key of ["eye", "target"]) {
+        assert(Math.hypot(...accepted.local_pose[key].map((v, i) => v - last.local_pose[key][i])) < 1e-5);
+      }
+      const cache = await page.evaluate(() => document.querySelector("#geometry iframe.active").contentWindow.diyObserverBridge.info());
+      assert(cache.resident_meshes <= 2 && cache.disposed_meshes >= 1 && cache.waiting_stages === 0);
+      stress = { jumps: jumps.length, after_503: failed.error, committed, accepted, cache };
+    }
     const beforeSeek = (await events(page)).length;
     await seek(page, index);
     const historical = await event(page, "view_drawn", { geometry_id: middle.snapshot_id, view: "follow",
@@ -149,10 +197,27 @@ async function main() {
       return count;
     }, { originals: replay.originals, size });
     assert.equal(decoded, ids.length);
+    let fallback = null;
+    if (stress) {
+      const differentCar = scene.snapshots[1];
+      const url = new URL("/bundles/" + differentCar.bundle + "/timeline.json", origin);
+      await context.route(url.href, async (route) => {
+        const timeline = await (await route.fetch()).json();
+        timeline.car.length += .1;
+        await route.fulfill({ json: timeline });
+      });
+      await page.locator("#live-mode").click();
+      const offset = (await events(page)).length;
+      await seek(page, replay.ticks.findIndex((t) => t.geometry_id === differentCar.snapshot_id));
+      await event(page, "renderer_fallback", { geometry_id: differentCar.snapshot_id }, offset);
+      fallback = await event(page, "view_drawn", { geometry_id: differentCar.snapshot_id, render_path: "bundle" }, offset);
+      assert(fallback.changed_pixels > 0 && fallback.rendered_snapshot_id === differentCar.snapshot_id);
+      assert.equal(await page.locator("#geometry iframe").count(), 1);
+    }
     assert.deepEqual(errors, []);
     assert.deepEqual(external, []);
     const result = { scene_id: scene.scene_id, snapshots: scene.snapshots.length, originals_decoded: decoded,
-      holdout_exposures_in_catalog: 0, first, historical, side, last, held, resumed, transientFailure,
+      holdout_exposures_in_catalog: 0, first, historical, side, last, held, resumed, transientFailure, stress, fallback,
       events: await events(page), errors, external };
     if (out) await writeFile(out, JSON.stringify(result, null, 2) + "\n");
     console.log(JSON.stringify({ scene_id: result.scene_id, snapshots: result.snapshots, decoded,

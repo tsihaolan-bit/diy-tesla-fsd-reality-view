@@ -1,6 +1,23 @@
 // Runs inside the pinned Three/Spark module. Only static cutoff exports use this path.
 let frontMap, backMap, pendingFetch;
-let decodeQueue = Promise.resolve();
+let stagingBusy = false, waitingStage = null, skippedStages = 0;
+
+// A new request replaces the single waiter. A decoder that already owns the
+// standby resources finishes or aborts before its successor touches them.
+async function drainStages() {
+  stagingBusy = true;
+  while (waitingStage) {
+    const job = waitingStage;
+    waitingStage = null;
+    try {
+      await job.work();
+      job.resolve();
+    } catch (error) {
+      job.reject(error);
+    }
+  }
+  stagingBusy = false;
+}
 let disposedMeshes = 0;
 
 function displayed(map) {
@@ -13,6 +30,20 @@ function releaseMesh(map) {
   map.mesh.dispose();
   map.mesh = null;
   disposedMeshes++;
+}
+
+function cutoffCamera(frame) {
+  const local = localCameraPose();
+  const m = frame.T_we;
+  const z = qs.get("anchor") === "camera" ? m[11] : frame.ground ?? 0;
+  const origin = new THREE.Vector3(m[3], z, -m[7]);
+  const yaw = Math.atan2(m[4], m[0]);
+  const toScene = (xyz) => new THREE.Vector3(...xyz).applyAxisAngle(UP, yaw).add(origin);
+  const target = camera.clone();
+  target.position.copy(toScene(local.eye));
+  target.lookAt(toScene(local.target));
+  target.updateMatrixWorld();
+  return target;
 }
 
 function stageCutoff(bundle, id, index, isCurrent) {
@@ -57,11 +88,12 @@ function stageCutoff(bundle, id, index, isCurrent) {
       basis.add(mesh);
       staging.updateMatrixWorld(true);
       // Wait for an in-flight sort of the formerly active map to release the accumulator.
+      const nextCamera = cutoffCamera(timeline.frames[index]);
       const deadline = performance.now() + 25000;
       while (!displayed(backMap)) {
         if (!isCurrent() || controller.signal.aborted) { releaseMesh(backMap); return; }
         if (performance.now() >= deadline) throw new Error('常驻点云排序超时');
-        await backMap.spark.update({ scene: staging, camera });
+        await backMap.spark.update({ scene: staging, camera: nextCamera });
         if (!displayed(backMap)) await new Promise((resolve) => setTimeout(resolve, 16));
       }
       backMap.timeline = timeline;
@@ -70,9 +102,14 @@ function stageCutoff(bundle, id, index, isCurrent) {
       throw error;
     }
   };
-  const job = decodeQueue.then(work);
-  decodeQueue = job.catch(() => {});
-  return job;
+  return new Promise((resolve, reject) => {
+    if (waitingStage) {
+      skippedStages++;
+      waitingStage.resolve();
+    }
+    waitingStage = { work, resolve, reject };
+    if (!stagingBusy) void drainStages();
+  });
 }
 
 function activateCutoff(id) {
@@ -92,10 +129,11 @@ function activateCutoff(id) {
   requestDraw();
 }
 
-addEventListener('pagehide', () => {
+addEventListener('pagehide', (event) => {
+  if (event.persisted) return;
   pendingFetch?.abort();
   for (const map of [frontMap, backMap]) {
     releaseMesh(map);
     map?.spark.dispose();
   }
-}, { once: true });
+});

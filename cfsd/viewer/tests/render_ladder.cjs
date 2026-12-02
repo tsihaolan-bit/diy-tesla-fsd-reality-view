@@ -49,12 +49,13 @@ function prefix(doc, index) {
     scene: { ...scene, snapshots, sensor_replay: { ...replay, ticks, originals } } };
 }
 
-async function trial(doc, mode, width, height) {
+async function trial(doc, poses, mode, width, height) {
   const id = mode + "-" + width + "x" + height;
   const result = { mode, width, height, backend: args.hardware ? "hardware" : "software",
     scene: doc.scene.scene_id, spz_sha256: expected, configured_period_ms: period, releases: [], board_samples: [] };
-  const launch = { headless: true, args: args.hardware ? [] :
+  const launch = { headless: true, args: args.hardware ? ["--enable-gpu", ...(process.platform === "win32" ? ["--use-angle=d3d11"] : [])] :
     ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] };
+  if (args.hardware) launch.channel = "chromium";
   if (args.chromium) launch.executablePath = args.chromium;
   else if (!args.hardware && process.platform === "linux") launch.executablePath = "/usr/bin/chromium";
   let page, browser, sampler, publisher;
@@ -64,6 +65,16 @@ async function trial(doc, mode, width, height) {
     result.browser = browser.version();
     page = await browser.newPage({ viewport: { width: Math.max(800, width + 100), height: Math.max(600, height + 120) } });
     page.setDefaultTimeout(120000);
+    const verified = new Map();
+    const hashJobs = [];
+    page.on("response", (response) => {
+      const match = new URL(response.url()).pathname.match(/^\/bundles\/(\d+)\/static\.spz$/);
+      if (!match || !response.ok()) return;
+      const i = doc.scene.snapshots.findIndex((snapshot) => String(snapshot.bundle) === match[1]);
+      hashJobs.push(response.body().then((data) => {
+        verified.set(i, createHash("sha256").update(data).digest("hex"));
+      }).catch(() => {})); // Superseded requests need not finish.
+    });
     let index = 0, sampling = false;
     if (args.hardware) sampler = setInterval(async () => {
       if (sampling) return;
@@ -87,6 +98,10 @@ async function trial(doc, mode, width, height) {
     release();
     await page.goto(new URL("/sync?live=1&quiet=1&anchor=vehicle&dpr=1&hz=60&renderer=" + mode, args.url).href);
     await page.waitForFunction(() => window.diySyncReplay?.events().some((e) => e.type === "geometry_first_paint"));
+    const first = await page.evaluate(() => window.diySyncReplay.events().find((e) => e.type === "geometry_first_paint"));
+    result.renderer = first.renderer;
+    assert(args.hardware ? /RTX\s*4090/i.test(first.renderer) && !/swiftshader|llvmpipe/i.test(first.renderer) :
+      /swiftshader/i.test(first.renderer), "renderer identity: " + first.renderer);
     const before = mono();
     const pageClock = await page.evaluate(() => performance.now());
     const after = mono();
@@ -100,7 +115,10 @@ async function trial(doc, mode, width, height) {
     }, period);
     await page.waitForFunction((id) => window.diySyncReplay.events().some((e) =>
       e.type === "view_drawn" && e.geometry_id === id), doc.final_snapshot_id);
-    await page.waitForFunction(() => window.motionFrames.length >= 16);
+    await page.waitForFunction(() => {
+      const frames = window.motionFrames;
+      return frames.length >= 31 && frames.at(-1).time_ms - frames[0].time_ms >= 15000;
+    });
     await page.evaluate(() => window.diySyncReplay.measureMotion(false));
     result.frames = await page.evaluate(() => window.motionFrames);
     const frames = result.frames;
@@ -109,9 +127,14 @@ async function trial(doc, mode, width, height) {
     const percentile = (q) => times[Math.ceil(q * times.length) - 1];
     result.moving_frame_ms = { intervals: times.length, p50: percentile(.5), p95: percentile(.95), max: times.at(-1) };
     const events = await page.evaluate(() => window.diySyncReplay.events());
+    await Promise.all(hashJobs);
+    result.fetched_spz_sha256 = Object.fromEntries(verified);
     result.paints = events.filter((e) => e.type === "view_drawn").map((e) => {
       const i = result.releases.findIndex((r) => r.snapshot === e.geometry_id);
       assert(i >= 0 && e.rendered_snapshot_id === e.geometry_id && e.changed_pixels > 0 && e.render_path === mode);
+      assert.equal(verified.get(i), expected[i], "rendered SPZ response checksum");
+      assert.equal(e.rendered_frame_index, doc.scene.snapshots[i].frame_index);
+      assert.deepEqual(e.rendered_ego_pose, poses[i]);
       const tick = doc.scene.sensor_replay.ticks.find((t) => t.cutoff_ns === e.cutoff_ns);
       assert.equal(tick.originals[e.sensor_id], e.frame_id);
       assert(e.width === width && e.height === height, "unexpected drawing buffer " + e.width + "x" + e.height);
@@ -151,7 +174,11 @@ async function main() {
   const doc = await (await get("/live.json")).json();
   assert.equal(doc.scene.scene_id, "kitti-raw-0009");
   assert.equal(doc.scene.snapshots.length, expected.length);
+  const poses = [];
   for (const [i, snapshot] of doc.scene.snapshots.entries()) {
+    const timeline = await (await get("/bundles/" + snapshot.bundle + "/timeline.json")).json();
+    assert.equal(timeline.title, snapshot.snapshot_id);
+    poses.push(timeline.frames[snapshot.frame_index].T_we);
     const res = await get("/bundles/" + snapshot.bundle + "/static.spz");
     assert.equal(createHash("sha256").update(Buffer.from(await res.arrayBuffer())).digest("hex"), expected[i]);
   }
@@ -161,7 +188,7 @@ async function main() {
     const [width, height] = size.split("x").map(Number);
     for (const mode of args.modes.split(",")) {
       assert(["bundle", "resident"].includes(mode));
-      await trial(doc, mode, width, height);
+      await trial(doc, poses, mode, width, height);
     }
   }
 }
