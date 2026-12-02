@@ -1,3 +1,28 @@
+diff --git a/3rdparty/vrdx/CMakeLists.txt b/3rdparty/vrdx/CMakeLists.txt
+index 611255a..7e8d3fb 100644
+--- a/3rdparty/vrdx/CMakeLists.txt
++++ b/3rdparty/vrdx/CMakeLists.txt
+@@ -5,8 +5,6 @@ project(vk_radix_sort LANGUAGES CXX)
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED True)
+ 
+-find_package(Vulkan REQUIRED)
+-
+ # We use SLANG from external resolution in ${Slang_SLANGC_EXECUTABLE}
+ 
+ # adds -fPIC, works for linux, when building shared library
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0de40d8..530b5bb 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -94,7 +94,6 @@ source_group("Extern Files" FILES ${EXTERN_FILES})
+ target_link_libraries(${PROJECT_NAME} PRIVATE
+   nvpro2::nvapp
+   nvpro2::nvgui
+-  nvpro2::nvvkglsl
+   nvpro2::nvslang
+   nvpro2::nvshaders_host
+   nvpro2::nvutils
 diff --git a/src/camera_set.h b/src/camera_set.h
 index 82d979b..3cda88b 100644
 --- a/src/camera_set.h
@@ -23,7 +48,7 @@ index 82d979b..3cda88b 100644
  
    // preserves the additional fields of camera
 diff --git a/src/dlss_denoiser.hpp b/src/dlss_denoiser.hpp
-index 4c94ba0..8bb1b1e 100644
+index 4c94ba0..e081a46 100644
 --- a/src/dlss_denoiser.hpp
 +++ b/src/dlss_denoiser.hpp
 @@ -36,6 +36,7 @@
@@ -34,7 +59,7 @@ index 4c94ba0..8bb1b1e 100644
  #include "nvsdk_ngx_helpers_vk.h"
  #endif
  
-@@ -85,20 +86,13 @@ public:
+@@ -85,20 +86,14 @@ public:
    bool isRuntimeSupported() const { return m_dlssSupported; }
  
    // Set DLSS enabled state
@@ -55,6 +80,7 @@ index 4c94ba0..8bb1b1e 100644
 +  void setEnabled(bool enabled);
 +  int initialMode() const { return m_initialMode; }
 +  const char* displayStatus() const;
++  bool historyResetPending() const { return m_forceReset; }
 +  void resetHistory() { m_forceReset = true; m_evaluated = false; }
 +  void beginFrame() { if(!m_evaluated) m_forceReset = true; m_evaluated = false; }
 +  SizeMode getSizeMode() const { return SizeMode::eOptimal; }
@@ -62,7 +88,7 @@ index 4c94ba0..8bb1b1e 100644
  
    // When the size of the rendering changes, we need to update the DLSS buffers
    VkExtent2D updateSize(VkCommandBuffer cmd, VkExtent2D size);
-@@ -110,7 +104,7 @@ public:
+@@ -110,7 +105,7 @@ public:
    void setResource(DlssRayReconstruction::ResourceType resourceId, VkImage image, VkImageView imageView, VkFormat format);
  
    // This is the actual denoising call
@@ -71,7 +97,7 @@ index 4c94ba0..8bb1b1e 100644
  
    // Return the render size
    VkExtent2D getRenderSize() const { return m_dlssGBuffers.getSize(); }
-@@ -133,7 +127,14 @@ private:
+@@ -133,7 +128,14 @@ private:
  
    // #DLSS - Wrapper for DLSS
    NgxContext            m_ngx{};
@@ -88,10 +114,43 @@ index 4c94ba0..8bb1b1e 100644
    // dereferenced by enum DlssImages, must be aligned
    std::vector<VkFormat> m_bufferInfos = {
 diff --git a/src/dlss_wrapper.cpp b/src/dlss_wrapper.cpp
-index 992e11b..72b1a41 100644
+index 992e11b..c75b261 100644
 --- a/src/dlss_wrapper.cpp
 +++ b/src/dlss_wrapper.cpp
-@@ -217,7 +217,7 @@ NVSDK_NGX_Result DlssRayReconstruction::getRequiredInstanceExtensions(const NgxC
+@@ -37,6 +37,7 @@
+ #include <sstream>
+ #include <cstring>  // memset
+ #include "nvutils/logger.hpp"
++#include "nvutils/file_operations.hpp"
+ 
+ 
+ ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+@@ -106,13 +107,23 @@ void NVSDK_CONV NGX_AppLogCallback(const char* message, NVSDK_NGX_Logging_Level
+ 
+ NVSDK_NGX_Result NgxContext::init(const NgxContext::InitInfo& initInfo)
+ {
+-  std::wstring   exeString  = stringToWstring(initInfo.appInfo.applicationPath);
++  // The window can start in the map directory. Load NGX from our private
++  // executable directory and keep its writable cache there on Windows.
++#ifdef _WIN32
++  std::wstring exeString = nvutils::getExecutablePath().parent_path().wstring();
++#else
++  std::wstring exeString = stringToWstring(initInfo.appInfo.applicationPath);
++#endif
+   const wchar_t* exeWString = exeString.c_str();
+ 
+   m_initInfo = initInfo;
+ 
+   NVSDK_NGX_FeatureCommonInfo info     = {};
+   info.LoggingInfo.MinimumLoggingLevel = initInfo.loggingLevel;
++#ifdef _WIN32
++  info.PathListInfo.Path = &exeWString;
++  info.PathListInfo.Length = 1;
++#endif
+ 
+   CALL_NGX(NVSDK_NGX_VULKAN_Init(g_ApplicationID, exeWString, initInfo.instance, initInfo.physicalDevice,
+                                  initInfo.device, vkGetInstanceProcAddr, vkGetDeviceProcAddr, &info));
+@@ -217,7 +228,7 @@ NVSDK_NGX_Result DlssRayReconstruction::getRequiredInstanceExtensions(const NgxC
  
    NVSDK_NGX_FeatureDiscoveryInfo info{};
    info.SDKVersion                             = NVSDK_NGX_Version_API;
@@ -100,7 +159,7 @@ index 992e11b..72b1a41 100644
    info.Identifier.IdentifierType              = NVSDK_NGX_Application_Identifier_Type_Project_Id;
    info.Identifier.v.ProjectDesc.EngineType    = appInfo.engineType;
    info.Identifier.v.ProjectDesc.EngineVersion = appInfo.engineVersion.c_str();
-@@ -246,7 +246,7 @@ NVSDK_NGX_Result DlssRayReconstruction::getRequiredDeviceExtensions(const NgxCon
+@@ -246,7 +257,7 @@ NVSDK_NGX_Result DlssRayReconstruction::getRequiredDeviceExtensions(const NgxCon
    NVSDK_NGX_FeatureCommonInfo    commonInfo{};
    NVSDK_NGX_FeatureDiscoveryInfo info{};
    info.SDKVersion                             = NVSDK_NGX_Version_API;
@@ -110,7 +169,7 @@ index 992e11b..72b1a41 100644
    info.Identifier.v.ProjectDesc.EngineType    = appInfo.engineType;
    info.Identifier.v.ProjectDesc.EngineVersion = appInfo.engineVersion.c_str();
 diff --git a/src/gaussian_splatting.cpp b/src/gaussian_splatting.cpp
-index 793f7ae..dd05f0a 100644
+index 793f7ae..380548a 100644
 --- a/src/gaussian_splatting.cpp
 +++ b/src/gaussian_splatting.cpp
 @@ -324,7 +324,9 @@ void GaussianSplatting::onResize(VkCommandBuffer cmd, const VkExtent2D& viewport
@@ -256,11 +315,29 @@ index 793f7ae..dd05f0a 100644
    // Perform post processings if needed (e.g. temporal accumulation)
    // Only accumulate for final image visualization; debug modes (depth, normals, clock, etc.)
    // display the current frame directly from AUX1 without accumulation.
+@@ -1838,6 +1815,9 @@ void GaussianSplatting::updateAndUploadFrameInfoUBO(VkCommandBuffer cmd, const u
+   // On first frame or if m_prevMVP is identity, initialize with current
+   static glm::mat4 prevViewProj    = glm::mat4(1.0f);
+   glm::mat4        currentViewProj = prmFrame.projectionMatrix * prmFrame.viewMatrix;
++#if defined(USE_DLSS)
++  if(m_dlss.isEnabled() && m_dlss.historyResetPending()) prevViewProj = currentViewProj;
++#endif
+   prmFrame.prevViewProjMatrix      = prevViewProj;
+   prevViewProj                     = currentViewProj;  // Store for next frame
+ 
 diff --git a/src/gaussian_splatting.h b/src/gaussian_splatting.h
-index f761ddf..a957de1 100644
+index f761ddf..a43ee06 100644
 --- a/src/gaussian_splatting.h
 +++ b/src/gaussian_splatting.h
-@@ -204,7 +204,7 @@ protected:
+@@ -66,7 +66,6 @@
+ #include <nvvk/descriptors.hpp>
+ #include <nvvk/sbt_generator.hpp>
+ 
+-#include <nvvkglsl/glsl.hpp>
+ #include <nvslang/slang.hpp>
+ 
+ #include <nvapp/application.hpp>
+@@ -204,7 +203,7 @@ protected:
    // Check if DLSS is supported in current pipeline (RTX and hybrid pipelines)
    inline bool isDlssSupportedPipeline() const
    {
@@ -269,7 +346,7 @@ index f761ddf..a957de1 100644
    }
  
    // DLSS enable state that is safe to query even when built without USE_DLSS
-@@ -592,6 +592,7 @@ protected:
+@@ -592,6 +591,7 @@ protected:
    // DLSS
  #if defined(USE_DLSS)
    DlssDenoiser m_dlss;
@@ -439,6 +516,18 @@ index c692d81..3a2c568 100644
      PE::end();
    }
    endCollapsibleGroup(open);
+diff --git a/src/gaussian_splatting_ui.h b/src/gaussian_splatting_ui.h
+index d415a23..33a58fa 100644
+--- a/src/gaussian_splatting_ui.h
++++ b/src/gaussian_splatting_ui.h
+@@ -66,7 +66,6 @@
+ #include <nvvk/descriptors.hpp>
+ #include <nvvk/sbt_generator.hpp>
+ 
+-#include <nvvkglsl/glsl.hpp>
+ 
+ #include <nvapp/application.hpp>
+ #include <nvapp/elem_camera.hpp>
 diff --git a/src/main.cpp b/src/main.cpp
 index a0ad026..39361ae 100644
 --- a/src/main.cpp

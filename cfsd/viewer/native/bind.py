@@ -63,14 +63,24 @@ def halton(index, base):
     return result - 0.5
 
 
+def vkgs_project(cam, presets, layers):
+    project = {"version": 8, "camera": cam, "cameras": presets,
+               "renderer": {"pipeline": 0, "lightingEnabled": False, "dlssEnabled": False},
+               "splatSets": [], "splats": []}
+    for num, (label, binding) in enumerate(layers):
+        project["splatSets"].append({"id": num, "path": binding["file"]})
+        project["splats"].append({"splatSetId": num, "name": label, "show": True,
+                                  "position": [0, 0, 0], "rotation": [-90, 0, 0], "scale": [1, 1, 1]})
+    return project
+
+
 def build(root, output, stage):
     (output / "assets").mkdir()
     timeline_bytes = (root / "timeline.json").read_bytes()
     tl = json.loads(timeline_bytes)
     frames = tl["frames"]
-    times = [f["t"] for f in frames]
-    if not times or not all(map(math.isfinite, times)) or any(b <= a for a, b in zip(times, times[1:])):
-        raise ValueError("expected strictly increasing, finite exposure times")
+    trajectory = Trajectory(frames)
+    times = trajectory.times
     files = {}
     for name in dict.fromkeys([tl["static"], tl.get("tracks")] + [f.get("objects") for f in frames]):
         if name is not None:
@@ -82,7 +92,6 @@ def build(root, output, stage):
     if track and len(json.loads((output / track["file"]).read_bytes())["frames"]) != len(frames):
         raise ValueError("track timeline length differs")
     rows = []
-    trajectory = Trajectory(frames)
     playback = []
     anchors = []
     duration = times[-1] - times[0]
@@ -96,13 +105,7 @@ def build(root, output, stage):
                 raise ValueError("object layer exceeds author's obj_cap")
             if objects and objects["points"]:
                 layers.append(("current", objects))
-            project = {"version": 8, "camera": cam, "cameras": cameras if i == 0 else [cam],
-                       "renderer": {"pipeline": 0, "lightingEnabled": False, "dlssEnabled": False},
-                       "splatSets": [], "splats": []}
-            for num, (label, binding) in enumerate(layers):
-                project["splatSets"].append({"id": num, "path": binding["file"]})
-                project["splats"].append({"splatSetId": num, "name": label, "show": True,
-                                          "position": [0, 0, 0], "rotation": [-90, 0, 0], "scale": [1, 1, 1]})
+            project = vkgs_project(cam, cameras if i == 0 else [cam], layers)
             filename = f"{view}-{i:05}.vkgs"
             (output / filename).write_bytes(encode(project))
             rows.append({"view": view, "exposure": i, "sourceTime": times[i], "viewerTime": round(times[i]-times[0], 6),

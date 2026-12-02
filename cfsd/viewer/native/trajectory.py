@@ -43,6 +43,8 @@ def slerp(p, q, t):
 class Trajectory:
     def __init__(self, frames):
         self.times = [f["t"] for f in frames]
+        if not self.times or not all(map(math.isfinite, self.times)) or any(b <= a for a, b in zip(self.times, self.times[1:])):
+            raise ValueError("expected strictly increasing, finite exposure times")
         self.base = [(f["T_we"][3], f.get("ground", 0), -f["T_we"][7]) for f in frames]
         self.q = [quaternion(f["T_we"]) for f in frames]
 

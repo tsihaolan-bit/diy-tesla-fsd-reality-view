@@ -13,7 +13,11 @@ HERE = Path(__file__).resolve().parent
 SAMPLE = "https://github.com/nvpro-samples/vk_gaussian_splatting.git"
 REVISION = "d9253468591e03ede90ee519d81d500f444362ef"
 PATCH = HERE / "viewer.patch"
-OVERLAY = {HERE / "sr_display.cpp": "src/dlss_denoiser.cpp", HERE.parent / "sr_quality.hpp": "src/sr_quality.hpp"}
+OVERLAY = {
+    HERE / "sr_display.cpp": "src/dlss_denoiser.cpp",
+    HERE.parent / "sr_quality.hpp": "src/sr_quality.hpp",
+    HERE / "FindVulkanExtra.cmake": "cmake/FindVulkanExtra.cmake",
+}
 
 
 def run(*args, cwd=None):
@@ -52,13 +56,15 @@ def build(cache):
     stamp = root / "release.complete"
     if not (stamp.is_file() and binary.is_file()):
         configure = ["cmake", "-S", source, "-B", root / "build", "-DUSE_DLSS=ON",
-                     "-DDISABLE_DEFAULT_SCENE=ON", "-DCMAKE_BUILD_TYPE=Release",
+                     "-DDISABLE_DEFAULT_SCENE=ON", "-DCMAKE_BUILD_TYPE=Release", "-DDLSS_VERSION=310.5.0",
                      "-DNVPRO_CORE2_OUTPUT_DIR=" + str(source)]
+        for name in ("DLSS_ROOT_OVERRIDE", "Slang_ROOT"):
+            if os.environ.get(name):
+                configure.append(f"-D{name}={Path(os.environ[name]).resolve()}")
         if os.name == "nt":
-            if shutil.which("cl") and shutil.which("ninja"):
-                configure += ["-G", "Ninja"]
-            else:
-                configure += ["-G", "Visual Studio 17 2022", "-A", "x64"]
+            from windows_tools import activate
+            activate(cache)
+            configure += ["-G", "Ninja", "-DCMAKE_C_COMPILER=cl", "-DCMAKE_CXX_COMPILER=cl"]
         run(*configure)
         run("cmake", "--build", root / "build", "--config", "Release", "--target", "vk_gaussian_splatting", "--parallel", "4")
         if not binary.is_file():
@@ -83,29 +89,42 @@ def select_project(scene, view, tmp):
     if project.is_file():
         return project
     if (scene / "timeline.json").is_file():
-        # Build bindings in scratch; preserve the original map bytes and source directory.
-        # Build() has no dependence on training status for camera or geometry; keep it unspecified here.
+        # Bind just the frozen exposure. The original export and any existing pack stay in place.
         sys.path.insert(0, str(HERE.parent))
-        from bind import build as bind_scene
-        bind_scene(scene, tmp, "unspecified")
-        start = tmp / project.name
-        first = json.loads(start.read_bytes())
-        other = "side" if view == "tesla" else "tesla"
-        alternate = json.loads((tmp / f"handoff-{other}.vkgs").read_bytes())
-        if alternate["splatSets"] == first["splatSets"]:
-            first["cameras"] = [first["camera"], alternate["camera"]]
-            start = tmp / "display.vkgs"
-            start.write_text(json.dumps(first), encoding="utf-8")
-        return start
+        from bind import Trajectory, asset, vkgs_project
+        timeline = json.loads((scene / "timeline.json").read_bytes())
+        frames = timeline["frames"]
+        trajectory = Trajectory(frames)
+        time = min(frames[0]["t"] + 2, frames[-1]["t"])
+        primary, index = trajectory.sample(time, view)
+        alternate, _ = trajectory.sample(time, "tesla" if view == "side" else "side")
+        (tmp / "assets").mkdir()
+        static = asset(scene, timeline["static"], tmp)
+        if not static["points"] or static["points"] != timeline["n_static"]:
+            raise ValueError("static SPZ size differs from timeline")
+        layers = [("static", static)]
+        if frames[index].get("objects"):
+            current = asset(scene, frames[index]["objects"], tmp)
+            if current["points"] > timeline["obj_cap"]:
+                raise ValueError("current object layer exceeds timeline capacity")
+            if current["points"]:
+                layers.append(("current", current))
+        project = tmp / "display.vkgs"
+        project.write_text(json.dumps(vkgs_project(primary, [primary, alternate], layers)), encoding="utf-8")
+        return project
     raise ValueError(f"no .vkgs, static .spz or author timeline.json at {scene}")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    default_map = Path(r"D:\挑战杯CFSD\f-private\kitti-v75\site\color-locked") if os.name == "nt" else None
+    default_map = None
+    if os.name == "nt":
+        f_root = Path(r"D:\挑战杯CFSD\f-private\kitti-v75")
+        native = f_root / "native-color-new"
+        default_map = native if (native / "handoff-side.vkgs").is_file() else f_root / "site/color-locked"
     p.add_argument("map", type=Path, nargs="?", default=default_map, help="existing .vkgs, native pack directory, .spz, or author web export")
     p.add_argument("--mode", choices=["native", "sr"], default="native")
-    p.add_argument("--view", choices=["tesla", "side"], default="tesla")
+    p.add_argument("--view", choices=["tesla", "side"], default="side")
     base = Path(os.getenv("LOCALAPPDATA") or os.getenv("XDG_CACHE_HOME") or Path.home() / ".cache")
     p.add_argument("--cache", type=Path, default=base / "CFSD" / "vk-sr")
     p.add_argument("--viewer", type=Path, help="use an already built CFSD SR Viewer")
