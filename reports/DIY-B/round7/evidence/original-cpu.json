@@ -1,0 +1,110 @@
+{
+  "revision": "38f209164a8915bd48eae9975c00770b5e985218",
+  "run_py_sha256": "68a9cf54edc054057a8a979abbb11a4e76d8514edb033e7a253702d372e41a2b",
+  "sources_py_sha256": "cddc99af08c01a86961880c677a272e4fed4bf5224b1e6e7adb4e8340a1460e6",
+  "measured_cache": {
+    "source_index_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "rig_index_sha256": "898c36484cf1f0b00500bd02d9fcb919619849a729afe97a86babdffed9eeb68",
+    "camera": "CAM02",
+    "rows": 41,
+    "native_size": [
+      1242,
+      375
+    ],
+    "depth_w": 1242,
+    "model_option": "S",
+    "source": "unresized sealed Velodyne float32 optical Z in metres; zero means unknown",
+    "measured_pixels_range": [
+      16529,
+      19555
+    ],
+    "info": "v3_kitti-raw-0009-cam02-mapping_S_1242/front.json",
+    "cache_index_sha256": "b225d20fbce5b8accf2b91cb0e46a9b78a650f9605078cb90c716f0bab76e049"
+  },
+  "run_rig": {
+    "source_index_sha256": "d6c0684354e2ee4b7bb3bb1a64e1a870dec5383997e394a2f90d52758d49cfba",
+    "source_camera": "CAM02",
+    "source_count": 41,
+    "source_scene": "kitti-raw-0009",
+    "units": "m",
+    "world_frame": "kitti_first_imu_flu",
+    "camera_axes": "OpenCV optical RDF",
+    "source_pixel_center": "integer",
+    "training_pixel_center": "integer",
+    "source_K": [
+      [
+        721.5377,
+        0.0,
+        609.5593
+      ],
+      [
+        0.0,
+        721.5377,
+        172.854
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "timestamp_origin_ns": "1317042504967930880",
+    "clock_domain": "kitti_0009_recorded_calendar_ns",
+    "pose_source": "same-index OXTS GPS/IMU, local FLU and metres; no exposure-time interpolation",
+    "source_split": "mapping CAM02 only",
+    "training_index_sha256": "898c36484cf1f0b00500bd02d9fcb919619849a729afe97a86babdffed9eeb68"
+  },
+  "run": {
+    "wall_s": 15.038615266999841,
+    "peak_kib": 510132,
+    "return_code": 0
+  },
+  "stats": {
+    "depth": {
+      "front": {
+        "n": 41,
+        "infer_size": [
+          1242,
+          375
+        ],
+        "keep_every": 1,
+        "f_px_infer": 721.5377,
+        "seconds": 0,
+        "fps": null,
+        "model": "measured_sparse_velodyne_optical_z",
+        "device": "cpu",
+        "note": "Prepared measured cache. No depth inference."
+      }
+    },
+    "render": {
+      "frames_in": 41,
+      "frames_out": 41,
+      "fps_out": 7.734036651364576,
+      "views": [
+        "chase"
+      ],
+      "static": "points",
+      "live": "none",
+      "memory": "fuse",
+      "fuse_ms": 98.79480920186857,
+      "render_ms_per_frame_all_views": 189.81442800382288,
+      "prefix": "/workspace/scratch/diy-b-round7/upstream-fuse/reality_kitti-raw-0009-cam02-mapping"
+    }
+  },
+  "static_points_before_export": 262866,
+  "static_points_after_export": 48000,
+  "files": {
+    "upstream-fuse-web/static.spz": {
+      "sha256": "602edbab4749bfe0bd488394bf2aa2fc80fe655663be46a7e79f81e26176f5af",
+      "bytes": 380319
+    },
+    "upstream-fuse-bundle/static.npz": {
+      "sha256": "3f1fb9e4c4733b9d8edb1e7a87a3103088eab5586913cc64728c0f035b122973",
+      "bytes": 4995678
+    },
+    "upstream-fuse/reality_kitti-raw-0009-cam02-mapping_chase.mp4": {
+      "sha256": "97dbb0374cc0fa1a162feb86dfed2347fc3d406f91c39d49cf7e36a3b40d43f6",
+      "bytes": 1837672
+    }
+  }
+}

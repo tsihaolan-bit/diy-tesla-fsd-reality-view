@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "first_paint": {
+    "cutoff_ns": "1368730063392850739",
+    "frame_ids": [
+      "az3-0000"
+    ],
+    "displayed_original_frame_id": "az3-0000",
+    "replay_start_to_paint_ms": 6827.713246,
+    "send_to_paint_ms": 6822.249934,
+    "readable_to_paint_ms": 4821.420297,
+    "d_queue_ms": 1.592426,
+    "d_apply_and_export_ms": 211.078009,
+    "d_ready_to_paint_ms": 4608.749862,
+    "pixel_changes": 2622
+  },
+  "last_automatic_paint": {
+    "cutoff_ns": "1368730093379422240",
+    "frame_ids": [
+      "az3-0246"
+    ],
+    "displayed_original_frame_id": "az3-0246",
+    "replay_start_to_paint_ms": 42784.813246,
+    "send_to_paint_ms": 12791.055517,
+    "readable_to_paint_ms": 10788.184497,
+    "d_queue_ms": 368.441049,
+    "d_apply_and_export_ms": 515.611073,
+    "d_ready_to_paint_ms": 9904.132375,
+    "pixel_changes": 8979
+  },
+  "b": {
+    "source_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+    "receipt_sha256": "72c116001fc8235a40153de64c96685a55b2efb16dcdbd66336b5a558dca3d62",
+    "sends_sha256": "6008ae032f16eeba3658ad6d45291963c55351180380d62aeeba26e2f23be006",
+    "configured_delay_ms": 2000.0,
+    "batches": 198,
+    "lost": 0,
+    "duplicates": 0,
+    "recorded_peak_in_flight": 15,
+    "observable_max_backlog": 15,
+    "actual_send_to_readable": {
+      "median_ms": 2000.5812865,
+      "p95_ms": 2008.029001,
+      "max_ms": 2039.380424
+    },
+    "sender_schedule_late": {
+      "median_ms": 5.8982325,
+      "p95_ms": 32.075563,
+      "max_ms": 47.149823
+    },
+    "playback_and_drain_ms": 32001.076023,
+    "last_readable_since_start_ms": 31996.628749,
+    "last_frame_ids": [
+      "az3-0246"
+    ],
+    "last_capture_ready_ns": "1368730093379422240",
+    "final_drain_confirmed": true
+  },
+  "final_rgba_sha256": "6f398f32709aa7726cf4cc82bfeb5d3376a5892d34ea8ec85d7f99566e1052ed",
+  "final_spz_sha256": "9ccabce275a94846bdb1c2f1c2eba55e20f341f7492d70a163477dd9bb890606",
+  "e_checkpoint": {
+    "live": true,
+    "realtime": true,
+    "transport_lost": false,
+    "final_ready": false,
+    "renderer_cache": 2,
+    "event_cache": 41,
+    "discarded": 0,
+    "sequence": 197,
+    "latest_cutoff_ns": "1368730093379422240"
+  }
+}

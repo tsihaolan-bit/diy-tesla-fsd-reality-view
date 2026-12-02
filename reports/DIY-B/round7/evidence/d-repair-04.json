@@ -1,0 +1,145 @@
+{
+  "scene": "04",
+  "dist_threshold_m": 0.18,
+  "history_min_separation_m": 5,
+  "source_coordinate": "local FLU metres",
+  "snapshots": [
+    {
+      "snapshot": "s00000",
+      "source": "kitti04-000000",
+      "rgb_sha256": "49762026d09a509b226367b356f754e4812aeb83e3f60fb9dee8582a5a372731",
+      "observation_cutoff_ns": "0",
+      "original_spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "fixed_static_sha256": "e85aff2043f5c50e40f76567dd913dc363d0319b9cdb894662c025d9f1dddd54",
+      "current_spz_sha256": "fdc98c0cdcfcf8ca3099f709de4d7ee667f22c6696bde619aaeea085efc7d3c8",
+      "before_points": 12910,
+      "after_static_points": 12627,
+      "current_layer_points": 365,
+      "current_roi_returns": 365,
+      "current_roi_matches": [
+        365,
+        2,
+        365
+      ],
+      "old_roi_returns": 0,
+      "old_roi_matches": [
+        0,
+        0,
+        0
+      ],
+      "bg_returns": 19398,
+      "bg_matches": [
+        19398,
+        19398
+      ],
+      "current_median_xyz": [
+        21.91475243477176,
+        0.05715935594889494,
+        -0.27759558213800506
+      ],
+      "side_supported_pixels": [
+        5531,
+        5533
+      ],
+      "before_bytes": 109157,
+      "after_static_bytes": 106907,
+      "object_bytes": 2631
+    },
+    {
+      "snapshot": "s00020",
+      "source": "kitti04-000025",
+      "rgb_sha256": "f548c7ab3b93fd8890efd15ecd9b791b03313c599bee69bb4467de05aeb9a90e",
+      "observation_cutoff_ns": "2604383000",
+      "original_spz_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "fixed_static_sha256": "24b731bbc9df0d60bac986677ebf13d0456bc8a2a1ddbd4f1c4b657cdc24ae98",
+      "current_spz_sha256": "535f9992122986e012579d617a7e4c90f227ebc4486ec5f2bafdcf92f7e85188",
+      "before_points": 120000,
+      "after_static_points": 120000,
+      "current_layer_points": 347,
+      "current_roi_returns": 347,
+      "current_roi_matches": [
+        295,
+        3,
+        347
+      ],
+      "old_roi_returns": 1482,
+      "old_roi_matches": [
+        1482,
+        144,
+        0
+      ],
+      "bg_returns": 17587,
+      "bg_matches": [
+        12418,
+        12543
+      ],
+      "current_median_xyz": [
+        54.901500288056624,
+        -0.14492247265584646,
+        0.3182697862195303
+      ],
+      "side_supported_pixels": [
+        11474,
+        12340
+      ],
+      "before_bytes": 924958,
+      "after_static_bytes": 929084,
+      "object_bytes": 2414
+    },
+    {
+      "snapshot": "s00040",
+      "source": "kitti04-000050",
+      "rgb_sha256": "efba08adef27e8878655e86ef61ed51e617b4551f270b2af3dd507c7d7ebacc7",
+      "observation_cutoff_ns": "5207869000",
+      "original_spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+      "fixed_static_sha256": "5a8d091f4f8bfe91e74246a211d6b555d72a7bcb00867cc60e6a0194861a4844",
+      "current_spz_sha256": "d9e436e9a01f9c0c38c770c2f921c84c81ca1d62d55164e6c7aef5c2b0fc9904",
+      "before_points": 120000,
+      "after_static_points": 120000,
+      "current_layer_points": 394,
+      "current_roi_returns": 394,
+      "current_roi_matches": [
+        394,
+        0,
+        394
+      ],
+      "old_roi_returns": 2962,
+      "old_roi_matches": [
+        1777,
+        57,
+        0
+      ],
+      "bg_returns": 19429,
+      "bg_matches": [
+        15554,
+        16018
+      ],
+      "current_median_xyz": [
+        88.81715948105162,
+        0.02086277347101313,
+        0.7837706351050993
+      ],
+      "side_supported_pixels": [
+        9661,
+        10422
+      ],
+      "before_bytes": 898835,
+      "after_static_bytes": 903197,
+      "object_bytes": 2724
+    }
+  ],
+  "timing": {
+    "before": {
+      "batches": 41,
+      "fusion_ms": 2280.563494998205,
+      "decode_backproject_ms": 1328.5450679995847,
+      "build_export_ms": 6635.045476999949
+    },
+    "after": {
+      "batches": 41,
+      "fusion_ms": 1694.3806410090474,
+      "decode_backproject_ms": 1154.0424690047075,
+      "build_export_ms": 5523.378755995509
+    }
+  }
+}

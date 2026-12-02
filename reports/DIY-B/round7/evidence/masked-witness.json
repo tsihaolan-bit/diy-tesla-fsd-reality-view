@@ -1,0 +1,33 @@
+{
+  "scope": "manual observed-source diagnostic, only the final KITTI 04 snapshot",
+  "snap_cutoff_ns": "5207869000",
+  "source_frame_id": "kitti04-000050",
+  "radius_m": 0.2,
+  "before_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+  "after_sha256": "1f3897cc9f43bfa91479578a3594d4ea02a90fea563c292ee1bd9422d6676af2",
+  "before_points": 120000,
+  "after_points": 118598,
+  "removed_points": 1402,
+  "measured_support": {
+    "historical_vehicle": {
+      "measured": 1712,
+      "before": 1114,
+      "after": 0
+    },
+    "current_vehicle": {
+      "measured": 336,
+      "before": 336,
+      "after": 336
+    },
+    "road": {
+      "measured": 1834,
+      "before": 1834,
+      "after": 1834
+    },
+    "wall": {
+      "measured": 833,
+      "before": 154,
+      "after": 154
+    }
+  }
+}
