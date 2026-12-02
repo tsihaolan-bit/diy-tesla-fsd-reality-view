@@ -1,3 +1,23 @@
+# Agent C · KITTI Raw 0009 跟车成片
+
+**[下载 MP4 · 960×540](open-reality-view/kitti0009.mp4)**。私有云 CPU 实际生成 **512.148 秒**，含 Small 深度模型加载、51 组观测建图、渲染和 H.264 编码封装。输入缓存准备、依赖安装和权重下载单独进行。首末次观测相隔 5.175706411 秒，视频含末帧显示共 5.279 秒。从正后方平滑移到 18° 侧后方，单镜头原速。逐帧解码得到 51 张不同画面，最大显示时间戳误差 462 ns。
+
+- 任务为 `taskC@3a581175b0844122239f1818150e0783693a15ad`，审核基线为 `44acab85635c0da78707476ea033e10ffefb8a13`。原版 `scripts/run_live.py` 读取未改动的 `configs/reality_view_av2_light.yaml`。配置 SHA-256 为 `44931482b54c31feb9a246dca531920dc2bc307506905f82a27bf27e7afe4f9f`。设备为 Intel Xeon Platinum 8573C，PyTorch 2.9.1+cpu，3 个计算线程，修复模型关闭。[原版配置](https://github.com/niconielsen32/open-reality-view/blob/cc9fc1d8308c6a20b905f36d86b42f77a170573f/configs/reality_view_av2_light.yaml)
+- B 的多传感器输入索引 SHA-256 为 `19555731159bc1bfe646b410f1bb9a021361cf759c8fd9bdcce5a6c0b5a0b7a0`。使用两路彩色原图、灰度双目实测深度、51 扫 Velodyne、各自的标定及 OXTS 位姿。每组在最后一个传感器时间戳到达时交给回放器。左、右颜色相机分别有 11,929,848 和 11,500,848 个由双目补充的深度像素。以 4 像素网格接入已配准深度，保留原始雷达点。片中路侧车辆来自观测，本次未使用车辆轨迹。KITTI 前视相机覆盖有限，起步建图和侧后视野有可见空洞。[B 组固定适配器](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/03164241e4050752f6aeb2712d595f750f1a6a5f/cfsd/sensors/kitti_multisensor.py)
+- 原版流式 Gaussian 建图、CPU 光栅器和时间稳定处理输出原生尺寸主画面。封装在上游仪表盘缩放前取帧，按实际组时间戳写入 H.264。原版 light 使用的 Depth Anything V2 Small 权重在本地转换后，与 HF 发布的 safetensors 字节一致，SHA-256 为 `3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70`。成片 SHA-256 为 `d69171337a2f6388d1442bfcc9e7cd2ab285c0b58899d49236eb8b1a441c6ea4`。[官方权重指纹](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/blob/main/model.safetensors) · [本次运行指标](open-reality-view/metrics.json)
+
+在 C 成果分支检出根目录执行。脚本获取固定版本的上游、B 适配器和权重，已有同一份 B 缓存可用 `KITTI_CACHE` 指定。使用 Linux、Git、Python 3.12、CPU PyTorch 2.9.1、transformers 4.57.6、safetensors 0.8.0、OpenCV 5.1.0.95、NumPy 2.5.5、SciPy、pandas、Pillow、PyYAML 和 PyAV（实跑 19.0.2）。
+
+```bash
+bash cfsd/enhance/open_reality_view/replay.sh /tmp/orv-0009 /tmp/orv-0009/kitti0009.mp4
+```
+
+KITTI Raw 数据和本片遵循 CC BY-NC-SA 3.0，署名 Andreas Geiger、Philip Lenz、Christoph Stiller、Raquel Urtasun 与 KITTI Vision Benchmark Suite。本片为 KITTI 观测的跟车视角重建。Open Reality View 使用 PolyForm Noncommercial 1.0.0，深度模型 Small 使用 Apache-2.0。[KITTI](https://www.cvlibs.net/datasets/kitti/) · [数据许可](https://creativecommons.org/licenses/by-nc-sa/3.0/) · [上游许可](https://github.com/niconielsen32/open-reality-view/blob/cc9fc1d8308c6a20b905f36d86b42f77a170573f/LICENSE)
+
+Required Notice: Copyright (c) 2026 Nicolai Nielsen (https://github.com/niconielsen32). Commercial use requires a separate licence from the copyright holder; open an issue on the repository to ask.
+
+---
+
 # Agent C · DIY-P0-C-007 v7.1
 
 KITTI 04 云端代理样例中，沿车道重复的车尾已写入单份静态 SPZ。用 D 的正式修复重建、再用 E 的 Viewer 同机位读回后，末帧独立旧车位的侧视投影面积从 **193 降到 2 像素**，当前车辆的 **326/326 个实测表面回波**保留；在独立留出的 1,931 个共同有效像素上，深度 MAE 由 **0.505 降到 0.381 m**。[末帧同机位前后画面](side/kitti04/single-2.png) · [快照及车辆图层 SHA-256](SIDE.md) · [米制结果](evidence/04-quality.json)
