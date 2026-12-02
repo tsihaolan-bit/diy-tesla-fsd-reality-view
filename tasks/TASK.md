@@ -1,10 +1,18 @@
 # DIY-P0-D-006 · 定位建图积压，缩短完整几何发布等待
 
-正式 v6.1。唯一执行者 Agent D，任务分支 taskD，成果分支 exec/diy-d-geometry。开发与审核基线 `6713726fbb082ab544e92b2d177e1016c53b369d`。仅可写 `cfsd/geometry/` 与 `reports/DIY-D/round6/`，交付入口为该报告目录的 RESULT.md。
+正式 v6.2。唯一执行者 Agent D，任务分支 taskD，成果分支 exec/diy-d-geometry。开发与审核基线 `6713726fbb082ab544e92b2d177e1016c53b369d`。仅可写 `cfsd/geometry/` 与 `reports/DIY-D/round6/`，交付入口为该报告目录的 RESULT.md。
 
 ## 主线交付
 
 在既有真实机器人流中定位 B 末批已可读但最终地图迟发的原因。分批记录解码/反投影、融合、快照生成、SPZ/索引写入及排队耗时，比较增量策略，在默认配置可回退的前提下解决主要瓶颈。保证最新截止完整、历史仍可回查、断续/重复输入结果一致，发布后可被 E/C 读回。按相同输入、预算、图像尺寸对比早中末地图、峰值内存、积压及清空时间。交最小复现与优化前后数据，优先打通 30 秒真实流。
+
+## 公开真实片段复现
+
+让同一建图入口消费各新增片段，交米制几何、源曝光截止、首中末快照及耗时。核对相机/点云外参和运动时位姿，保留失败样例，继续原主线的积压修复。
+
+先在公开真实传感器记录上复现，再转个人机 Isaac 实测。继续并行推进原 30 秒机器人基线、0/2000 ms 延迟及末帧追平。已有工作直接接续。B 先交第一份可用片段，其余组按固定 SHA 消费。目标为在已有 KITTI 04 和 AZIMUT-3 之外，新增至少两个独立采集片段，优先两个不同道路场景，其中争取一段有转弯、遮挡或行人/车辆运动的 10–30 秒连续记录。先用可得短窗验证；达不到目标时报告实际时长、阻塞和替代样本。来自同次采集的不同裁切标为同一记录。KITTI 清晰度仍为附加项。
+首个可查候选为 KITTI Raw 的 2011_09_26_drive_0009_sync，固定镜像目录含四路相机和激光雷达各 51 帧、OXTS、各自时间戳和当天标定。先复核传感器文件和位姿的共有时段。第二条优先筛 nuScenes mini 的独立道路记录（如 scene-0061），也可选择许可与访问条件合适的其他道路片段。室外机器人备选为 IntRoLab 官方 stereo_outdoorA/B；先查实话题、标定、位姿来源以及是否需从双目求深度。不得把候选或两帧冒烟测试计作新片段复现。许可未明确授予分发时保留私有复跑命令与可公开的指标。
+[KITTI 固定镜像](https://github.com/aziz-hamadi/3D-scene-reconstruction-using-camera-Lidar-with-KITTI-dataset/tree/00bc059cab648642c9862d2070f3069460d6c45e/KITTI_SAMPLE/RAW/2011_09_26) · [nuScenes 场景定义](https://github.com/nutonomy/nuscenes-devkit/blob/master/python-sdk/nuscenes/utils/splits.py) · [IntRoLab 官方示例](https://github.com/introlab/rtabmap_ros/releases/tag/0.23.13)
 
 ## 附加目标
 
