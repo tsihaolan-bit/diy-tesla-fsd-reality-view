@@ -1,3 +1,7 @@
+# DIY-P0-E-007 · 训练后画面缺失与严重拖影
+
+E 已将时序修复接入 F 的侧视全光追与跟车捕获，入口复用原地图、checkpoint 和机位。F 原片 2.500 s 对应第 24 号曝光，原生视图已出现上下两段红色轮廓。新版实机录像、路面可见率与拖尾改善量待 F 的 5070 Ti 实测。[下载可运行包](https://raw.githubusercontent.com/tsihaolan-bit/diy-tesla-fsd-reality-view/1c59c12abb9a3b3a89f2a5568549f4ceba93f342/reports/DIY-E/round7/trained-capture/CFSD-Trained-Capture.zip) · [本次结果、同机位截图和复跑命令](trained-capture/RESULT.md)
+
 # DIY-P0-E-007 · v7.9 连续跟车回放
 
 [下载当前 KITTI 时序修复启动包](https://raw.githubusercontent.com/tsihaolan-bit/diy-tesla-fsd-reality-view/35ee3f3fcda7cd552afad8f63aeaaebaa53a9fb8/reports/DIY-E/round7/replay/CFSD-KITTI-Replay.zip) · [实测、哈希与复跑命令](replay/README.md) · [播放 F 的同机位天空修复对照](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@9769dc1ae1ffabd5c80075d0e68ffc107c5e0777/reports/DIY-F/round7/media/KITTI-0009-sky-repair-1x.mp4)

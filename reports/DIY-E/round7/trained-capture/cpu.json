@@ -1,0 +1,84 @@
+{
+  "task": "87252aeece19c9f01b48b2e639f52444bb8c73d8",
+  "implementation": "1c59c12abb9a3b3a89f2a5568549f4ceba93f342",
+  "F": "c35dbffa3a28e55ce5663989fd30a459c32f46ab",
+  "D_coverage_interface": "390a80dd8276501da220368207aee081790fa02b",
+  "zipSHA256": "c5314340f1029a00d7df6056083c04b1013583e43cbd8194c85e04ba99126bd9",
+  "referenceEvidence": {
+    "native-sr-2p500.png": "d4bdc810ced9e135fd692522e7df374c1f3ef91ae1d808299aca87d7bbd6533f",
+    "baseline.json": "8ac6c2a3af7fbfd2c332b7227b5d45675b7e7925111a56b8334fdcc501c693d2"
+  },
+  "compiled": {
+    "LinuxReleaseSHA256": "1dc4a9b78b0b0bfd1585c4d3be310e2ad0829c2e374b5b15cfeb587ba5cd6f08",
+    "slang": "2026.8",
+    "vulkanTarget": "1.3 scalar layout",
+    "validatedSPIRV": {
+      "hybrid-native.spv": "95e91ab8943fda59c2230b67f7fd4e425b78ce4c6d922d60afa6ca26c99dc6f1",
+      "hybrid-sr.spv": "5df7d5d68d7e60eb2c3f850a6808890019169d175090b9288ec26760f6053b9c",
+      "raster-ordered.spv": "2901429b88406e95fbdb2edd4177e57301a2110e6889636ebe5fb0080915e922",
+      "rt-native.spv": "6eccb984d0f0c0f21bbba12c49c91189d01753cb1c529704ddf9b85286455ed4",
+      "rt-sr-insert.spv": "d1eff6b1c2492abc70b2fc85f8a23f404572f380b519d3d9633a18b49e0c1793",
+      "rt-sr.spv": "706cf0f128dbdabe4993360d2d0c433d1c951a4e63a2f83dc41b634e0293c711"
+    },
+    "SplatSetDesc": {
+      "hostBytes": 760,
+      "spirvStride": 760,
+      "replayInstanceOffset": 96,
+      "transformOffset": 116
+    }
+  },
+  "controlledChecks": {
+    "pureRayGuidePixels": 14,
+    "hybridGuidePixels": 16,
+    "hybridGuidePixelsLegacy": 16,
+    "windowsConfigSHA256": {
+      "native": "be58742dfef88dddefe96df00ad961c45da050fb7f306e5afb97d103bf8bfe38",
+      "srq": "7d680caf55775b37ae47d893ca01085a8fd621d03821a203f1fd867652cb061d"
+    }
+  },
+  "realRoad41Preparation": {
+    "pipeline": 2,
+    "map": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+    "exe": null,
+    "project": "6e1e2e2dcf4c63029b5c72c8761adf3421033148b66764fbe06bc7d19fa91f95",
+    "trajectory": "9a228f492aa7b9ea36bd2789ae72dbc154372aa8c052d828a54d270a6808bf6a",
+    "sampled_trajectory": "0311bd9b1e356815286c7144fa61c31888141a21704b30cc9f2f3d12b61023c7",
+    "object_layers": 0,
+    "modes": {},
+    "motion": "f1649665e51ad4b440131d73163e193d45c0df4ebe1afa96c58d5dbac0262f13"
+  },
+  "realClock51ControlledVehiclePreparation": {
+    "pipeline": 2,
+    "map": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+    "exe": null,
+    "project": "6cdb384eb0f954d1b89ca11a3b158bbeda32eae7dca85c76d059ee6181a94f63",
+    "trajectory": "7fa6479c560493cd746d5277ac89223291f21bf36cdc66d83e066718ab80890a",
+    "sampled_trajectory": "7765c61bb52d401bf84d7c5c87ce1fd79883e0e0437243e68af9f95323620dad",
+    "object_layers": 16,
+    "modes": {},
+    "motion": "a51a010092e944616f96a370ddb29b3a2546af5adaf9af969e6296c692742181"
+  },
+  "entryFixture": {
+    "description": "51 real clock times, measured 62-point car translated artificially, controlled camera and checkpoint marker, local-only test pins",
+    "sidePoses": 45,
+    "followPoses": 151,
+    "perPoseCameraTimeExposureEquality": true,
+    "followWithCoverageReceipt": true
+  },
+  "encoderCheck": {
+    "source": "published F baseline decoded to paired raw frames",
+    "frames": 29,
+    "width": 2560,
+    "height": 768,
+    "fps": 30,
+    "duration": 0.966667,
+    "outputSHA256": "42c4967a8e2ddca3d79e58b683563b8355d67f184156dbbbe903965cbcac9dd9"
+  },
+  "gpuCapture": {
+    "device": "cloud CPU software Vulkan",
+    "exit": 1,
+    "stage": "vkCreateDevice",
+    "error": "VK_ERROR_INITIALIZATION_FAILED from createDevice()",
+    "trainedHardwareFramesProduced": 0
+  }
+}
