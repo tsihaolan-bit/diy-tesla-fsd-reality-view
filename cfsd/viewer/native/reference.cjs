@@ -54,7 +54,9 @@ async function run() {
       const hasObjects = replay.frames.find(f => f.view === anchor.view && f.exposure === anchor.exposure).objectPoints > 0;
       await page.waitForFunction(has => {
         const d = window.__fsd;
-        return d?.ready && d.carGlb && d.frames >= 10 && d.spark.activeSplats > 0 && (!has || d.objSwaps > 0);
+        const mapping = d?.spark?.display?.mapping || [];
+        return d?.ready && d.carGlb && d.frames >= 10 && !d.spark.sorting && d.spark.activeSplats > 0 &&
+          mapping.some(e => e.count === d.nStatic) && (!has || (d.objSwaps > 0 && mapping.filter(e => e.count > 0).length >= 2));
       }, hasObjects, {timeout:90000});
       const draw = await page.evaluate(async () => {
         const d = window.__fsd, spark = d.spark;
@@ -71,7 +73,7 @@ async function run() {
             return result;
           };
         });
-        return {camera, staticPoints:d.nStatic, activeSplats:spark.activeSplats, objSwaps:d.objSwaps, errors:d.errors, egoGLB:d.carGlb};
+        return {camera, staticPoints:d.nStatic, activeSplats:spark.activeSplats, mappedCounts:spark.display.mapping.map(e=>e.count), objSwaps:d.objSwaps, errors:d.errors, egoGLB:d.carGlb};
       });
       if (draw.errors.length) throw new Error(JSON.stringify(draw.errors));
       const project = JSON.parse(await read(pack, anchor.project));

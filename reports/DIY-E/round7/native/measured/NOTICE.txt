@@ -1,0 +1,14 @@
+KITTI Raw 2011_09_26_drive_0009_sync. Original data by Andreas Geiger, Philip Lenz,
+Christoph Stiller and Raquel Urtasun, Karlsruhe Institute of Technology and Toyota
+Technological Institute at Chicago. KITTI datasets, noncommercial research.
+https://www.cvlibs.net/datasets/kitti/
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+The map and reference images are derivatives provided under CC BY-NC-SA 3.0.
+Changes: selected 41 CAM02 observations, projected Velodyne returns and used OXTS
+poses, fused with the DIY upstream CPU points path, retained 48,000 static splats,
+added camera and replay bindings. Training steps: 0. No current-vehicle layer.
+No RGB frames, raw sensor packs, model weights or GPU captures in the native ZIP.
+Author code: https://github.com/faceninjahq/diy-tesla-fsd-reality-view/tree/f85a15bfb09632c1699358f60fde584cc8795bbe
+B inputs: 68b23f033cb7a7f611b20634dc1c7fb1477e5c50 (source index unchanged from 51d306c9).
+D measured map recipe: 6865c3de31995aa09d79a83853e1160f86147681.
