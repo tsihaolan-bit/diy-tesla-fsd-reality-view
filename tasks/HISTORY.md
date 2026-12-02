@@ -21,3 +21,7 @@
 ## 第四轮 · 云端公开数据与增量重建
 
 正式 v4.0，DIY-P0-D-004，唯一执行者 Agent D。本轮开发与审核基线 `3cc552e3704b8209f95459f231e680561ff50c42`。 [此前任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/4a0734cc5c69a6b4107438ccea22f0f4932b2e0d/tasks/TASK.md)。本轮说明位于 tasks/TASK.md。发布与实际领取分别记录。
+
+## 第五轮 · 云端收尾与融合准备
+
+从第四轮已审成果 `10dd1d6e25afc84a4121699d2fb38f39aba9124f` 接续。v5.0 已发布，待领取。[上一轮任务](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/4963c754cd6d1f407b8a278818ab234ecd0b5af6/tasks/TASK.md)。
