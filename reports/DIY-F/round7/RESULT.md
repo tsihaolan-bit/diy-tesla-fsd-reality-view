@@ -1,5 +1,9 @@
 # KITTI Raw 0009 本机地图与原生显示
 
+**[播放已展示的三路实机视频](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4)** · [打开同机位原图](media/compare.png) · [从 GitHub 下载原视频](https://raw.githubusercontent.com/tsihaolan-bit/diy-tesla-fsd-reality-view/90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4)
+
+从左到右为原生、双线性放大、独立 DLSS Super Resolution Quality。每路输出 1280×720，后两路输入 853×480；并排视频含标签为 3840×768，15 fps 半速播放，地图训练 0 步。两份媒体与此前本机展示的 SHA256 一致。源数据为 Geiger 等人的 KITTI Raw 2011_09_26_drive_0009_sync，衍生画面按 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 分享。[KITTI 来源与署名](https://www.cvlibs.net/datasets/kitti/)
+
 ## v7.7 · 51 组探索记录与可回溯静态地图
 
 任务 `DIY-P0-F-007`，任务提交 `0f2c7f4ff8a4aa9292a2fc5f970d7dd8ca330baa`，开发基线 `06aef9770cc106b33885f17afbbfb66363abfe7d`。**实测通过**。51 组原始观测生成 1,480,766 个静态彩色融合点，原版分割、融合和 SPZ 导出合计 20.14 秒（不含数据预处理）。梯度训练 0 步。51 个时刻的物体层另存。地图可在传感器停止后重新打开、平移、绕看和自由移动。保留早期 41 组归档。
