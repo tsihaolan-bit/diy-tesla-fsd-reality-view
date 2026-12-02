@@ -43,7 +43,7 @@ async function load(index){
   try{
     await next.initialized;if(seq!==request){next.dispose();return;}
     if(mesh){world.remove(mesh);mesh.dispose();}
-    world.add(next);mesh=next;const first=!current;current=entry;if(first)pose('side');
+    world.add(next);mesh=next;const first=!current;current=entry;if(first)pose('wide');
     status.textContent=entry.points.toLocaleString()+' 个静态点 · '+entry.scans+' 次扫描';
     history.replaceState(null,'','?survey='+survey+'#'+entry.sha256);
   }catch(e){next.dispose();if(seq===request)status.textContent='载入失败：'+e.message;}
@@ -72,7 +72,7 @@ try{
   survey=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
   if(requested && requested!==survey)throw Error('归档校验失败');
   versions=JSON.parse(new TextDecoder().decode(bytes)).versions;for(const [i,v] of versions.entries()){
-    const label=v.kind==='fused'?'完整探索 · 彩色融合地图':'历史观测 · '+v.seconds.toFixed(2)+' 秒';
+    const label=v.kind==='fused'?'全程 · 彩色融合地图':'全周激光 · '+v.seconds.toFixed(2)+' 秒 · '+v.scans+' 次扫描';
     select.add(new Option(label,i));}
   const fromHash=versions.findIndex(v=>v.sha256===location.hash.slice(1));
   if(location.hash && fromHash<0)throw Error('当前归档缺少指定地图');

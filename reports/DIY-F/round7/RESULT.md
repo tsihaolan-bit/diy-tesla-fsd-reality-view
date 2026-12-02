@@ -30,12 +30,55 @@ Push-Location $W
 & $P -B "$Old/diy/run.py" rig --rig rig --model S --depth-w 768 --max-depth 35 --device cuda --fuse-device cuda --memory fuse --voxel 0.08 --segment 1 --seg-model "$Old/yolo11x-seg.pt" --static points --live none --views none --cache cache --bundle bundle --out out
 & $P -B "$Old/diy/tools/export_web3d.py" bundle site/color
 & $P -B "$F/kitti0009_archive.py" $W --diy "$Old/diy"
-Copy-Item "$Old/site/archive/vendor" "$W/site/archive/vendor" -Recurse
+& $P -B "$F/archive_vendor.py" "$W/site/archive/vendor"
 & $P -B "$Old/E/bind.py" site/color native --stage untrained
 Pop-Location
 ```
 
 单独重开此归档：`& $P -m http.server 8767 --bind 127.0.0.1 --directory "$W/site"`，然后访问 [独立归档入口](http://127.0.0.1:8767/archive/)。本轮室内和合成场景未测。
+
+## v7.7 · 独立 DLSS Super Resolution Quality
+
+**实测通过**。51 组新版公路地图已进入本机 Vulkan 管线。NGX 打印 `Created NGX SuperSampling Quality 853x480 -> 1280x720` 和 `NGX SuperSampling Quality evaluation succeeded (reset=1)`。侧视同机位原生和 SR 输出均为 1280×720，保存的 SR 输入、深度和运动缓冲为 853×480。首次静态地图结果见 F 提交 `9a86e44`。地图与物体绑定复用 E `a65f32eced306e61dcff30820d2a21ce9776e7b8` 的 bind.py 和 trajectory.py。此次 F 本机编译并运行独立 SR；此前的 RR 记录保留在下文。
+
+从 NVIDIA `d9253468591e03ede90ee519d81d500f444362ef` 及其 `nvpro_core2` 子模块 `eb7c2f25859b0ff279e3bbd8376a8418528da556` 构建。DLSS SDK 为 310.5.0，`c653f2eafe2297dece8c8f76af39f73cf39f1bac`。Vulkan SDK 1.4.363.1、Slang 2026.8、MSVC 14.44.35207、Windows SDK 10.0.26100、NVIDIA 驱动 616.64。MSVC 和两个 SDK 均私有解包。采用源代码补丁和子进程环境设置。原版 Demo、系统级工具链、驱动保持原状。SDK、输入照片和场景均留本机。[渲染器补丁](../../../cfsd/neural-graphics/vk-dlss-sr-quality.patch) · [离线查看器依赖与校验值](../../../cfsd/neural-graphics/archive_vendor.json)
+
+上游的 Apache-2.0 代码修改涉及 DLSS wrapper/denoiser、gaussian_splatting 的参数和 GPU 计时、以及 vrdx CMake 相对路径。国内 Windows 中文目录遇到 Slang 输出文件路径错误，修复为相对路径。MSVC 链接响应文件采用带 BOM 的 UTF-16LE，修复链接器对绝对路径的解码错误。上游第三方各自的许可证仍适用。NGX DLL 沿用 NVIDIA 官方 Windows 样例运行时；独立 SR 选择 SuperSampling 和 MaxQuality，记录创建及首次评估返回值。
+
+复跑时先在隔离的上游源码检出应用补丁，配置 CMake 的 `-DUSE_DLSS=ON -DDISABLE_DEFAULT_SCENE=ON -DCMAKE_BUILD_TYPE=Release`。若工具链是私有解包版，为子进程提供 `INCLUDE`、`LIB`、`PATH`、`VULKAN_SDK` 和 `-DDLSS_ROOT_OVERRIDE=<NGX SDK>`。中文路径可指定 `-DCMAKE_CXX_LINKER_LAUNCHER=<python>;<msvc_link_unicode.py>`。编译目标 `vk_gaussian_splatting`。本机已有成品：
+
+```powershell
+$Exe = "$Old/sr-work/_bin/Release/vk_gaussian_splatting.exe"
+& $P -B "$F/kitti0009_srq.py" "$W/native" "$W/replay-new" $Exe --count 45
+$Encoder = (Get-ChildItem "$W/encoding" -Recurse -Filter 'ffmpeg*.exe')[0].FullName
+& $P -B "$F/kitti0009_compare.py" "$W/replay-new" $Encoder
+```
+
+单独漫游静态地图时，将 [原生静态地图工程](kitti-0009-static-srq.vkgs) 放入 E 生成的 native 目录，旁边保留 assets 文件夹。本机已经放好。工程只引用哈希为 `e160269e…753a0e` 的永久地图，预置全景、俯视、侧面三个相机，采用独立 SR Quality。浏览器入口负责历史版本回溯，原生 Vulkan 入口负责 SR 显示。
+
+该单层工程另行完成一次本机 headless Vulkan 验证，NGX 创建、评估均成功，输出可见的 1280×720 地图全景。桌面窗口中的手动交互未单测，自由移动已在地图库浏览器中实际操作。[全景与运行记录哈希](static-srq51.json)
+
+```powershell
+Push-Location $W
+& $Exe --size 1280 720 --inputProject native/kitti-0009-static-srq.vkgs
+Pop-Location
+```
+
+### 实际运动画面和 GPU 帧时间
+
+在同一张 51 组地图、相同侧视相机轨迹和相同物体层上跑了三次 Vulkan hybrid-3dgs（pipeline 3）。固定 1280×720 输出，逐次渲染 45 帧；静态实例常驻，按传感器曝光切换对应动态实例。两条低分辨率分支共享相同的输入尺寸、相机和曝光，普通放大使用 Vulkan 的线性过滤，SR 分支实际调用 NGX。线性分支使用同一套 guide 的生成路径，因此下表不能直接分离出两种放大算法本身的耗时。
+
+| 实测模式 | 渲染 → 输出 | GPU 均值 | P50 | P95 |
+|---|---|---:|---:|---:|
+| 原生 | 1280×720 → 1280×720 | 22.10 ms | 21.87 ms | 26.56 ms |
+| 普通双线性 | 853×480 → 1280×720 | 15.02 ms | 14.86 ms | 18.01 ms |
+| DLSS SR Quality | 853×480 → 1280×720 | 13.52 ms | 13.06 ms | 17.58 ms |
+
+统计和并排视频都取 2.033–2.967 秒，同组 29 帧。首测以 `--load-frames 2` 启动，项目的物体文件仍在异步装载，因此舍弃前 16 帧，覆盖最后一次资产加载及随后的历史预热；默认复跑命令增加了初始加载帧数。三种模式均用 Vulkan 时间戳包围 onRender，从渲染开始至色调映射、辅助图层等本帧 GPU 工作结束。截图读回和视频编码在区间之外。本次是单轮、固定顺序、笔记本动态功耗，未测独立放大器耗时、显示 FPS、峰值显存和操作到显示的延迟。轨迹采样为 30 Hz，物体曝光约 10 Hz，视频用 15 fps 半速呈现。H.264 已解码验证，3840×768、29 帧、1.93 秒。
+
+**画质观察**。同镜头可见路侧树、部分路面和车辆颜色，侧视近景有明显白色块状表面和空洞，三路都存在。普通放大和 SR 的细节有差别，当前区间无法可靠辨认连续标线或分离车尾与背景，故标线闪烁改善和车尾拖影改善均未能判定。动态物体是逐曝光重采样的 SPZ，缺少跨曝光的车体表面对应。没有这个侧视机位的实拍真值。帧生成与多帧生成未测。
+
+本机 `f-private/kitti-v77/compare51` 保存三路原始 PNG、compare.cfg、renderer.log、逐帧时间、并排视频和完整截图。视频 `KITTI-0009-SRQ.mp4` 为 2,393,163 字节；SHA256 `9232e8a0c89cab3b35c9de8c238bcb5ece3076b5ecd858b383516c2cc6d3826e`。静态地图库的全景、俯视和全周激光图保存在私有工作目录下的 dense-wide.png、dense-top.png、lidar-wide.png。[输入输出哈希与汇总](srq51.json) · [每帧 PNG 哈希与 GPU 时间](srq51-frames.json)
 
 ## v7.6 · 41 组原始实验
 
