@@ -35,6 +35,26 @@ class IncrementTest(unittest.TestCase):
         write(self.packet, message)
         return apply(self.live, self.packet)
 
+    def test_pose_availability_is_a_committed_cutoff(self):
+        f = self.message["frames"][0]
+        pose_time = str(
+            max(int(f["timestamp_ns"]), int(f["depth_timestamp_ns"])) + 10_000_000
+        )
+        result = apply(self.live, self.packet, available_at_ns=pose_time)
+        self.assertEqual(result["cutoff_ns"], pose_time)
+        self.assertEqual(
+            read(self.live / "web/index.json")["snapshots"][-1][
+                "observation_cutoff_ns"
+            ],
+            pose_time,
+        )
+        self.assertEqual(
+            apply(self.live, self.packet, available_at_ns=pose_time)["status"],
+            "duplicate",
+        )
+        with self.assertRaisesRegex(ValueError, "conflicting replay"):
+            apply(self.live, self.packet, available_at_ns=str(int(pose_time) + 1))
+
     def test_restart_gap_duplicates_and_concurrent_readers(self):
         self.send(0)
         first = digest(self.live / "web/s00000/static.spz")

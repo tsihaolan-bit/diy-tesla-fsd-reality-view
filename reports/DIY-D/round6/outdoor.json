@@ -1,0 +1,2113 @@
+{
+  "source": "178a03761b469d8525e24354d0ddbb03af8b08c9e339271830ad75b5dd50c840",
+  "batches": 96,
+  "snapshots": [
+    {
+      "snapshot": "s00000",
+      "cutoff_ns": "1415737872926272869",
+      "points": 3335,
+      "originals": [
+        "4c1f70fe77d67ad115ff69854d271673236a8e678e2d26b6cc72ce337306143d"
+      ],
+      "ply": "9c6ecfa3fd3c55a1586284aedf4f84b54e64d09fd12b06699f6d81abfbe82f74",
+      "spz": "aad18d33dae386ab8555b76ed7502bb57be9cacf6c0f11d9352ac177d8e32da9"
+    },
+    {
+      "snapshot": "s00048",
+      "cutoff_ns": "1415737880425406933",
+      "points": 48000,
+      "originals": [
+        "8b9d87e6e37f74683dd86a113d29536bb5b92c2267c9848d2b197fbe4149a2f1"
+      ],
+      "ply": "8884a20fd5841db0883936c3d60f4fa18bc07a7e8119ced9348314080f150cc5",
+      "spz": "6044dfd6b26d656451438c6dd8b663b03f447debf627efe585046daee03adb03"
+    },
+    {
+      "snapshot": "s00049",
+      "cutoff_ns": "1415737880550391912",
+      "points": 48000,
+      "originals": [
+        "708c327036a60ec75bf84cb5f92e3dc176b15a908b71ea30aec215ad80026c23"
+      ],
+      "ply": "1d470a49deb2484cd99070b44be863ba9743d5aba9c68386c7618a799361aff7",
+      "spz": "53cba644c907a0503f01749ebff5833c30582c8a5b13d3d1ab10bbfa7a31a0f3"
+    },
+    {
+      "snapshot": "s00095",
+      "cutoff_ns": "1415737887674568892",
+      "points": 48000,
+      "originals": [
+        "13e0c07f689654211f7d82d6785b03dee5dff91e6ba0db6da8f1b930b3572676"
+      ],
+      "ply": "96c03742a6656a86926141fdad40ffc82b5c6d5e2c211f0e82e9d4e18565ce18",
+      "spz": "961996a42bb15822d3fbd52b3e23e67cfb657920f7498a526116d1ae5fe8d2f5"
+    }
+  ],
+  "replay_to_final_ms": 15055.189653,
+  "arrival_to_final_ms": 300.654345,
+  "peak_unacked": 3,
+  "queue_p95_ms": 10.5710805,
+  "queue_max_ms": 276.750767,
+  "peak_parent_kib": 46676,
+  "phase_ms": {
+    "decode_backproject_ms": 2612.6455740013625,
+    "fusion_ms": 1348.848942996483,
+    "snapshot_ms": 568.595512999309,
+    "spz_web_ms": 192.8834710006413,
+    "index_ms": 19.79506499992567,
+    "wall_ms": 5436.273953998352
+  },
+  "events": [
+    {
+      "sequence": 0,
+      "cutoff_ns": "1415737872926272869",
+      "source_frame_ids": [
+        "outdoor-a-0000"
+      ],
+      "received_monotonic_ns": "7226659361599",
+      "started_monotonic_ns": "7226668346360",
+      "completed_monotonic_ns": "7226909831148",
+      "decode_backproject_ms": 65.69196399959765,
+      "fusion_ms": 2.5035079997905996,
+      "snapshot_ms": 138.91068799966888,
+      "spz_web_ms": 24.0406630000507,
+      "index_ms": 0.2625259994601947,
+      "wall_ms": 241.43381099929684,
+      "queue_ms": 8.984761
+    },
+    {
+      "sequence": 1,
+      "cutoff_ns": "1415737873051260948",
+      "source_frame_ids": [
+        "outdoor-a-0001"
+      ],
+      "received_monotonic_ns": "7226818730379",
+      "started_monotonic_ns": "7226910811215",
+      "completed_monotonic_ns": "7226947077389",
+      "decode_backproject_ms": 25.81358099996578,
+      "fusion_ms": 3.6635870001191506,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 35.866960999555886,
+      "queue_ms": 92.080836
+    },
+    {
+      "sequence": 2,
+      "cutoff_ns": "1415737873176244020",
+      "source_frame_ids": [
+        "outdoor-a-0002"
+      ],
+      "received_monotonic_ns": "7226952439275",
+      "started_monotonic_ns": "7226958007485",
+      "completed_monotonic_ns": "7226988936329",
+      "decode_backproject_ms": 22.51274900027056,
+      "fusion_ms": 2.6522359994487488,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 30.71009899940691,
+      "queue_ms": 5.56821
+    },
+    {
+      "sequence": 3,
+      "cutoff_ns": "1415737873301229000",
+      "source_frame_ids": [
+        "outdoor-a-0003"
+      ],
+      "received_monotonic_ns": "7227024293177",
+      "started_monotonic_ns": "7227030924086",
+      "completed_monotonic_ns": "7227071657858",
+      "decode_backproject_ms": 30.77730800032441,
+      "fusion_ms": 3.513327999826288,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 40.56159799984016,
+      "queue_ms": 6.630909
+    },
+    {
+      "sequence": 4,
+      "cutoff_ns": "1415737873551199913",
+      "source_frame_ids": [
+        "outdoor-a-0005"
+      ],
+      "received_monotonic_ns": "7227283380884",
+      "started_monotonic_ns": "7227291577518",
+      "completed_monotonic_ns": "7227364201456",
+      "decode_backproject_ms": 48.97463700035587,
+      "fusion_ms": 9.302492000642815,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 72.23811499989097,
+      "queue_ms": 8.196634
+    },
+    {
+      "sequence": 5,
+      "cutoff_ns": "1415737873676187992",
+      "source_frame_ids": [
+        "outdoor-a-0006"
+      ],
+      "received_monotonic_ns": "7227407274768",
+      "started_monotonic_ns": "7227416170279",
+      "completed_monotonic_ns": "7227468049729",
+      "decode_backproject_ms": 39.47968400007085,
+      "fusion_ms": 4.970928000147978,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 51.62715900041803,
+      "queue_ms": 8.895511
+    },
+    {
+      "sequence": 6,
+      "cutoff_ns": "1415737873801172018",
+      "source_frame_ids": [
+        "outdoor-a-0007"
+      ],
+      "received_monotonic_ns": "7227537178181",
+      "started_monotonic_ns": "7227539725100",
+      "completed_monotonic_ns": "7227594272408",
+      "decode_backproject_ms": 44.75130300033925,
+      "fusion_ms": 3.615324999373115,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 54.374524999730056,
+      "queue_ms": 2.546919
+    },
+    {
+      "sequence": 7,
+      "cutoff_ns": "1415737873926156998",
+      "source_frame_ids": [
+        "outdoor-a-0008"
+      ],
+      "received_monotonic_ns": "7227665560339",
+      "started_monotonic_ns": "7227676142752",
+      "completed_monotonic_ns": "7227715309683",
+      "decode_backproject_ms": 25.931201000275905,
+      "fusion_ms": 5.67690399930143,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 38.926412999899185,
+      "queue_ms": 10.582413
+    },
+    {
+      "sequence": 8,
+      "cutoff_ns": "1415737874176127911",
+      "source_frame_ids": [
+        "outdoor-a-0010"
+      ],
+      "received_monotonic_ns": "7227908063842",
+      "started_monotonic_ns": "7227911139400",
+      "completed_monotonic_ns": "7227954274771",
+      "decode_backproject_ms": 28.56593799970142,
+      "fusion_ms": 5.193429999962973,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 42.9382460006309,
+      "queue_ms": 3.075558
+    },
+    {
+      "sequence": 9,
+      "cutoff_ns": "1415737874301115036",
+      "source_frame_ids": [
+        "outdoor-a-0011"
+      ],
+      "received_monotonic_ns": "7228044995019",
+      "started_monotonic_ns": "7228046636366",
+      "completed_monotonic_ns": "7228082925861",
+      "decode_backproject_ms": 24.875200000678888,
+      "fusion_ms": 4.5406630006255,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 36.073488000511134,
+      "queue_ms": 1.641347
+    },
+    {
+      "sequence": 10,
+      "cutoff_ns": "1415737874426100016",
+      "source_frame_ids": [
+        "outdoor-a-0012"
+      ],
+      "received_monotonic_ns": "7228158604920",
+      "started_monotonic_ns": "7228165151182",
+      "completed_monotonic_ns": "7228205388716",
+      "decode_backproject_ms": 25.8050499996898,
+      "fusion_ms": 4.631600999346119,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 40.04580299988447,
+      "queue_ms": 6.546262
+    },
+    {
+      "sequence": 11,
+      "cutoff_ns": "1415737874551085949",
+      "source_frame_ids": [
+        "outdoor-a-0013"
+      ],
+      "received_monotonic_ns": "7228296396679",
+      "started_monotonic_ns": "7228297496770",
+      "completed_monotonic_ns": "7228337338078",
+      "decode_backproject_ms": 25.458162000177254,
+      "fusion_ms": 5.129764000230352,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 39.634363999539346,
+      "queue_ms": 1.100091
+    },
+    {
+      "sequence": 12,
+      "cutoff_ns": "1415737874801056862",
+      "source_frame_ids": [
+        "outdoor-a-0015"
+      ],
+      "received_monotonic_ns": "7228518256567",
+      "started_monotonic_ns": "7228524082099",
+      "completed_monotonic_ns": "7228565748850",
+      "decode_backproject_ms": 29.105892999723437,
+      "fusion_ms": 4.745159000776766,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 41.48323499975959,
+      "queue_ms": 5.825532
+    },
+    {
+      "sequence": 13,
+      "cutoff_ns": "1415737874926041842",
+      "source_frame_ids": [
+        "outdoor-a-0016"
+      ],
+      "received_monotonic_ns": "7228644558793",
+      "started_monotonic_ns": "7228647575243",
+      "completed_monotonic_ns": "7228683843402",
+      "decode_backproject_ms": 23.649354000554013,
+      "fusion_ms": 4.984855999282445,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 36.08427700055472,
+      "queue_ms": 3.01645
+    },
+    {
+      "sequence": 14,
+      "cutoff_ns": "1415737875051028967",
+      "source_frame_ids": [
+        "outdoor-a-0017"
+      ],
+      "received_monotonic_ns": "7228770108520",
+      "started_monotonic_ns": "7228777450256",
+      "completed_monotonic_ns": "7228818401929",
+      "decode_backproject_ms": 26.654541999960202,
+      "fusion_ms": 5.28534299974126,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 40.75061200001073,
+      "queue_ms": 7.341736
+    },
+    {
+      "sequence": 15,
+      "cutoff_ns": "1415737875176012993",
+      "source_frame_ids": [
+        "outdoor-a-0018"
+      ],
+      "received_monotonic_ns": "7228896419720",
+      "started_monotonic_ns": "7228900384581",
+      "completed_monotonic_ns": "7228943315494",
+      "decode_backproject_ms": 25.60014400023647,
+      "fusion_ms": 6.2048700001469115,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 42.735488999824156,
+      "queue_ms": 3.964861
+    },
+    {
+      "sequence": 16,
+      "cutoff_ns": "1415737875425988913",
+      "source_frame_ids": [
+        "outdoor-a-0020"
+      ],
+      "received_monotonic_ns": "7229145424430",
+      "started_monotonic_ns": "7229147168805",
+      "completed_monotonic_ns": "7229184356076",
+      "decode_backproject_ms": 23.83922100034397,
+      "fusion_ms": 6.129572000645567,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 36.9857489995411,
+      "queue_ms": 1.744375
+    },
+    {
+      "sequence": 17,
+      "cutoff_ns": "1415737875550968885",
+      "source_frame_ids": [
+        "outdoor-a-0021"
+      ],
+      "received_monotonic_ns": "7229268963075",
+      "started_monotonic_ns": "7229276712630",
+      "completed_monotonic_ns": "7229343237547",
+      "decode_backproject_ms": 25.229727999430906,
+      "fusion_ms": 8.53057499989518,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 66.2886209993303,
+      "queue_ms": 7.749555
+    },
+    {
+      "sequence": 18,
+      "cutoff_ns": "1415737875675956964",
+      "source_frame_ids": [
+        "outdoor-a-0022"
+      ],
+      "received_monotonic_ns": "7229410264550",
+      "started_monotonic_ns": "7229412478223",
+      "completed_monotonic_ns": "7229456319063",
+      "decode_backproject_ms": 24.97264500016172,
+      "fusion_ms": 8.217051999963587,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 43.500520000634424,
+      "queue_ms": 2.213673
+    },
+    {
+      "sequence": 19,
+      "cutoff_ns": "1415737875800940990",
+      "source_frame_ids": [
+        "outdoor-a-0023"
+      ],
+      "received_monotonic_ns": "7229518244525",
+      "started_monotonic_ns": "7229528451596",
+      "completed_monotonic_ns": "7229571065363",
+      "decode_backproject_ms": 27.723098999558715,
+      "fusion_ms": 6.806401999710943,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 42.35854800026573,
+      "queue_ms": 10.207071
+    },
+    {
+      "sequence": 20,
+      "cutoff_ns": "1415737876050911903",
+      "source_frame_ids": [
+        "outdoor-a-0025"
+      ],
+      "received_monotonic_ns": "7229767894363",
+      "started_monotonic_ns": "7229775196805",
+      "completed_monotonic_ns": "7229814211822",
+      "decode_backproject_ms": 23.918681000395736,
+      "fusion_ms": 6.701029999931052,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 38.783900999987964,
+      "queue_ms": 7.302442
+    },
+    {
+      "sequence": 21,
+      "cutoff_ns": "1415737876175896883",
+      "source_frame_ids": [
+        "outdoor-a-0026"
+      ],
+      "received_monotonic_ns": "7229891381366",
+      "started_monotonic_ns": "7229895975217",
+      "completed_monotonic_ns": "7229939068932",
+      "decode_backproject_ms": 25.635611999859975,
+      "fusion_ms": 7.47089899959974,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 42.83037300046999,
+      "queue_ms": 4.593851
+    },
+    {
+      "sequence": 22,
+      "cutoff_ns": "1415737876300881863",
+      "source_frame_ids": [
+        "outdoor-a-0027"
+      ],
+      "received_monotonic_ns": "7230020384487",
+      "started_monotonic_ns": "7230021374482",
+      "completed_monotonic_ns": "7230063525242",
+      "decode_backproject_ms": 27.154461000463925,
+      "fusion_ms": 7.486566999432398,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 41.92353600046772,
+      "queue_ms": 0.989995
+    },
+    {
+      "sequence": 23,
+      "cutoff_ns": "1415737876425868034",
+      "source_frame_ids": [
+        "outdoor-a-0028"
+      ],
+      "received_monotonic_ns": "7230150639847",
+      "started_monotonic_ns": "7230156057122",
+      "completed_monotonic_ns": "7230196499798",
+      "decode_backproject_ms": 23.76671699948929,
+      "fusion_ms": 7.502630000089994,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 40.07363399978203,
+      "queue_ms": 5.417275
+    },
+    {
+      "sequence": 24,
+      "cutoff_ns": "1415737876675839901",
+      "source_frame_ids": [
+        "outdoor-a-0030"
+      ],
+      "received_monotonic_ns": "7230393521861",
+      "started_monotonic_ns": "7230402299672",
+      "completed_monotonic_ns": "7230448655254",
+      "decode_backproject_ms": 23.98152099976869,
+      "fusion_ms": 10.17980200049351,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 45.92585400041571,
+      "queue_ms": 8.777811
+    },
+    {
+      "sequence": 25,
+      "cutoff_ns": "1415737876800823927",
+      "source_frame_ids": [
+        "outdoor-a-0031"
+      ],
+      "received_monotonic_ns": "7230517148403",
+      "started_monotonic_ns": "7230520425361",
+      "completed_monotonic_ns": "7230566667166",
+      "decode_backproject_ms": 28.328785000667267,
+      "fusion_ms": 8.604292999734753,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 45.940005000375095,
+      "queue_ms": 3.276958
+    },
+    {
+      "sequence": 26,
+      "cutoff_ns": "1415737876925811052",
+      "source_frame_ids": [
+        "outdoor-a-0032"
+      ],
+      "received_monotonic_ns": "7230642175966",
+      "started_monotonic_ns": "7230648944510",
+      "completed_monotonic_ns": "7230693554056",
+      "decode_backproject_ms": 23.777727999913623,
+      "fusion_ms": 8.204493999983242,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 44.29512100068678,
+      "queue_ms": 6.768544
+    },
+    {
+      "sequence": 27,
+      "cutoff_ns": "1415737877050796986",
+      "source_frame_ids": [
+        "outdoor-a-0033"
+      ],
+      "received_monotonic_ns": "7230768280322",
+      "started_monotonic_ns": "7230775641777",
+      "completed_monotonic_ns": "7230816933716",
+      "decode_backproject_ms": 24.976433999654546,
+      "fusion_ms": 8.200295999813534,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 40.938852000181214,
+      "queue_ms": 7.361455
+    },
+    {
+      "sequence": 28,
+      "cutoff_ns": "1415737877300766945",
+      "source_frame_ids": [
+        "outdoor-a-0035"
+      ],
+      "received_monotonic_ns": "7231019727420",
+      "started_monotonic_ns": "7231021520283",
+      "completed_monotonic_ns": "7231067120000",
+      "decode_backproject_ms": 26.58388500003639,
+      "fusion_ms": 10.836006000317866,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 45.26032900048449,
+      "queue_ms": 1.792863
+    },
+    {
+      "sequence": 29,
+      "cutoff_ns": "1415737877425755024",
+      "source_frame_ids": [
+        "outdoor-a-0036"
+      ],
+      "received_monotonic_ns": "7231138976012",
+      "started_monotonic_ns": "7231149542169",
+      "completed_monotonic_ns": "7231188157766",
+      "decode_backproject_ms": 24.057394999545068,
+      "fusion_ms": 8.354489000339527,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 38.23581199958426,
+      "queue_ms": 10.566157
+    },
+    {
+      "sequence": 30,
+      "cutoff_ns": "1415737877550737858",
+      "source_frame_ids": [
+        "outdoor-a-0037"
+      ],
+      "received_monotonic_ns": "7231265500388",
+      "started_monotonic_ns": "7231270207459",
+      "completed_monotonic_ns": "7231307465764",
+      "decode_backproject_ms": 22.958337999625655,
+      "fusion_ms": 9.381474999827333,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 36.85176599992701,
+      "queue_ms": 4.707071
+    },
+    {
+      "sequence": 31,
+      "cutoff_ns": "1415737877675725937",
+      "source_frame_ids": [
+        "outdoor-a-0038"
+      ],
+      "received_monotonic_ns": "7231389855356",
+      "started_monotonic_ns": "7231399604562",
+      "completed_monotonic_ns": "7231438018403",
+      "decode_backproject_ms": 23.55490700028895,
+      "fusion_ms": 9.41102700016927,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 38.07514700019965,
+      "queue_ms": 9.749206
+    },
+    {
+      "sequence": 32,
+      "cutoff_ns": "1415737877925698042",
+      "source_frame_ids": [
+        "outdoor-a-0040"
+      ],
+      "received_monotonic_ns": "7231640661085",
+      "started_monotonic_ns": "7231642720360",
+      "completed_monotonic_ns": "7231693774932",
+      "decode_backproject_ms": 33.012294999934966,
+      "fusion_ms": 11.900228999365936,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 50.71219799992832,
+      "queue_ms": 2.059275
+    },
+    {
+      "sequence": 33,
+      "cutoff_ns": "1415737878050679922",
+      "source_frame_ids": [
+        "outdoor-a-0041"
+      ],
+      "received_monotonic_ns": "7231764156664",
+      "started_monotonic_ns": "7231765984636",
+      "completed_monotonic_ns": "7231806157191",
+      "decode_backproject_ms": 23.102653999558243,
+      "fusion_ms": 9.941470999365265,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 39.81506900072418,
+      "queue_ms": 1.827972
+    },
+    {
+      "sequence": 34,
+      "cutoff_ns": "1415737878175665855",
+      "source_frame_ids": [
+        "outdoor-a-0042"
+      ],
+      "received_monotonic_ns": "7231888339863",
+      "started_monotonic_ns": "7231898129136",
+      "completed_monotonic_ns": "7231938002056",
+      "decode_backproject_ms": 22.892513000442705,
+      "fusion_ms": 11.469726000541414,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 39.53336299946386,
+      "queue_ms": 9.789273
+    },
+    {
+      "sequence": 35,
+      "cutoff_ns": "1415737878300653934",
+      "source_frame_ids": [
+        "outdoor-a-0043"
+      ],
+      "received_monotonic_ns": "7232014198093",
+      "started_monotonic_ns": "7232019775866",
+      "completed_monotonic_ns": "7232062308655",
+      "decode_backproject_ms": 24.56478700059961,
+      "fusion_ms": 12.316201999965415,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 42.20705999978236,
+      "queue_ms": 5.577773
+    },
+    {
+      "sequence": 36,
+      "cutoff_ns": "1415737878550622940",
+      "source_frame_ids": [
+        "outdoor-a-0045"
+      ],
+      "received_monotonic_ns": "7232265299637",
+      "started_monotonic_ns": "7232266603299",
+      "completed_monotonic_ns": "7232307576918",
+      "decode_backproject_ms": 24.760941999375063,
+      "fusion_ms": 10.928052000053867,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 40.600835000077495,
+      "queue_ms": 1.303662
+    },
+    {
+      "sequence": 37,
+      "cutoff_ns": "1415737878675607920",
+      "source_frame_ids": [
+        "outdoor-a-0046"
+      ],
+      "received_monotonic_ns": "7232388386100",
+      "started_monotonic_ns": "7232389675424",
+      "completed_monotonic_ns": "7232429892794",
+      "decode_backproject_ms": 22.577417999855243,
+      "fusion_ms": 11.544847000550362,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 39.721453999845835,
+      "queue_ms": 1.289324
+    },
+    {
+      "sequence": 38,
+      "cutoff_ns": "1415737878800592899",
+      "source_frame_ids": [
+        "outdoor-a-0047"
+      ],
+      "received_monotonic_ns": "7232516094980",
+      "started_monotonic_ns": "7232522723465",
+      "completed_monotonic_ns": "7232575818158",
+      "decode_backproject_ms": 35.327046000020346,
+      "fusion_ms": 12.342666999757057,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 52.71424600050523,
+      "queue_ms": 6.628485
+    },
+    {
+      "sequence": 39,
+      "cutoff_ns": "1415737878925578833",
+      "source_frame_ids": [
+        "outdoor-a-0048"
+      ],
+      "received_monotonic_ns": "7232649707819",
+      "started_monotonic_ns": "7232658077027",
+      "completed_monotonic_ns": "7232703283493",
+      "decode_backproject_ms": 25.84274800028652,
+      "fusion_ms": 12.910765999549767,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 44.82375699990371,
+      "queue_ms": 8.369208
+    },
+    {
+      "sequence": 40,
+      "cutoff_ns": "1415737879175550938",
+      "source_frame_ids": [
+        "outdoor-a-0050"
+      ],
+      "received_monotonic_ns": "7232894242174",
+      "started_monotonic_ns": "7232896912864",
+      "completed_monotonic_ns": "7232947897127",
+      "decode_backproject_ms": 24.29931300048338,
+      "fusion_ms": 18.90956399984134,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 50.2554720005719,
+      "queue_ms": 2.67069
+    },
+    {
+      "sequence": 41,
+      "cutoff_ns": "1415737879300536871",
+      "source_frame_ids": [
+        "outdoor-a-0051"
+      ],
+      "received_monotonic_ns": "7233033391190",
+      "started_monotonic_ns": "7233040210276",
+      "completed_monotonic_ns": "7233093493952",
+      "decode_backproject_ms": 28.560323000419885,
+      "fusion_ms": 18.587350999951013,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 52.63679400013643,
+      "queue_ms": 6.819086
+    },
+    {
+      "sequence": 42,
+      "cutoff_ns": "1415737879425523043",
+      "source_frame_ids": [
+        "outdoor-a-0052"
+      ],
+      "received_monotonic_ns": "7233146760083",
+      "started_monotonic_ns": "7233156104973",
+      "completed_monotonic_ns": "7233248190701",
+      "decode_backproject_ms": 45.52888600028382,
+      "fusion_ms": 34.27185100008501,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 91.63039200029743,
+      "queue_ms": 9.34489
+    },
+    {
+      "sequence": 43,
+      "cutoff_ns": "1415737879550508022",
+      "source_frame_ids": [
+        "outdoor-a-0053"
+      ],
+      "received_monotonic_ns": "7233268462171",
+      "started_monotonic_ns": "7233269136931",
+      "completed_monotonic_ns": "7233316658606",
+      "decode_backproject_ms": 25.884294000206864,
+      "fusion_ms": 16.600298000412295,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.16191399984382,
+      "queue_ms": 0.67476
+    },
+    {
+      "sequence": 44,
+      "cutoff_ns": "1415737879800478935",
+      "source_frame_ids": [
+        "outdoor-a-0055"
+      ],
+      "received_monotonic_ns": "7233531437206",
+      "started_monotonic_ns": "7233541800493",
+      "completed_monotonic_ns": "7233596334545",
+      "decode_backproject_ms": 28.562221000356658,
+      "fusion_ms": 17.299463000199466,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 54.11055399963516,
+      "queue_ms": 10.363287
+    },
+    {
+      "sequence": 45,
+      "cutoff_ns": "1415737879925465822",
+      "source_frame_ids": [
+        "outdoor-a-0056"
+      ],
+      "received_monotonic_ns": "7233656376107",
+      "started_monotonic_ns": "7233657975497",
+      "completed_monotonic_ns": "7233707982286",
+      "decode_backproject_ms": 26.698441000007733,
+      "fusion_ms": 16.765032999501273,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 49.42396800015558,
+      "queue_ms": 1.59939
+    },
+    {
+      "sequence": 46,
+      "cutoff_ns": "1415737880050454855",
+      "source_frame_ids": [
+        "outdoor-a-0057"
+      ],
+      "received_monotonic_ns": "7233776515446",
+      "started_monotonic_ns": "7233779845049",
+      "completed_monotonic_ns": "7233835405463",
+      "decode_backproject_ms": 25.524855999719875,
+      "fusion_ms": 21.10620899929927,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 55.06744900048943,
+      "queue_ms": 3.329603
+    },
+    {
+      "sequence": 47,
+      "cutoff_ns": "1415737880175434828",
+      "source_frame_ids": [
+        "outdoor-a-0058"
+      ],
+      "received_monotonic_ns": "7233905189792",
+      "started_monotonic_ns": "7233907191657",
+      "completed_monotonic_ns": "7233957441449",
+      "decode_backproject_ms": 25.3011710001374,
+      "fusion_ms": 17.42035200004466,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 49.07032400024036,
+      "queue_ms": 2.001865
+    },
+    {
+      "sequence": 48,
+      "cutoff_ns": "1415737880425406933",
+      "source_frame_ids": [
+        "outdoor-a-0060"
+      ],
+      "received_monotonic_ns": "7234149164349",
+      "started_monotonic_ns": "7234151133455",
+      "completed_monotonic_ns": "7234406283774",
+      "decode_backproject_ms": 27.971498000624706,
+      "fusion_ms": 16.931508000197937,
+      "snapshot_ms": 137.79907299976912,
+      "spz_web_ms": 56.978080000590126,
+      "index_ms": 4.190256000583759,
+      "wall_ms": 254.67130600009114,
+      "queue_ms": 1.969106
+    },
+    {
+      "sequence": 49,
+      "cutoff_ns": "1415737880550391912",
+      "source_frame_ids": [
+        "outdoor-a-0061"
+      ],
+      "received_monotonic_ns": "7234263937085",
+      "started_monotonic_ns": "7234406750552",
+      "completed_monotonic_ns": "7234666450991",
+      "decode_backproject_ms": 23.227751000376884,
+      "fusion_ms": 16.88350999938848,
+      "snapshot_ms": 149.25708999999188,
+      "spz_web_ms": 55.46205900009227,
+      "index_ms": 5.228246999649855,
+      "wall_ms": 259.1808769993804,
+      "queue_ms": 142.813467
+    },
+    {
+      "sequence": 50,
+      "cutoff_ns": "1415737880675376892",
+      "source_frame_ids": [
+        "outdoor-a-0062"
+      ],
+      "received_monotonic_ns": "7234390228919",
+      "started_monotonic_ns": "7234666979686",
+      "completed_monotonic_ns": "7234715966839",
+      "decode_backproject_ms": 24.266143000204465,
+      "fusion_ms": 17.811797999456758,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 48.481394999726035,
+      "queue_ms": 276.750767
+    },
+    {
+      "sequence": 51,
+      "cutoff_ns": "1415737880800361872",
+      "source_frame_ids": [
+        "outdoor-a-0063"
+      ],
+      "received_monotonic_ns": "7234516483974",
+      "started_monotonic_ns": "7234716564630",
+      "completed_monotonic_ns": "7234765952895",
+      "decode_backproject_ms": 27.00374199957878,
+      "fusion_ms": 16.68695700027456,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 49.03139499947429,
+      "queue_ms": 200.080656
+    },
+    {
+      "sequence": 52,
+      "cutoff_ns": "1415737881050333977",
+      "source_frame_ids": [
+        "outdoor-a-0065"
+      ],
+      "received_monotonic_ns": "7234765516181",
+      "started_monotonic_ns": "7234766367371",
+      "completed_monotonic_ns": "7234811331589",
+      "decode_backproject_ms": 24.010044000533526,
+      "fusion_ms": 15.97601699995721,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 44.627395999668806,
+      "queue_ms": 0.85119
+    },
+    {
+      "sequence": 53,
+      "cutoff_ns": "1415737881175318956",
+      "source_frame_ids": [
+        "outdoor-a-0066"
+      ],
+      "received_monotonic_ns": "7234888173295",
+      "started_monotonic_ns": "7234893757109",
+      "completed_monotonic_ns": "7234948227998",
+      "decode_backproject_ms": 25.275867999880575,
+      "fusion_ms": 23.611274000359117,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 53.9208400005009,
+      "queue_ms": 5.583814
+    },
+    {
+      "sequence": 54,
+      "cutoff_ns": "1415737881300305843",
+      "source_frame_ids": [
+        "outdoor-a-0067"
+      ],
+      "received_monotonic_ns": "7235016981676",
+      "started_monotonic_ns": "7235020593626",
+      "completed_monotonic_ns": "7235067099840",
+      "decode_backproject_ms": 24.736014000154682,
+      "fusion_ms": 16.622952999568952,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.129759999530506,
+      "queue_ms": 3.61195
+    },
+    {
+      "sequence": 55,
+      "cutoff_ns": "1415737881425292969",
+      "source_frame_ids": [
+        "outdoor-a-0068"
+      ],
+      "received_monotonic_ns": "7235138649367",
+      "started_monotonic_ns": "7235149216670",
+      "completed_monotonic_ns": "7235199942285",
+      "decode_backproject_ms": 26.397128999633424,
+      "fusion_ms": 18.359907999183633,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 50.31578299985995,
+      "queue_ms": 10.567303
+    },
+    {
+      "sequence": 56,
+      "cutoff_ns": "1415737881675261974",
+      "source_frame_ids": [
+        "outdoor-a-0070"
+      ],
+      "received_monotonic_ns": "7235388227149",
+      "started_monotonic_ns": "7235394317549",
+      "completed_monotonic_ns": "7235443312459",
+      "decode_backproject_ms": 26.035614999273093,
+      "fusion_ms": 16.10212900050101,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 48.58302000047843,
+      "queue_ms": 6.0904
+    },
+    {
+      "sequence": 57,
+      "cutoff_ns": "1415737881800246954",
+      "source_frame_ids": [
+        "outdoor-a-0071"
+      ],
+      "received_monotonic_ns": "7235513501113",
+      "started_monotonic_ns": "7235515169728",
+      "completed_monotonic_ns": "7235568548943",
+      "decode_backproject_ms": 27.368768000087584,
+      "fusion_ms": 19.850200000291807,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 52.97648299983848,
+      "queue_ms": 1.668615
+    },
+    {
+      "sequence": 58,
+      "cutoff_ns": "1415737881925232887",
+      "source_frame_ids": [
+        "outdoor-a-0072"
+      ],
+      "received_monotonic_ns": "7235639803559",
+      "started_monotonic_ns": "7235640680863",
+      "completed_monotonic_ns": "7235690319038",
+      "decode_backproject_ms": 27.30722800060903,
+      "fusion_ms": 17.073017999791773,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 49.22075600006792,
+      "queue_ms": 0.877304
+    },
+    {
+      "sequence": 59,
+      "cutoff_ns": "1415737882050217867",
+      "source_frame_ids": [
+        "outdoor-a-0073"
+      ],
+      "received_monotonic_ns": "7235764140011",
+      "started_monotonic_ns": "7235772500547",
+      "completed_monotonic_ns": "7235819226887",
+      "decode_backproject_ms": 24.570308999500412,
+      "fusion_ms": 17.284305999965,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.03363799924409,
+      "queue_ms": 8.360536
+    },
+    {
+      "sequence": 60,
+      "cutoff_ns": "1415737882300189018",
+      "source_frame_ids": [
+        "outdoor-a-0075"
+      ],
+      "received_monotonic_ns": "7236017988009",
+      "started_monotonic_ns": "7236024281783",
+      "completed_monotonic_ns": "7236081636113",
+      "decode_backproject_ms": 24.930907000452862,
+      "fusion_ms": 24.46908000001713,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 56.65830899943103,
+      "queue_ms": 6.293774
+    },
+    {
+      "sequence": 61,
+      "cutoff_ns": "1415737882425174952",
+      "source_frame_ids": [
+        "outdoor-a-0076"
+      ],
+      "received_monotonic_ns": "7236139079649",
+      "started_monotonic_ns": "7236145743674",
+      "completed_monotonic_ns": "7236194766377",
+      "decode_backproject_ms": 26.479232999918167,
+      "fusion_ms": 17.427356000553118,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 48.65026900006342,
+      "queue_ms": 6.664025
+    },
+    {
+      "sequence": 62,
+      "cutoff_ns": "1415737882550163031",
+      "source_frame_ids": [
+        "outdoor-a-0077"
+      ],
+      "received_monotonic_ns": "7236264897566",
+      "started_monotonic_ns": "7236267671811",
+      "completed_monotonic_ns": "7236313242206",
+      "decode_backproject_ms": 24.187514999539417,
+      "fusion_ms": 16.116093999698933,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 45.17034899981809,
+      "queue_ms": 2.774245
+    },
+    {
+      "sequence": 63,
+      "cutoff_ns": "1415737882675145864",
+      "source_frame_ids": [
+        "outdoor-a-0078"
+      ],
+      "received_monotonic_ns": "7236389042538",
+      "started_monotonic_ns": "7236395240626",
+      "completed_monotonic_ns": "7236451338199",
+      "decode_backproject_ms": 24.20711200011283,
+      "fusion_ms": 17.903737999404257,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 55.71270000018558,
+      "queue_ms": 6.198088
+    },
+    {
+      "sequence": 64,
+      "cutoff_ns": "1415737882925117016",
+      "source_frame_ids": [
+        "outdoor-a-0080"
+      ],
+      "received_monotonic_ns": "7236638821622",
+      "started_monotonic_ns": "7236647959245",
+      "completed_monotonic_ns": "7236695710735",
+      "decode_backproject_ms": 25.68051199978072,
+      "fusion_ms": 17.202961999828403,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.431848000087484,
+      "queue_ms": 9.137623
+    },
+    {
+      "sequence": 65,
+      "cutoff_ns": "1415737883050102949",
+      "source_frame_ids": [
+        "outdoor-a-0081"
+      ],
+      "received_monotonic_ns": "7236763642393",
+      "started_monotonic_ns": "7236767584847",
+      "completed_monotonic_ns": "7236814300742",
+      "decode_backproject_ms": 25.01015899997583,
+      "fusion_ms": 16.861189999872295,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.419796999543905,
+      "queue_ms": 3.942454
+    },
+    {
+      "sequence": 66,
+      "cutoff_ns": "1415737883175088882",
+      "source_frame_ids": [
+        "outdoor-a-0082"
+      ],
+      "received_monotonic_ns": "7236889712461",
+      "started_monotonic_ns": "7236896242317",
+      "completed_monotonic_ns": "7236941073331",
+      "decode_backproject_ms": 23.01244200043584,
+      "fusion_ms": 16.47555499948794,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 44.39811100019142,
+      "queue_ms": 6.529856
+    },
+    {
+      "sequence": 67,
+      "cutoff_ns": "1415737883300073862",
+      "source_frame_ids": [
+        "outdoor-a-0083"
+      ],
+      "received_monotonic_ns": "7237014818553",
+      "started_monotonic_ns": "7237022989297",
+      "completed_monotonic_ns": "7237071192897",
+      "decode_backproject_ms": 25.017896000463224,
+      "fusion_ms": 17.77280599981168,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.77404899959947,
+      "queue_ms": 8.170744
+    },
+    {
+      "sequence": 68,
+      "cutoff_ns": "1415737883550045013",
+      "source_frame_ids": [
+        "outdoor-a-0085"
+      ],
+      "received_monotonic_ns": "7237266651587",
+      "started_monotonic_ns": "7237275603400",
+      "completed_monotonic_ns": "7237322310170",
+      "decode_backproject_ms": 25.693046000014874,
+      "fusion_ms": 16.328894999787735,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.34672799966211,
+      "queue_ms": 8.951813
+    },
+    {
+      "sequence": 69,
+      "cutoff_ns": "1415737883675030947",
+      "source_frame_ids": [
+        "outdoor-a-0086"
+      ],
+      "received_monotonic_ns": "7237388160738",
+      "started_monotonic_ns": "7237394189384",
+      "completed_monotonic_ns": "7237440798470",
+      "decode_backproject_ms": 23.4070039996368,
+      "fusion_ms": 17.284311999901547,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.06714900000952,
+      "queue_ms": 6.028646
+    },
+    {
+      "sequence": 70,
+      "cutoff_ns": "1415737883800016880",
+      "source_frame_ids": [
+        "outdoor-a-0087"
+      ],
+      "received_monotonic_ns": "7237514454325",
+      "started_monotonic_ns": "7237523085344",
+      "completed_monotonic_ns": "7237574672002",
+      "decode_backproject_ms": 27.492652000546514,
+      "fusion_ms": 18.440464999912365,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 51.238867999927606,
+      "queue_ms": 8.631019
+    },
+    {
+      "sequence": 71,
+      "cutoff_ns": "1415737883925001860",
+      "source_frame_ids": [
+        "outdoor-a-0088"
+      ],
+      "received_monotonic_ns": "7237639727069",
+      "started_monotonic_ns": "7237646307284",
+      "completed_monotonic_ns": "7237694272440",
+      "decode_backproject_ms": 25.724216000526212,
+      "fusion_ms": 17.237838999790256,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.6108220000242,
+      "queue_ms": 6.580215
+    },
+    {
+      "sequence": 72,
+      "cutoff_ns": "1415737884174973011",
+      "source_frame_ids": [
+        "outdoor-a-0090"
+      ],
+      "received_monotonic_ns": "7237889907642",
+      "started_monotonic_ns": "7237898494018",
+      "completed_monotonic_ns": "7237953059407",
+      "decode_backproject_ms": 24.93590599988238,
+      "fusion_ms": 24.309735000315413,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 54.15975799951411,
+      "queue_ms": 8.586376
+    },
+    {
+      "sequence": 73,
+      "cutoff_ns": "1415737884299957991",
+      "source_frame_ids": [
+        "outdoor-a-0091"
+      ],
+      "received_monotonic_ns": "7238018648148",
+      "started_monotonic_ns": "7238026104616",
+      "completed_monotonic_ns": "7238087566099",
+      "decode_backproject_ms": 26.090311000189104,
+      "fusion_ms": 23.7099030000536,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 60.9915369996088,
+      "queue_ms": 7.456468
+    },
+    {
+      "sequence": 74,
+      "cutoff_ns": "1415737884424945831",
+      "source_frame_ids": [
+        "outdoor-a-0092"
+      ],
+      "received_monotonic_ns": "7238139232230",
+      "started_monotonic_ns": "7238149073703",
+      "completed_monotonic_ns": "7238199139874",
+      "decode_backproject_ms": 26.202901000033307,
+      "fusion_ms": 17.80261200019595,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 49.27195300024323,
+      "queue_ms": 9.841473
+    },
+    {
+      "sequence": 75,
+      "cutoff_ns": "1415737884549929857",
+      "source_frame_ids": [
+        "outdoor-a-0093"
+      ],
+      "received_monotonic_ns": "7238264343925",
+      "started_monotonic_ns": "7238271341499",
+      "completed_monotonic_ns": "7238347318904",
+      "decode_backproject_ms": 40.281902000060654,
+      "fusion_ms": 29.908624999734457,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 75.32899399939197,
+      "queue_ms": 6.997574
+    },
+    {
+      "sequence": 76,
+      "cutoff_ns": "1415737884799902916",
+      "source_frame_ids": [
+        "outdoor-a-0095"
+      ],
+      "received_monotonic_ns": "7238514255972",
+      "started_monotonic_ns": "7238521407781",
+      "completed_monotonic_ns": "7238570275196",
+      "decode_backproject_ms": 24.806176999845775,
+      "fusion_ms": 17.46518300024036,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.81531900061964,
+      "queue_ms": 7.151809
+    },
+    {
+      "sequence": 77,
+      "cutoff_ns": "1415737884924885988",
+      "source_frame_ids": [
+        "outdoor-a-0096"
+      ],
+      "received_monotonic_ns": "7238639132354",
+      "started_monotonic_ns": "7238642108617",
+      "completed_monotonic_ns": "7238693074410",
+      "decode_backproject_ms": 27.479125000354543,
+      "fusion_ms": 17.714067000270006,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 50.572856000144384,
+      "queue_ms": 2.976263
+    },
+    {
+      "sequence": 78,
+      "cutoff_ns": "1415737885049871922",
+      "source_frame_ids": [
+        "outdoor-a-0097"
+      ],
+      "received_monotonic_ns": "7238763672171",
+      "started_monotonic_ns": "7238764842691",
+      "completed_monotonic_ns": "7238820220896",
+      "decode_backproject_ms": 31.694465999862587,
+      "fusion_ms": 18.57649900011893,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 54.93154399937339,
+      "queue_ms": 1.17052
+    },
+    {
+      "sequence": 79,
+      "cutoff_ns": "1415737885174860001",
+      "source_frame_ids": [
+        "outdoor-a-0098"
+      ],
+      "received_monotonic_ns": "7238888245930",
+      "started_monotonic_ns": "7238892356739",
+      "completed_monotonic_ns": "7238939998188",
+      "decode_backproject_ms": 24.637006999910227,
+      "fusion_ms": 16.992341999866767,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.232191000148305,
+      "queue_ms": 4.110809
+    },
+    {
+      "sequence": 80,
+      "cutoff_ns": "1415737885424828053",
+      "source_frame_ids": [
+        "outdoor-a-0100"
+      ],
+      "received_monotonic_ns": "7239137829209",
+      "started_monotonic_ns": "7239144060480",
+      "completed_monotonic_ns": "7239191187296",
+      "decode_backproject_ms": 24.139450000802753,
+      "fusion_ms": 17.538768000122218,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.69140899932245,
+      "queue_ms": 6.231271
+    },
+    {
+      "sequence": 81,
+      "cutoff_ns": "1415737885549819946",
+      "source_frame_ids": [
+        "outdoor-a-0101"
+      ],
+      "received_monotonic_ns": "7239266019832",
+      "started_monotonic_ns": "7239273723045",
+      "completed_monotonic_ns": "7239320854595",
+      "decode_backproject_ms": 24.23999399979948,
+      "fusion_ms": 16.743469000175537,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.76410800038866,
+      "queue_ms": 7.703213
+    },
+    {
+      "sequence": 82,
+      "cutoff_ns": "1415737885674799919",
+      "source_frame_ids": [
+        "outdoor-a-0102"
+      ],
+      "received_monotonic_ns": "7239391909804",
+      "started_monotonic_ns": "7239392526493",
+      "completed_monotonic_ns": "7239434271424",
+      "decode_backproject_ms": 20.861327999227797,
+      "fusion_ms": 15.802165000422974,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 41.36814899993624,
+      "queue_ms": 0.616689
+    },
+    {
+      "sequence": 83,
+      "cutoff_ns": "1415737885799787045",
+      "source_frame_ids": [
+        "outdoor-a-0103"
+      ],
+      "received_monotonic_ns": "7239514621830",
+      "started_monotonic_ns": "7239516690477",
+      "completed_monotonic_ns": "7239564830601",
+      "decode_backproject_ms": 26.759206000861013,
+      "fusion_ms": 16.222172000198043,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.76261299957696,
+      "queue_ms": 2.068647
+    },
+    {
+      "sequence": 84,
+      "cutoff_ns": "1415737886049757004",
+      "source_frame_ids": [
+        "outdoor-a-0105"
+      ],
+      "received_monotonic_ns": "7239763741247",
+      "started_monotonic_ns": "7239769181775",
+      "completed_monotonic_ns": "7239818318981",
+      "decode_backproject_ms": 26.536231999671145,
+      "fusion_ms": 17.331561999526457,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 48.65946100017027,
+      "queue_ms": 5.440528
+    },
+    {
+      "sequence": 85,
+      "cutoff_ns": "1415737886174741983",
+      "source_frame_ids": [
+        "outdoor-a-0106"
+      ],
+      "received_monotonic_ns": "7239888217719",
+      "started_monotonic_ns": "7239890051338",
+      "completed_monotonic_ns": "7239939903538",
+      "decode_backproject_ms": 25.172944999212632,
+      "fusion_ms": 18.440366000504582,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 49.44077800064406,
+      "queue_ms": 1.833619
+    },
+    {
+      "sequence": 86,
+      "cutoff_ns": "1415737886299726963",
+      "source_frame_ids": [
+        "outdoor-a-0107"
+      ],
+      "received_monotonic_ns": "7240020151025",
+      "started_monotonic_ns": "7240022319235",
+      "completed_monotonic_ns": "7240075717991",
+      "decode_backproject_ms": 25.748934999683115,
+      "fusion_ms": 20.326050999756262,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 52.988206000009086,
+      "queue_ms": 2.16821
+    },
+    {
+      "sequence": 87,
+      "cutoff_ns": "1415737886424712896",
+      "source_frame_ids": [
+        "outdoor-a-0108"
+      ],
+      "received_monotonic_ns": "7240137463796",
+      "started_monotonic_ns": "7240147164536",
+      "completed_monotonic_ns": "7240195153721",
+      "decode_backproject_ms": 24.198677999265783,
+      "fusion_ms": 17.93096199980937,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 47.56525499942654,
+      "queue_ms": 9.70074
+    },
+    {
+      "sequence": 88,
+      "cutoff_ns": "1415737886674685001",
+      "source_frame_ids": [
+        "outdoor-a-0110"
+      ],
+      "received_monotonic_ns": "7240387323002",
+      "started_monotonic_ns": "7240389143915",
+      "completed_monotonic_ns": "7240434454104",
+      "decode_backproject_ms": 24.13998799966066,
+      "fusion_ms": 15.878655000051367,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 44.907572999363765,
+      "queue_ms": 1.820913
+    },
+    {
+      "sequence": 89,
+      "cutoff_ns": "1415737886799669981",
+      "source_frame_ids": [
+        "outdoor-a-0111"
+      ],
+      "received_monotonic_ns": "7240513823202",
+      "started_monotonic_ns": "7240516470098",
+      "completed_monotonic_ns": "7240563706194",
+      "decode_backproject_ms": 23.84483899913903,
+      "fusion_ms": 18.11631199961994,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 46.82219099959184,
+      "queue_ms": 2.646896
+    },
+    {
+      "sequence": 90,
+      "cutoff_ns": "1415737886924654961",
+      "source_frame_ids": [
+        "outdoor-a-0112"
+      ],
+      "received_monotonic_ns": "7240637685752",
+      "started_monotonic_ns": "7240645682456",
+      "completed_monotonic_ns": "7240701628945",
+      "decode_backproject_ms": 25.409515999854193,
+      "fusion_ms": 17.0704600004683,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 55.40043800010608,
+      "queue_ms": 7.996704
+    },
+    {
+      "sequence": 91,
+      "cutoff_ns": "1415737887049640894",
+      "source_frame_ids": [
+        "outdoor-a-0113"
+      ],
+      "received_monotonic_ns": "7240763137483",
+      "started_monotonic_ns": "7240773168712",
+      "completed_monotonic_ns": "7240831096249",
+      "decode_backproject_ms": 26.018293999186426,
+      "fusion_ms": 23.17579600003228,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 55.50312500054133,
+      "queue_ms": 10.031229
+    },
+    {
+      "sequence": 92,
+      "cutoff_ns": "1415737887299612045",
+      "source_frame_ids": [
+        "outdoor-a-0115"
+      ],
+      "received_monotonic_ns": "7241015115014",
+      "started_monotonic_ns": "7241025107938",
+      "completed_monotonic_ns": "7241075525710",
+      "decode_backproject_ms": 27.142904000356793,
+      "fusion_ms": 17.91154800048389,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 50.02597800012154,
+      "queue_ms": 9.992924
+    },
+    {
+      "sequence": 93,
+      "cutoff_ns": "1415737887424597025",
+      "source_frame_ids": [
+        "outdoor-a-0116"
+      ],
+      "received_monotonic_ns": "7241137787674",
+      "started_monotonic_ns": "7241138279970",
+      "completed_monotonic_ns": "7241197745572",
+      "decode_backproject_ms": 24.13011600037862,
+      "fusion_ms": 20.94032800050627,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 57.09267300062493,
+      "queue_ms": 0.492296
+    },
+    {
+      "sequence": 94,
+      "cutoff_ns": "1415737887549584866",
+      "source_frame_ids": [
+        "outdoor-a-0117"
+      ],
+      "received_monotonic_ns": "7241262909050",
+      "started_monotonic_ns": "7241270669465",
+      "completed_monotonic_ns": "7241323677231",
+      "decode_backproject_ms": 31.913838999571453,
+      "fusion_ms": 16.054904999691644,
+      "snapshot_ms": 0.0,
+      "spz_web_ms": 0.0,
+      "index_ms": 0.0,
+      "wall_ms": 52.60675600038667,
+      "queue_ms": 7.760415
+    },
+    {
+      "sequence": 95,
+      "cutoff_ns": "1415737887674568892",
+      "source_frame_ids": [
+        "outdoor-a-0118"
+      ],
+      "received_monotonic_ns": "7241388745399",
+      "started_monotonic_ns": "7241396252245",
+      "completed_monotonic_ns": "7241689399744",
+      "decode_backproject_ms": 40.70293699987815,
+      "fusion_ms": 23.22790400012309,
+      "snapshot_ms": 142.6286619998791,
+      "spz_web_ms": 56.4026689999082,
+      "index_ms": 10.114036000231863,
+      "wall_ms": 292.48262900000555,
+      "queue_ms": 7.506846
+    }
+  ],
+  "peers": {
+    "E_status": "live",
+    "E_seen": 96,
+    "E_final": "rtabmap-outdoor-a@1415737887674568892",
+    "C_frames": 24,
+    "C_common": 255545,
+    "C_depth_mae": 0.7917495228474315,
+    "max_camera_matrix_error": 0.0,
+    "targets": [
+      {
+        "frame": "outdoor-a-0004",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737873426214933",
+        "reference_sha": "b87b6ebb2a91cde81b3826d0e53353ef62d45219092a598592c33ac2dc0e073c",
+        "counts": {
+          "support": 3235,
+          "unknown": 303965,
+          "valid_reference": 205425,
+          "intersection": 2981,
+          "agreement": 1236,
+          "occluded": 787,
+          "foreground_conflict": 958,
+          "edge": 10211
+        },
+        "absolute_error_sum_m": 1488.8419099779687
+      },
+      {
+        "frame": "outdoor-a-0009",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737874051142931",
+        "reference_sha": "0fc77b8da608008150afbcbe5ce6d95a53c2022b08d4ac2be164c82bc34cd9f7",
+        "counts": {
+          "support": 3083,
+          "unknown": 304117,
+          "valid_reference": 203849,
+          "intersection": 2686,
+          "agreement": 1066,
+          "occluded": 832,
+          "foreground_conflict": 788,
+          "edge": 9910
+        },
+        "absolute_error_sum_m": 1411.9433245051969
+      },
+      {
+        "frame": "outdoor-a-0014",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737874676070929",
+        "reference_sha": "8a4630180148667da49cd6eedbc3563452cffb917c3b412d78d97c7987faecfd",
+        "counts": {
+          "support": 2860,
+          "unknown": 304340,
+          "valid_reference": 211540,
+          "intersection": 2381,
+          "agreement": 944,
+          "occluded": 712,
+          "foreground_conflict": 725,
+          "edge": 10080
+        },
+        "absolute_error_sum_m": 1526.7847129503864
+      },
+      {
+        "frame": "outdoor-a-0019",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737875300998926",
+        "reference_sha": "40fc3338467f639d871f145d1c5d3c829d7a6c42a86a945ed5e5522603973f43",
+        "counts": {
+          "support": 2646,
+          "unknown": 304554,
+          "valid_reference": 209550,
+          "intersection": 2138,
+          "agreement": 762,
+          "occluded": 762,
+          "foreground_conflict": 614,
+          "edge": 9969
+        },
+        "absolute_error_sum_m": 1574.7679935276112
+      },
+      {
+        "frame": "outdoor-a-0024",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737875925927877",
+        "reference_sha": "68c1a4b87f3065a5e4ee30a568c669911c082ff011c600e77302632daebcd374",
+        "counts": {
+          "support": 2486,
+          "unknown": 304714,
+          "valid_reference": 204360,
+          "intersection": 1947,
+          "agreement": 627,
+          "occluded": 738,
+          "foreground_conflict": 582,
+          "edge": 9654
+        },
+        "absolute_error_sum_m": 1391.678813086457
+      },
+      {
+        "frame": "outdoor-a-0029",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737876550855875",
+        "reference_sha": "bbebe42fd2b553bfc10ce4c5333fba297ff3cfcfce21dc6a782a69ad03ab5c46",
+        "counts": {
+          "support": 2251,
+          "unknown": 304949,
+          "valid_reference": 207332,
+          "intersection": 1748,
+          "agreement": 513,
+          "occluded": 709,
+          "foreground_conflict": 526,
+          "edge": 8825
+        },
+        "absolute_error_sum_m": 1471.6028096094856
+      },
+      {
+        "frame": "outdoor-a-0034",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737877175781012",
+        "reference_sha": "5704a2e58a219e97e6f2e4a2f1117600ccc4220f2117a75eeb373a99d2f58ce5",
+        "counts": {
+          "support": 2052,
+          "unknown": 305148,
+          "valid_reference": 209263,
+          "intersection": 1598,
+          "agreement": 434,
+          "occluded": 674,
+          "foreground_conflict": 490,
+          "edge": 9228
+        },
+        "absolute_error_sum_m": 1400.5912656827727
+      },
+      {
+        "frame": "outdoor-a-0039",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737877800709963",
+        "reference_sha": "d3afff621980b07f78fdadc76c75d8dd08e817bc2e22b4c293e461c8f43553ab",
+        "counts": {
+          "support": 1971,
+          "unknown": 305229,
+          "valid_reference": 199050,
+          "intersection": 1522,
+          "agreement": 379,
+          "occluded": 677,
+          "foreground_conflict": 466,
+          "edge": 10010
+        },
+        "absolute_error_sum_m": 1516.9008760773352
+      },
+      {
+        "frame": "outdoor-a-0044",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737878425637960",
+        "reference_sha": "1561f4ce2eafbd5c8c8dceb24bf78106bb931e5587a0681110bcba0bc5895817",
+        "counts": {
+          "support": 1830,
+          "unknown": 305370,
+          "valid_reference": 196507,
+          "intersection": 1386,
+          "agreement": 327,
+          "occluded": 638,
+          "foreground_conflict": 421,
+          "edge": 9567
+        },
+        "absolute_error_sum_m": 1519.6110216233953
+      },
+      {
+        "frame": "outdoor-a-0049",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737879050565004",
+        "reference_sha": "2e9d99c7712d66f6917173b2507fd45481c595dc7fa9fca2d9cdf4e8e96e3b7d",
+        "counts": {
+          "support": 1636,
+          "unknown": 305564,
+          "valid_reference": 206121,
+          "intersection": 1225,
+          "agreement": 278,
+          "occluded": 552,
+          "foreground_conflict": 395,
+          "edge": 9343
+        },
+        "absolute_error_sum_m": 1275.5804084656406
+      },
+      {
+        "frame": "outdoor-a-0054",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737879675493002",
+        "reference_sha": "0e35634d9eca49ff47442098fe79b0d526ffe0f7d54abe8506b42f7aa648344b",
+        "counts": {
+          "support": 1584,
+          "unknown": 305616,
+          "valid_reference": 204205,
+          "intersection": 1180,
+          "agreement": 235,
+          "occluded": 552,
+          "foreground_conflict": 393,
+          "edge": 11405
+        },
+        "absolute_error_sum_m": 1392.3103924405948
+      },
+      {
+        "frame": "outdoor-a-0059",
+        "cutoff_ns": "1415737872926272869",
+        "sensor_ns": "1415737880300421000",
+        "reference_sha": "cccb684738bcad38b1de01352b9300852b4828e0b99d341825db91e5a065096c",
+        "counts": {
+          "support": 1486,
+          "unknown": 305714,
+          "valid_reference": 200500,
+          "intersection": 1113,
+          "agreement": 203,
+          "occluded": 545,
+          "foreground_conflict": 365,
+          "edge": 7094
+        },
+        "absolute_error_sum_m": 1355.0741902812276
+      },
+      {
+        "frame": "outdoor-a-0064",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737880925348043",
+        "reference_sha": "d7570eb0cbf66481b9d8211b1ff0902d87416087b27a0e3367267793e4d51352",
+        "counts": {
+          "support": 31757,
+          "unknown": 275443,
+          "valid_reference": 200262,
+          "intersection": 24954,
+          "agreement": 3483,
+          "occluded": 10203,
+          "foreground_conflict": 11268,
+          "edge": 6845
+        },
+        "absolute_error_sum_m": 18115.15937969638
+      },
+      {
+        "frame": "outdoor-a-0069",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737881550276041",
+        "reference_sha": "3867371f8a6b618aca4f7fb52b86b847dbf8e6377f83f3bc9f150a50567540f9",
+        "counts": {
+          "support": 31264,
+          "unknown": 275936,
+          "valid_reference": 203312,
+          "intersection": 24726,
+          "agreement": 3154,
+          "occluded": 9603,
+          "foreground_conflict": 11969,
+          "edge": 8476
+        },
+        "absolute_error_sum_m": 20416.70259767245
+      },
+      {
+        "frame": "outdoor-a-0074",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737882175204039",
+        "reference_sha": "16990fa4bd20b21ab676625d12985f7f91fc171ab5f55fd6d18d0f96c05f184d",
+        "counts": {
+          "support": 30793,
+          "unknown": 276407,
+          "valid_reference": 195917,
+          "intersection": 23597,
+          "agreement": 3034,
+          "occluded": 9656,
+          "foreground_conflict": 10907,
+          "edge": 7098
+        },
+        "absolute_error_sum_m": 18192.248888579066
+      },
+      {
+        "frame": "outdoor-a-0079",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737882800132036",
+        "reference_sha": "9ffb81875e4a740f5cb27d554277464b0a200f4f9e8e5954a940ca99da15ff92",
+        "counts": {
+          "support": 30436,
+          "unknown": 276764,
+          "valid_reference": 197654,
+          "intersection": 22939,
+          "agreement": 2842,
+          "occluded": 9061,
+          "foreground_conflict": 11036,
+          "edge": 7957
+        },
+        "absolute_error_sum_m": 20308.87764555729
+      },
+      {
+        "frame": "outdoor-a-0084",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737883425062895",
+        "reference_sha": "5179df8e355528ca832df066550bbda754f4f7314bdf7c7e3010733cb207be74",
+        "counts": {
+          "support": 27901,
+          "unknown": 279299,
+          "valid_reference": 199115,
+          "intersection": 19573,
+          "agreement": 2692,
+          "occluded": 7905,
+          "foreground_conflict": 8976,
+          "edge": 7505
+        },
+        "absolute_error_sum_m": 15562.47680899447
+      },
+      {
+        "frame": "outdoor-a-0089",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737884049986839",
+        "reference_sha": "21f21afa50bd9efb2f5f3107e315ccdb044f2b111c9b6db9ecce5f0d5ca38cfa",
+        "counts": {
+          "support": 25797,
+          "unknown": 281403,
+          "valid_reference": 204702,
+          "intersection": 18207,
+          "agreement": 2442,
+          "occluded": 7254,
+          "foreground_conflict": 8511,
+          "edge": 8019
+        },
+        "absolute_error_sum_m": 14935.65250304827
+      },
+      {
+        "frame": "outdoor-a-0094",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737884674914837",
+        "reference_sha": "084435ed8c4b5ef816f8eb444fceff4d41269eb59b9d9e7b7dabe6ad7356f591",
+        "counts": {
+          "support": 25494,
+          "unknown": 281706,
+          "valid_reference": 198716,
+          "intersection": 17739,
+          "agreement": 2275,
+          "occluded": 7193,
+          "foreground_conflict": 8271,
+          "edge": 6475
+        },
+        "absolute_error_sum_m": 14326.408748358306
+      },
+      {
+        "frame": "outdoor-a-0099",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737885299844027",
+        "reference_sha": "13532251d5382653015f1c6aa3a0b627d0f6b30f7f0e48a4cbc94f0b5d561d4e",
+        "counts": {
+          "support": 24845,
+          "unknown": 282355,
+          "valid_reference": 194628,
+          "intersection": 17188,
+          "agreement": 2145,
+          "occluded": 7069,
+          "foreground_conflict": 7974,
+          "edge": 7581
+        },
+        "absolute_error_sum_m": 14179.704409498441
+      },
+      {
+        "frame": "outdoor-a-0104",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737885924769878",
+        "reference_sha": "11a28311084b7bd2dfc23988947065f175649853a0fe9dbc79ee060bc688d181",
+        "counts": {
+          "support": 23978,
+          "unknown": 283222,
+          "valid_reference": 197571,
+          "intersection": 16447,
+          "agreement": 1990,
+          "occluded": 6888,
+          "foreground_conflict": 7569,
+          "edge": 7272
+        },
+        "absolute_error_sum_m": 13427.259540985364
+      },
+      {
+        "frame": "outdoor-a-0109",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737886549698830",
+        "reference_sha": "f609c7edd23830404550d125a6b79b16f4df37c0ab1dea9383ceaa9d1889a710",
+        "counts": {
+          "support": 23500,
+          "unknown": 283700,
+          "valid_reference": 195910,
+          "intersection": 16046,
+          "agreement": 1897,
+          "occluded": 6451,
+          "foreground_conflict": 7698,
+          "edge": 5383
+        },
+        "absolute_error_sum_m": 12772.256243632673
+      },
+      {
+        "frame": "outdoor-a-0114",
+        "cutoff_ns": "1415737880550391912",
+        "sensor_ns": "1415737887174628019",
+        "reference_sha": "579d91ef041cf6e48b1a8ef0100492e022c3bb14e8848ba4a995439136d0dabc",
+        "counts": {
+          "support": 23103,
+          "unknown": 284097,
+          "valid_reference": 190747,
+          "intersection": 15743,
+          "agreement": 1731,
+          "occluded": 6494,
+          "foreground_conflict": 7518,
+          "edge": 5684
+        },
+        "absolute_error_sum_m": 13768.681024120606
+      },
+      {
+        "frame": "outdoor-a-0119",
+        "cutoff_ns": "1415737887674568892",
+        "sensor_ns": "1415737887799554825",
+        "reference_sha": "5ce23fcadc0aff72858c321a6bf030c14f3220cc17f54cb161c9a8bd39b51ed9",
+        "counts": {
+          "support": 22195,
+          "unknown": 285005,
+          "valid_reference": 191242,
+          "intersection": 16481,
+          "agreement": 2539,
+          "occluded": 6240,
+          "foreground_conflict": 7702,
+          "edge": 4939
+        },
+        "absolute_error_sum_m": 8996.516307675498
+      }
+    ]
+  }
+}

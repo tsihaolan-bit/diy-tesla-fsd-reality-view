@@ -90,7 +90,16 @@ def follow(
                             digest(path) == chunk["assets_sha256"][name],
                             "packet mismatch",
                         )
-                        seq = read(path)["sequence"]
+                        packet = read(path)
+                        if source_ready:
+                            check(
+                                ns(receipt["capture_ready_ns"])
+                                == ns(chunk["capture_ready_ns"])
+                                and packet["header"]["clock_domain"]
+                                == chunk["capture_clock_domain"],
+                                "receipt availability differs from bound chunk or clock",
+                            )
+                        seq = packet["sequence"]
                         if seq > expected:
                             check(
                                 len(pending) < window or seq in pending,
@@ -98,7 +107,12 @@ def follow(
                             )
                             if seq in pending:
                                 check(
-                                    digest(path) == digest(pending[seq][0]),
+                                    digest(path) == digest(pending[seq][0])
+                                    and (
+                                        not source_ready
+                                        or receipt["capture_ready_ns"]
+                                        == pending[seq][1]["capture_ready_ns"]
+                                    ),
                                     "conflicting queued packet",
                                 )
                             pending[seq] = (path, receipt)
