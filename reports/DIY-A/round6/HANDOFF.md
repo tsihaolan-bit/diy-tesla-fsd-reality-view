@@ -26,3 +26,7 @@ git --git-dir="$r6/peers.git" archive "$b" cfsd/sensors rv | tar -x -C "$r6/B"
   --a-package "$r6/vendor" --git-store "$r6/peers.git" --b-sha "$b" --d-sha "$d" --e-sha "$e" \
   --voxel .08 --sample-limit 12000 --point-limit 40000 --budget-seconds 115
 ```
+
+## 约 30 秒主线实测交接
+
+同一 AZIMUT-3 真实输入，0 ms 三轮、2,000 ms 一轮均自动画出 `az3-0246`，各用 198 个建图批次。三轮 0 ms 从暂存到完整几何的中位数为 71.391 秒，从暂存到确认末块侧视中位数为 87.608 秒。2,000 ms 档实测发送到接收中位数 2,000.648 ms。D 末块 SPZ 与第五轮相同，SHA-256 为 `d306118ba340201f353a101cf94bb4aebead959f77dbc0c5af9cb0e33d8e6cd0`。 [0 ms 原始回执](evidence/robot-0/demo.json) · [2,000 ms 原始回执](evidence/robot-2000/demo.json) · [输入与封签](evidence/robot-fresh-source.json)
