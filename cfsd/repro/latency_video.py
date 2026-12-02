@@ -10,6 +10,14 @@ from .__main__ import REPO, read_json, write_json
 from .offline import digest
 
 
+def source_timing(case):
+    source = case["input"]
+    if source["source"] == "synthetic":
+        return 30., (9., 19.)
+    length = source.get("source_nominal_duration_ns") or source["exposure_span_ns"]
+    return int(length) / 1e9, None
+
+
 def trial(root):
     suite = read_json(root / "demo.json")
     case, = suite["cases"]
@@ -22,24 +30,28 @@ def trial(root):
     start = float(media["source_start_video_ms"]) / 1000
     remaining = float(media["duration_s"]) - start
     first_geometry = case["latency"]["rendered"][0]["drawn_since_start_ms"] / 1000
-    if not -first_geometry < start < 30 or remaining < 30:
-        raise ValueError("Operation recording does not cover the 30 second source")
+    length, _ = source_timing(case)
+    if not -first_geometry < start < length or remaining < length:
+        raise ValueError("Operation recording does not cover the source window")
     return suite, case, asset, start, remaining
 
 
-def panel(index, start, padding, delay):
+def panel(index, start, padding, delay, case):
     gap = max(0, -start)
+    length, turn = source_timing(case)
+    label = "Synthetic sensor source" if turn is not None else "Real sensor source"
+    action = ("drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Turn interval 9-19 s':"
+              "x=409:y=31:fontsize=14:fontcolor=0xffd67d:enable='between(t,9,19)'," if turn else "")
     return (f"[{index}:v]trim=start={max(0, start):.6f},setpts=PTS-STARTPTS,fps=24,"
             f"tpad=start_duration={gap:.6f}:color=0x10202b:stop_mode=clone:stop_duration={padding:.6f},"
             "scale=640:448,"
             "pad=640:500:0:52:color=0x10202b,"
             f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='{delay:,} ms added one-way sensor delay':x=14:y=7:fontsize=20:fontcolor=white,"
-            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Source replay':x=14:y=31:fontsize=14:fontcolor=white,"
-            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:timecode='00\\:00\\:00\\:00':timecode_rate=24:x=116:y=31:fontsize=14:fontcolor=white,"
-            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Turn interval 9-19 s':x=395:y=31:fontsize=14:fontcolor=0xffd67d:"
-            "enable='between(t,9,19)',"
+            f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='{label}':x=14:y=31:fontsize=14:fontcolor=white,"
+            "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:timecode='00\\:00\\:00\\:00':timecode_rate=24:x=193:y=31:fontsize=14:fontcolor=white,"
+            f"{action}"
             "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Input ended / catch-up':x=400:y=31:fontsize=14:fontcolor=0xffd67d:"
-            "enable='gte(t,30)',"
+            f"enable='gte(t,{length:.6f})',"
             "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='Waiting for the first browser capture':"
             f"x=14:y=75:fontsize=16:fontcolor=white:enable='lt(t,{gap:.6f})'"
             f"[v{index}]")
@@ -54,11 +66,14 @@ def compose(normal, delayed, out):
     rendering = ("dpr", "viewport", "voxel", "d_point_limit", "d_sample_limit", "pace")
     if any(left[0]["settings"][key] != right[0]["settings"][key] for key in rendering):
         raise ValueError("The recordings use different rendering or point-count settings")
+    for key in ("warm_export", "history_during_input"):
+        if left[0]["settings"].get(key) != right[0]["settings"].get(key):
+            raise ValueError("The recordings use different export or operation settings")
     delays = [record[1]["latency"]["added_delay_ms"] for record in (left, right)]
     if delays[0] != 0 or delays[1] <= 0:
         raise ValueError("Expected a zero-delay reference and one delayed run")
     align_end = max(left[4], right[4])
-    filters = ";".join([panel(i, record[3], align_end - record[4] + .2, delay)
+    filters = ";".join([panel(i, record[3], align_end - record[4] + .2, delay, record[1])
                         for i, (record, delay) in enumerate(zip((left, right), delays))]
                        + ["[v0][v1]hstack=inputs=2[out]"])
     target = out / "delay-comparison.mp4"
@@ -78,14 +93,19 @@ def compose(normal, delayed, out):
         for record, delay in zip((left, right), delays):
             case = record[1]
             drawn = case["latency"]["rendered"]
-            for label, elapsed in (("source_started", 0), ("source_turn_start", 9000),
-                                   ("source_turn_end", 19000), ("source_ended", 30000)):
+            length, turn = source_timing(case)
+            marks = [("source_started", 0), ("source_ended", round(length * 1000, 3))]
+            if turn:
+                marks[1:1] = [("source_turn_start", turn[0] * 1000), ("source_turn_end", turn[1] * 1000)]
+            for label, elapsed in marks:
                 rows.writerow([delay, label, elapsed, "", ""])
             for i, item in enumerate(drawn):
                 label = "first_visible" if not i else "final_visible" if i == len(drawn) - 1 else "geometry_visible"
                 rows.writerow([delay, label, item["drawn_since_start_ms"],
                                item["geometry_cutoff_ns"], item["displayed_rgb_id"]])
             op = case["history_operation"]
+            if "pause_since_source_origin_ms" in op:
+                rows.writerow([delay, "pause_live", op["pause_since_source_origin_ms"], "", ""])
             for label, field in (("historical_side_press", "press_since_source_origin_ms"),
                                  ("historical_side_visible", "draw_since_source_origin_ms")):
                 rows.writerow([delay, label, op[field], op["side"]["geometry_cutoff_ns"], op["side"]["frame_id"]])
