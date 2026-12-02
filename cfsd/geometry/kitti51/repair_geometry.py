@@ -142,11 +142,14 @@ class Observations:
                 delta = np.abs(d[y, x] - z)
                 stable = (delta < tol) & (d[y, x] > 0)
                 # Near a discontinuity, two endpoints cannot certify an intermediate point.
-                measured = (np.abs(near[y, x] - z) < tol) | (
-                    np.abs(far[y, x] - z) < tol
+                measured = (
+                    (np.abs(near[y, x] - z) < tol)
+                    | (np.abs(far[y, x] - z) < tol)
+                    | (np.abs(laser[y, x] - z) < tol)
                 )
                 free = (
-                    (near[y, x] > z + 2 * tol)
+                    (far[y, x] > 0)
+                    & (near[y, x] > z + 2 * tol)
                     & np.isfinite(near[y, x])
                     & (far[y, x] < near[y, x] + 2 * tol)
                 )
@@ -213,3 +216,27 @@ def clean(layer, votes, static):
             measured_kept=int(((measured > 0) & keep).sum()),
         ),
     )
+
+
+def sky_exclusions(original, filtered, target, votes):
+    """Transfer an existing sky-filtered subset of the fixed F map into the export."""
+
+    # Fixed-point coordinates convert to float exactly within KITTI's working volume.
+    def keys(xyz):
+        return np.ascontiguousarray(xyz).view(np.dtype((np.void, 12))).reshape(-1)
+
+    raw, good = keys(original.xyz), keys(filtered.xyz)
+    if not len(good) or len(good) >= len(raw) or not np.isin(good, raw).all():
+        raise ValueError(
+            "The sky reference must be a nonempty spatial subset of F's original untrained static map"
+        )
+    missing = ~np.isin(raw, good)
+    if not missing.any():
+        raise ValueError("Sky reference has no excluded source coordinates")
+    if target is original:
+        return missing & (votes[5] == 0)
+    # Optimisation moves centres. Transfer the rejection only near a removed seed
+    # and away from retained surfaces or independently range-supported geometry.
+    dist_bad = cKDTree(original.xyz[missing]).query(target.xyz, workers=2)[0]
+    dist_good = cKDTree(filtered.xyz).query(target.xyz, workers=2)[0]
+    return (dist_bad <= 0.12) & (dist_good > 2 * dist_bad + 0.035) & (votes[0] == 0)

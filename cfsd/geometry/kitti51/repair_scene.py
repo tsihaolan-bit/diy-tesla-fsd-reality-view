@@ -12,12 +12,12 @@ from pathlib import Path
 import numpy as np
 from filelock import FileLock
 
-from repair_geometry import Observations, Splat, clean
+from repair_geometry import Observations, Splat, clean, sky_exclusions
 from repair_objects import CurrentObjects
 from train_export import F_SPZ, F_TIMELINE, digest, read, write
 
 
-def repair(root):
+def repair(root, sky_map=None):
     root = Path(root).resolve()
     archive, old = root / "kitti-v77", root / "kitti-v75"
     published = archive / "site/color"
@@ -58,6 +58,9 @@ def repair(root):
             )
         ),
     ]
+    if sky_map:
+        sky_map = Path(sky_map).resolve()
+        inputs.append(sky_map)
     for cam in obs.cache:
         inputs.extend(
             archive / "cache/v3_kitti-0009-multisensor_S_768" / (cam + "." + k + ".npy")
@@ -78,6 +81,16 @@ def repair(root):
     out = root / f"kitti-repair-{source[:10]}-{revision}"
     with FileLock(str(out) + ".lock", timeout=0):
         if (out / "site/result.json").is_file():
+            result = read(out / "site/result.json")
+            scene = out / "site/trained"
+            if (
+                digest(scene / "static.spz") != result["static_spz_sha256"]
+                or digest(scene / "timeline.json") != result["timeline_sha256"]
+                or any(
+                    digest(scene / f["file"]) != f["sha256"] for f in result["frames"]
+                )
+            ):
+                raise ValueError(f"Previously exported scene changed: {scene}")
             return out
         with tempfile.TemporaryDirectory(dir=root, prefix="kitti-repair-") as tmp:
             stage = Path(tmp) / "deliver"
@@ -121,6 +134,22 @@ def repair(root):
             layer = Splat(base / tl["static"])
             votes = obs.evidence(layer.xyz, range(51))
             keep, radii, audit["static"] = clean(layer, votes, True)
+            if sky_map:
+                original = (
+                    layer if base == published else Splat(published / "static.spz")
+                )
+                sky = sky_exclusions(original, Splat(sky_map), layer, votes)
+                audit["sky"] = {
+                    "spz_sha256": digest(sky_map),
+                    "additional_removed": int((sky & keep).sum()),
+                    "measured_removed": int(((votes[0] > 0) & sky & keep).sum()),
+                }
+                keep &= ~sky
+                audit["static"]["kept"] = int(keep.sum())
+                audit["static"]["measured_kept"] = int(((votes[0] > 0) & keep).sum())
+                audit["static"]["measured_static_kept"] = int(
+                    ((votes[5] > 0) & keep).sum()
+                )
             if not keep.any():
                 raise ValueError("All static geometry rejected; preserving input")
             layer.write(dest / tl["static"], keep, radii)
@@ -204,6 +233,7 @@ def repair(root):
                         report,
                         file=name,
                         exposure=j,
+                        sha256=digest(dest / name),
                         tracked_instances=fused,
                         output=point_count,
                     )

@@ -1,6 +1,6 @@
 # Agent D · v7.9 追加 · 修复当前 KITTI 成片
 
-已交 F 可直接运行的同机位分层检查与地图修复入口。51 组 CPU 导出回归已跑通，正式 SPZ 分层验收和修复后实机视频待 F 归档。[下载 ZIP](film-fix/KITTI-film-fix.zip) · [命令、实际数字及阻塞](film-fix/RESULT.md)
+F 已发布 KITTI 0009 的正常速度实机对照。D 核对完整 29 帧，2.500 秒同机位的浅色区域计数减少 96.67%。D 的分层和几何修复包已跑通 51 帧 CPU 导出及 E 原生工程打包。[播放实机对照 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@9769dc1ae1ffabd5c80075d0e68ffc107c5e0777/reports/DIY-F/round7/media/KITTI-0009-sky-repair-1x.mp4) · [运行包](film-fix/KITTI-film-fix.zip) · [命令、数据和未测项](film-fix/RESULT.md)
 
 # Agent D · v7.9 · 训练 F 的 KITTI 0009 地图
 

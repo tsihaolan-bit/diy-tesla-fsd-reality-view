@@ -277,12 +277,13 @@ if __name__ == "__main__":
         action="store_true",
         help="Repair F's existing scene without starting or repeating training",
     )
+    parser.add_argument("--sky-map", type=Path, help="F sky-filtered static SPZ from the same untrained map")
     flags = parser.parse_args()
     if not flags.repair_only:
         execute(flags)
     from repair_scene import repair
 
-    output = repair(flags.private)
+    output = repair(flags.private, flags.sky_map)
     print(
         f'python -m http.server 8799 --bind 127.0.0.1 --directory "{output / "site"}"'
     )
