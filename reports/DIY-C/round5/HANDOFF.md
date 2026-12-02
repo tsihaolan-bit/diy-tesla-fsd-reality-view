@@ -28,3 +28,5 @@ bash cfsd/enhance/round5_models.sh anyview "$w/any" "$w/diy/robot" "$w/diy/robot
 ```
 
 D 的 f231fb4182815c5bf82f84d8bf52e11e599b11ab 合成条件包在官方读取器通过数据形状检查；逐像素语义检查发现全部 125,440 个掩码值反向。StreetNVS 规定黑色为已观测，白色为未知。C 的 street 命令保留原始 ZIP，验证 metric.npz 的米制深度与支持，再生成独立 checked-condition 目录。该副本重进同一官方入口，错位值为 0。[原包与修正指纹](evidence/d-mask.json) · [上游掩码定义](https://github.com/tsihaolan-bit/StreetNVS/blob/fd002eafa62589bd84d44f87e4fc8461fcec3354/data_processing/README.md#output-format)
+
+D 在 8a720be23684997f6cf087aa1aaebbc764b67f99 修复了生成端。新固定包已经通过 C 的合成和实录直接回读，最终整段命令和道路补测见 [RESULT.md](RESULT.md)。
