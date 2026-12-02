@@ -1,0 +1,35 @@
+{
+  "source": {
+    "source_url": "https://github.com/introlab/rtabmap_ros/releases/download/0.23.13/demo_mapping_bag.zip",
+    "archive_sha256": "efed08b29c3196e095f5e54d1bb0020c25b7126b2cf5b6c52f4db79d9ac53b8b",
+    "source_scene": "indoor_mobile_robot",
+    "source_license": "official example for local reproduction; bag has no explicit media redistribution license",
+    "code_license": "RTAB-Map ROS code BSD-3-Clause, independent of demo media",
+    "sensor": "registered OpenNI RGB-D with recorded CameraInfo; separate onboard 2D LaserScan not used",
+    "depth_source": "measured registered OpenNI optical Z: ROS 32FC1 inverse-depth PNG to uint16 mm",
+    "pose_source": "causal wheel odometry and recorded head TF chain in odom, not ground truth",
+    "robot": "IntRoLab AZIMUT-3 indoor demonstration",
+    "capture_time": "original ROS headers, never assigned from nominal FPS",
+    "window": {
+      "offset_s": 60,
+      "duration_s": 30,
+      "start_ns": "1368730063392822853",
+      "end_exclusive_ns": "1368730093392822853"
+    }
+  },
+  "requested_rgb": 247,
+  "accepted_observations": 247,
+  "rejected": {},
+  "observed_frames": 198,
+  "evaluation_frames": 49,
+  "earliest_exposure_ns": "1368730063392822853",
+  "last_exposure_ns": "1368730093379389460",
+  "accepted_span_ns": "29986566607",
+  "largest_rgb_gap_ns_before_holdout": "168010037",
+  "max_rgb_depth_skew_ns": 18670649,
+  "max_odometry_age_ns": 20689087,
+  "source_body_path_length_m_mapping_only": 12.433207194842087,
+  "observed_index_sha256": "5367977d486ac351f7e0aa64d6baf882482dd498ec98e7114735fb98ba3bee58",
+  "evaluation_index_sha256": "9286a5952c0567ac386935cb24ef2af4909ea97d6b0c1501361230624f0c11b0",
+  "rig_index_sha256": "69663f10f54290572afb89c63e57fc9301c13b4181bffc1b416bc9d798ba86ab"
+}

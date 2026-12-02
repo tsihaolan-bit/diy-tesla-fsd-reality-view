@@ -9,7 +9,7 @@ case "$method" in
 esac
 w=$(realpath -m "${2:?new output directory}")
 robot=$(realpath "${3:?B robot package}")
-diy=$(realpath "${4:?pure DIY replay.gif}")
+diy=$(realpath "${4:?pure geometry diy.gif}")
 mkdir "$w"
 export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
 d=f231fb4182815c5bf82f84d8bf52e11e599b11ab
@@ -28,10 +28,12 @@ if [[ -z ${C5_CPU_PATH:-} ]]; then
     python -m venv --system-site-packages "$w/venv"
     py="$w/venv/bin/python"
     "$py" -m pip install --disable-pip-version-check --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
-    "$py" -m pip install --disable-pip-version-check --no-cache-dir av==16.1.0 imageio==2.37.2 imageio-ffmpeg==0.6.0 opencv-python-headless==4.12.0.88
+    "$py" -m pip install --disable-pip-version-check --no-cache-dir numpy==2.3.5 Pillow==13.0.0 av==16.1.0 imageio==2.37.2 imageio-ffmpeg==0.6.0 opencv-python-headless==4.13.0.92
 fi
 export PYTHONPATH="$w/D:$repo${C5_CPU_PATH:+:$C5_CPU_PATH}"
-"$py" -m cfsd.enhance.model_windows "$method" "$robot/observed/capture.json" "$robot/evaluation/reference.json" "$w/inputs"
+mkdir "$w/poses-only"
+cp "$robot/evaluation/reference.json" "$w/poses-only/reference.json"
+"$py" -m cfsd.enhance.model_windows "$method" "$robot/observed/capture.json" "$w/poses-only/reference.json" "$w/inputs"
 "$py" -m cfsd.enhance.model_readback "$method" "$repo" "$w/inputs" "$robot/observed/capture.json" "$diy" "$w/readback.json"
 if [[ $method == street ]]; then
     git archive "$d" reports/DIY-D/round4/live-dual-30.zip reports/DIY-D/round5/{street-conditions.zip,street-synthetic.json} | tar x -C "$w/D"

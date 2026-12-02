@@ -1,0 +1,5147 @@
+{
+  "mapping": "960ddef9ebec4c63a69344e41608e973f76290fdd85b29b2a2bf97ec1a591e8c",
+  "evaluation": "008b44f9782ca12c50c0ff5d9e07150727e5fa7719fd9f5c5444ad4eb3470de8",
+  "diy_sha256": "927696158d67b0d65cfb149dc4421315d9b928085cce6c3e1d5f43f855a66665",
+  "frames": [
+    {
+      "target": "az3-0004",
+      "time": "1368730063896257873",
+      "source": [
+        "az3-0003"
+      ],
+      "source_times": [
+        "1368730063760376974"
+      ],
+      "cutoff_ns": "1368730063760413352",
+      "target_rgb": "de5098d32bebc281b26ee4b004921fbb8d9865a98d08f480ab80d419f2c6f7ea",
+      "target_depth": "b606ffcf682836d108c4f7f5012c950cebc5f8b39f01c8b7a04f0aaa31c92592",
+      "source_rgb": [
+        "f5b8ec20a0f0f83c7d6d0d897a0f476fcd8bc09bf1e4cbb36b4d16c013424800"
+      ],
+      "source_depth": [
+        "b86156c6f41fa4c81ced2d18c00a35d40289d2498258a062f652e0bac552f136"
+      ],
+      "lost_sha256": "345ef5a7d97d6e41908d3a73349c56f9a29245f442a442e5990abf6b498c7832",
+      "lost": 169416,
+      "cross": {
+        "1cam-s1": {
+          "common": 214358,
+          "front_dense": {
+            "median_m": 0.019756317138671875,
+            "p95_m": 0.20243806838989253
+          },
+          "other": {
+            "median_m": 0.019756317138671875,
+            "p95_m": 0.20243806838989253
+          },
+          "rgb_mae": {
+            "front_dense": 4.956140350877193,
+            "other": 4.956140350877193
+          }
+        },
+        "1cam-s2": {
+          "common": 53658,
+          "front_dense": {
+            "median_m": 0.019768953323364258,
+            "p95_m": 0.2021474361419676
+          },
+          "other": {
+            "median_m": 0.019771158695220947,
+            "p95_m": 0.20227644443511955
+          },
+          "rgb_mae": {
+            "front_dense": 4.944860660727819,
+            "other": 4.9452023308111865
+          }
+        }
+      },
+      "motion": {},
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 225889,
+          "measured": 225850,
+          "common": 214358,
+          "unknown_measured": 11492,
+          "foreground_conflict": 37675,
+          "behind_surface": 22248,
+          "revealed": 38832,
+          "revealed_missing": 1188,
+          "depth": {
+            "median_m": 0.019756317138671875,
+            "p95_m": 0.20243806838989253
+          },
+          "edge_common": 180,
+          "edge_ghost_proxy": 39,
+          "edge_depth": {
+            "median_m": 0.30153942108154297,
+            "p95_m": 2.0309049606323244
+          },
+          "rgb_mae": 4.956140350877193
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 56473,
+          "measured": 225850,
+          "common": 53658,
+          "unknown_measured": 172192,
+          "foreground_conflict": 9422,
+          "behind_surface": 5599,
+          "revealed": 38832,
+          "revealed_missing": 29408,
+          "depth": {
+            "median_m": 0.019771158695220947,
+            "p95_m": 0.20227644443511955
+          },
+          "edge_common": 44,
+          "edge_ghost_proxy": 10,
+          "edge_depth": {
+            "median_m": 0.3217947483062744,
+            "p95_m": 1.9558186531066897
+          },
+          "rgb_mae": 4.9452023308111865
+        }
+      }
+    },
+    {
+      "target": "az3-0009",
+      "time": "1368730064528566600",
+      "source": [
+        "az3-0008"
+      ],
+      "source_times": [
+        "1368730064395943819"
+      ],
+      "cutoff_ns": "1368730064395992904",
+      "target_rgb": "3d80c483bc39d2dba7d0ee8384c660b211503ae97ee026df9c2f5cc5398ab0a6",
+      "target_depth": "c80149d90a3000853f878dbe5b5d22627bbd695a13c7818b2aef0f6d44257b28",
+      "source_rgb": [
+        "22b77e7dac473e328af2c8adac023f040eb9b2a838cd3224e31a7671c9c2d434"
+      ],
+      "source_depth": [
+        "ada7de5c8fc5c8253767b521eef69a9068b4db56b00b0643249793170b0901eb"
+      ],
+      "lost_sha256": "110be99334b5594580502ec3febf5bb525a689fc505b902745de422745870beb",
+      "lost": 168138,
+      "cross": {
+        "1cam-s1": {
+          "common": 215476,
+          "front_dense": {
+            "median_m": 0.014806270599365234,
+            "p95_m": 0.11136114597320557
+          },
+          "other": {
+            "median_m": 0.014806270599365234,
+            "p95_m": 0.11136114597320557
+          },
+          "rgb_mae": {
+            "front_dense": 3.742023860352584,
+            "other": 3.742023860352584
+          }
+        },
+        "1cam-s2": {
+          "common": 53892,
+          "front_dense": {
+            "median_m": 0.014778435230255127,
+            "p95_m": 0.11112828254699704
+          },
+          "other": {
+            "median_m": 0.014774084091186523,
+            "p95_m": 0.11115272045135485
+          },
+          "rgb_mae": {
+            "front_dense": 3.6870654890026966,
+            "other": 3.687152081941661
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.6323087270000001,
+        "metres": 0.12408305876509829,
+        "degrees": 1.164218826115477,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 224134,
+          "measured": 223594,
+          "common": 215476,
+          "unknown_measured": 8118,
+          "foreground_conflict": 13698,
+          "behind_surface": 16867,
+          "revealed": 14083,
+          "revealed_missing": 366,
+          "depth": {
+            "median_m": 0.014806270599365234,
+            "p95_m": 0.11136114597320557
+          },
+          "edge_common": 243,
+          "edge_ghost_proxy": 8,
+          "edge_depth": {
+            "median_m": 0.23309087753295898,
+            "p95_m": 1.6001219034194938
+          },
+          "rgb_mae": 3.742023860352584
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55996,
+          "measured": 223594,
+          "common": 53892,
+          "unknown_measured": 169702,
+          "foreground_conflict": 3435,
+          "behind_surface": 4225,
+          "revealed": 14083,
+          "revealed_missing": 10649,
+          "depth": {
+            "median_m": 0.014774084091186523,
+            "p95_m": 0.11115272045135485
+          },
+          "edge_common": 57,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.2116861343383789,
+            "p95_m": 1.5036481857299802
+          },
+          "rgb_mae": 3.687152081941661
+        }
+      }
+    },
+    {
+      "target": "az3-0014",
+      "time": "1368730065128610855",
+      "source": [
+        "az3-0013"
+      ],
+      "source_times": [
+        "1368730065027803332"
+      ],
+      "cutoff_ns": "1368730065027816867",
+      "target_rgb": "1419ef8a1796d28e1e1ffba3fe733b9f3c1df5bb961f945b3b7596ddd7773b7a",
+      "target_depth": "2b582e770361b0518099d709ef734a1e947c96364950e2ebb735469eeabdf6df",
+      "source_rgb": [
+        "8716d0cb73469fd53ba7e361397c5ed820306c6c00c71d33b1b56a9ffdcadad6"
+      ],
+      "source_depth": [
+        "48df070aa0acb8c1e7ff50c1cc107f5c31a66baf0991cfe66ba0ca46852461c0"
+      ],
+      "lost_sha256": "877527e0b154420c3f9572bdc4ddd302f7ebb58d127bc2305ffcffd282a68e3c",
+      "lost": 166761,
+      "cross": {
+        "1cam-s1": {
+          "common": 214446,
+          "front_dense": {
+            "median_m": 0.01659846305847168,
+            "p95_m": 0.09140157699584961
+          },
+          "other": {
+            "median_m": 0.01659846305847168,
+            "p95_m": 0.09140157699584961
+          },
+          "rgb_mae": {
+            "front_dense": 2.284654411833282,
+            "other": 2.284654411833282
+          }
+        },
+        "1cam-s2": {
+          "common": 53693,
+          "front_dense": {
+            "median_m": 0.01659846305847168,
+            "p95_m": 0.09059858322143555
+          },
+          "other": {
+            "median_m": 0.01659846305847168,
+            "p95_m": 0.09059858322143555
+          },
+          "rgb_mae": {
+            "front_dense": 2.252118525692362,
+            "other": 2.252093693156774
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.600044255,
+        "metres": 0.13258339194722216,
+        "degrees": 0.3063733760239607,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 222315,
+          "measured": 222468,
+          "common": 214446,
+          "unknown_measured": 8022,
+          "foreground_conflict": 12061,
+          "behind_surface": 14054,
+          "revealed": 12241,
+          "revealed_missing": 191,
+          "depth": {
+            "median_m": 0.01659846305847168,
+            "p95_m": 0.09140157699584961
+          },
+          "edge_common": 268,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.21109867095947266,
+            "p95_m": 1.565401315689087
+          },
+          "rgb_mae": 2.284654411833282
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55554,
+          "measured": 222468,
+          "common": 53693,
+          "unknown_measured": 168775,
+          "foreground_conflict": 3014,
+          "behind_surface": 3538,
+          "revealed": 12241,
+          "revealed_missing": 9228,
+          "depth": {
+            "median_m": 0.01659846305847168,
+            "p95_m": 0.09059858322143555
+          },
+          "edge_common": 66,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.22800016403198242,
+            "p95_m": 1.446401596069336
+          },
+          "rgb_mae": 2.252093693156774
+        }
+      }
+    },
+    {
+      "target": "az3-0019",
+      "time": "1368730065728021654",
+      "source": [
+        "az3-0018"
+      ],
+      "source_times": [
+        "1368730065594961219"
+      ],
+      "cutoff_ns": "1368730065595018302",
+      "target_rgb": "663b22a88791199a4fa3bfca68b33925ccce407e9210935d7de85930b7fc0488",
+      "target_depth": "0096b8948e6ee1f928980cf060fe744de8675372938e389834d98c1aca10053f",
+      "source_rgb": [
+        "e50bb7ceed418819d156199f51cb0b766cad125d91767b02d11a0a6db85747c3"
+      ],
+      "source_depth": [
+        "5c219324e1740fc70ea3aee9d0132ac9d1be705cf2146ec69defe9e49f2df38c"
+      ],
+      "lost_sha256": "c2a47e9b02f82ed1073c391b04c240e42677260652504fe3f389ccec1a3575d8",
+      "lost": 166329,
+      "cross": {
+        "1cam-s1": {
+          "common": 211129,
+          "front_dense": {
+            "median_m": 0.012682437896728516,
+            "p95_m": 0.08691120147705078
+          },
+          "other": {
+            "median_m": 0.012682437896728516,
+            "p95_m": 0.08691120147705078
+          },
+          "rgb_mae": {
+            "front_dense": 2.358267536277189,
+            "other": 2.358267536277189
+          }
+        },
+        "1cam-s2": {
+          "common": 52757,
+          "front_dense": {
+            "median_m": 0.012712955474853516,
+            "p95_m": 0.08636465072631833
+          },
+          "other": {
+            "median_m": 0.012710332870483398,
+            "p95_m": 0.08636465072631833
+          },
+          "rgb_mae": {
+            "front_dense": 2.3748128210474437,
+            "other": 2.3748444124318415
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599410799,
+        "metres": 0.13789731366131372,
+        "degrees": 0.06127467951816979,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 221743,
+          "measured": 220173,
+          "common": 211129,
+          "unknown_measured": 9044,
+          "foreground_conflict": 8295,
+          "behind_surface": 14380,
+          "revealed": 8517,
+          "revealed_missing": 221,
+          "depth": {
+            "median_m": 0.012682437896728516,
+            "p95_m": 0.08691120147705078
+          },
+          "edge_common": 246,
+          "edge_ghost_proxy": 3,
+          "edge_depth": {
+            "median_m": 0.2201993465423584,
+            "p95_m": 1.5605568289756775
+          },
+          "rgb_mae": 2.358267536277189
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55414,
+          "measured": 220173,
+          "common": 52757,
+          "unknown_measured": 167416,
+          "foreground_conflict": 2031,
+          "behind_surface": 3568,
+          "revealed": 8517,
+          "revealed_missing": 6481,
+          "depth": {
+            "median_m": 0.012710332870483398,
+            "p95_m": 0.08636465072631833
+          },
+          "edge_common": 67,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.17618083953857422,
+            "p95_m": 0.6771315336227416
+          },
+          "rgb_mae": 2.3748444124318415
+        }
+      }
+    },
+    {
+      "target": "az3-0024",
+      "time": "1368730066319297561",
+      "source": [
+        "az3-0023"
+      ],
+      "source_times": [
+        "1368730066195555187"
+      ],
+      "cutoff_ns": "1368730066195555187",
+      "target_rgb": "7472d3f9db433879cd566cb815af7f75c77b5271dcbd657889ce1ecc8eec8fcb",
+      "target_depth": "9fa37fbdcd005587041f2df874c9bde621cfe07bf9f78cb224660c9e4d783157",
+      "source_rgb": [
+        "54a287862e1e2ed7ee414848ef88db741d0a22ef10c97af56cd9fb65f14f4512"
+      ],
+      "source_depth": [
+        "e562a0b4ead22cb0e3f71a6981f3868cadbce95dc1ead295cac608b0eeb91aae"
+      ],
+      "lost_sha256": "938056856c612796a3c856372be13a65b8659b2b60b21395995456dff9d44365",
+      "lost": 165953,
+      "cross": {
+        "1cam-s1": {
+          "common": 209895,
+          "front_dense": {
+            "median_m": 0.013383626937866211,
+            "p95_m": 0.08961629867553711
+          },
+          "other": {
+            "median_m": 0.013383626937866211,
+            "p95_m": 0.08961629867553711
+          },
+          "rgb_mae": {
+            "front_dense": 2.4814629536990718,
+            "other": 2.4814629536990718
+          }
+        },
+        "1cam-s2": {
+          "common": 52537,
+          "front_dense": {
+            "median_m": 0.013383626937866211,
+            "p95_m": 0.08938384056091309
+          },
+          "other": {
+            "median_m": 0.013383626937866211,
+            "p95_m": 0.08938384056091309
+          },
+          "rgb_mae": {
+            "front_dense": 2.44957522000368,
+            "other": 2.4493277753456293
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.591275907,
+        "metres": 0.1490704129171445,
+        "degrees": 2.518270461962665e-05,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 221265,
+          "measured": 220165,
+          "common": 209895,
+          "unknown_measured": 10270,
+          "foreground_conflict": 8605,
+          "behind_surface": 13447,
+          "revealed": 8923,
+          "revealed_missing": 303,
+          "depth": {
+            "median_m": 0.013383626937866211,
+            "p95_m": 0.08961629867553711
+          },
+          "edge_common": 262,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.21300029754638672,
+            "p95_m": 1.5843839645385742
+          },
+          "rgb_mae": 2.4814629536990718
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55312,
+          "measured": 220165,
+          "common": 52537,
+          "unknown_measured": 167628,
+          "foreground_conflict": 2169,
+          "behind_surface": 3373,
+          "revealed": 8923,
+          "revealed_missing": 6739,
+          "depth": {
+            "median_m": 0.013383626937866211,
+            "p95_m": 0.08938384056091309
+          },
+          "edge_common": 66,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.25950026512145996,
+            "p95_m": 1.225941777229309
+          },
+          "rgb_mae": 2.4493277753456293
+        }
+      }
+    },
+    {
+      "target": "az3-0029",
+      "time": "1368730066919012935",
+      "source": [
+        "az3-0028"
+      ],
+      "source_times": [
+        "1368730066795150984"
+      ],
+      "cutoff_ns": "1368730066795247973",
+      "target_rgb": "f77a9b008f653dcc5f17af6cea90914d95094d19326d21180e1f139a7eeeb15f",
+      "target_depth": "a121fa52cba0ba5a00f1336b763a226fd9f16e27f467e646579cff67a555bcc8",
+      "source_rgb": [
+        "6d4d15570892c931c4641e6ce65481199212f6ea4a58edee60ec35fd079a14e3"
+      ],
+      "source_depth": [
+        "01921cb9813fed2c1f1ab0667b8395ce02515e68451c156928bb9225d933257d"
+      ],
+      "lost_sha256": "c9a834e18de582645c7fa728c9b74d06325edd357e6a5086529e92d68b6faa4d",
+      "lost": 165281,
+      "cross": {
+        "1cam-s1": {
+          "common": 208874,
+          "front_dense": {
+            "median_m": 0.013762474060058594,
+            "p95_m": 0.11576255559921264
+          },
+          "other": {
+            "median_m": 0.013762474060058594,
+            "p95_m": 0.11576255559921264
+          },
+          "rgb_mae": {
+            "front_dense": 3.1725968765858843,
+            "other": 3.1725968765858843
+          }
+        },
+        "1cam-s2": {
+          "common": 52275,
+          "front_dense": {
+            "median_m": 0.013762712478637695,
+            "p95_m": 0.11823725700378418
+          },
+          "other": {
+            "median_m": 0.013762712478637695,
+            "p95_m": 0.11823725700378418
+          },
+          "rgb_mae": {
+            "front_dense": 3.208601944842978,
+            "other": 3.215954088952654
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5997153740000001,
+        "metres": 0.16873913413406333,
+        "degrees": 2.8521662889138716e-05,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 220396,
+          "measured": 222323,
+          "common": 208874,
+          "unknown_measured": 13449,
+          "foreground_conflict": 8185,
+          "behind_surface": 21832,
+          "revealed": 8423,
+          "revealed_missing": 340,
+          "depth": {
+            "median_m": 0.013762474060058594,
+            "p95_m": 0.11576255559921264
+          },
+          "edge_common": 516,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.2062373161315918,
+            "p95_m": 2.1291314363479614
+          },
+          "rgb_mae": 3.1725968765858843
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55115,
+          "measured": 222323,
+          "common": 52275,
+          "unknown_measured": 170048,
+          "foreground_conflict": 2029,
+          "behind_surface": 5522,
+          "revealed": 8423,
+          "revealed_missing": 6408,
+          "depth": {
+            "median_m": 0.013762712478637695,
+            "p95_m": 0.11823725700378418
+          },
+          "edge_common": 136,
+          "edge_ghost_proxy": 3,
+          "edge_depth": {
+            "median_m": 0.16999971866607666,
+            "p95_m": 2.0597373843193054
+          },
+          "rgb_mae": 3.215954088952654
+        }
+      }
+    },
+    {
+      "target": "az3-0034",
+      "time": "1368730067586426908",
+      "source": [
+        "az3-0033"
+      ],
+      "source_times": [
+        "1368730067450651885"
+      ],
+      "cutoff_ns": "1368730067461947157",
+      "target_rgb": "0f4d892fc2a5688c2f2151ab19f759d79f45b8ca60a501d30c217ae4b06a8402",
+      "target_depth": "4800d8954067057613eb11c2c60f36a9751e05877ff545dc19af3b33087591bc",
+      "source_rgb": [
+        "5a7e201ea781a1a972f042c2c8c5ca565f0ebd21ec38104365675e9392c0f5dc"
+      ],
+      "source_depth": [
+        "811d597c47a2cc8737e91bf564c0f4335688dd79873e3d53a9799807e4a8641a"
+      ],
+      "lost_sha256": "4cec654f92fcde74292b6b87b66a810a49c7fd43be1d5c9eacfd1b9a79974c70",
+      "lost": 164624,
+      "cross": {
+        "1cam-s1": {
+          "common": 205908,
+          "front_dense": {
+            "median_m": 0.013428688049316406,
+            "p95_m": 0.10742902755737305
+          },
+          "other": {
+            "median_m": 0.013428688049316406,
+            "p95_m": 0.10742902755737305
+          },
+          "rgb_mae": {
+            "front_dense": 3.28482947076688,
+            "other": 3.28482947076688
+          }
+        },
+        "1cam-s2": {
+          "common": 51431,
+          "front_dense": {
+            "median_m": 0.013428688049316406,
+            "p95_m": 0.10742902755737305
+          },
+          "other": {
+            "median_m": 0.013428688049316406,
+            "p95_m": 0.10742902755737305
+          },
+          "rgb_mae": {
+            "front_dense": 3.3094372395377625,
+            "other": 3.309592787747986
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.667413973,
+        "metres": 0.21038249376363907,
+        "degrees": 0.061274685335361324,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 219452,
+          "measured": 220594,
+          "common": 205908,
+          "unknown_measured": 14686,
+          "foreground_conflict": 8051,
+          "behind_surface": 15527,
+          "revealed": 8410,
+          "revealed_missing": 359,
+          "depth": {
+            "median_m": 0.013428688049316406,
+            "p95_m": 0.10742902755737305
+          },
+          "edge_common": 401,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.15542864799499512,
+            "p95_m": 1.9135713577270508
+          },
+          "rgb_mae": 3.28482947076688
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 54828,
+          "measured": 220594,
+          "common": 51431,
+          "unknown_measured": 169163,
+          "foreground_conflict": 2010,
+          "behind_surface": 3897,
+          "revealed": 8410,
+          "revealed_missing": 6403,
+          "depth": {
+            "median_m": 0.013428688049316406,
+            "p95_m": 0.10742902755737305
+          },
+          "edge_common": 109,
+          "edge_ghost_proxy": 3,
+          "edge_depth": {
+            "median_m": 0.12257146835327148,
+            "p95_m": 1.8915713310241695
+          },
+          "rgb_mae": 3.309592787747986
+        }
+      }
+    },
+    {
+      "target": "az3-0039",
+      "time": "1368730068218119341",
+      "source": [
+        "az3-0038"
+      ],
+      "source_times": [
+        "1368730068118212934"
+      ],
+      "cutoff_ns": "1368730068123766792",
+      "target_rgb": "a6fcbec18804f603a7dedf20e41f3a542dee30c4ff1f3742b86c86d7977ab631",
+      "target_depth": "f2705a53570f6bb751325a25b61e32a07cac47a3f14cd9b88d04f1ee2567395f",
+      "source_rgb": [
+        "6feecb6993e70c75c475b43a1a4f6304fb9397b51159bedb380439a1d7176597"
+      ],
+      "source_depth": [
+        "cb91616e66cd7571a6af16de33af5ccea3f617413b849efe536e7c3ec4d0dbb3"
+      ],
+      "lost_sha256": "18a2aab8090d0bb85b5dc31da34a8604760d2e3aedaca149a8df28b62acb8438",
+      "lost": 165107,
+      "cross": {
+        "1cam-s1": {
+          "common": 206903,
+          "front_dense": {
+            "median_m": 0.013928651809692383,
+            "p95_m": 0.1277479648590088
+          },
+          "other": {
+            "median_m": 0.013928651809692383,
+            "p95_m": 0.1277479648590088
+          },
+          "rgb_mae": {
+            "front_dense": 3.4842011312869636,
+            "other": 3.4842011312869636
+          }
+        },
+        "1cam-s2": {
+          "common": 51708,
+          "front_dense": {
+            "median_m": 0.013936877250671387,
+            "p95_m": 0.12773141860961912
+          },
+          "other": {
+            "median_m": 0.013936877250671387,
+            "p95_m": 0.1277440071105957
+          },
+          "rgb_mae": {
+            "front_dense": 3.4954874809829555,
+            "other": 3.495551945540342
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.631692433,
+        "metres": 0.20253102708113171,
+        "degrees": 0.061274684681076004,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 220100,
+          "measured": 219893,
+          "common": 206903,
+          "unknown_measured": 12990,
+          "foreground_conflict": 8564,
+          "behind_surface": 24369,
+          "revealed": 8819,
+          "revealed_missing": 270,
+          "depth": {
+            "median_m": 0.013928651809692383,
+            "p95_m": 0.1277479648590088
+          },
+          "edge_common": 494,
+          "edge_ghost_proxy": 5,
+          "edge_depth": {
+            "median_m": 0.14604365825653076,
+            "p95_m": 1.260526669025421
+          },
+          "rgb_mae": 3.4842011312869636
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 54993,
+          "measured": 219893,
+          "common": 51708,
+          "unknown_measured": 168185,
+          "foreground_conflict": 2148,
+          "behind_surface": 6078,
+          "revealed": 8819,
+          "revealed_missing": 6667,
+          "depth": {
+            "median_m": 0.013936877250671387,
+            "p95_m": 0.1277440071105957
+          },
+          "edge_common": 130,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.17885172367095947,
+            "p95_m": 1.2436739683151243
+          },
+          "rgb_mae": 3.495551945540342
+        }
+      }
+    },
+    {
+      "target": "az3-0044",
+      "time": "1368730068853655878",
+      "source": [
+        "az3-0043"
+      ],
+      "source_times": [
+        "1368730068717936022"
+      ],
+      "cutoff_ns": "1368730068729710585",
+      "target_rgb": "c51790fac7c889bea660be02b58f60e20ac005a6aa0087e433766ac69be9de16",
+      "target_depth": "5eca81125576beeb27e09cade6e11b43c377f6bafaa50c79633451e152437c48",
+      "source_rgb": [
+        "4b5b5a16036031cb0081d358ea182038c9436d8205e2b7f3000efa2b64143dd0"
+      ],
+      "source_depth": [
+        "2a108652d3051e9c2e6d483cd364c8e8f1b6d9b6126fd9ab3e02225a38dff638"
+      ],
+      "lost_sha256": "14c2634f43d1878b7e1b9b9a16f9b0ff46f50228df46e20dc31cfe5a6ee16359",
+      "lost": 163801,
+      "cross": {
+        "1cam-s1": {
+          "common": 203462,
+          "front_dense": {
+            "median_m": 0.01323246955871582,
+            "p95_m": 0.11476707458496094
+          },
+          "other": {
+            "median_m": 0.01323246955871582,
+            "p95_m": 0.11476707458496094
+          },
+          "rgb_mae": {
+            "front_dense": 3.2637118151464812,
+            "other": 3.2637118151464812
+          }
+        },
+        "1cam-s2": {
+          "common": 50940,
+          "front_dense": {
+            "median_m": 0.01323246955871582,
+            "p95_m": 0.11476802825927734
+          },
+          "other": {
+            "median_m": 0.01323246955871582,
+            "p95_m": 0.11476802825927734
+          },
+          "rgb_mae": {
+            "front_dense": 3.2536578981808666,
+            "other": 3.2525912838633686
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.635536537,
+        "metres": 0.24620860266563388,
+        "degrees": 0.12254935723722855,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 218519,
+          "measured": 219637,
+          "common": 203462,
+          "unknown_measured": 16175,
+          "foreground_conflict": 7330,
+          "behind_surface": 14829,
+          "revealed": 7764,
+          "revealed_missing": 490,
+          "depth": {
+            "median_m": 0.01323246955871582,
+            "p95_m": 0.11476707458496094
+          },
+          "edge_common": 653,
+          "edge_ghost_proxy": 6,
+          "edge_depth": {
+            "median_m": 0.09676766395568848,
+            "p95_m": 1.6606324195861815
+          },
+          "rgb_mae": 3.2637118151464812
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 54718,
+          "measured": 219637,
+          "common": 50940,
+          "unknown_measured": 168697,
+          "foreground_conflict": 1861,
+          "behind_surface": 3780,
+          "revealed": 7764,
+          "revealed_missing": 5917,
+          "depth": {
+            "median_m": 0.01323246955871582,
+            "p95_m": 0.11476802825927734
+          },
+          "edge_common": 183,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.11076784133911133,
+            "p95_m": 1.6804681539535524
+          },
+          "rgb_mae": 3.2525912838633686
+        }
+      }
+    },
+    {
+      "target": "az3-0049",
+      "time": "1368730069517003651",
+      "source": [
+        "az3-0048"
+      ],
+      "source_times": [
+        "1368730069385269275"
+      ],
+      "cutoff_ns": "1368730069395325291",
+      "target_rgb": "10bc4976d744080d127f44718ccb8ba2f6105a164683f5a7520b71d76c6b17ec",
+      "target_depth": "9a919caaab8832d0bce5b81a689f406b6d6466ba7422b60d8765fb93479bcc1d",
+      "source_rgb": [
+        "e8487494c0391e76652ba8f9ed6a50a763e70ef61bc4cd51d30829938a31bb1e"
+      ],
+      "source_depth": [
+        "2965dedbd3787d882f92d1d960fefc0126e9e0d6773ca9f495264f112594b2ac"
+      ],
+      "lost_sha256": "92a6d9b1f47bd51e635c27c5ac24df7c2eb92009f7fed2d443aa4fe1d74f57ab",
+      "lost": 162109,
+      "cross": {
+        "1cam-s1": {
+          "common": 203106,
+          "front_dense": {
+            "median_m": 0.014267981052398682,
+            "p95_m": 0.12156975269317627
+          },
+          "other": {
+            "median_m": 0.014267981052398682,
+            "p95_m": 0.12156975269317627
+          },
+          "rgb_mae": {
+            "front_dense": 3.9852474405811087,
+            "other": 3.9852474405811087
+          }
+        },
+        "1cam-s2": {
+          "common": 50883,
+          "front_dense": {
+            "median_m": 0.014212250709533691,
+            "p95_m": 0.12144441604614248
+          },
+          "other": {
+            "median_m": 0.014220952987670898,
+            "p95_m": 0.12237944602966273
+          },
+          "rgb_mae": {
+            "front_dense": 4.031588808311879,
+            "other": 4.03553904709497
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.663347773,
+        "metres": 0.26584242728200697,
+        "degrees": 0.564422199766161,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 216280,
+          "measured": 219691,
+          "common": 203106,
+          "unknown_measured": 16585,
+          "foreground_conflict": 11644,
+          "behind_surface": 21571,
+          "revealed": 12351,
+          "revealed_missing": 763,
+          "depth": {
+            "median_m": 0.014267981052398682,
+            "p95_m": 0.12156975269317627
+          },
+          "edge_common": 730,
+          "edge_ghost_proxy": 29,
+          "edge_depth": {
+            "median_m": 0.06545352935791016,
+            "p95_m": 1.5304135441780091
+          },
+          "rgb_mae": 3.9852474405811087
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 54171,
+          "measured": 219691,
+          "common": 50883,
+          "unknown_measured": 168808,
+          "foreground_conflict": 2906,
+          "behind_surface": 5448,
+          "revealed": 12351,
+          "revealed_missing": 9464,
+          "depth": {
+            "median_m": 0.014220952987670898,
+            "p95_m": 0.12237944602966273
+          },
+          "edge_common": 209,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.05790877342224121,
+            "p95_m": 1.3631690979003903
+          },
+          "rgb_mae": 4.03553904709497
+        }
+      }
+    },
+    {
+      "target": "az3-0054",
+      "time": "1368730070184924669",
+      "source": [
+        "az3-0053"
+      ],
+      "source_times": [
+        "1368730070052893258"
+      ],
+      "cutoff_ns": "1368730070060329037",
+      "target_rgb": "ef331967fe4086485ac435f98458431a76e62279dbef62a9f28a82de9a23dfe1",
+      "target_depth": "06147a113912c313a1fc4597a000c873374beff863413222c4d6e687998450c8",
+      "source_rgb": [
+        "7230243234d30fae735eb6856cea0f9c0baea10c709f78738abd5924ec0ef217"
+      ],
+      "source_depth": [
+        "45abfb272124a94a544f9de1563e6bf830c0f3180520dc487826fc13c571127f"
+      ],
+      "lost_sha256": "ac1b273af963c3837860e7bd67ec96b4cf529ac73fe84fd10360ed71c4242613",
+      "lost": 161400,
+      "cross": {
+        "1cam-s1": {
+          "common": 199167,
+          "front_dense": {
+            "median_m": 0.015239715576171875,
+            "p95_m": 0.11666493415832517
+          },
+          "other": {
+            "median_m": 0.015239715576171875,
+            "p95_m": 0.11666493415832517
+          },
+          "rgb_mae": {
+            "front_dense": 3.9184252411293037,
+            "other": 3.9184252411293037
+          }
+        },
+        "1cam-s2": {
+          "common": 49963,
+          "front_dense": {
+            "median_m": 0.015295743942260742,
+            "p95_m": 0.1192254543304443
+          },
+          "other": {
+            "median_m": 0.015295743942260742,
+            "p95_m": 0.11757640838623046
+          },
+          "rgb_mae": {
+            "front_dense": 3.8888377399275464,
+            "other": 3.875114251212564
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.667921018,
+        "metres": 0.27531834778796194,
+        "degrees": 1.9157185241624073,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 215394,
+          "measured": 217491,
+          "common": 199167,
+          "unknown_measured": 18324,
+          "foreground_conflict": 25083,
+          "behind_surface": 13753,
+          "revealed": 26067,
+          "revealed_missing": 1324,
+          "depth": {
+            "median_m": 0.015239715576171875,
+            "p95_m": 0.11666493415832517
+          },
+          "edge_common": 1089,
+          "edge_ghost_proxy": 89,
+          "edge_depth": {
+            "median_m": 0.10400652885437012,
+            "p95_m": 1.13968768119812
+          },
+          "rgb_mae": 3.9184252411293037
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 53994,
+          "measured": 217491,
+          "common": 49963,
+          "unknown_measured": 167528,
+          "foreground_conflict": 6342,
+          "behind_surface": 3499,
+          "revealed": 26067,
+          "revealed_missing": 19810,
+          "depth": {
+            "median_m": 0.015295743942260742,
+            "p95_m": 0.11757640838623046
+          },
+          "edge_common": 351,
+          "edge_ghost_proxy": 22,
+          "edge_depth": {
+            "median_m": 0.06040334701538086,
+            "p95_m": 1.1396182775497437
+          },
+          "rgb_mae": 3.875114251212564
+        }
+      }
+    },
+    {
+      "target": "az3-0059",
+      "time": "1368730070752432212",
+      "source": [
+        "az3-0058"
+      ],
+      "source_times": [
+        "1368730070652908946"
+      ],
+      "cutoff_ns": "1368730070659096092",
+      "target_rgb": "575fe70467b2de3b799b71b757278200c6a9c0f56c229f7a92e3753d705f8fa0",
+      "target_depth": "aeafcbb8e9c78f84a1c54fa25c2b74df78a0b9f39881e0d2010133136c14d89b",
+      "source_rgb": [
+        "90b5a114b872cabc7b5d9fc205745a7c6852f022684a12dadee41ff332195133"
+      ],
+      "source_depth": [
+        "57b429ef96d82180db4f53ff3164a46455e7ed2b908f32f4356efad871230d2c"
+      ],
+      "lost_sha256": "0007b1971009d0a4e58f5893e379524d43034c55ef3f8763cca423b2fc5ee270",
+      "lost": 161975,
+      "cross": {
+        "1cam-s1": {
+          "common": 202563,
+          "front_dense": {
+            "median_m": 0.015132427215576172,
+            "p95_m": 0.13709363937377927
+          },
+          "other": {
+            "median_m": 0.015132427215576172,
+            "p95_m": 0.13709363937377927
+          },
+          "rgb_mae": {
+            "front_dense": 4.770408876909077,
+            "other": 4.770408876909077
+          }
+        },
+        "1cam-s2": {
+          "common": 50783,
+          "front_dense": {
+            "median_m": 0.015312433242797852,
+            "p95_m": 0.14224624633789038
+          },
+          "other": {
+            "median_m": 0.015345335006713867,
+            "p95_m": 0.14034080505371094
+          },
+          "rgb_mae": {
+            "front_dense": 4.730382214520607,
+            "other": 4.714477942093483
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5675075430000001,
+        "metres": 0.23053343248801245,
+        "degrees": 0.6637396285597562,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 216235,
+          "measured": 217474,
+          "common": 202563,
+          "unknown_measured": 14911,
+          "foreground_conflict": 13226,
+          "behind_surface": 14498,
+          "revealed": 13334,
+          "revealed_missing": 569,
+          "depth": {
+            "median_m": 0.015132427215576172,
+            "p95_m": 0.13709363937377927
+          },
+          "edge_common": 1561,
+          "edge_ghost_proxy": 114,
+          "edge_depth": {
+            "median_m": 0.04130411148071289,
+            "p95_m": 1.0882883071899414
+          },
+          "rgb_mae": 4.770408876909077
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 54260,
+          "measured": 217474,
+          "common": 50783,
+          "unknown_measured": 166691,
+          "foreground_conflict": 3358,
+          "behind_surface": 3675,
+          "revealed": 13334,
+          "revealed_missing": 10077,
+          "depth": {
+            "median_m": 0.015345335006713867,
+            "p95_m": 0.14034080505371094
+          },
+          "edge_common": 518,
+          "edge_ghost_proxy": 28,
+          "edge_depth": {
+            "median_m": 0.04129230976104736,
+            "p95_m": 1.051165950298309
+          },
+          "rgb_mae": 4.714477942093483
+        }
+      }
+    },
+    {
+      "target": "az3-0064",
+      "time": "1368730071352189054",
+      "source": [
+        "az3-0063"
+      ],
+      "source_times": [
+        "1368730071216288056"
+      ],
+      "cutoff_ns": "1368730071229635630",
+      "target_rgb": "2d12c3f9b61f6c02a45162be01241c25601557dec13d232b0bfec3d0952d7d28",
+      "target_depth": "5dff64a5f2a4f31baa7c8679610536e6ede9ac6f58f4936d5915e06960b2e24a",
+      "source_rgb": [
+        "a17c2bce139af60ef2dd12709708ad868fc62060a0261f4fdcaed513a77bfb4e"
+      ],
+      "source_depth": [
+        "9c657cc9e9c450382d5c0f8756398ef1fd12e9253231e37467e3382ffa1deb23"
+      ],
+      "lost_sha256": "add827f1e9f0c295497f45e05beb2e1cc754e84f619d943b4642983c78838254",
+      "lost": 159881,
+      "cross": {
+        "1cam-s1": {
+          "common": 198622,
+          "front_dense": {
+            "median_m": 0.015610098838806152,
+            "p95_m": 0.1309378862380981
+          },
+          "other": {
+            "median_m": 0.015610098838806152,
+            "p95_m": 0.1309378862380981
+          },
+          "rgb_mae": {
+            "front_dense": 4.640331886699358,
+            "other": 4.640331886699358
+          }
+        },
+        "1cam-s2": {
+          "common": 49809,
+          "front_dense": {
+            "median_m": 0.015523910522460938,
+            "p95_m": 0.12999963760375974
+          },
+          "other": {
+            "median_m": 0.015635013580322266,
+            "p95_m": 0.13521957397460932
+          },
+          "rgb_mae": {
+            "front_dense": 4.760471668440108,
+            "other": 4.788010198960027
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599756842,
+        "metres": 0.2603234281253752,
+        "degrees": 0.7843359144801939,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 213370,
+          "measured": 217333,
+          "common": 198622,
+          "unknown_measured": 18711,
+          "foreground_conflict": 27639,
+          "behind_surface": 17770,
+          "revealed": 28856,
+          "revealed_missing": 1409,
+          "depth": {
+            "median_m": 0.015610098838806152,
+            "p95_m": 0.1309378862380981
+          },
+          "edge_common": 1704,
+          "edge_ghost_proxy": 437,
+          "edge_depth": {
+            "median_m": 0.07990407943725586,
+            "p95_m": 1.0381773233413696
+          },
+          "rgb_mae": 4.640331886699358
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 53489,
+          "measured": 217333,
+          "common": 49809,
+          "unknown_measured": 167524,
+          "foreground_conflict": 6922,
+          "behind_surface": 4593,
+          "revealed": 28856,
+          "revealed_missing": 21976,
+          "depth": {
+            "median_m": 0.015635013580322266,
+            "p95_m": 0.13521957397460932
+          },
+          "edge_common": 436,
+          "edge_ghost_proxy": 109,
+          "edge_depth": {
+            "median_m": 0.06970858573913574,
+            "p95_m": 1.032960057258606
+          },
+          "rgb_mae": 4.788010198960027
+        }
+      }
+    },
+    {
+      "target": "az3-0069",
+      "time": "1368730071983445964",
+      "source": [
+        "az3-0068"
+      ],
+      "source_times": [
+        "1368730071883527414"
+      ],
+      "cutoff_ns": "1368730071898279529",
+      "target_rgb": "0327f1f10dd184fcd3ae9e28d29522de39c4fe70f22756ef65d25f5d95646aa4",
+      "target_depth": "6352ebff968c24d34992015450631a4760d387c992929a465636359c81d6eaef",
+      "source_rgb": [
+        "11053795ff2609b8a39277c730b7ded4f252b5f31ed0b3bd1b5d7654951d49da"
+      ],
+      "source_depth": [
+        "19013f41d84a7b76ee9897726c578ff81a600c8f98067611e650a6ad948ad772"
+      ],
+      "lost_sha256": "dc7afa2bace2ab34c96f0f3f57f09e1719481e812ceaa3b094e21c99c44dfb83",
+      "lost": 159016,
+      "cross": {
+        "1cam-s1": {
+          "common": 198840,
+          "front_dense": {
+            "median_m": 0.013972043991088867,
+            "p95_m": 0.11978869438171386
+          },
+          "other": {
+            "median_m": 0.013972043991088867,
+            "p95_m": 0.11978869438171386
+          },
+          "rgb_mae": {
+            "front_dense": 4.157897472004292,
+            "other": 4.157897472004292
+          }
+        },
+        "1cam-s2": {
+          "common": 49976,
+          "front_dense": {
+            "median_m": 0.013937950134277344,
+            "p95_m": 0.12107419967651367
+          },
+          "other": {
+            "median_m": 0.013991117477416992,
+            "p95_m": 0.12430572509765625
+          },
+          "rgb_mae": {
+            "front_dense": 4.17016167760525,
+            "other": 4.245371111466837
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.6312569100000001,
+        "metres": 0.2863198060179311,
+        "degrees": 0.7322477318183153,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 212426,
+          "measured": 214833,
+          "common": 198840,
+          "unknown_measured": 15993,
+          "foreground_conflict": 8763,
+          "behind_surface": 17729,
+          "revealed": 9000,
+          "revealed_missing": 461,
+          "depth": {
+            "median_m": 0.013972043991088867,
+            "p95_m": 0.11978869438171386
+          },
+          "edge_common": 1611,
+          "edge_ghost_proxy": 141,
+          "edge_depth": {
+            "median_m": 0.043677330017089844,
+            "p95_m": 1.0409069061279297
+          },
+          "rgb_mae": 4.157897472004292
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 53410,
+          "measured": 214833,
+          "common": 49976,
+          "unknown_measured": 164857,
+          "foreground_conflict": 2195,
+          "behind_surface": 4606,
+          "revealed": 9000,
+          "revealed_missing": 6862,
+          "depth": {
+            "median_m": 0.013991117477416992,
+            "p95_m": 0.12430572509765625
+          },
+          "edge_common": 480,
+          "edge_ghost_proxy": 73,
+          "edge_depth": {
+            "median_m": 0.04368281364440918,
+            "p95_m": 1.0197463512420655
+          },
+          "rgb_mae": 4.245371111466837
+        }
+      }
+    },
+    {
+      "target": "az3-0074",
+      "time": "1368730072583303612",
+      "source": [
+        "az3-0073"
+      ],
+      "source_times": [
+        "1368730072451313372"
+      ],
+      "cutoff_ns": "1368730072460693167",
+      "target_rgb": "b8b17210a25b051e5ffad9416f589607e14e45e08bcccf50050c9dff7410bb2e",
+      "target_depth": "26cff539ce403fa6607c4c63fddff3336cb6dc5999ed43bcd7e960c9ca5cd3c5",
+      "source_rgb": [
+        "b3189cf6ecfcf43cbdd76fc6310b52e462deac35610fefa9b9067ba543ed2c70"
+      ],
+      "source_depth": [
+        "5615f11e2b41cbd42a20e275ecfc803cc6bccab7c79abe0ea67bc8b3c608d549"
+      ],
+      "lost_sha256": "5642455dcf30a068258ad4968d7308b6ab9f7f11275b5dc10983160f665dcf5a",
+      "lost": 156767,
+      "cross": {
+        "1cam-s1": {
+          "common": 193636,
+          "front_dense": {
+            "median_m": 0.015940546989440918,
+            "p95_m": 0.11502909660339355
+          },
+          "other": {
+            "median_m": 0.015940546989440918,
+            "p95_m": 0.11502909660339355
+          },
+          "rgb_mae": {
+            "front_dense": 3.614317585572931,
+            "other": 3.614317585572931
+          }
+        },
+        "1cam-s2": {
+          "common": 48545,
+          "front_dense": {
+            "median_m": 0.015924930572509766,
+            "p95_m": 0.11577129364013664
+          },
+          "other": {
+            "median_m": 0.015937328338623047,
+            "p95_m": 0.11658630371093749
+          },
+          "rgb_mae": {
+            "front_dense": 3.6442476053146566,
+            "other": 3.6510110893672536
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5998576480000001,
+        "metres": 0.26571502493641147,
+        "degrees": 0.7272911363645674,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 209281,
+          "measured": 213459,
+          "common": 193636,
+          "unknown_measured": 19823,
+          "foreground_conflict": 25842,
+          "behind_surface": 16946,
+          "revealed": 27305,
+          "revealed_missing": 1581,
+          "depth": {
+            "median_m": 0.015940546989440918,
+            "p95_m": 0.11502909660339355
+          },
+          "edge_common": 1130,
+          "edge_ghost_proxy": 118,
+          "edge_depth": {
+            "median_m": 0.056494712829589844,
+            "p95_m": 1.0838041067123414
+          },
+          "rgb_mae": 3.614317585572931
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 52514,
+          "measured": 213459,
+          "common": 48545,
+          "unknown_measured": 164914,
+          "foreground_conflict": 6449,
+          "behind_surface": 4308,
+          "revealed": 27305,
+          "revealed_missing": 20887,
+          "depth": {
+            "median_m": 0.015937328338623047,
+            "p95_m": 0.11658630371093749
+          },
+          "edge_common": 321,
+          "edge_ghost_proxy": 33,
+          "edge_depth": {
+            "median_m": 0.08069610595703125,
+            "p95_m": 1.1011316776275635
+          },
+          "rgb_mae": 3.6510110893672536
+        }
+      }
+    },
+    {
+      "target": "az3-0079",
+      "time": "1368730073214994396",
+      "source": [
+        "az3-0078"
+      ],
+      "source_times": [
+        "1368730073083033699"
+      ],
+      "cutoff_ns": "1368730073097245593",
+      "target_rgb": "d2ab4df85192889f8434fe542da724e7b9d5721649f2ba623cee8c148c0e201f",
+      "target_depth": "2e648502e51adaeea732b7e0ad2e3291c6a3d9f337ffcf28898d41ed031b4daf",
+      "source_rgb": [
+        "490be286dd846114d3c866a479eb67515e318323f0c2c7fe9cd03155b465892c"
+      ],
+      "source_depth": [
+        "95e57146d6687e06d7a4ac2e14083eb53eb4d3f1d8e4f987eb22783b46cb1f0b"
+      ],
+      "lost_sha256": "3fe519a6304a749c04b308263cc7c886484ad4bf97957f52b2451883d1e45251",
+      "lost": 160864,
+      "cross": {
+        "1cam-s1": {
+          "common": 199646,
+          "front_dense": {
+            "median_m": 0.018883705139160156,
+            "p95_m": 0.11682558059692383
+          },
+          "other": {
+            "median_m": 0.018883705139160156,
+            "p95_m": 0.11682558059692383
+          },
+          "rgb_mae": {
+            "front_dense": 4.45302852715974,
+            "other": 4.45302852715974
+          }
+        },
+        "1cam-s2": {
+          "common": 50029,
+          "front_dense": {
+            "median_m": 0.018903732299804688,
+            "p95_m": 0.11817903518676758
+          },
+          "other": {
+            "median_m": 0.018902301788330078,
+            "p95_m": 0.11806373596191375
+          },
+          "rgb_mae": {
+            "front_dense": 4.499370365188191,
+            "other": 4.496078940880956
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.631690784,
+        "metres": 0.28581669648283364,
+        "degrees": 0.6381810982515735,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 214610,
+          "measured": 218983,
+          "common": 199646,
+          "unknown_measured": 19337,
+          "foreground_conflict": 21067,
+          "behind_surface": 19176,
+          "revealed": 22097,
+          "revealed_missing": 1183,
+          "depth": {
+            "median_m": 0.018883705139160156,
+            "p95_m": 0.11682558059692383
+          },
+          "edge_common": 1193,
+          "edge_ghost_proxy": 76,
+          "edge_depth": {
+            "median_m": 0.06386518478393555,
+            "p95_m": 1.0724695682525633
+          },
+          "rgb_mae": 4.45302852715974
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 53746,
+          "measured": 218983,
+          "common": 50029,
+          "unknown_measured": 168954,
+          "foreground_conflict": 5311,
+          "behind_surface": 4851,
+          "revealed": 22097,
+          "revealed_missing": 16823,
+          "depth": {
+            "median_m": 0.018902301788330078,
+            "p95_m": 0.11806373596191375
+          },
+          "edge_common": 352,
+          "edge_ghost_proxy": 23,
+          "edge_depth": {
+            "median_m": 0.06487703323364258,
+            "p95_m": 1.0730704188346862
+          },
+          "rgb_mae": 4.496078940880956
+        }
+      }
+    },
+    {
+      "target": "az3-0084",
+      "time": "1368730073850547423",
+      "source": [
+        "az3-0083"
+      ],
+      "source_times": [
+        "1368730073750606456"
+      ],
+      "cutoff_ns": "1368730073750606456",
+      "target_rgb": "88bd67e6cfa1f60cafc6f1876dfa0dec21e2e04d64602d444de69582e815b979",
+      "target_depth": "3fe178ef4529b8e7a8e03d2c3b57702bb54f8dc36d090fb2e19d49b1677c3ea5",
+      "source_rgb": [
+        "5e41824d609eb1cb0be6a9e6c40f7eec69c06b639d4b6b9c34c0a682a02f3976"
+      ],
+      "source_depth": [
+        "a7f24fd4c42788a2f7e6377ccae069184eddb0bcf69221ad6c827f8649eb5ad4"
+      ],
+      "lost_sha256": "2991bce01990b4664838f4d33a9b8fb158dfda20b2e4d3c8d4839c2d46ac0146",
+      "lost": 167211,
+      "cross": {
+        "1cam-s1": {
+          "common": 211524,
+          "front_dense": {
+            "median_m": 0.018517732620239258,
+            "p95_m": 0.1253343343734739
+          },
+          "other": {
+            "median_m": 0.018517732620239258,
+            "p95_m": 0.1253343343734739
+          },
+          "rgb_mae": {
+            "front_dense": 4.294931071651444,
+            "other": 4.294931071651444
+          }
+        },
+        "1cam-s2": {
+          "common": 53004,
+          "front_dense": {
+            "median_m": 0.018535852432250977,
+            "p95_m": 0.12548850774765014
+          },
+          "other": {
+            "median_m": 0.018541932106018066,
+            "p95_m": 0.12731201648712134
+          },
+          "rgb_mae": {
+            "front_dense": 4.346445551279149,
+            "other": 4.3535707996880735
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.635553027,
+        "metres": 0.2827143138058717,
+        "degrees": 1.9884062427067333,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 223050,
+          "measured": 223293,
+          "common": 211524,
+          "unknown_measured": 11769,
+          "foreground_conflict": 13527,
+          "behind_surface": 19704,
+          "revealed": 14264,
+          "revealed_missing": 719,
+          "depth": {
+            "median_m": 0.018517732620239258,
+            "p95_m": 0.1253343343734739
+          },
+          "edge_common": 1451,
+          "edge_ghost_proxy": 172,
+          "edge_depth": {
+            "median_m": 0.11953306198120117,
+            "p95_m": 1.0718661546707153
+          },
+          "rgb_mae": 4.294931071651444
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55839,
+          "measured": 223293,
+          "common": 53004,
+          "unknown_measured": 170289,
+          "foreground_conflict": 3414,
+          "behind_surface": 4946,
+          "revealed": 14264,
+          "revealed_missing": 10846,
+          "depth": {
+            "median_m": 0.018541932106018066,
+            "p95_m": 0.12731201648712134
+          },
+          "edge_common": 369,
+          "edge_ghost_proxy": 50,
+          "edge_depth": {
+            "median_m": 0.20923805236816406,
+            "p95_m": 1.0718842506408692
+          },
+          "rgb_mae": 4.3535707996880735
+        }
+      }
+    },
+    {
+      "target": "az3-0089",
+      "time": "1368730074482061747",
+      "source": [
+        "az3-0088"
+      ],
+      "source_times": [
+        "1368730074350426118"
+      ],
+      "cutoff_ns": "1368730074350426118",
+      "target_rgb": "33e5d8327f0c798cce05e156c6abfef3463dbe184d48e47dea64eccb0e368ea0",
+      "target_depth": "2f40c9972f7a0db6ffd8aebacf02ed20a98be8aba12468628ade4a246197a733",
+      "source_rgb": [
+        "2b99b2f7d35d79136018419ad492b8b9f71d790ec5590d2ab0d1a853d4ccf231"
+      ],
+      "source_depth": [
+        "eef0ed7be021087667607a4741f5cc6a0be7c4cf9d96327eca5d5ff000798e31"
+      ],
+      "lost_sha256": "bf90101fe20fb0be72347a320a3b83c446141fe15686f6bb035169b2db1d9195",
+      "lost": 164852,
+      "cross": {
+        "1cam-s1": {
+          "common": 203600,
+          "front_dense": {
+            "median_m": 0.01688671112060547,
+            "p95_m": 0.11831768751144407
+          },
+          "other": {
+            "median_m": 0.01688671112060547,
+            "p95_m": 0.11831768751144407
+          },
+          "rgb_mae": {
+            "front_dense": 3.5260576293385726,
+            "other": 3.5260576293385726
+          }
+        },
+        "1cam-s2": {
+          "common": 50990,
+          "front_dense": {
+            "median_m": 0.0170365571975708,
+            "p95_m": 0.11834340095520016
+          },
+          "other": {
+            "median_m": 0.01704561710357666,
+            "p95_m": 0.1185588121414184
+          },
+          "rgb_mae": {
+            "front_dense": 3.585212786820945,
+            "other": 3.5883964175982217
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.6315143240000001,
+        "metres": 0.29017189975264146,
+        "degrees": 1.3815733152359682,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 219937,
+          "measured": 223369,
+          "common": 203600,
+          "unknown_measured": 19769,
+          "foreground_conflict": 22515,
+          "behind_surface": 16486,
+          "revealed": 24127,
+          "revealed_missing": 1601,
+          "depth": {
+            "median_m": 0.01688671112060547,
+            "p95_m": 0.11831768751144407
+          },
+          "edge_common": 679,
+          "edge_ghost_proxy": 38,
+          "edge_depth": {
+            "median_m": 0.14736080169677734,
+            "p95_m": 0.8491333484649658
+          },
+          "rgb_mae": 3.5260576293385726
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55085,
+          "measured": 223369,
+          "common": 50990,
+          "unknown_measured": 172379,
+          "foreground_conflict": 5652,
+          "behind_surface": 4176,
+          "revealed": 24127,
+          "revealed_missing": 18472,
+          "depth": {
+            "median_m": 0.01704561710357666,
+            "p95_m": 0.1185588121414184
+          },
+          "edge_common": 182,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.09184622764587402,
+            "p95_m": 0.8491022229194641
+          },
+          "rgb_mae": 3.5883964175982217
+        }
+      }
+    },
+    {
+      "target": "az3-0094",
+      "time": "1368730075081664582",
+      "source": [
+        "az3-0093"
+      ],
+      "source_times": [
+        "1368730074949886114"
+      ],
+      "cutoff_ns": "1368730074965661920",
+      "target_rgb": "394c38e800eee98d370788b61901f8926676aff7ebf0d6b4c2a01ef2094a713c",
+      "target_depth": "8c24fb7b4d1239347deed540ce4a4c6ecac006bc57cdd563a8e13264f3b6eaf6",
+      "source_rgb": [
+        "a139242ae98e2a8e1f3f7a47d67c67dda6fa06d75502e877946e3c00b78808b8"
+      ],
+      "source_depth": [
+        "69bc589216972a9cd036df9189073a270a3f4c0ff12042c52ad2b2f5e7f20016"
+      ],
+      "lost_sha256": "5508bb26fb2ccaafd1b9f7dafb8675b31a808efc5e5ef91a455c929f5cef10eb",
+      "lost": 163669,
+      "cross": {
+        "1cam-s1": {
+          "common": 203647,
+          "front_dense": {
+            "median_m": 0.0154038667678833,
+            "p95_m": 0.10519487857818588
+          },
+          "other": {
+            "median_m": 0.0154038667678833,
+            "p95_m": 0.10519487857818588
+          },
+          "rgb_mae": {
+            "front_dense": 3.2105506096333363,
+            "other": 3.2105506096333363
+          }
+        },
+        "1cam-s2": {
+          "common": 50949,
+          "front_dense": {
+            "median_m": 0.015574216842651367,
+            "p95_m": 0.10481071472167969
+          },
+          "other": {
+            "median_m": 0.015574216842651367,
+            "p95_m": 0.10480861663818358
+          },
+          "rgb_mae": {
+            "front_dense": 3.192303414525637,
+            "other": 3.1899088631114774
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599602835,
+        "metres": 0.2705717986708703,
+        "degrees": 0.07024694207703372,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 218361,
+          "measured": 223120,
+          "common": 203647,
+          "unknown_measured": 19473,
+          "foreground_conflict": 19408,
+          "behind_surface": 14474,
+          "revealed": 20289,
+          "revealed_missing": 1028,
+          "depth": {
+            "median_m": 0.0154038667678833,
+            "p95_m": 0.10519487857818588
+          },
+          "edge_common": 357,
+          "edge_ghost_proxy": 25,
+          "edge_depth": {
+            "median_m": 0.21910643577575684,
+            "p95_m": 0.6540713787078858
+          },
+          "rgb_mae": 3.2105506096333363
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 54692,
+          "measured": 223120,
+          "common": 50949,
+          "unknown_measured": 172171,
+          "foreground_conflict": 4847,
+          "behind_surface": 3630,
+          "revealed": 20289,
+          "revealed_missing": 15480,
+          "depth": {
+            "median_m": 0.015574216842651367,
+            "p95_m": 0.10480861663818358
+          },
+          "edge_common": 90,
+          "edge_ghost_proxy": 3,
+          "edge_depth": {
+            "median_m": 0.28845977783203125,
+            "p95_m": 0.6301292657852173
+          },
+          "rgb_mae": 3.1899088631114774
+        }
+      }
+    },
+    {
+      "target": "az3-0099",
+      "time": "1368730075717321416",
+      "source": [
+        "az3-0098"
+      ],
+      "source_times": [
+        "1368730075581210163"
+      ],
+      "cutoff_ns": "1368730075581210163",
+      "target_rgb": "d205f335aeba779deaca846b4b4763a740f217074f001c9fe46fa85135ce56f9",
+      "target_depth": "c62a46d77d900e98d94c4e4cd9fc7f503a066251c3d6dc5900b5b487607e6927",
+      "source_rgb": [
+        "14d25a24a60471b73657b75f92325e6789bafe8e8051585a4f4ffda4b08ddb25"
+      ],
+      "source_depth": [
+        "f13c2382bef7ec1be8bdcd5c3c5198ec0c19768b279849e414e777a8844ef2e1"
+      ],
+      "lost_sha256": "f199b858c6a14b1e61dd345a8396422e0a52619d1952694b1a94b3478af8141d",
+      "lost": 165172,
+      "cross": {
+        "1cam-s1": {
+          "common": 205083,
+          "front_dense": {
+            "median_m": 0.016774415969848633,
+            "p95_m": 0.1143178939819336
+          },
+          "other": {
+            "median_m": 0.016774415969848633,
+            "p95_m": 0.1143178939819336
+          },
+          "rgb_mae": {
+            "front_dense": 3.3708157185139673,
+            "other": 3.3708157185139673
+          }
+        },
+        "1cam-s2": {
+          "common": 51291,
+          "front_dense": {
+            "median_m": 0.016677141189575195,
+            "p95_m": 0.11595487594604492
+          },
+          "other": {
+            "median_m": 0.016676902770996094,
+            "p95_m": 0.11586213111877441
+          },
+          "rgb_mae": {
+            "front_dense": 3.32822522469829,
+            "other": 3.3283681997491437
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.6356568340000001,
+        "metres": 0.2875529861155649,
+        "degrees": 0.18766090251077294,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 220310,
+          "measured": 226729,
+          "common": 205083,
+          "unknown_measured": 21646,
+          "foreground_conflict": 24584,
+          "behind_surface": 14196,
+          "revealed": 25839,
+          "revealed_missing": 1163,
+          "depth": {
+            "median_m": 0.016774415969848633,
+            "p95_m": 0.1143178939819336
+          },
+          "edge_common": 211,
+          "edge_ghost_proxy": 13,
+          "edge_depth": {
+            "median_m": 0.29930877685546875,
+            "p95_m": 0.9272899627685547
+          },
+          "rgb_mae": 3.3708157185139673
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 55138,
+          "measured": 226729,
+          "common": 51291,
+          "unknown_measured": 175438,
+          "foreground_conflict": 6217,
+          "behind_surface": 3530,
+          "revealed": 25839,
+          "revealed_missing": 19599,
+          "depth": {
+            "median_m": 0.016676902770996094,
+            "p95_m": 0.11586213111877441
+          },
+          "edge_common": 50,
+          "edge_ghost_proxy": 4,
+          "edge_depth": {
+            "median_m": 0.30275464057922363,
+            "p95_m": 1.0260804414749134
+          },
+          "rgb_mae": 3.3283681997491437
+        }
+      }
+    },
+    {
+      "target": "az3-0104",
+      "time": "1368730076280965189",
+      "source": [
+        "az3-0103"
+      ],
+      "source_times": [
+        "1368730076181128626"
+      ],
+      "cutoff_ns": "1368730076181128626",
+      "target_rgb": "d54204d634d6e7bd804e9569a1a525911182dbec33530e28e049474271100776",
+      "target_depth": "55a80295abcff49e286dfacdcecec195e33e1d27fef9df8482043f166b8cbe3b",
+      "source_rgb": [
+        "41860b51a16f343f0c4df340576c9122bd824e962647d7c52b93e89aae70ff30"
+      ],
+      "source_depth": [
+        "e2ab87d1a075ab582ef7f30b5545ad4abc0219d56e85bbc23d005908505ad07b"
+      ],
+      "lost_sha256": "a7f9fff0845ff7c06ea9b6dea9f88a5e1c6d1d6088ee0c876a89601564ad32d8",
+      "lost": 169592,
+      "cross": {
+        "1cam-s1": {
+          "common": 213010,
+          "front_dense": {
+            "median_m": 0.01466834545135498,
+            "p95_m": 0.10329055786132812
+          },
+          "other": {
+            "median_m": 0.01466834545135498,
+            "p95_m": 0.10329055786132812
+          },
+          "rgb_mae": {
+            "front_dense": 3.097371015445284,
+            "other": 3.097371015445284
+          }
+        },
+        "1cam-s2": {
+          "common": 53325,
+          "front_dense": {
+            "median_m": 0.014582395553588867,
+            "p95_m": 0.10268259048461914
+          },
+          "other": {
+            "median_m": 0.01457357406616211,
+            "p95_m": 0.10268259048461914
+          },
+          "rgb_mae": {
+            "front_dense": 3.0797624628848257,
+            "other": 3.079499921862791
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.563643773,
+        "metres": 0.25045505922803774,
+        "degrees": 0.1634502844680524,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 226164,
+          "measured": 229351,
+          "common": 213010,
+          "unknown_measured": 16341,
+          "foreground_conflict": 6333,
+          "behind_surface": 14822,
+          "revealed": 6562,
+          "revealed_missing": 220,
+          "depth": {
+            "median_m": 0.01466834545135498,
+            "p95_m": 0.10329055786132812
+          },
+          "edge_common": 167,
+          "edge_ghost_proxy": 8,
+          "edge_depth": {
+            "median_m": 0.28537845611572266,
+            "p95_m": 0.717706298828125
+          },
+          "rgb_mae": 3.097371015445284
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 56572,
+          "measured": 229351,
+          "common": 53325,
+          "unknown_measured": 176026,
+          "foreground_conflict": 1594,
+          "behind_surface": 3698,
+          "revealed": 6562,
+          "revealed_missing": 4968,
+          "depth": {
+            "median_m": 0.01457357406616211,
+            "p95_m": 0.10268259048461914
+          },
+          "edge_common": 44,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.21689820289611816,
+            "p95_m": 0.7058778285980226
+          },
+          "rgb_mae": 3.079499921862791
+        }
+      }
+    },
+    {
+      "target": "az3-0109",
+      "time": "1368730076948648266",
+      "source": [
+        "az3-0108"
+      ],
+      "source_times": [
+        "1368730076816762848"
+      ],
+      "cutoff_ns": "1368730076816762848",
+      "target_rgb": "b600a916cfca95e5f8c8810550f211a026e87b4565ff48b434dd4eedbc5af92a",
+      "target_depth": "136593aa20e0b6a56a6b87b5befa76f5931de341277fa9ebc42d5e37f632ac87",
+      "source_rgb": [
+        "476ae63da42f1fa4b72f437a7a3bf71a8af98885ea2abdc099a53cdccb1bcb2a"
+      ],
+      "source_depth": [
+        "1110d1100da6d8ab1784adcbde5e652d9ec8c542009865198fa01954e51c7e62"
+      ],
+      "lost_sha256": "0b50e1ef57fab661d3f5a3a668b1824239c0214e060bef93d5684c0425733cbb",
+      "lost": 172640,
+      "cross": {
+        "1cam-s1": {
+          "common": 214997,
+          "front_dense": {
+            "median_m": 0.017465949058532715,
+            "p95_m": 0.1301230430603027
+          },
+          "other": {
+            "median_m": 0.017465949058532715,
+            "p95_m": 0.1301230430603027
+          },
+          "rgb_mae": {
+            "front_dense": 2.965911152248636,
+            "other": 2.965911152248636
+          }
+        },
+        "1cam-s2": {
+          "common": 53739,
+          "front_dense": {
+            "median_m": 0.017458677291870117,
+            "p95_m": 0.13072924613952636
+          },
+          "other": {
+            "median_m": 0.017458677291870117,
+            "p95_m": 0.13073725700378416
+          },
+          "rgb_mae": {
+            "front_dense": 2.960326764547163,
+            "other": 2.9603081560877573
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.6676830770000001,
+        "metres": 0.30612399754273556,
+        "degrees": 0.19978060341844012,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 230247,
+          "measured": 235745,
+          "common": 214997,
+          "unknown_measured": 20748,
+          "foreground_conflict": 29483,
+          "behind_surface": 16516,
+          "revealed": 30922,
+          "revealed_missing": 1413,
+          "depth": {
+            "median_m": 0.017465949058532715,
+            "p95_m": 0.1301230430603027
+          },
+          "edge_common": 197,
+          "edge_ghost_proxy": 5,
+          "edge_depth": {
+            "median_m": 0.3145322799682617,
+            "p95_m": 1.6621428489685048
+          },
+          "rgb_mae": 2.965911152248636
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 57607,
+          "measured": 235745,
+          "common": 53739,
+          "unknown_measured": 182006,
+          "foreground_conflict": 7309,
+          "behind_surface": 4141,
+          "revealed": 30922,
+          "revealed_missing": 23602,
+          "depth": {
+            "median_m": 0.017458677291870117,
+            "p95_m": 0.13073725700378416
+          },
+          "edge_common": 51,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.3265204429626465,
+            "p95_m": 1.5207581520080566
+          },
+          "rgb_mae": 2.9603081560877573
+        }
+      }
+    },
+    {
+      "target": "az3-0114",
+      "time": "1368730077548234634",
+      "source": [
+        "az3-0113"
+      ],
+      "source_times": [
+        "1368730077416329326"
+      ],
+      "cutoff_ns": "1368730077416329326",
+      "target_rgb": "1b8777682b6d95cf2d6b7047d79e6612d2f7504cca8e1cfc75c7818090a50795",
+      "target_depth": "4b1808958ffa3bed845c7616c726bf935eb7b9c450c803a0959f32f60fceeece",
+      "source_rgb": [
+        "e34c3145ec29afa49a91e45c4d8db14d4952c324a53740ea90c9f2323690e690"
+      ],
+      "source_depth": [
+        "80bb8e6fe757f5df13c3ba133a25f6589ab0155be1a613e57293185930da63ab"
+      ],
+      "lost_sha256": "d7cef7bd90a126dcc5a67da63d60323c59bc52903fda193f7a26f6466bc12176",
+      "lost": 177175,
+      "cross": {
+        "1cam-s1": {
+          "common": 220067,
+          "front_dense": {
+            "median_m": 0.01969146728515625,
+            "p95_m": 0.18658733367919922
+          },
+          "other": {
+            "median_m": 0.01969146728515625,
+            "p95_m": 0.18658733367919922
+          },
+          "rgb_mae": {
+            "front_dense": 4.362247255002643,
+            "other": 4.362247255002643
+          }
+        },
+        "1cam-s2": {
+          "common": 55003,
+          "front_dense": {
+            "median_m": 0.019675016403198242,
+            "p95_m": 0.18662443161010742
+          },
+          "other": {
+            "median_m": 0.019675016403198242,
+            "p95_m": 0.18662300109863278
+          },
+          "rgb_mae": {
+            "front_dense": 4.3961541491676215,
+            "other": 4.395863255943615
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5995863680000001,
+        "metres": 0.2675072229353938,
+        "degrees": 0.2541999247280246,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 236260,
+          "measured": 239446,
+          "common": 220067,
+          "unknown_measured": 19379,
+          "foreground_conflict": 30574,
+          "behind_surface": 27920,
+          "revealed": 31812,
+          "revealed_missing": 1217,
+          "depth": {
+            "median_m": 0.01969146728515625,
+            "p95_m": 0.18658733367919922
+          },
+          "edge_common": 143,
+          "edge_ghost_proxy": 19,
+          "edge_depth": {
+            "median_m": 0.30805349349975586,
+            "p95_m": 1.7789430141448974
+          },
+          "rgb_mae": 4.362247255002643
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 59085,
+          "measured": 239446,
+          "common": 55003,
+          "unknown_measured": 184443,
+          "foreground_conflict": 7623,
+          "behind_surface": 7017,
+          "revealed": 31812,
+          "revealed_missing": 24186,
+          "depth": {
+            "median_m": 0.019675016403198242,
+            "p95_m": 0.18662300109863278
+          },
+          "edge_common": 35,
+          "edge_ghost_proxy": 4,
+          "edge_depth": {
+            "median_m": 0.2987804412841797,
+            "p95_m": 1.1461121559143042
+          },
+          "rgb_mae": 4.395863255943615
+        }
+      }
+    },
+    {
+      "target": "az3-0119",
+      "time": "1368730078148192386",
+      "source": [
+        "az3-0118"
+      ],
+      "source_times": [
+        "1368730078047899729"
+      ],
+      "cutoff_ns": "1368730078047899729",
+      "target_rgb": "8811877069a4d34254d29f14ff416cf638d03ee682f44a357a71bbc454c6f2da",
+      "target_depth": "bf01c47a20ed0b8b8d95842d3b187614882180d2110a3c146d30811dcaab2169",
+      "source_rgb": [
+        "8ecae604e94926eae4fe6d75c821de8ebd5696f7cdd104181610e41208664ba2"
+      ],
+      "source_depth": [
+        "1ad9701d6215ba71d763b7394c7dbc39bbc1dd65342c3e8c5bcbeeb3bbd000ee"
+      ],
+      "lost_sha256": "3bbce26398bb5776033abbbb2581b857db03030b8c8aee2926b8aed20a03b336",
+      "lost": 179478,
+      "cross": {
+        "1cam-s1": {
+          "common": 226021,
+          "front_dense": {
+            "median_m": 0.015743017196655273,
+            "p95_m": 0.1792612075805664
+          },
+          "other": {
+            "median_m": 0.015743017196655273,
+            "p95_m": 0.1792612075805664
+          },
+          "rgb_mae": {
+            "front_dense": 2.81037602700634,
+            "other": 2.81037602700634
+          }
+        },
+        "1cam-s2": {
+          "common": 56536,
+          "front_dense": {
+            "median_m": 0.015741586685180664,
+            "p95_m": 0.18046128749847412
+          },
+          "other": {
+            "median_m": 0.015741467475891113,
+            "p95_m": 0.18046128749847412
+          },
+          "rgb_mae": {
+            "front_dense": 2.8135347389274092,
+            "other": 2.8127623696995423
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599957752,
+        "metres": 0.268113580193627,
+        "degrees": 0.214166255599919,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 239271,
+          "measured": 240397,
+          "common": 226021,
+          "unknown_measured": 14376,
+          "foreground_conflict": 8333,
+          "behind_surface": 22040,
+          "revealed": 8684,
+          "revealed_missing": 349,
+          "depth": {
+            "median_m": 0.015743017196655273,
+            "p95_m": 0.1792612075805664
+          },
+          "edge_common": 261,
+          "edge_ghost_proxy": 5,
+          "edge_depth": {
+            "median_m": 0.30976152420043945,
+            "p95_m": 2.810730457305908
+          },
+          "rgb_mae": 2.81037602700634
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 59793,
+          "measured": 240397,
+          "common": 56536,
+          "unknown_measured": 183861,
+          "foreground_conflict": 2075,
+          "behind_surface": 5492,
+          "revealed": 8684,
+          "revealed_missing": 6609,
+          "depth": {
+            "median_m": 0.015741467475891113,
+            "p95_m": 0.18046128749847412
+          },
+          "edge_common": 71,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.26511669158935547,
+            "p95_m": 2.8329408168792725
+          },
+          "rgb_mae": 2.8127623696995423
+        }
+      }
+    },
+    {
+      "target": "az3-0124",
+      "time": "1368730078779129140",
+      "source": [
+        "az3-0123"
+      ],
+      "source_times": [
+        "1368730078647561338"
+      ],
+      "cutoff_ns": "1368730078647561338",
+      "target_rgb": "3cb567ef35ace7e46e6372b3b9603b4a1dd873f5ceb556181c4de93ac828a974",
+      "target_depth": "965cc854ee74e6a4fb01ed1c1b4299ab6bd9991ef25f9fce93b14be5dfe5388b",
+      "source_rgb": [
+        "bcc10ca9032e183a2ee6be1d78bacfbc9d151067a9117e3b69a78d356f0c1f1e"
+      ],
+      "source_depth": [
+        "24a2a7260b7108b8a356e799a44d091568254eb51b731c807e516f5974e8d757"
+      ],
+      "lost_sha256": "8d0d87517645db2333a5f00ce178499a261f77445fc662761b5fefb63a3cc232",
+      "lost": 179266,
+      "cross": {
+        "1cam-s1": {
+          "common": 226154,
+          "front_dense": {
+            "median_m": 0.01641702651977539,
+            "p95_m": 0.16091670989990225
+          },
+          "other": {
+            "median_m": 0.01641702651977539,
+            "p95_m": 0.16091670989990225
+          },
+          "rgb_mae": {
+            "front_dense": 2.6676777770899474,
+            "other": 2.6676777770899474
+          }
+        },
+        "1cam-s2": {
+          "common": 56552,
+          "front_dense": {
+            "median_m": 0.01642453670501709,
+            "p95_m": 0.1619554996490476
+          },
+          "other": {
+            "median_m": 0.016423046588897705,
+            "p95_m": 0.1619554996490476
+          },
+          "rgb_mae": {
+            "front_dense": 2.6550313575706133,
+            "other": 2.6551492431744235
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.630936754,
+        "metres": 0.27749172030612373,
+        "degrees": 0.19149483521990826,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 238979,
+          "measured": 242306,
+          "common": 226154,
+          "unknown_measured": 16152,
+          "foreground_conflict": 37239,
+          "behind_surface": 21105,
+          "revealed": 38486,
+          "revealed_missing": 1240,
+          "depth": {
+            "median_m": 0.01641702651977539,
+            "p95_m": 0.16091670989990225
+          },
+          "edge_common": 260,
+          "edge_ghost_proxy": 30,
+          "edge_depth": {
+            "median_m": 0.20471477508544922,
+            "p95_m": 0.8979528665542602
+          },
+          "rgb_mae": 2.6676777770899474
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 59713,
+          "measured": 242306,
+          "common": 56552,
+          "unknown_measured": 185754,
+          "foreground_conflict": 9299,
+          "behind_surface": 5290,
+          "revealed": 38486,
+          "revealed_missing": 29183,
+          "depth": {
+            "median_m": 0.016423046588897705,
+            "p95_m": 0.1619554996490476
+          },
+          "edge_common": 60,
+          "edge_ghost_proxy": 8,
+          "edge_depth": {
+            "median_m": 0.15830492973327637,
+            "p95_m": 0.6736429214477537
+          },
+          "rgb_mae": 2.6551492431744235
+        }
+      }
+    },
+    {
+      "target": "az3-0129",
+      "time": "1368730079379062917",
+      "source": [
+        "az3-0128"
+      ],
+      "source_times": [
+        "1368730079247175837"
+      ],
+      "cutoff_ns": "1368730079247175837",
+      "target_rgb": "fbcd7a4c84633b7d3a5d7c69a8eaf73854d83e936b94290fe35559069f46309d",
+      "target_depth": "b3e0dcd3eedba2243a0395a7b8d2cb0131799dd264949d0c6878c7d248c9d821",
+      "source_rgb": [
+        "4129f171e83865a95c737433e661b7e9b9c70ba276b2c412045be129a3cb8adf"
+      ],
+      "source_depth": [
+        "382b8933495e0fb2b60d201f44608cc1ab24d888d2929367d4f7d36dbe6d67f3"
+      ],
+      "lost_sha256": "b1933d67cdc3c9f193305867d7d07b588c5fb3f70024ea169707c1a38c96b435",
+      "lost": 180775,
+      "cross": {
+        "1cam-s1": {
+          "common": 226072,
+          "front_dense": {
+            "median_m": 0.01745903491973877,
+            "p95_m": 0.14379332065582273
+          },
+          "other": {
+            "median_m": 0.01745903491973877,
+            "p95_m": 0.14379332065582273
+          },
+          "rgb_mae": {
+            "front_dense": 2.366734196775069,
+            "other": 2.366734196775069
+          }
+        },
+        "1cam-s2": {
+          "common": 56487,
+          "front_dense": {
+            "median_m": 0.01731085777282715,
+            "p95_m": 0.1484394073486328
+          },
+          "other": {
+            "median_m": 0.017340421676635742,
+            "p95_m": 0.14844117164611817
+          },
+          "rgb_mae": {
+            "front_dense": 2.3449938333893936,
+            "other": 2.344740087689793
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5999337770000001,
+        "metres": 0.2777387014997005,
+        "degrees": 0.19164758776957805,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 241041,
+          "measured": 243974,
+          "common": 226072,
+          "unknown_measured": 17902,
+          "foreground_conflict": 35567,
+          "behind_surface": 19891,
+          "revealed": 36943,
+          "revealed_missing": 1330,
+          "depth": {
+            "median_m": 0.01745903491973877,
+            "p95_m": 0.14379332065582273
+          },
+          "edge_common": 299,
+          "edge_ghost_proxy": 20,
+          "edge_depth": {
+            "median_m": 0.280792236328125,
+            "p95_m": 3.0240288734436027
+          },
+          "rgb_mae": 2.366734196775069
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60266,
+          "measured": 243974,
+          "common": 56487,
+          "unknown_measured": 187487,
+          "foreground_conflict": 8880,
+          "behind_surface": 4941,
+          "revealed": 36943,
+          "revealed_missing": 28052,
+          "depth": {
+            "median_m": 0.017340421676635742,
+            "p95_m": 0.14844117164611817
+          },
+          "edge_common": 76,
+          "edge_ghost_proxy": 4,
+          "edge_depth": {
+            "median_m": 0.2956209182739258,
+            "p95_m": 3.183192729949951
+          },
+          "rgb_mae": 2.344740087689793
+        }
+      }
+    },
+    {
+      "target": "az3-0134",
+      "time": "1368730079978583824",
+      "source": [
+        "az3-0133"
+      ],
+      "source_times": [
+        "1368730079878885321"
+      ],
+      "cutoff_ns": "1368730079878885321",
+      "target_rgb": "500ad44ed03ace0e3e6fe37f156ee3c36117286e5e846f72407cffd528ccd867",
+      "target_depth": "697fb06e815d0baf2b02fcfd6fe18731871755b658cc9c0bbcc25a4ba2d66696",
+      "source_rgb": [
+        "5eafc2200d8940a68bb0cb0bdf4521f728ea400376e3b5ac2fa77e0bdfc76347"
+      ],
+      "source_depth": [
+        "c98d9d15f194f41d4ed9c2e3e8a400fa8fe98046a9fa0acc78900d19bd6a36ff"
+      ],
+      "lost_sha256": "c70b5b45926a3e38aacf6c617f38c54f3a76d368cddf6a7e630e0bf2ad567159",
+      "lost": 182739,
+      "cross": {
+        "1cam-s1": {
+          "common": 231489,
+          "front_dense": {
+            "median_m": 0.01872730255126953,
+            "p95_m": 0.15138568878173825
+          },
+          "other": {
+            "median_m": 0.01872730255126953,
+            "p95_m": 0.15138568878173825
+          },
+          "rgb_mae": {
+            "front_dense": 3.099607324754092,
+            "other": 3.099607324754092
+          }
+        },
+        "1cam-s2": {
+          "common": 57837,
+          "front_dense": {
+            "median_m": 0.01878976821899414,
+            "p95_m": 0.1540407180786132
+          },
+          "other": {
+            "median_m": 0.01879429817199707,
+            "p95_m": 0.1540407180786132
+          },
+          "rgb_mae": {
+            "front_dense": 3.0734823728754948,
+            "other": 3.0736149293128388
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599520907,
+        "metres": 0.2674392256911184,
+        "degrees": 0.2541698379347564,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 243618,
+          "measured": 244897,
+          "common": 231489,
+          "unknown_measured": 13408,
+          "foreground_conflict": 13782,
+          "behind_surface": 19621,
+          "revealed": 14317,
+          "revealed_missing": 493,
+          "depth": {
+            "median_m": 0.01872730255126953,
+            "p95_m": 0.15138568878173825
+          },
+          "edge_common": 546,
+          "edge_ghost_proxy": 49,
+          "edge_depth": {
+            "median_m": 0.24418401718139648,
+            "p95_m": 3.0920798778533936
+          },
+          "rgb_mae": 3.099607324754092
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60879,
+          "measured": 244897,
+          "common": 57837,
+          "unknown_measured": 187060,
+          "foreground_conflict": 3518,
+          "behind_surface": 4928,
+          "revealed": 14317,
+          "revealed_missing": 10795,
+          "depth": {
+            "median_m": 0.01879429817199707,
+            "p95_m": 0.1540407180786132
+          },
+          "edge_common": 137,
+          "edge_ghost_proxy": 10,
+          "edge_depth": {
+            "median_m": 0.24374055862426758,
+            "p95_m": 3.19630537033081
+          },
+          "rgb_mae": 3.0736149293128388
+        }
+      }
+    },
+    {
+      "target": "az3-0139",
+      "time": "1368730080582286902",
+      "source": [
+        "az3-0138"
+      ],
+      "source_times": [
+        "1368730080446521313"
+      ],
+      "cutoff_ns": "1368730080446521313",
+      "target_rgb": "e58f7a90818a7145ce619df8638237b05a25ff4073277b59474680b8450948f1",
+      "target_depth": "319c3fb67030da56f9837f8986375d3f4457b43278e54c39d421c0bb86dc6bb7",
+      "source_rgb": [
+        "928e8796f4ae8c52be734acc320f09f66d3da18130b707910ec41b42b4e4ad8c"
+      ],
+      "source_depth": [
+        "cb3e4ce88ba36e53ec94350cb426bb78e912d5e135009b8f155c407673c35a48"
+      ],
+      "lost_sha256": "98051a04e4d08e4ddc0f4e769e87bd76640289ba8d95fb013e35a0cd8ae04684",
+      "lost": 181037,
+      "cross": {
+        "1cam-s1": {
+          "common": 227012,
+          "front_dense": {
+            "median_m": 0.020265698432922363,
+            "p95_m": 0.13391318321228016
+          },
+          "other": {
+            "median_m": 0.020265698432922363,
+            "p95_m": 0.13391318321228016
+          },
+          "rgb_mae": {
+            "front_dense": 3.425525229209616,
+            "other": 3.425525229209616
+          }
+        },
+        "1cam-s2": {
+          "common": 56707,
+          "front_dense": {
+            "median_m": 0.02028799057006836,
+            "p95_m": 0.1315792083740232
+          },
+          "other": {
+            "median_m": 0.020281553268432617,
+            "p95_m": 0.13152246475219723
+          },
+          "rgb_mae": {
+            "front_dense": 3.3907218979432288,
+            "other": 3.3905631873783952
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.603703078,
+        "metres": 0.26802598243821785,
+        "degrees": 0.21411980874449885,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 241376,
+          "measured": 245124,
+          "common": 227012,
+          "unknown_measured": 18112,
+          "foreground_conflict": 43848,
+          "behind_surface": 23220,
+          "revealed": 45769,
+          "revealed_missing": 1799,
+          "depth": {
+            "median_m": 0.020265698432922363,
+            "p95_m": 0.13391318321228016
+          },
+          "edge_common": 405,
+          "edge_ghost_proxy": 74,
+          "edge_depth": {
+            "median_m": 0.2834200859069824,
+            "p95_m": 3.2875840187072756
+          },
+          "rgb_mae": 3.425525229209616
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60339,
+          "measured": 245124,
+          "common": 56707,
+          "unknown_measured": 188417,
+          "foreground_conflict": 10978,
+          "behind_surface": 5852,
+          "revealed": 45769,
+          "revealed_missing": 34760,
+          "depth": {
+            "median_m": 0.020281553268432617,
+            "p95_m": 0.13152246475219723
+          },
+          "edge_common": 102,
+          "edge_ghost_proxy": 20,
+          "edge_depth": {
+            "median_m": 0.383756160736084,
+            "p95_m": 3.2571913719177177
+          },
+          "rgb_mae": 3.3905631873783952
+        }
+      }
+    },
+    {
+      "target": "az3-0144",
+      "time": "1368730081181581615",
+      "source": [
+        "az3-0143"
+      ],
+      "source_times": [
+        "1368730081082107791"
+      ],
+      "cutoff_ns": "1368730081082107791",
+      "target_rgb": "a2fb4e79483a3ed551e236a967dcd4352ce326172b898891cdff24bf7e6165d2",
+      "target_depth": "0e3f522e23d08ebeed8e6b54f54a2a94c677a7435ceba19cf85166245ba0696e",
+      "source_rgb": [
+        "1aea6b238383a8e715842c5d76d90132ffc17817efc76ab5751766d476d6df4e"
+      ],
+      "source_depth": [
+        "555b6307827abafe30f381573b8680bc212220e490e7a7b0e7f06f16b7aa2ece"
+      ],
+      "lost_sha256": "1bd1d185cc8d4010b524911f78992f33bb053bd7f79895d9860ed349ba3b6c78",
+      "lost": 182486,
+      "cross": {
+        "1cam-s1": {
+          "common": 231633,
+          "front_dense": {
+            "median_m": 0.016963958740234375,
+            "p95_m": 0.12370872497558594
+          },
+          "other": {
+            "median_m": 0.016963958740234375,
+            "p95_m": 0.12370872497558594
+          },
+          "rgb_mae": {
+            "front_dense": 2.5636070853462156,
+            "other": 2.5636070853462156
+          }
+        },
+        "1cam-s2": {
+          "common": 57894,
+          "front_dense": {
+            "median_m": 0.016952037811279297,
+            "p95_m": 0.1237227201461792
+          },
+          "other": {
+            "median_m": 0.016952037811279297,
+            "p95_m": 0.12372207641601562
+          },
+          "rgb_mae": {
+            "front_dense": 2.523830909363089,
+            "other": 2.5236293916468027
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599294713,
+        "metres": 0.26931257306158907,
+        "degrees": 0.17575696529500737,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 243275,
+          "measured": 245267,
+          "common": 231633,
+          "unknown_measured": 13634,
+          "foreground_conflict": 6947,
+          "behind_surface": 22281,
+          "revealed": 7303,
+          "revealed_missing": 346,
+          "depth": {
+            "median_m": 0.016963958740234375,
+            "p95_m": 0.12370872497558594
+          },
+          "edge_common": 420,
+          "edge_ghost_proxy": 21,
+          "edge_depth": {
+            "median_m": 0.21643424034118652,
+            "p95_m": 2.5500564813613855
+          },
+          "rgb_mae": 2.5636070853462156
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60789,
+          "measured": 245267,
+          "common": 57894,
+          "unknown_measured": 187373,
+          "foreground_conflict": 1734,
+          "behind_surface": 5611,
+          "revealed": 7303,
+          "revealed_missing": 5572,
+          "depth": {
+            "median_m": 0.016952037811279297,
+            "p95_m": 0.12372207641601562
+          },
+          "edge_common": 109,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.21715784072875977,
+            "p95_m": 2.5126125335693357
+          },
+          "rgb_mae": 2.5236293916468027
+        }
+      }
+    },
+    {
+      "target": "az3-0149",
+      "time": "1368730081845493667",
+      "source": [
+        "az3-0148"
+      ],
+      "source_times": [
+        "1368730081713622025"
+      ],
+      "cutoff_ns": "1368730081713622025",
+      "target_rgb": "dd3a13512531314081f00b87f037f9527789614da5182f43fd90136866bd2941",
+      "target_depth": "74cf1799340cfb6936371b060db7e171aff048db5329d44c39891633d6e13822",
+      "source_rgb": [
+        "6da2db46e8995a4166eb4a92a2bebe321125b157439bf9af4a51d4817844f98a"
+      ],
+      "source_depth": [
+        "fc862aacad4f96c3f70d9bd555552b85ff51b0365e7f4e77fb08eaef8b4f70d4"
+      ],
+      "lost_sha256": "040c3fec3e7fdd005ba4fa1e5ff918a469f141d6afa07b3c3a857264a1db91fd",
+      "lost": 182672,
+      "cross": {
+        "1cam-s1": {
+          "common": 230270,
+          "front_dense": {
+            "median_m": 0.021218061447143555,
+            "p95_m": 0.10753774642944336
+          },
+          "other": {
+            "median_m": 0.021218061447143555,
+            "p95_m": 0.10753774642944336
+          },
+          "rgb_mae": {
+            "front_dense": 2.9939129427773192,
+            "other": 2.9939129427773192
+          }
+        },
+        "1cam-s2": {
+          "common": 57567,
+          "front_dense": {
+            "median_m": 0.02154064178466797,
+            "p95_m": 0.10753998756408692
+          },
+          "other": {
+            "median_m": 0.021514415740966797,
+            "p95_m": 0.10753998756408692
+          },
+          "rgb_mae": {
+            "front_dense": 2.9450147943555627,
+            "other": 2.945124811089687
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.663912052,
+        "metres": 0.2967037112324383,
+        "degrees": 0.1936328024151026,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 243638,
+          "measured": 246117,
+          "common": 230270,
+          "unknown_measured": 15847,
+          "foreground_conflict": 42634,
+          "behind_surface": 26107,
+          "revealed": 44284,
+          "revealed_missing": 1559,
+          "depth": {
+            "median_m": 0.021218061447143555,
+            "p95_m": 0.10753774642944336
+          },
+          "edge_common": 495,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.22621726989746094,
+            "p95_m": 2.5505432605743406
+          },
+          "rgb_mae": 2.9939129427773192
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60966,
+          "measured": 246117,
+          "common": 57567,
+          "unknown_measured": 188550,
+          "foreground_conflict": 10658,
+          "behind_surface": 6514,
+          "revealed": 44284,
+          "revealed_missing": 33603,
+          "depth": {
+            "median_m": 0.021514415740966797,
+            "p95_m": 0.10753998756408692
+          },
+          "edge_common": 128,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.20366144180297852,
+            "p95_m": 2.5041234254837024
+          },
+          "rgb_mae": 2.945124811089687
+        }
+      }
+    },
+    {
+      "target": "az3-0154",
+      "time": "1368730082445204218",
+      "source": [
+        "az3-0153"
+      ],
+      "source_times": [
+        "1368730082313211345"
+      ],
+      "cutoff_ns": "1368730082313211345",
+      "target_rgb": "b8af26296f03f05080dcd3d5a70f5fb9a818138d826a261f927d039052180222",
+      "target_depth": "eabd26b739342d81d5e305d817293c7d33aa27b351ce61886cff0a31178367c3",
+      "source_rgb": [
+        "e048b38e32822c50f873eda7bb52851c7539700312de02715b33f5fd4da6f9f7"
+      ],
+      "source_depth": [
+        "69943053b4f3759931a820e8cc2a9a4c0a71b42870781f4cb8bbd1f256f31963"
+      ],
+      "lost_sha256": "0b299d0b871e7f85a9b94fbfb1248f4b2f4901323e20031c043395ec5164ea22",
+      "lost": 182373,
+      "cross": {
+        "1cam-s1": {
+          "common": 229579,
+          "front_dense": {
+            "median_m": 0.017972469329833984,
+            "p95_m": 0.0935368537902832
+          },
+          "other": {
+            "median_m": 0.017972469329833984,
+            "p95_m": 0.0935368537902832
+          },
+          "rgb_mae": {
+            "front_dense": 3.8225883029371155,
+            "other": 3.8225883029371155
+          }
+        },
+        "1cam-s2": {
+          "common": 57374,
+          "front_dense": {
+            "median_m": 0.017855286598205566,
+            "p95_m": 0.09353702068328858
+          },
+          "other": {
+            "median_m": 0.017854273319244385,
+            "p95_m": 0.0935373306274414
+          },
+          "rgb_mae": {
+            "front_dense": 3.8390908774009134,
+            "other": 3.8388526742659277
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599710551,
+        "metres": 0.26890289689982166,
+        "degrees": 0.1754896049720058,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 243249,
+          "measured": 245237,
+          "common": 229579,
+          "unknown_measured": 15658,
+          "foreground_conflict": 34955,
+          "behind_surface": 29064,
+          "revealed": 36133,
+          "revealed_missing": 1173,
+          "depth": {
+            "median_m": 0.017972469329833984,
+            "p95_m": 0.0935368537902832
+          },
+          "edge_common": 428,
+          "edge_ghost_proxy": 80,
+          "edge_depth": {
+            "median_m": 0.12318158149719238,
+            "p95_m": 2.2315309762954714
+          },
+          "rgb_mae": 3.8225883029371155
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60876,
+          "measured": 245237,
+          "common": 57374,
+          "unknown_measured": 187863,
+          "foreground_conflict": 8800,
+          "behind_surface": 7247,
+          "revealed": 36133,
+          "revealed_missing": 27328,
+          "depth": {
+            "median_m": 0.017854273319244385,
+            "p95_m": 0.0935373306274414
+          },
+          "edge_common": 111,
+          "edge_ghost_proxy": 18,
+          "edge_depth": {
+            "median_m": 0.12319564819335938,
+            "p95_m": 2.2410647869110107
+          },
+          "rgb_mae": 3.8388526742659277
+        }
+      }
+    },
+    {
+      "target": "az3-0159",
+      "time": "1368730083044805645",
+      "source": [
+        "az3-0158"
+      ],
+      "source_times": [
+        "1368730082944892627"
+      ],
+      "cutoff_ns": "1368730082944892627",
+      "target_rgb": "9061d90f997fc2b9180ea28850ab42ae8bfabc1c0cfccf7f1953bd292c222c18",
+      "target_depth": "bb9deec6190dbee3ede25916145580a7aac2246fcc30db051666a9ea47f04ccc",
+      "source_rgb": [
+        "3353728473cef42c8c0e50ef6a5fbcc5b4f4ac1513fa70533790becd17e2d9ed"
+      ],
+      "source_depth": [
+        "1dd2afffb944df2e0933a2036f3a9f7f3fcc9a40feb536168121727d13772cc9"
+      ],
+      "lost_sha256": "404a305d90f9cfc1ebfb491e6c63e279df16c40e7b99fe68c271cb858c8e4ecf",
+      "lost": 182482,
+      "cross": {
+        "1cam-s1": {
+          "common": 231470,
+          "front_dense": {
+            "median_m": 0.018309593200683594,
+            "p95_m": 0.09310246706008908
+          },
+          "other": {
+            "median_m": 0.018309593200683594,
+            "p95_m": 0.09310246706008908
+          },
+          "rgb_mae": {
+            "front_dense": 3.3876009850088566,
+            "other": 3.3876009850088566
+          }
+        },
+        "1cam-s2": {
+          "common": 57957,
+          "front_dense": {
+            "median_m": 0.01830768585205078,
+            "p95_m": 0.09311714172363281
+          },
+          "other": {
+            "median_m": 0.01830768585205078,
+            "p95_m": 0.09309301376342771
+          },
+          "rgb_mae": {
+            "front_dense": 3.378545013256955,
+            "other": 3.378389725716192
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5996014270000001,
+        "metres": 0.278145158390544,
+        "degrees": 0.18152123264249165,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 243390,
+          "measured": 245095,
+          "common": 231470,
+          "unknown_measured": 13625,
+          "foreground_conflict": 6244,
+          "behind_surface": 27829,
+          "revealed": 6603,
+          "revealed_missing": 346,
+          "depth": {
+            "median_m": 0.018309593200683594,
+            "p95_m": 0.09310246706008908
+          },
+          "edge_common": 483,
+          "edge_ghost_proxy": 48,
+          "edge_depth": {
+            "median_m": 0.16860532760620117,
+            "p95_m": 2.1639453411102294
+          },
+          "rgb_mae": 3.3876009850088566
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60908,
+          "measured": 245095,
+          "common": 57957,
+          "unknown_measured": 187138,
+          "foreground_conflict": 1546,
+          "behind_surface": 6898,
+          "revealed": 6603,
+          "revealed_missing": 5052,
+          "depth": {
+            "median_m": 0.01830768585205078,
+            "p95_m": 0.09309301376342771
+          },
+          "edge_common": 119,
+          "edge_ghost_proxy": 13,
+          "edge_depth": {
+            "median_m": 0.19542264938354492,
+            "p95_m": 2.157424259185791
+          },
+          "rgb_mae": 3.378389725716192
+        }
+      }
+    },
+    {
+      "target": "az3-0164",
+      "time": "1368730083680367859",
+      "source": [
+        "az3-0163"
+      ],
+      "source_times": [
+        "1368730083544518815"
+      ],
+      "cutoff_ns": "1368730083544518815",
+      "target_rgb": "2cd006632b67e41ef7b52976ae2851dcb14b621fd68e3d38893a60d7751847e6",
+      "target_depth": "ed6d30aa4ad006b0d14fa35bacf88c830a5ee28fb903e62d8716a6183e79ba0d",
+      "source_rgb": [
+        "47b2ca808f3f18a7f8525a6c1e33a4d7a444ff9ef3c0c7f720759b688af6dbe5"
+      ],
+      "source_depth": [
+        "ef96f86a49abb75d6fcf8de808479f1b8bf1a0ea339e146baa495f4899119621"
+      ],
+      "lost_sha256": "cf6068136f50847323f9af30552316e3d26d065fb4e692e6790921b314300a24",
+      "lost": 183074,
+      "cross": {
+        "1cam-s1": {
+          "common": 229642,
+          "front_dense": {
+            "median_m": 0.01932656764984131,
+            "p95_m": 0.08246169090270991
+          },
+          "other": {
+            "median_m": 0.01932656764984131,
+            "p95_m": 0.08246169090270991
+          },
+          "rgb_mae": {
+            "front_dense": 2.9726908260103406,
+            "other": 2.9726908260103406
+          }
+        },
+        "1cam-s2": {
+          "common": 57416,
+          "front_dense": {
+            "median_m": 0.019185185432434082,
+            "p95_m": 0.08290082216262817
+          },
+          "other": {
+            "median_m": 0.01920032501220703,
+            "p95_m": 0.08282220363616943
+          },
+          "rgb_mae": {
+            "front_dense": 3.0266766522688218,
+            "other": 3.0264328177975943
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.635562214,
+        "metres": 0.2814665670861793,
+        "degrees": 0.3856961085697549,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 244179,
+          "measured": 245206,
+          "common": 229642,
+          "unknown_measured": 15564,
+          "foreground_conflict": 34901,
+          "behind_surface": 32310,
+          "revealed": 36002,
+          "revealed_missing": 1102,
+          "depth": {
+            "median_m": 0.01932656764984131,
+            "p95_m": 0.08246169090270991
+          },
+          "edge_common": 660,
+          "edge_ghost_proxy": 22,
+          "edge_depth": {
+            "median_m": 0.13980698585510254,
+            "p95_m": 2.0572647571563722
+          },
+          "rgb_mae": 2.9726908260103406
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 61105,
+          "measured": 245206,
+          "common": 57416,
+          "unknown_measured": 187790,
+          "foreground_conflict": 8779,
+          "behind_surface": 8064,
+          "revealed": 36002,
+          "revealed_missing": 27224,
+          "depth": {
+            "median_m": 0.01920032501220703,
+            "p95_m": 0.08282220363616943
+          },
+          "edge_common": 165,
+          "edge_ghost_proxy": 3,
+          "edge_depth": {
+            "median_m": 0.15669775009155273,
+            "p95_m": 2.0504697799682616
+          },
+          "rgb_mae": 3.0264328177975943
+        }
+      }
+    },
+    {
+      "target": "az3-0169",
+      "time": "1368730084244479710",
+      "source": [
+        "az3-0168"
+      ],
+      "source_times": [
+        "1368730084144200353"
+      ],
+      "cutoff_ns": "1368730084144200353",
+      "target_rgb": "5c68a28fd42df553cd94ba1e30481f3f694d31986092ee3265ee49235c618eb8",
+      "target_depth": "23833b6c5f15cbe4a7f2a2e36aebb1555c949f6051b8f8cc8d6ba32fffbddab9",
+      "source_rgb": [
+        "b9af1d3cb1fa7189cc4ff981a8eed1f766d766450a9d20a93f9b09e5c71f5008"
+      ],
+      "source_depth": [
+        "7f7e56c839ac22595fdb4a4962a00605c46938f61722ec0fabbb332e81819249"
+      ],
+      "lost_sha256": "75c214207dfc9571dfa738ef08ccf7081a7327d7432ee5c73027246ba26aba42",
+      "lost": 183495,
+      "cross": {
+        "1cam-s1": {
+          "common": 231560,
+          "front_dense": {
+            "median_m": 0.017462491989135742,
+            "p95_m": 0.07357935905456542
+          },
+          "other": {
+            "median_m": 0.017462491989135742,
+            "p95_m": 0.07357935905456542
+          },
+          "rgb_mae": {
+            "front_dense": 2.673780733575171,
+            "other": 2.673780733575171
+          }
+        },
+        "1cam-s2": {
+          "common": 57885,
+          "front_dense": {
+            "median_m": 0.017468690872192383,
+            "p95_m": 0.07354412078857421
+          },
+          "other": {
+            "median_m": 0.017468690872192383,
+            "p95_m": 0.0735422134399414
+          },
+          "rgb_mae": {
+            "front_dense": 2.7165644525064065,
+            "other": 2.7165068670640062
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.564111851,
+        "metres": 0.26119881736334283,
+        "degrees": 0.6163362053421427,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 244671,
+          "measured": 244883,
+          "common": 231560,
+          "unknown_measured": 13323,
+          "foreground_conflict": 6017,
+          "behind_surface": 28684,
+          "revealed": 6238,
+          "revealed_missing": 230,
+          "depth": {
+            "median_m": 0.017462491989135742,
+            "p95_m": 0.07357935905456542
+          },
+          "edge_common": 721,
+          "edge_ghost_proxy": 7,
+          "edge_depth": {
+            "median_m": 0.09724092483520508,
+            "p95_m": 2.0116868019104004
+          },
+          "rgb_mae": 2.673780733575171
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 61176,
+          "measured": 244883,
+          "common": 57885,
+          "unknown_measured": 186998,
+          "foreground_conflict": 1478,
+          "behind_surface": 7176,
+          "revealed": 6238,
+          "revealed_missing": 4763,
+          "depth": {
+            "median_m": 0.017468690872192383,
+            "p95_m": 0.0735422134399414
+          },
+          "edge_common": 184,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.12487268447875977,
+            "p95_m": 1.969018042087555
+          },
+          "rgb_mae": 2.7165068670640062
+        }
+      }
+    },
+    {
+      "target": "az3-0174",
+      "time": "1368730084843706360",
+      "source": [
+        "az3-0173"
+      ],
+      "source_times": [
+        "1368730084711788740"
+      ],
+      "cutoff_ns": "1368730084711788740",
+      "target_rgb": "8b62e37205d0e0a3f0f5368db05a7794a26649defee2fabcc1b382a681fae124",
+      "target_depth": "c817f3737175fe4cf024fabc5de1ee3738affe089b3f9e2d7aba3ee76de032ef",
+      "source_rgb": [
+        "8347f0378c9f35893a0c42b7ab4b8bef9470209eba2ed66007b3df65e3d1b619"
+      ],
+      "source_depth": [
+        "116cbdedc59473a93fa17e9cebe2f05f4eb9e67b55cb7ef19f1aed40b4434eb6"
+      ],
+      "lost_sha256": "da4a794b9dfa6e88058190d88c17b1470ed63cad80a43c0e024a5ccd66c72d72",
+      "lost": 181468,
+      "cross": {
+        "1cam-s1": {
+          "common": 226860,
+          "front_dense": {
+            "median_m": 0.019785046577453613,
+            "p95_m": 0.06812429428100586
+          },
+          "other": {
+            "median_m": 0.019785046577453613,
+            "p95_m": 0.06812429428100586
+          },
+          "rgb_mae": {
+            "front_dense": 2.6810191307414266,
+            "other": 2.6810191307414266
+          }
+        },
+        "1cam-s2": {
+          "common": 56793,
+          "front_dense": {
+            "median_m": 0.02021479606628418,
+            "p95_m": 0.06802654266357422
+          },
+          "other": {
+            "median_m": 0.02021503448486328,
+            "p95_m": 0.0680262565612793
+          },
+          "rgb_mae": {
+            "front_dense": 2.654523151327335,
+            "other": 2.6557028741805033
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5992266500000001,
+        "metres": 0.2694316368260743,
+        "degrees": 0.6123160106921753,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 242021,
+          "measured": 245484,
+          "common": 226860,
+          "unknown_measured": 18624,
+          "foreground_conflict": 32310,
+          "behind_surface": 11534,
+          "revealed": 33762,
+          "revealed_missing": 1401,
+          "depth": {
+            "median_m": 0.019785046577453613,
+            "p95_m": 0.06812429428100586
+          },
+          "edge_common": 653,
+          "edge_ghost_proxy": 7,
+          "edge_depth": {
+            "median_m": 0.11378288269042969,
+            "p95_m": 2.029787540435791
+          },
+          "rgb_mae": 2.6810191307414266
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60553,
+          "measured": 245484,
+          "common": 56793,
+          "unknown_measured": 188691,
+          "foreground_conflict": 8065,
+          "behind_surface": 2872,
+          "revealed": 33762,
+          "revealed_missing": 25678,
+          "depth": {
+            "median_m": 0.02021503448486328,
+            "p95_m": 0.0680262565612793
+          },
+          "edge_common": 173,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.09988617897033691,
+            "p95_m": 1.9698009490966801
+          },
+          "rgb_mae": 2.6557028741805033
+        }
+      }
+    },
+    {
+      "target": "az3-0179",
+      "time": "1368730085442947831",
+      "source": [
+        "az3-0178"
+      ],
+      "source_times": [
+        "1368730085343422011"
+      ],
+      "cutoff_ns": "1368730085343422011",
+      "target_rgb": "25bff2d08b2255d5a63ff81955d937cf8cf1021a6798ccf7e3a7110b1db81001",
+      "target_depth": "ecc1d986a95f30cae29126f5f98a37f04a3775ded215b66690c3fc69b740ee68",
+      "source_rgb": [
+        "0b3c06578d81698b3acc86ef53a91fd11797b2363bd8f4c546d65f4470339493"
+      ],
+      "source_depth": [
+        "c610de8c2366f5a4b8f6a366f27b2bf84fad8fce9ab9d188722680623f53d22f"
+      ],
+      "lost_sha256": "56eebd8bc618a99faaf7322b5b3cf7078721c1a0c003e8c2ba46074525d39c60",
+      "lost": 183663,
+      "cross": {
+        "1cam-s1": {
+          "common": 233258,
+          "front_dense": {
+            "median_m": 0.019062519073486328,
+            "p95_m": 0.06936973333358715
+          },
+          "other": {
+            "median_m": 0.019062519073486328,
+            "p95_m": 0.06936973333358715
+          },
+          "rgb_mae": {
+            "front_dense": 2.7024810867508653,
+            "other": 2.7024810867508653
+          }
+        },
+        "1cam-s2": {
+          "common": 58293,
+          "front_dense": {
+            "median_m": 0.01907050609588623,
+            "p95_m": 0.06748151779174676
+          },
+          "other": {
+            "median_m": 0.01907062530517578,
+            "p95_m": 0.06748151779174676
+          },
+          "rgb_mae": {
+            "front_dense": 2.7102282149371852,
+            "other": 2.710188187260906
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599241471,
+        "metres": 0.26900926085449567,
+        "degrees": 0.6094380209323862,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 244819,
+          "measured": 245885,
+          "common": 233258,
+          "unknown_measured": 12627,
+          "foreground_conflict": 6275,
+          "behind_surface": 14954,
+          "revealed": 6669,
+          "revealed_missing": 404,
+          "depth": {
+            "median_m": 0.019062519073486328,
+            "p95_m": 0.06936973333358715
+          },
+          "edge_common": 741,
+          "edge_ghost_proxy": 7,
+          "edge_depth": {
+            "median_m": 0.05697989463806152,
+            "p95_m": 1.926123857498169
+          },
+          "rgb_mae": 2.7024810867508653
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 61156,
+          "measured": 245885,
+          "common": 58293,
+          "unknown_measured": 187592,
+          "foreground_conflict": 1570,
+          "behind_surface": 3742,
+          "revealed": 6669,
+          "revealed_missing": 5100,
+          "depth": {
+            "median_m": 0.01907062530517578,
+            "p95_m": 0.06748151779174676
+          },
+          "edge_common": 193,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.04884910583496094,
+            "p95_m": 1.980142259597778
+          },
+          "rgb_mae": 2.710188187260906
+        }
+      }
+    },
+    {
+      "target": "az3-0184",
+      "time": "1368730086042663585",
+      "source": [
+        "az3-0183"
+      ],
+      "source_times": [
+        "1368730085911090059"
+      ],
+      "cutoff_ns": "1368730085911090059",
+      "target_rgb": "378461679523f6bb3a0343747cc32e8b284d07f97a8993b1b6479d3c39888244",
+      "target_depth": "81a5092c9a4805d5a6ef60a1b758e7be4ed5740f57bbb495a3a5b4f2c647d49b",
+      "source_rgb": [
+        "d965229fe3246f52b4d70479844425cc7340dce4f57cd5ace977845a869e1821"
+      ],
+      "source_depth": [
+        "fb21aea6b74b735ef19d5f12753770bae860942bfd673f2b69df365d927e9206"
+      ],
+      "lost_sha256": "981064209102d73c01fa4822b86c0324c6ae95d1dcbb392e822694ef51d252da",
+      "lost": 184469,
+      "cross": {
+        "1cam-s1": {
+          "common": 232089,
+          "front_dense": {
+            "median_m": 0.018679141998291016,
+            "p95_m": 0.09769268035888656
+          },
+          "other": {
+            "median_m": 0.018679141998291016,
+            "p95_m": 0.09769268035888656
+          },
+          "rgb_mae": {
+            "front_dense": 2.2969392488800993,
+            "other": 2.2969392488800993
+          }
+        },
+        "1cam-s2": {
+          "common": 58000,
+          "front_dense": {
+            "median_m": 0.018729686737060547,
+            "p95_m": 0.09715818166732786
+          },
+          "other": {
+            "median_m": 0.018729090690612793,
+            "p95_m": 0.09713349342346181
+          },
+          "rgb_mae": {
+            "front_dense": 2.277948275862069,
+            "other": 2.277735632183908
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599715754,
+        "metres": 0.2685907693509665,
+        "degrees": 0.6127139778088471,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 246012,
+          "measured": 247585,
+          "common": 232089,
+          "unknown_measured": 15496,
+          "foreground_conflict": 31165,
+          "behind_surface": 14891,
+          "revealed": 32355,
+          "revealed_missing": 1186,
+          "depth": {
+            "median_m": 0.018679141998291016,
+            "p95_m": 0.09769268035888656
+          },
+          "edge_common": 771,
+          "edge_ghost_proxy": 5,
+          "edge_depth": {
+            "median_m": 0.062393903732299805,
+            "p95_m": 1.9845856428146362
+          },
+          "rgb_mae": 2.2969392488800993
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 61543,
+          "measured": 247585,
+          "common": 58000,
+          "unknown_measured": 189585,
+          "foreground_conflict": 7773,
+          "behind_surface": 3670,
+          "revealed": 32355,
+          "revealed_missing": 24585,
+          "depth": {
+            "median_m": 0.018729090690612793,
+            "p95_m": 0.09713349342346181
+          },
+          "edge_common": 195,
+          "edge_ghost_proxy": 0,
+          "edge_depth": {
+            "median_m": 0.058625221252441406,
+            "p95_m": 1.9114886760711667
+          },
+          "rgb_mae": 2.277735632183908
+        }
+      }
+    },
+    {
+      "target": "az3-0189",
+      "time": "1368730086610611885",
+      "source": [
+        "az3-0188"
+      ],
+      "source_times": [
+        "1368730086478269686"
+      ],
+      "cutoff_ns": "1368730086478269686",
+      "target_rgb": "e8d77a6b3b44c957379e7be4e0466ad59838430e18c5f3a476c46d8990bcd507",
+      "target_depth": "50bb5bb852c7d5c6c9301ea8ba3f6b6c7b8d886dd158635b4260c92dcfe16db9",
+      "source_rgb": [
+        "d160a80e7b3b51398ea9858e5312474df5a1f53349d6c9ef01c4d5dad935f757"
+      ],
+      "source_depth": [
+        "0dd12d498c961558e8f94a34e2c0469c96a56e820467216e4ca46f3937db41fc"
+      ],
+      "lost_sha256": "10439123cee67bd8abc8814800537a78d68792ade3dd7ef8c4be24910d23adcd",
+      "lost": 182969,
+      "cross": {
+        "1cam-s1": {
+          "common": 228920,
+          "front_dense": {
+            "median_m": 0.012820720672607422,
+            "p95_m": 0.08495254516601558
+          },
+          "other": {
+            "median_m": 0.012820720672607422,
+            "p95_m": 0.08495254516601558
+          },
+          "rgb_mae": {
+            "front_dense": 2.7409182247073214,
+            "other": 2.7409182247073214
+          }
+        },
+        "1cam-s2": {
+          "common": 57278,
+          "front_dense": {
+            "median_m": 0.012820124626159668,
+            "p95_m": 0.08506460189819326
+          },
+          "other": {
+            "median_m": 0.012817978858947754,
+            "p95_m": 0.0850459814071655
+          },
+          "rgb_mae": {
+            "front_dense": 2.7280689502659543,
+            "other": 2.7281737025268575
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5679483000000001,
+        "metres": 0.26001133167154483,
+        "degrees": 0.589053141158384,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 244052,
+          "measured": 245978,
+          "common": 228920,
+          "unknown_measured": 17058,
+          "foreground_conflict": 28397,
+          "behind_surface": 17751,
+          "revealed": 29794,
+          "revealed_missing": 1416,
+          "depth": {
+            "median_m": 0.012820720672607422,
+            "p95_m": 0.08495254516601558
+          },
+          "edge_common": 696,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.0688469409942627,
+            "p95_m": 1.9889416098594666
+          },
+          "rgb_mae": 2.7409182247073214
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 61083,
+          "measured": 245978,
+          "common": 57278,
+          "unknown_measured": 188700,
+          "foreground_conflict": 7137,
+          "behind_surface": 4444,
+          "revealed": 29794,
+          "revealed_missing": 22667,
+          "depth": {
+            "median_m": 0.012817978858947754,
+            "p95_m": 0.0850459814071655
+          },
+          "edge_common": 179,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.06982755661010742,
+            "p95_m": 2.009047508239746
+          },
+          "rgb_mae": 2.7281737025268575
+        }
+      }
+    },
+    {
+      "target": "az3-0194",
+      "time": "1368730087178227415",
+      "source": [
+        "az3-0193"
+      ],
+      "source_times": [
+        "1368730087046258925"
+      ],
+      "cutoff_ns": "1368730087046258925",
+      "target_rgb": "5c0c003ad1c0b505f4327252bf06826cccd62347a726e426c10cb6c40a7012c3",
+      "target_depth": "d387d6070a396cdc159ed5c6e19d652a692aa170c42a969e1040dcac2474052e",
+      "source_rgb": [
+        "c45fe930af563287c4c46217eed1ae89dbe976142380f9140d152343687a9bd3"
+      ],
+      "source_depth": [
+        "17e0d794ea60bb4abd58f72761f282892a8892f86a8b052259aaea8bbe56bdde"
+      ],
+      "lost_sha256": "5eda49e9c27aed64c95f92d80b63f7c7099e5742e93a10c00fd2b958dbca342e",
+      "lost": 181935,
+      "cross": {
+        "1cam-s1": {
+          "common": 229793,
+          "front_dense": {
+            "median_m": 0.013638973236083984,
+            "p95_m": 0.08246421813964844
+          },
+          "other": {
+            "median_m": 0.013638973236083984,
+            "p95_m": 0.08246421813964844
+          },
+          "rgb_mae": {
+            "front_dense": 3.311905352498408,
+            "other": 3.311905352498408
+          }
+        },
+        "1cam-s2": {
+          "common": 57468,
+          "front_dense": {
+            "median_m": 0.013627290725708008,
+            "p95_m": 0.08248391151428222
+          },
+          "other": {
+            "median_m": 0.013625860214233398,
+            "p95_m": 0.08247740268707275
+          },
+          "rgb_mae": {
+            "front_dense": 3.3136122131737085,
+            "other": 3.3145576668754786
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5676155300000001,
+        "metres": 0.25160155343577223,
+        "degrees": 0.05524768858818868,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 242570,
+          "measured": 244548,
+          "common": 229793,
+          "unknown_measured": 14755,
+          "foreground_conflict": 28467,
+          "behind_surface": 20728,
+          "revealed": 29721,
+          "revealed_missing": 1302,
+          "depth": {
+            "median_m": 0.013638973236083984,
+            "p95_m": 0.08246421813964844
+          },
+          "edge_common": 623,
+          "edge_ghost_proxy": 10,
+          "edge_depth": {
+            "median_m": 0.056774139404296875,
+            "p95_m": 2.007287836074829
+          },
+          "rgb_mae": 3.311905352498408
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60635,
+          "measured": 244548,
+          "common": 57468,
+          "unknown_measured": 187080,
+          "foreground_conflict": 7079,
+          "behind_surface": 5118,
+          "revealed": 29721,
+          "revealed_missing": 22655,
+          "depth": {
+            "median_m": 0.013625860214233398,
+            "p95_m": 0.08247740268707275
+          },
+          "edge_common": 153,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.05689430236816406,
+            "p95_m": 2.0989827156066894
+          },
+          "rgb_mae": 3.3145576668754786
+        }
+      }
+    },
+    {
+      "target": "az3-0199",
+      "time": "1368730087777700901",
+      "source": [
+        "az3-0198"
+      ],
+      "source_times": [
+        "1368730087645732897"
+      ],
+      "cutoff_ns": "1368730087645732897",
+      "target_rgb": "ed1ba95ab03a01105b340d629afbc459e99de7448e2d1fe11edba3a303e61874",
+      "target_depth": "6b38bcdcbe4f57491e01c61df7690d4a6f82aec4479f930d68dc9aeaf24aaf2c",
+      "source_rgb": [
+        "6eb9616cc08ef3b170a69e271aa9884bb7735ea1ee1af99b5c63488c89365f95"
+      ],
+      "source_depth": [
+        "eec619b7d814be0c05503dddaa0c39d8ea57516487fefbddd257c46ffb1515d0"
+      ],
+      "lost_sha256": "7fd226db34afe9c46288ad82475e4064f1f769838822e21794d233f69e7f60f1",
+      "lost": 179908,
+      "cross": {
+        "1cam-s1": {
+          "common": 227196,
+          "front_dense": {
+            "median_m": 0.00990307331085205,
+            "p95_m": 0.0679699182510376
+          },
+          "other": {
+            "median_m": 0.00990307331085205,
+            "p95_m": 0.0679699182510376
+          },
+          "rgb_mae": {
+            "front_dense": 3.824121023257452,
+            "other": 3.824121023257452
+          }
+        },
+        "1cam-s2": {
+          "common": 56779,
+          "front_dense": {
+            "median_m": 0.009818553924560547,
+            "p95_m": 0.06794075965881348
+          },
+          "other": {
+            "median_m": 0.009816884994506836,
+            "p95_m": 0.06793842315673829
+          },
+          "rgb_mae": {
+            "front_dense": 3.784515401821096,
+            "other": 3.7846739111291146
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599473486,
+        "metres": 0.2695615057762295,
+        "degrees": 0.4316686792722785,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 239967,
+          "measured": 241791,
+          "common": 227196,
+          "unknown_measured": 14595,
+          "foreground_conflict": 33616,
+          "behind_surface": 27830,
+          "revealed": 35398,
+          "revealed_missing": 1780,
+          "depth": {
+            "median_m": 0.00990307331085205,
+            "p95_m": 0.0679699182510376
+          },
+          "edge_common": 635,
+          "edge_ghost_proxy": 35,
+          "edge_depth": {
+            "median_m": 0.06918668746948242,
+            "p95_m": 3.5678943634033202
+          },
+          "rgb_mae": 3.824121023257452
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60059,
+          "measured": 241791,
+          "common": 56779,
+          "unknown_measured": 185012,
+          "foreground_conflict": 8414,
+          "behind_surface": 6911,
+          "revealed": 35398,
+          "revealed_missing": 26979,
+          "depth": {
+            "median_m": 0.009816884994506836,
+            "p95_m": 0.06793842315673829
+          },
+          "edge_common": 165,
+          "edge_ghost_proxy": 9,
+          "edge_depth": {
+            "median_m": 0.06662344932556152,
+            "p95_m": 3.6858561515808095
+          },
+          "rgb_mae": 3.7846739111291146
+        }
+      }
+    },
+    {
+      "target": "az3-0204",
+      "time": "1368730088377410302",
+      "source": [
+        "az3-0203"
+      ],
+      "source_times": [
+        "1368730088245418492"
+      ],
+      "cutoff_ns": "1368730088245418492",
+      "target_rgb": "2b1da551e74ab5768a4bd281c4e7571b37c98349fbd6abe12cdfdd3eceadb08a",
+      "target_depth": "ce7a6cb13e24621090a4a06c34288a50b5d19c20274318df4c3571f8b873e64b",
+      "source_rgb": [
+        "aea9b81f30428bd94b56f9c19f06c33f9d31af1fd538a9cf21b78ddc7b8f3023"
+      ],
+      "source_depth": [
+        "dded36ef356f1fdd85bde05425ecc9d9f6f619c07b6b8b67f22a36fec110ed1a"
+      ],
+      "lost_sha256": "d1dd81b05c2dbaa3d7102a6e4d76d8fbcc81ad58ed7ba3e3fbe347fcaf9be1b1",
+      "lost": 176547,
+      "cross": {
+        "1cam-s1": {
+          "common": 223570,
+          "front_dense": {
+            "median_m": 0.009947061538696289,
+            "p95_m": 0.05797592401504516
+          },
+          "other": {
+            "median_m": 0.009947061538696289,
+            "p95_m": 0.05797592401504516
+          },
+          "rgb_mae": {
+            "front_dense": 3.8984747506373845,
+            "other": 3.8984747506373845
+          }
+        },
+        "1cam-s2": {
+          "common": 55923,
+          "front_dense": {
+            "median_m": 0.009855508804321289,
+            "p95_m": 0.05797364711761472
+          },
+          "other": {
+            "median_m": 0.009837150573730469,
+            "p95_m": 0.05797550678253174
+          },
+          "rgb_mae": {
+            "front_dense": 3.8414725008791852,
+            "other": 3.8412400383861143
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599709401,
+        "metres": 0.26786361552326915,
+        "degrees": 0.7040950766521016,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 235536,
+          "measured": 237880,
+          "common": 223570,
+          "unknown_measured": 14310,
+          "foreground_conflict": 26594,
+          "behind_surface": 25897,
+          "revealed": 28191,
+          "revealed_missing": 1710,
+          "depth": {
+            "median_m": 0.009947061538696289,
+            "p95_m": 0.05797592401504516
+          },
+          "edge_common": 752,
+          "edge_ghost_proxy": 30,
+          "edge_depth": {
+            "median_m": 0.06168413162231445,
+            "p95_m": 3.374758100509643
+          },
+          "rgb_mae": 3.8984747506373845
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 58989,
+          "measured": 237880,
+          "common": 55923,
+          "unknown_measured": 181957,
+          "foreground_conflict": 6568,
+          "behind_surface": 6545,
+          "revealed": 28191,
+          "revealed_missing": 21656,
+          "depth": {
+            "median_m": 0.009837150573730469,
+            "p95_m": 0.05797550678253174
+          },
+          "edge_common": 184,
+          "edge_ghost_proxy": 5,
+          "edge_depth": {
+            "median_m": 0.10691261291503906,
+            "p95_m": 3.5276875734329214
+          },
+          "rgb_mae": 3.8412400383861143
+        }
+      }
+    },
+    {
+      "target": "az3-0209",
+      "time": "1368730088945118896",
+      "source": [
+        "az3-0208"
+      ],
+      "source_times": [
+        "1368730088844937412"
+      ],
+      "cutoff_ns": "1368730088844937412",
+      "target_rgb": "4ae66f00e5072af235b2aa1918d62926581de4fafbc40c94defb7fbe338ed062",
+      "target_depth": "6252d901a9f1a5261096f6ad9974444917e48ac9f3d660006fa807f224f03a4d",
+      "source_rgb": [
+        "285e63e27fd813cae541da20ec66d49bf316b0f5450be9a2e961870b91ab6cde"
+      ],
+      "source_depth": [
+        "e67ae3d2cd16c720cdab1c4fd18d90e5bac73604288bdc7e3393794dddba97eb"
+      ],
+      "lost_sha256": "1d5e0a721e03879dc790f0680054abdad79056f1fbcee8c16263880c7458cdb9",
+      "lost": 174006,
+      "cross": {
+        "1cam-s1": {
+          "common": 220462,
+          "front_dense": {
+            "median_m": 0.0071225762367248535,
+            "p95_m": 0.05079364776611328
+          },
+          "other": {
+            "median_m": 0.0071225762367248535,
+            "p95_m": 0.05079364776611328
+          },
+          "rgb_mae": {
+            "front_dense": 13.370946769360101,
+            "other": 13.370946769360101
+          }
+        },
+        "1cam-s2": {
+          "common": 55221,
+          "front_dense": {
+            "median_m": 0.0071256160736083984,
+            "p95_m": 0.05080270767211914
+          },
+          "other": {
+            "median_m": 0.0071256160736083984,
+            "p95_m": 0.05080986022949219
+          },
+          "rgb_mae": {
+            "front_dense": 13.39443327719527,
+            "other": 13.394801494600484
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.5677085940000001,
+        "metres": 0.25848080289090186,
+        "degrees": 0.6688489121776174,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 232005,
+          "measured": 232407,
+          "common": 220462,
+          "unknown_measured": 11945,
+          "foreground_conflict": 4123,
+          "behind_surface": 11853,
+          "revealed": 5070,
+          "revealed_missing": 926,
+          "depth": {
+            "median_m": 0.0071225762367248535,
+            "p95_m": 0.05079364776611328
+          },
+          "edge_common": 663,
+          "edge_ghost_proxy": 37,
+          "edge_depth": {
+            "median_m": 0.048062801361083984,
+            "p95_m": 3.5664647102355955
+          },
+          "rgb_mae": 13.370946769360101
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 57999,
+          "measured": 232407,
+          "common": 55221,
+          "unknown_measured": 177186,
+          "foreground_conflict": 1008,
+          "behind_surface": 3029,
+          "revealed": 5070,
+          "revealed_missing": 4056,
+          "depth": {
+            "median_m": 0.0071256160736083984,
+            "p95_m": 0.05080986022949219
+          },
+          "edge_common": 167,
+          "edge_ghost_proxy": 2,
+          "edge_depth": {
+            "median_m": 0.03088665008544922,
+            "p95_m": 3.4032491207122804
+          },
+          "rgb_mae": 13.394801494600484
+        }
+      }
+    },
+    {
+      "target": "az3-0214",
+      "time": "1368730089544694848",
+      "source": [
+        "az3-0213"
+      ],
+      "source_times": [
+        "1368730089408764566"
+      ],
+      "cutoff_ns": "1368730089408764566",
+      "target_rgb": "92af5a4958d028342ef44bcc510ab626a58123a646d04226ee93c11bdddab815",
+      "target_depth": "1f556b0457115b6624b2bf880d159fdfa320547bfed4d720e8462c84ff225dde",
+      "source_rgb": [
+        "80420872b1054d3a2bc4372d4d53a6fad1b98d88b1d9cc1c92f090912db2a084"
+      ],
+      "source_depth": [
+        "fc740938b095cf9d83f44f244c25d21fabacf26dc60c1c549d3ebd4c1c42693e"
+      ],
+      "lost_sha256": "29b35c9257d65eedccc327e01dd25c814de3a5d5cbf7d082823030c0fd5a1328",
+      "lost": 169495,
+      "cross": {
+        "1cam-s1": {
+          "common": 215103,
+          "front_dense": {
+            "median_m": 0.02114725112915039,
+            "p95_m": 0.06357691287994385
+          },
+          "other": {
+            "median_m": 0.02114725112915039,
+            "p95_m": 0.06357691287994385
+          },
+          "rgb_mae": {
+            "front_dense": 2.4760851003162827,
+            "other": 2.4760851003162827
+          }
+        },
+        "1cam-s2": {
+          "common": 53841,
+          "front_dense": {
+            "median_m": 0.021134376525878906,
+            "p95_m": 0.06350255012512207
+          },
+          "other": {
+            "median_m": 0.0211334228515625,
+            "p95_m": 0.0634927749633789
+          },
+          "rgb_mae": {
+            "front_dense": 2.4823028299375323,
+            "other": 2.4818570729865095
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599575952,
+        "metres": 0.2674655142976376,
+        "degrees": 0.6912427574826572,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 225996,
+          "measured": 228779,
+          "common": 215103,
+          "unknown_measured": 13676,
+          "foreground_conflict": 14226,
+          "behind_surface": 16278,
+          "revealed": 16036,
+          "revealed_missing": 1910,
+          "depth": {
+            "median_m": 0.02114725112915039,
+            "p95_m": 0.06357691287994385
+          },
+          "edge_common": 635,
+          "edge_ghost_proxy": 18,
+          "edge_depth": {
+            "median_m": 0.07416629791259766,
+            "p95_m": 3.3566512584686254
+          },
+          "rgb_mae": 2.4760851003162827
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 56501,
+          "measured": 228779,
+          "common": 53841,
+          "unknown_measured": 174938,
+          "foreground_conflict": 3515,
+          "behind_surface": 4023,
+          "revealed": 16036,
+          "revealed_missing": 12546,
+          "depth": {
+            "median_m": 0.0211334228515625,
+            "p95_m": 0.0634927749633789
+          },
+          "edge_common": 158,
+          "edge_ghost_proxy": 7,
+          "edge_depth": {
+            "median_m": 0.06952571868896484,
+            "p95_m": 3.204084420204163
+          },
+          "rgb_mae": 2.4818570729865095
+        }
+      }
+    },
+    {
+      "target": "az3-0219",
+      "time": "1368730090144192454",
+      "source": [
+        "az3-0218"
+      ],
+      "source_times": [
+        "1368730090008386662"
+      ],
+      "cutoff_ns": "1368730090008386662",
+      "target_rgb": "eda2c068aff9dfa8a1e4b59036e1cde8cb8e3c165a088ac911937f0507504aec",
+      "target_depth": "1f1637b7a7a29fa7e43f760b3cc15710c776714d8a4283ebc7316dca6683f1a7",
+      "source_rgb": [
+        "adaca458e56f0564c2d5ada484571f5a1205f2fb87c29730988b5e0fcf6ef390"
+      ],
+      "source_depth": [
+        "67bcb3399958582ad28334a29c2d840d2e27d2692ac565ea37f87463375cf941"
+      ],
+      "lost_sha256": "6deec3ba09a843ddbdbe4f22435b8ef89da05fce3ffd2c0872269d737cbf06d4",
+      "lost": 169404,
+      "cross": {
+        "1cam-s1": {
+          "common": 213340,
+          "front_dense": {
+            "median_m": 0.027138233184814453,
+            "p95_m": 0.06514477729797363
+          },
+          "other": {
+            "median_m": 0.027138233184814453,
+            "p95_m": 0.06514477729797363
+          },
+          "rgb_mae": {
+            "front_dense": 2.4131667760382487,
+            "other": 2.4131667760382487
+          }
+        },
+        "1cam-s2": {
+          "common": 53436,
+          "front_dense": {
+            "median_m": 0.02700173854827881,
+            "p95_m": 0.06513524055480957
+          },
+          "other": {
+            "median_m": 0.027001142501831055,
+            "p95_m": 0.06513530015945435
+          },
+          "rgb_mae": {
+            "front_dense": 2.3863001222646405,
+            "other": 2.3864248821019536
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599497606,
+        "metres": 0.2695077647830127,
+        "degrees": 0.4641159388426401,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 225928,
+          "measured": 225024,
+          "common": 213340,
+          "unknown_measured": 11684,
+          "foreground_conflict": 10267,
+          "behind_surface": 4163,
+          "revealed": 11185,
+          "revealed_missing": 937,
+          "depth": {
+            "median_m": 0.027138233184814453,
+            "p95_m": 0.06514477729797363
+          },
+          "edge_common": 381,
+          "edge_ghost_proxy": 6,
+          "edge_depth": {
+            "median_m": 0.18846940994262695,
+            "p95_m": 3.147280693054199
+          },
+          "rgb_mae": 2.4131667760382487
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 56524,
+          "measured": 225024,
+          "common": 53436,
+          "unknown_measured": 171588,
+          "foreground_conflict": 2544,
+          "behind_surface": 1035,
+          "revealed": 11185,
+          "revealed_missing": 8662,
+          "depth": {
+            "median_m": 0.027001142501831055,
+            "p95_m": 0.06513530015945435
+          },
+          "edge_common": 90,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.4738515615463257,
+            "p95_m": 3.1512365102767945
+          },
+          "rgb_mae": 2.3864248821019536
+        }
+      }
+    },
+    {
+      "target": "az3-0224",
+      "time": "1368730090743950653",
+      "source": [
+        "az3-0223"
+      ],
+      "source_times": [
+        "1368730090610069717"
+      ],
+      "cutoff_ns": "1368730090610098585",
+      "target_rgb": "14abf40dc96dfb5ea3f1b431abd6908d0400df638e31721e077693721cd77dcd",
+      "target_depth": "2c9944325e7032e77dd2ef433102e9f156aa5c6dcf36c4c19c02c7ca7d19f0ac",
+      "source_rgb": [
+        "aa564c3e7fce564631ed50725684717a16e0075a37150a2393def5b4da5805db"
+      ],
+      "source_depth": [
+        "4b6cdc24b343aa92b4382112841070891bd3522d80e408aab88d5258929432f1"
+      ],
+      "lost_sha256": "9225ef910712bd56e92a4c5adb3583cddca7eda7a12ef68725b295510c763781",
+      "lost": 169697,
+      "cross": {
+        "1cam-s1": {
+          "common": 215088,
+          "front_dense": {
+            "median_m": 0.019713878631591797,
+            "p95_m": 0.05510141849517812
+          },
+          "other": {
+            "median_m": 0.019713878631591797,
+            "p95_m": 0.05510141849517812
+          },
+          "rgb_mae": {
+            "front_dense": 2.7947429269260335,
+            "other": 2.7947429269260335
+          }
+        },
+        "1cam-s2": {
+          "common": 53913,
+          "front_dense": {
+            "median_m": 0.019684791564941406,
+            "p95_m": 0.055728006362915035
+          },
+          "other": {
+            "median_m": 0.01967620849609375,
+            "p95_m": 0.05572729110717773
+          },
+          "rgb_mae": {
+            "front_dense": 2.7414167269489735,
+            "other": 2.741076672911295
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599758199,
+        "metres": 0.27007674921439107,
+        "degrees": 0.3348445255648936,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 226356,
+          "measured": 227694,
+          "common": 215088,
+          "unknown_measured": 12606,
+          "foreground_conflict": 7042,
+          "behind_surface": 4994,
+          "revealed": 7459,
+          "revealed_missing": 401,
+          "depth": {
+            "median_m": 0.019713878631591797,
+            "p95_m": 0.05510141849517812
+          },
+          "edge_common": 267,
+          "edge_ghost_proxy": 25,
+          "edge_depth": {
+            "median_m": 0.14629793167114258,
+            "p95_m": 3.0637632369995114
+          },
+          "rgb_mae": 2.7947429269260335
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 56659,
+          "measured": 227694,
+          "common": 53913,
+          "unknown_measured": 173781,
+          "foreground_conflict": 1794,
+          "behind_surface": 1255,
+          "revealed": 7459,
+          "revealed_missing": 5654,
+          "depth": {
+            "median_m": 0.01967620849609375,
+            "p95_m": 0.05572729110717773
+          },
+          "edge_common": 66,
+          "edge_ghost_proxy": 6,
+          "edge_depth": {
+            "median_m": 0.09536850452423096,
+            "p95_m": 2.8561227321624756
+          },
+          "rgb_mae": 2.741076672911295
+        }
+      }
+    },
+    {
+      "target": "az3-0229",
+      "time": "1368730091375500953",
+      "source": [
+        "az3-0228"
+      ],
+      "source_times": [
+        "1368730091276635759"
+      ],
+      "cutoff_ns": "1368730091276720132",
+      "target_rgb": "b99d58319b358b17a2fec75e043c10cb5a2573084c487cc0e418362a095544bb",
+      "target_depth": "f0ea9e87a013d9014d164a01a89e5051a9749c15d38faa507bdd9d45fc142362",
+      "source_rgb": [
+        "9b55f3d08d7a9dd6080169ae45f4981940a5d9fd64e48cd70f575b36fac22275"
+      ],
+      "source_depth": [
+        "d1e73662dfa0d6d428e16fed02ca735d61ce8149d446e29d4e778a6ad38ca5fd"
+      ],
+      "lost_sha256": "f27439090eaafcaaef243b8484b7f4b6bc99ba5735f25f96750a76b7605d7caf",
+      "lost": 172327,
+      "cross": {
+        "1cam-s1": {
+          "common": 221433,
+          "front_dense": {
+            "median_m": 0.02033710479736328,
+            "p95_m": 0.04490966796875
+          },
+          "other": {
+            "median_m": 0.02033710479736328,
+            "p95_m": 0.04490966796875
+          },
+          "rgb_mae": {
+            "front_dense": 2.3364238091582252,
+            "other": 2.3364238091582252
+          }
+        },
+        "1cam-s2": {
+          "common": 55385,
+          "front_dense": {
+            "median_m": 0.020337343215942383,
+            "p95_m": 0.04502525329589843
+          },
+          "other": {
+            "median_m": 0.020337820053100586,
+            "p95_m": 0.045050048828124946
+          },
+          "rgb_mae": {
+            "front_dense": 2.356859558845656,
+            "other": 2.3572928891697513
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.6315503,
+        "metres": 0.2874438891975406,
+        "degrees": 0.37298093854573133,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 229790,
+          "measured": 230067,
+          "common": 221433,
+          "unknown_measured": 8634,
+          "foreground_conflict": 1737,
+          "behind_surface": 3915,
+          "revealed": 1759,
+          "revealed_missing": 45,
+          "depth": {
+            "median_m": 0.02033710479736328,
+            "p95_m": 0.04490966796875
+          },
+          "edge_common": 225,
+          "edge_ghost_proxy": 7,
+          "edge_depth": {
+            "median_m": 0.14815425872802734,
+            "p95_m": 2.651467657089233
+          },
+          "rgb_mae": 2.3364238091582252
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 57463,
+          "measured": 230067,
+          "common": 55385,
+          "unknown_measured": 174682,
+          "foreground_conflict": 431,
+          "behind_surface": 992,
+          "revealed": 1759,
+          "revealed_missing": 1334,
+          "depth": {
+            "median_m": 0.020337820053100586,
+            "p95_m": 0.045050048828124946
+          },
+          "edge_common": 60,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.2346346378326416,
+            "p95_m": 2.618680512905121
+          },
+          "rgb_mae": 2.3572928891697513
+        }
+      }
+    },
+    {
+      "target": "az3-0234",
+      "time": "1368730091975148102",
+      "source": [
+        "az3-0233"
+      ],
+      "source_times": [
+        "1368730091843367031"
+      ],
+      "cutoff_ns": "1368730091843367031",
+      "target_rgb": "60b597b5c6529ae0cc1b0cc2cbe55cb76f466401708df2dcd2a69effc1e47100",
+      "target_depth": "b3fe063e659fd1042c5d3d3c8a1f3689bb058ca879263bdd2d1c43cd3e739750",
+      "source_rgb": [
+        "fbf15c765f21d3053f7d1f055569bef5440ae2535501a1eb60d14615b17f6f3d"
+      ],
+      "source_depth": [
+        "ac9eedfd0670fb982eeb01f92e850b39b9f57ee25927008a4f5dc2986250d631"
+      ],
+      "lost_sha256": "d04b73979f1a0ed7e3f479228c540517b031cb6122ab3622445557052b5dae4c",
+      "lost": 175133,
+      "cross": {
+        "1cam-s1": {
+          "common": 221818,
+          "front_dense": {
+            "median_m": 0.013454318046569824,
+            "p95_m": 0.04510812759399413
+          },
+          "other": {
+            "median_m": 0.013454318046569824,
+            "p95_m": 0.04510812759399413
+          },
+          "rgb_mae": {
+            "front_dense": 2.933230546363836,
+            "other": 2.933230546363836
+          }
+        },
+        "1cam-s2": {
+          "common": 55472,
+          "front_dense": {
+            "median_m": 0.013694286346435547,
+            "p95_m": 0.04519373178482056
+          },
+          "other": {
+            "median_m": 0.013634204864501953,
+            "p95_m": 0.0451896548271179
+          },
+          "rgb_mae": {
+            "front_dense": 2.9457323815017786,
+            "other": 2.9458345351408517
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.599647149,
+        "metres": 0.2695589732908569,
+        "degrees": 0.349773786315708,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 233610,
+          "measured": 235124,
+          "common": 221818,
+          "unknown_measured": 13306,
+          "foreground_conflict": 3868,
+          "behind_surface": 3501,
+          "revealed": 4005,
+          "revealed_missing": 207,
+          "depth": {
+            "median_m": 0.013454318046569824,
+            "p95_m": 0.04510812759399413
+          },
+          "edge_common": 244,
+          "edge_ghost_proxy": 41,
+          "edge_depth": {
+            "median_m": 0.3347759246826172,
+            "p95_m": 2.431445050239563
+          },
+          "rgb_mae": 2.933230546363836
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 58477,
+          "measured": 235124,
+          "common": 55472,
+          "unknown_measured": 179652,
+          "foreground_conflict": 975,
+          "behind_surface": 890,
+          "revealed": 4005,
+          "revealed_missing": 3046,
+          "depth": {
+            "median_m": 0.013634204864501953,
+            "p95_m": 0.0451896548271179
+          },
+          "edge_common": 61,
+          "edge_ghost_proxy": 10,
+          "edge_depth": {
+            "median_m": 0.2977266311645508,
+            "p95_m": 2.3757429122924805
+          },
+          "rgb_mae": 2.9458345351408517
+        }
+      }
+    },
+    {
+      "target": "az3-0239",
+      "time": "1368730092543964308",
+      "source": [
+        "az3-0238"
+      ],
+      "source_times": [
+        "1368730092442789519"
+      ],
+      "cutoff_ns": "1368730092442789519",
+      "target_rgb": "d37c6fb63d1577d25081f3c1f4733af3e0b2881358383557ef841ece88f8df56",
+      "target_depth": "1921bcd40eb40c5d05684be3d547138f741f7db49c84339d0fd315244087c300",
+      "source_rgb": [
+        "db48a1f777840108c5dc6f96fc96ef2d2ba7ff2afd3ab9b9ad712c1ff6e00634"
+      ],
+      "source_depth": [
+        "a9ad477895905b99bfde7645b8dfdab851200f29d19b7c527d95f711c26c6394"
+      ],
+      "lost_sha256": "dba92fbf8beb4c1f5141e76aef8fec61a0e812e6e66adcc8064aaf3e4ee37148",
+      "lost": 178431,
+      "cross": {
+        "1cam-s1": {
+          "common": 228600,
+          "front_dense": {
+            "median_m": 0.0075397491455078125,
+            "p95_m": 0.029232752323150632
+          },
+          "other": {
+            "median_m": 0.0075397491455078125,
+            "p95_m": 0.029232752323150632
+          },
+          "rgb_mae": {
+            "front_dense": 2.1948891805191018,
+            "other": 2.1948891805191018
+          }
+        },
+        "1cam-s2": {
+          "common": 57199,
+          "front_dense": {
+            "median_m": 0.007566690444946289,
+            "p95_m": 0.029281401634216303
+          },
+          "other": {
+            "median_m": 0.007564067840576172,
+            "p95_m": 0.02927830219268799
+          },
+          "rgb_mae": {
+            "front_dense": 2.1828295366469113,
+            "other": 2.182957744016504
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.568816206,
+        "metres": 0.25046757806380987,
+        "degrees": 0.3250011433243233,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 237912,
+          "measured": 238754,
+          "common": 228600,
+          "unknown_measured": 10154,
+          "foreground_conflict": 1982,
+          "behind_surface": 1446,
+          "revealed": 2130,
+          "revealed_missing": 159,
+          "depth": {
+            "median_m": 0.0075397491455078125,
+            "p95_m": 0.029232752323150632
+          },
+          "edge_common": 144,
+          "edge_ghost_proxy": 12,
+          "edge_depth": {
+            "median_m": 0.21166086196899414,
+            "p95_m": 2.17500718832016
+          },
+          "rgb_mae": 2.1948891805191018
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 59481,
+          "measured": 238754,
+          "common": 57199,
+          "unknown_measured": 181555,
+          "foreground_conflict": 479,
+          "behind_surface": 360,
+          "revealed": 2130,
+          "revealed_missing": 1652,
+          "depth": {
+            "median_m": 0.007564067840576172,
+            "p95_m": 0.02927830219268799
+          },
+          "edge_common": 36,
+          "edge_ghost_proxy": 3,
+          "edge_depth": {
+            "median_m": 0.16643977165222168,
+            "p95_m": 2.1857592463493347
+          },
+          "rgb_mae": 2.182957744016504
+        }
+      }
+    },
+    {
+      "target": "az3-0244",
+      "time": "1368730093179662789",
+      "source": [
+        "az3-0243"
+      ],
+      "source_times": [
+        "1368730093042599168"
+      ],
+      "cutoff_ns": "1368730093042847738",
+      "target_rgb": "7d7d77b2f6ed185aabcc81671ed224dee583da2197da128e529a73a8a75318bc",
+      "target_depth": "ef2bde09ef484210a4d6dae52e04cdc1c734bdf611345d4fd79c2b79b24886bf",
+      "source_rgb": [
+        "867290759fa48f5a0fe3fb3f91042353efea102869e4d056f4e1f9c991250cc1"
+      ],
+      "source_depth": [
+        "6d24a348777662e1740836ce6b77837439096b617fbd3d4d3b051a0733f6082a"
+      ],
+      "lost_sha256": "603a8e9c44223397cfe96ff5d3e60e196023c7011897192f6cc5d3c2e287f2b0",
+      "lost": 182718,
+      "cross": {
+        "1cam-s1": {
+          "common": 232526,
+          "front_dense": {
+            "median_m": 0.008336305618286133,
+            "p95_m": 0.024420440196990967
+          },
+          "other": {
+            "median_m": 0.008336305618286133,
+            "p95_m": 0.024420440196990967
+          },
+          "rgb_mae": {
+            "front_dense": 1.9955359830728607,
+            "other": 1.9955359830728607
+          }
+        },
+        "1cam-s2": {
+          "common": 58125,
+          "front_dense": {
+            "median_m": 0.008335590362548828,
+            "p95_m": 0.024374008178710938
+          },
+          "other": {
+            "median_m": 0.008336544036865234,
+            "p95_m": 0.02437796592712402
+          },
+          "rgb_mae": {
+            "front_dense": 1.9824802867383513,
+            "other": 1.9826179211469535
+          }
+        }
+      },
+      "motion": {
+        "dt_s": 0.635698481,
+        "metres": 0.2877045477291181,
+        "degrees": 0.3733191646263113,
+        "jump": false
+      },
+      "arms": {
+        "1cam-s1": {
+          "pixels": 307200,
+          "supported": 243660,
+          "measured": 245902,
+          "common": 232526,
+          "unknown_measured": 13376,
+          "foreground_conflict": 1732,
+          "behind_surface": 1435,
+          "revealed": 1798,
+          "revealed_missing": 95,
+          "depth": {
+            "median_m": 0.008336305618286133,
+            "p95_m": 0.024420440196990967
+          },
+          "edge_common": 65,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.18174457550048828,
+            "p95_m": 1.9308492183685302
+          },
+          "rgb_mae": 1.9955359830728607
+        },
+        "1cam-s2": {
+          "pixels": 307200,
+          "supported": 60942,
+          "measured": 245902,
+          "common": 58125,
+          "unknown_measured": 187777,
+          "foreground_conflict": 430,
+          "behind_surface": 366,
+          "revealed": 1798,
+          "revealed_missing": 1374,
+          "depth": {
+            "median_m": 0.008336544036865234,
+            "p95_m": 0.02437796592712402
+          },
+          "edge_common": 18,
+          "edge_ghost_proxy": 1,
+          "edge_depth": {
+            "median_m": 0.3331336975097656,
+            "p95_m": 1.9308519124984742
+          },
+          "rgb_mae": 1.9826179211469535
+        }
+      }
+    }
+  ]
+}

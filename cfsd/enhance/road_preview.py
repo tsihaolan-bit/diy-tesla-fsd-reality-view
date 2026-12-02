@@ -1,12 +1,13 @@
 """Render supported LiDAR returns on a common held-out AV2 road camera grid."""
 
 import argparse
-import numpy as np
-from PIL import Image, ImageDraw
 from pathlib import Path
 
-from .frames import read_json, write_json
+import numpy as np
+from PIL import Image, ImageDraw
+
 from .d_export import digest
+from .frames import read_json, write_json
 
 
 def preview(scores, dest):

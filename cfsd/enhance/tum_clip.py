@@ -91,28 +91,28 @@ def build(output):
             Image.fromarray(color).save(dest / f"{t}.png")
             np.save(dest / f"{t}.npy", dist, allow_pickle=False)
             frames.append(
-                dict(
-                    timestamp_ns=str(t),
-                    depth_timestamp_ns=str(td),
-                    pose_timestamp_ns=str(tp),
-                    rgb_path=f"{t}.png",
-                    depth_path=f"{t}.npy",
-                    depth_unit="m",
-                    frame_id=f"fr1-{t}",
-                    camera_id="kinect",
-                    K=(np.diag([0.25, 0.25, 1]) @ K).tolist(),
-                    image_width=160,
-                    image_height=120,
-                    T_source_world_camera=T.tolist(),
-                )
+                {
+                    "timestamp_ns": str(t),
+                    "depth_timestamp_ns": str(td),
+                    "pose_timestamp_ns": str(tp),
+                    "rgb_path": f"{t}.png",
+                    "depth_path": f"{t}.npy",
+                    "depth_unit": "m",
+                    "frame_id": f"fr1-{t}",
+                    "camera_id": "kinect",
+                    "K": (np.diag([0.25, 0.25, 1]) @ K).tolist(),
+                    "image_width": 160,
+                    "image_height": 120,
+                    "T_source_world_camera": T.tolist(),
+                }
             )
-        manifest = dict(
-            scene_id="TUM-fr1-xyz",
-            snapshot_id="fr1-xyz-stride8",
-            source="real_handheld_indoor",
-            clock_domain="tum_freiburg",
-            frames=frames,
-        )
+        manifest = {
+            "scene_id": "TUM-fr1-xyz",
+            "snapshot_id": "fr1-xyz-stride8",
+            "source": "real_handheld_indoor",
+            "clock_domain": "tum_freiburg",
+            "frames": frames,
+        }
         if label == "evaluation":
             manifest["reconstruction_input"] = False
         write_json(

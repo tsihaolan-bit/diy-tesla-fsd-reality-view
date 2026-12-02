@@ -20,3 +20,4 @@ export PYTHONPATH="$w/D"
 python -m cfsd.enhance.clip_quality "$w/robot/observed/capture.json" "$w/robot/evaluation/reference.json" "$w/robot-quality" --camera-id front
 python -m cfsd.geometry.real_clip "$w/robot/rig" "$w/mapped"
 cmp "$w/mapped/demo/frames.json" "$w/D/reports/DIY-D/round5/robot-frames.json"
+python -m cfsd.enhance.robot_maps "$w/robot" "$w/mapped" "$w/map-quality"

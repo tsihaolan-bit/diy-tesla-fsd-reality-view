@@ -1,0 +1,83 @@
+{
+  "loader": "streetnvs.data.load_sample",
+  "frames": 49,
+  "reference_ids": [
+    "ref0",
+    "ref1"
+  ],
+  "shapes": {
+    "camera_w2cs": [
+      49,
+      4,
+      4
+    ],
+    "camera_Ks": [
+      49,
+      4,
+      4
+    ],
+    "camref_images_w2cs": [
+      2,
+      4,
+      4
+    ],
+    "camref_images_Ks": [
+      2,
+      4,
+      4
+    ]
+  },
+  "known_rays": [
+    {
+      "frame": 0,
+      "uv": [
+        20,
+        27
+      ],
+      "colliding_points": 15,
+      "near_m": 7.59700025177001,
+      "far_m": 8.663999687194814,
+      "saved_m": 7.5970001220703125,
+      "visible_pixels": 1819
+    },
+    {
+      "frame": 24,
+      "uv": [
+        45,
+        26
+      ],
+      "colliding_points": 16,
+      "near_m": 4.246999870300283,
+      "far_m": 10.111000190734853,
+      "saved_m": 4.246999740600586,
+      "visible_pixels": 1825
+    },
+    {
+      "frame": 48,
+      "uv": [
+        43,
+        27
+      ],
+      "colliding_points": 19,
+      "near_m": 3.9226666793823144,
+      "far_m": 8.663999687194814,
+      "saved_m": 3.9226667881011963,
+      "visible_pixels": 1813
+    }
+  ],
+  "target_video": false,
+  "depth_and_support_frames_verified": 49,
+  "cutoff_ns": "1800000003907000123",
+  "input_hashes": {
+    "anchor.png": "b7c5adc24595afc00547b67ee720eac40ccfe6c8d14e811b8e45aa0b8504a3a1",
+    "camera_data.json": "075aa6f73d8b68311ffe07f03b34c79bee6e0ef9097f657cb051f17664374b1b",
+    "cond_depth.mp4": "8b887b5a788d1f097f17651bf32bc690060c99f33227015d73e905d832bc8957",
+    "cond_mask.mp4": "8d534c3a33960263384855298fe37befab06c4a1650673af07c6dc9f363b7aaa",
+    "cond_rgb.mp4": "4194be4005d4ce95ae380464f715c780a7cbc0bb58cc1a026a0d1d8d3830ee9e",
+    "condition.json": "2a9060350d281497a071a4831fd4e5fe466112a2966cf67dba1f43065cae9dcd",
+    "metadata_cond.csv": "7eedc052bc07444ae8a58ae64e8561ea38c66428ea8b834289e0b6130fe9c6ff",
+    "metric.npz": "a63f1ec54824e1db15e946710be828da3706967014c1b2c0d26bbba9d887d5ef",
+    "ref0.mp4": "9cf97a2f9f4005dedbf463bc6e853392966afa54ea215c590de977f17289e9ab",
+    "ref1.mp4": "2c253970f417f860e1d6dc4a6e30b8bdbf8887bb7ace4bfcc966c88f195209e5"
+  }
+}

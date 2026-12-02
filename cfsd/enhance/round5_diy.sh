@@ -16,4 +16,4 @@ get 3c2353bb67bbac948759522b62a7aa6044884ce1 "$w/B" cfsd/sensors rv
 python -m cfsd.enhance.tum_clip "$w/tum"
 PYTHONPATH="$w/D" python -m cfsd.enhance.clip_quality "$w/tum/mapping/capture.json" "$w/tum/evaluation/reference.json" "$w/tum-quality" --camera-id kinect
 PYTHONPATH="$w/B" python -m cfsd.sensors.round4_capture --resolution 64x40 --layout front-side --profile full --output "$w/rig" --evaluation "$w/eval"
-PYTHONPATH="$w/D" python -m cfsd.enhance.clip_quality "$w/rig/capture.json" "$w/eval/reference.json" "$w/rig-quality" --camera-id front --side left
+PYTHONPATH="$w/D" python -m cfsd.enhance.clip_quality "$w/rig/capture.json" "$w/eval/reference.json" "$w/rig-quality" --camera-id front --side left --count 300

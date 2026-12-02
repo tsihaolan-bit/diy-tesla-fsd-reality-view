@@ -2,8 +2,8 @@
 
 import argparse
 import csv
-from pathlib import Path
 from fractions import Fraction
+from pathlib import Path
 
 import av
 import numpy as np
@@ -59,19 +59,19 @@ def episode(root, pairs, output, fps, scale):
         )
     write_json(
         output / "metadata.json",
-        dict(
-            info=dict(name="diy", storage="videos"),
-            cameras=["cam0", "cam1"],
-            num_frames=n,
-            framerate=fps,
-            rgb=dict(extension="mp4"),
-            extrinsics=dict(transform="cam2world"),
-            specific=dict(
-                roles=dict(input="cam1", target="cam0"),
-                resolution_per_camera=resolutions,
-                scale_factor=scale,
-            ),
-        ),
+        {
+            "info": {"name": "diy", "storage": "videos"},
+            "cameras": ["cam0", "cam1"],
+            "num_frames": n,
+            "framerate": fps,
+            "rgb": {"extension": "mp4"},
+            "extrinsics": {"transform": "cam2world"},
+            "specific": {
+                "roles": {"input": "cam1", "target": "cam0"},
+                "resolution_per_camera": resolutions,
+                "scale_factor": scale,
+            },
+        },
     )
 
 
@@ -118,25 +118,25 @@ def condition(root, pairs, output, fps):
     video(output / "depth.mp4", colored(), fps)
     write_json(
         output / "depth_normalization.json",
-        dict(depth_min=lo, depth_max=hi, scale=hi - lo, offset=lo),
+        {"depth_min": lo, "depth_max": hi, "scale": hi - lo, "offset": lo},
     )
     poses = {}
     for key, rows in (("target", targets), ("source", src)):
         if any(not np.allclose(r["K"], rows[0]["K"]) for r in rows):
             raise ValueError("StreetNVS loader expects constant intrinsics per camera")
-        poses[key] = dict(
-            c2w_per_frame=[r["T_source_world_camera"] for r in rows],
-            intrinsics=rows[0]["K"],
-            image_width=rows[0]["image_width"],
-            image_height=rows[0]["image_height"],
-        )
+        poses[key] = {
+            "c2w_per_frame": [r["T_source_world_camera"] for r in rows],
+            "intrinsics": rows[0]["K"],
+            "image_width": rows[0]["image_width"],
+            "image_height": rows[0]["image_height"],
+        }
     write_json(output / "camera_data.json", {"0": poses})
-    shared = dict(
-        scene_id="0",
-        start_frame=0,
-        end_frame=len(src),
-        prompt="A view from the recorded camera",
-    )
+    shared = {
+        "scene_id": "0",
+        "start_frame": 0,
+        "end_frame": len(src),
+        "prompt": "A view from the recorded camera",
+    }
     rows = [
         dict(
             shared,
@@ -173,25 +173,25 @@ def build(capture, reference, output, method, camera, scale):
     # Lock source and target cameras without reading a single held-out RGB/depth asset.
     write_json(
         output / "window.json",
-        dict(
-            method=method,
-            scene=read_json(capture)["scene_id"],
-            capture_sha=digest(capture),
-            reference_sha=digest(reference),
-            fps_for_container_only=fps,
-            frames=[
-                dict(
-                    source=s["frame_id"],
-                    source_ns=s["timestamp_ns"],
-                    source_rgb_sha=digest(asset(capture.parent, s["rgb_path"])),
-                    target=t["frame_id"],
-                    target_ns=t["timestamp_ns"],
-                    target_K=t["K"],
-                    target_c2w=t["T_source_world_camera"],
-                )
+        {
+            "method": method,
+            "scene": read_json(capture)["scene_id"],
+            "capture_sha": digest(capture),
+            "reference_sha": digest(reference),
+            "fps_for_container_only": fps,
+            "frames": [
+                {
+                    "source": s["frame_id"],
+                    "source_ns": s["timestamp_ns"],
+                    "source_rgb_sha": digest(asset(capture.parent, s["rgb_path"])),
+                    "target": t["frame_id"],
+                    "target_ns": t["timestamp_ns"],
+                    "target_K": t["K"],
+                    "target_c2w": t["T_source_world_camera"],
+                }
                 for s, t in rows
             ],
-        ),
+        },
     )
 
 

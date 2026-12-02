@@ -28,15 +28,15 @@ def gate(source, output, report):
         support = f["support"]
         np.testing.assert_array_equal(support, f["depth_m"] > 0)
     expected = np.uint8(~support) * 255
-    opts = dict(
-        scene=row["scene_id"],
-        camera=row["camera_id"],
-        refs=[r["loader_id"] for r in meta["references"]],
-        start=int(row["start_frame"]),
-        num_frames=len(expected),
-        width=expected.shape[2],
-        height=expected.shape[1],
-    )
+    opts = {
+        "scene": row["scene_id"],
+        "camera": row["camera_id"],
+        "refs": [r["loader_id"] for r in meta["references"]],
+        "start": int(row["start_frame"]),
+        "num_frames": len(expected),
+        "width": expected.shape[2],
+        "height": expected.shape[1],
+    }
 
     def decoded(root):
         sample, _ = load_sample(root, **opts)
@@ -68,16 +68,16 @@ def gate(source, output, report):
     )
     write_json(
         report,
-        dict(
-            frames=len(expected),
-            pixels=expected.size,
-            official_input_mismatches=mismatches,
-            corrected_mismatches=0,
-            source_mask_sha256=before_hash,
-            private_mask_sha256=digest(output / row["cond_video_mask"]),
-            metric_sha256=digest(source / "metric.npz"),
-            official_loader="streetnvs.data.load_sample",
-        ),
+        {
+            "frames": len(expected),
+            "pixels": expected.size,
+            "official_input_mismatches": mismatches,
+            "corrected_mismatches": 0,
+            "source_mask_sha256": before_hash,
+            "private_mask_sha256": digest(output / row["cond_video_mask"]),
+            "metric_sha256": digest(source / "metric.npz"),
+            "official_loader": "streetnvs.data.load_sample",
+        },
     )
 
 

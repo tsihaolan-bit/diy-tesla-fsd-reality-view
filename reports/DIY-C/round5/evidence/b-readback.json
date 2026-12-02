@@ -1,0 +1,35 @@
+{
+  "common_manifest_sha256": "d265a8bfdf297334603f5b9d19229b2b3d65934ec4c817a2b616bc935f06669f",
+  "torch": "2.9.1+cpu",
+  "streetnvs": {
+    "frames": 49,
+    "size": [
+      832,
+      480
+    ],
+    "references": 1,
+    "native_lidar": false,
+    "support_pixels_min": 13128,
+    "support_pixels_max": 15396,
+    "unknown_pixels_preserved": true,
+    "loader_sha256": "864d88c552a6f61e713e71d77aa9a2ba59b5b130ab10680f4d2d56e2540ebe60"
+  },
+  "anyview": {
+    "frames": 41,
+    "native_size": [
+      640,
+      480
+    ],
+    "preprocessed_shape": [
+      3,
+      41,
+      432,
+      576
+    ],
+    "device": "cpu",
+    "native_lidar": false,
+    "target_rgb_present": false,
+    "loader_sha256": "10eae95f5ee673712012018867a179dce44d7e70ebb22d135706c519005bdce7",
+    "reader_sha256": "571d062bcef598c03cda8820d693e482114be6f9951620ec92d07194535c6b76"
+  }
+}

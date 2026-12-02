@@ -1,6 +1,7 @@
 """Causal DIY replay and RGB-D holdout comparison on fixed per-camera exposure ledgers."""
 
 import argparse
+import itertools
 from pathlib import Path
 from time import perf_counter
 
@@ -16,6 +17,7 @@ def paired(capture, reference, camera, count=49):
     a, b = read_json(capture), read_json(reference)
     if (
         capture.parent.resolve() == reference.parent.resolve()
+        or b.get("reconstruction_input") is True
         or (
             b.get("reconstruction_input") is not False
             and b.get("purpose") != "evaluation_only"
@@ -31,7 +33,7 @@ def paired(capture, reference, camera, count=49):
         raise ValueError("target exposure also present in mapping")
     for rows in (src, targets):
         times = [int(r["timestamp_ns"]) for r in rows]
-        if not times or any(x >= y for x, y in zip(times, times[1:])):
+        if not times or any(x >= y for x, y in itertools.pairwise(times)):
             raise ValueError("missing or unordered exposures")
     pairs = []
     for t in targets:
@@ -39,7 +41,7 @@ def paired(capture, reference, camera, count=49):
             r
             for r in src
             if max(int(r[k]) for k in ("timestamp_ns", "depth_timestamp_ns"))
-            <= int(t["timestamp_ns"])
+            <= min(int(t[k]) for k in ("timestamp_ns", "depth_timestamp_ns"))
         ]
         if eligible and (
             not pairs or eligible[-1]["frame_id"] != pairs[-1][0]["frame_id"]
@@ -84,12 +86,12 @@ def world(row, z, step):
 def camera(row):
     from cfsd.geometry.inputs import K_edge, pose
 
-    return dict(
-        image_width=row["image_width"],
-        image_height=row["image_height"],
-        K=K_edge(row["K"], "integer"),
-        T_world_camera=pose(row["T_source_world_camera"]),
-    )
+    return {
+        "image_width": row["image_width"],
+        "image_height": row["image_height"],
+        "K": K_edge(row["K"], "integer"),
+        "T_world_camera": pose(row["T_source_world_camera"]),
+    }
 
 
 def render(sources, target, step):
@@ -128,23 +130,29 @@ def summary(pred, color, rgb, z, disclose):
     common = valid & supported
     diff = pred - z
     edge = boundary(valid.astype("uint8"), z) & common
-    return dict(
-        pixels=z.size,
-        supported=int(supported.sum()),
-        measured=int(valid.sum()),
-        common=int(common.sum()),
-        unknown_measured=int((valid & ~supported).sum()),
-        foreground_conflict=int((common & (diff < -0.05)).sum()),
-        behind_surface=int((common & (diff > 0.05)).sum()),
-        revealed=int(disclose.sum()),
-        revealed_missing=int((disclose & ~supported).sum()),
-        depth=quantiles(abs(diff[common])),
-        edge_common=int(edge.sum()),
-        edge_depth=quantiles(abs(diff[edge])),
-        rgb_mae=float(np.abs(color[common].astype(float) - rgb[common]).mean())
+    return {
+        "pixels": z.size,
+        "supported": int(supported.sum()),
+        "measured": int(valid.sum()),
+        "common": int(common.sum()),
+        "unknown_measured": int((valid & ~supported).sum()),
+        "foreground_conflict": int((common & (diff < -0.05)).sum()),
+        "behind_surface": int((common & (diff > 0.05)).sum()),
+        "revealed": int(disclose.sum()),
+        "revealed_missing": int((disclose & ~supported).sum()),
+        "depth": quantiles(abs(diff[common])),
+        "edge_common": int(edge.sum()),
+        "edge_ghost_proxy": int(
+            (
+                (abs(diff[edge]) > 0.05)
+                & (np.abs(color[edge].astype(float) - rgb[edge]).mean(axis=1) > 18)
+            ).sum()
+        ),
+        "edge_depth": quantiles(abs(diff[edge])),
+        "rgb_mae": float(np.abs(color[common].astype(float) - rgb[common]).mean())
         if common.any()
         else None,
-    )
+    }
 
 
 def run(capture, reference, output, camera_id, side=None, count=49):
@@ -153,7 +161,7 @@ def run(capture, reference, output, camera_id, side=None, count=49):
     side_rows = [r for r in read_json(capture)["frames"] if r["camera_id"] == side]
     if side and not side_rows:
         raise ValueError(f"missing side camera {side}")
-    frames, panels, costs = [], [], []
+    frames, panels, costs, predictions = [], [], [], []
     previous = None
     for s, t in pairs:
         sources = [(s, *pixels(capture.parent, s))]
@@ -162,7 +170,7 @@ def run(capture, reference, output, camera_id, side=None, count=49):
                 r
                 for r in side_rows
                 if max(int(r[k]) for k in ("timestamp_ns", "depth_timestamp_ns"))
-                <= int(t["timestamp_ns"])
+                <= min(int(t[k]) for k in ("timestamp_ns", "depth_timestamp_ns"))
             ]
             if not eligible:
                 raise ValueError("no side observation before target")
@@ -174,6 +182,7 @@ def run(capture, reference, output, camera_id, side=None, count=49):
                 begin = perf_counter()
                 rasters[arm] = render(sources[:layout], t, step)
                 timings[arm] = perf_counter() - begin
+        predictions.append(Image.fromarray(rasters["1cam-s1"][1]))
         # Only the evaluator reads target pixels.
         rgb, z = pixels(reference.parent, t)
         dis = revealed(t, z, s, sources[0][2])
@@ -186,11 +195,11 @@ def run(capture, reference, output, camera_id, side=None, count=49):
         cross = {}
         for name, (other, color) in rasters.items():
             shared = (dense > 0) & (other > 0) & (z > 0)
-            cross[name] = dict(
-                common=int(shared.sum()),
-                front_dense=quantiles(abs(dense[shared] - z[shared])),
-                other=quantiles(abs(other[shared] - z[shared])),
-                rgb_mae={
+            cross[name] = {
+                "common": int(shared.sum()),
+                "front_dense": quantiles(abs(dense[shared] - z[shared])),
+                "other": quantiles(abs(other[shared] - z[shared])),
+                "rgb_mae": {
                     a: float(abs(c[shared].astype(float) - rgb[shared]).mean())
                     if shared.any()
                     else None
@@ -199,7 +208,7 @@ def run(capture, reference, output, camera_id, side=None, count=49):
                         ("other", color),
                     )
                 },
-            )
+            }
         T = np.array(t["T_source_world_camera"])
         change = {}
         if previous:
@@ -213,40 +222,40 @@ def run(capture, reference, output, camera_id, side=None, count=49):
                 )
             )
             dt = (int(t["timestamp_ns"]) - ts) * 1e-9
-            change = dict(
-                dt_s=dt,
-                metres=displacement,
-                degrees=rotation,
-                jump=displacement / dt > 10 or rotation / dt > 180,
-            )
+            change = {
+                "dt_s": dt,
+                "metres": displacement,
+                "degrees": rotation,
+                "jump": displacement / dt > 10 or rotation / dt > 180,
+            }
         previous = T, int(t["timestamp_ns"])
         frames.append(
-            dict(
-                target=t["frame_id"],
-                time=t["timestamp_ns"],
-                source=[r["frame_id"] for r, _, _ in sources],
-                source_times=[r["timestamp_ns"] for r, _, _ in sources],
-                cutoff_ns=str(
+            {
+                "target": t["frame_id"],
+                "time": t["timestamp_ns"],
+                "source": [r["frame_id"] for r, _, _ in sources],
+                "source_times": [r["timestamp_ns"] for r, _, _ in sources],
+                "cutoff_ns": str(
                     max(
                         max(int(r[k]) for k in ("timestamp_ns", "depth_timestamp_ns"))
                         for r, _, _ in sources
                     )
                 ),
-                target_rgb=digest(asset(reference.parent, t["rgb_path"])),
-                target_depth=digest(asset(reference.parent, t["depth_path"])),
-                source_rgb=[
+                "target_rgb": digest(asset(reference.parent, t["rgb_path"])),
+                "target_depth": digest(asset(reference.parent, t["depth_path"])),
+                "source_rgb": [
                     digest(asset(capture.parent, r["rgb_path"])) for r, _, _ in sources
                 ],
-                source_depth=[
+                "source_depth": [
                     digest(asset(capture.parent, r["depth_path"]))
                     for r, _, _ in sources
                 ],
-                lost_sha256=digest(output / (t["frame_id"] + "-lost.png")),
-                lost=int(lost.sum()),
-                cross=cross,
-                motion=change,
-                arms=arms,
-            )
+                "lost_sha256": digest(output / (t["frame_id"] + "-lost.png")),
+                "lost": int(lost.sum()),
+                "cross": cross,
+                "motion": change,
+                "arms": arms,
+            }
         )
         costs.append(timings)
         panel = Image.new("RGB", (480, 145))
@@ -262,6 +271,18 @@ def run(capture, reference, output, camera_id, side=None, count=49):
             panel.paste(thumb, (160 * i, 25))
             ImageDraw.Draw(panel).text((160 * i + 2, 5), title, fill="white")
         panels.append(panel)
+    durations = [
+        max(10, round((int(b["time"]) - int(a["time"])) / 1e6))
+        for a, b in itertools.pairwise(frames)
+    ]
+    durations.append(durations[-1] if durations else 100)
+    predictions[0].save(
+        output / "diy.gif",
+        save_all=True,
+        append_images=predictions[1:],
+        duration=durations,
+        loop=0,
+    )
     panels[0].save(
         output / "replay.gif",
         save_all=True,
@@ -271,7 +292,12 @@ def run(capture, reference, output, camera_id, side=None, count=49):
     )
     write_json(
         output / "quality.json",
-        dict(mapping=digest(capture), evaluation=digest(reference), frames=frames),
+        {
+            "mapping": digest(capture),
+            "evaluation": digest(reference),
+            "diy_sha256": digest(output / "diy.gif"),
+            "frames": frames,
+        },
     )
     write_json(output / "timings.json", costs)
 

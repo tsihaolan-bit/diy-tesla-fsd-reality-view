@@ -62,7 +62,7 @@ def anyview(repo, data, src, rows):
     for view, role in ((0, "target"), (1, "source")):
         native = target_hw if view == 0 else images.shape[1:3]
         hw = infer.snap_shape(*native)
-        sizes[role] = dict(native=list(native), render=list(hw))
+        sizes[role] = {"native": list(native), "render": list(hw)}
         K = scale_intrinsics(cams["intrinsics"][view], native, hw)
         Kref = (
             np.diag([hw[1] / native[1], hw[0] / native[0], 1.0])
@@ -113,16 +113,16 @@ def anyview(repo, data, src, rows):
         rejected = str(exc).replace(str(data), "<episode>")
     else:
         raise ValueError("invalid clip length accepted")
-    return dict(
-        entry="scripts.infer.load_episode + reanchor_world2cam + anyview.cameras.plucker_video",
-        source_decode_lossless=True,
-        scale=scale,
-        sizes=sizes,
-        rays_bf16_sha256=hashes,
-        max_witness_error=max(errors),
-        witnesses=len(errors),
-        invalid_length_error=rejected,
-    )
+    return {
+        "entry": "scripts.infer.load_episode + reanchor_world2cam + anyview.cameras.plucker_video",
+        "source_decode_lossless": True,
+        "scale": scale,
+        "sizes": sizes,
+        "rays_bf16_sha256": hashes,
+        "max_witness_error": max(errors),
+        "witnesses": len(errors),
+        "invalid_length_error": rejected,
+    }
 
 
 def street(data, rows):
@@ -169,26 +169,27 @@ def street(data, rows):
         rejected = str(exc)
     else:
         raise ValueError("illegal Street window accepted")
-    return dict(
-        entry="streetnvs.data.load_sample",
-        frames=len(rows),
-        render_wh=[832, 480],
-        reference_count=1,
-        target_rgb_absent=True,
-        translation_scale=0.1,
-        normalized_K_checked=True,
-        invalid_length_error=rejected,
-        condition_hashes={
+    return {
+        "entry": "streetnvs.data.load_sample",
+        "frames": len(rows),
+        "render_wh": [832, 480],
+        "reference_count": 1,
+        "target_rgb_absent": True,
+        "translation_scale": 0.1,
+        "normalized_K_checked": True,
+        "invalid_length_error": rejected,
+        "condition_hashes": {
             f.name: digest(f) for f in sorted(data.iterdir()) if f.is_file()
         },
-    )
+    }
 
 
 def check(method, repo, inputs, capture, diy, report):
     import sys
-    import torch
+
     import av
     import imageio
+    import torch
 
     # Repo is supplied by the caller and pinned before importing either implementation.
     repo = repo.resolve()
@@ -213,6 +214,17 @@ def check(method, repo, inputs, capture, diy, report):
         if digest(src[r["source"]]["path"]) != r["source_rgb_sha"]:
             raise ValueError("source pixel hash mismatch")
     baseline = digest(diy)
+    baseline_index = read_json(diy.parent / "quality.json")
+    if (
+        baseline_index["diy_sha256"] != baseline
+        or baseline_index["mapping"] != lock["capture_sha"]
+        or baseline_index["evaluation"] != lock["reference_sha"]
+    ):
+        raise ValueError("fallback must be the geometry-only GIF for this exact split")
+    if [f["target"] for f in baseline_index["frames"][: len(rows)]] != [
+        r["target"] for r in rows
+    ]:
+        raise ValueError("baseline and model targets differ")
     result = (
         anyview(repo, inputs / "episode", src, rows)
         if method == "anyview"
@@ -221,6 +233,14 @@ def check(method, repo, inputs, capture, diy, report):
     missing = [p for p in WEIGHTS[method] if not (repo / p).is_file()]
     if digest(diy) != baseline:
         raise ValueError("DIY fallback changed during CPU interface check")
+    from shutil import copyfile
+
+    active = report.with_suffix(".diy.gif")
+    if active.exists():
+        raise ValueError("use a fresh fallback location")
+    copyfile(diy, active)
+    if digest(active) != baseline:
+        raise ValueError("fallback copy changed")
     result.update(
         upstream=PINS[method],
         method=method,
@@ -228,13 +248,16 @@ def check(method, repo, inputs, capture, diy, report):
         window_sha256=digest(inputs / "window.json"),
         weights_missing=missing,
         selection="DIY",
+        selection_reason="missing_weights" if missing else "cpu_interface_only",
         active_output_sha256=baseline,
         generated_layers=[],
         model_quality=None,
         model_inference_seconds=None,
-        cpu_versions=dict(
-            torch=torch.__version__, av=av.__version__, imageio=imageio.__version__
-        ),
+        cpu_versions={
+            "torch": torch.__version__,
+            "av": av.__version__,
+            "imageio": imageio.__version__,
+        },
     )
     write_json(report, result)
 
