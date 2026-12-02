@@ -266,19 +266,34 @@ def execute(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--private", type=Path, required=True, help="F's f-private directory")
-    parser.add_argument("--open", action="store_true", help="Serve and open the completed Viewer")
+    parser.add_argument(
+        "--private", type=Path, required=True, help="F's f-private directory"
+    )
+    parser.add_argument(
+        "--open", action="store_true", help="Serve and open the completed Viewer"
+    )
+    parser.add_argument(
+        "--repair-only",
+        action="store_true",
+        help="Repair F's existing scene without starting or repeating training",
+    )
     flags = parser.parse_args()
-    output = execute(flags)
-    print(f'python -m http.server 8799 --bind 127.0.0.1 --directory "{output / "site"}"')
-    print("http://127.0.0.1:8799/viewer3d.html?d=trained&t=2&view=side&play=0&dpr=1")
+    if not flags.repair_only:
+        execute(flags)
+    from repair_scene import repair
+
+    output = repair(flags.private)
+    print(
+        f'python -m http.server 8799 --bind 127.0.0.1 --directory "{output / "site"}"'
+    )
+    print("http://127.0.0.1:8799/viewer3d.html?d=trained&t=2.5&view=side&play=0&dpr=1")
     if flags.open:
         from functools import partial
         from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
         handler = partial(SimpleHTTPRequestHandler, directory=str(output / "site"))
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
-            url = f"http://127.0.0.1:{server.server_port}/viewer3d.html?d=trained&t=2&view=side&play=0&dpr=1"
+            url = f"http://127.0.0.1:{server.server_port}/viewer3d.html?d=trained&t=2.5&view=side&play=0&dpr=1"
             print(url, flush=True)
             webbrowser.open(url)
             server.serve_forever()

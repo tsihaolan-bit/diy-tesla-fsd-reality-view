@@ -1,3 +1,7 @@
+# Agent D · v7.9 追加 · 修复当前 KITTI 成片
+
+已交 F 可直接运行的同机位分层检查与地图修复入口。51 组 CPU 导出回归已跑通，正式 SPZ 分层验收和修复后实机视频待 F 归档。[下载 ZIP](film-fix/KITTI-film-fix.zip) · [命令、实际数字及阻塞](film-fix/RESULT.md)
+
 # Agent D · v7.9 · 训练 F 的 KITTI 0009 地图
 
 **D 的 CPU 适配已交，当前真实地图训练 0 步。** F 在 Windows 5070 Ti 上可用一条命令完成训练、断点接续、导出和打开 Viewer。入口固定到 F 的 51 组场景，成功后写入独立目录 `f-private/kitti-v79/site/trained/`，实测步数和哈希在 `site/result.json`。[训练命令和下载](kitti51/HANDOFF.md) · [播放现有的训练前实机视频](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@90ef890427d2366f98d8a5b47bcc12a159f2c985/reports/DIY-F/round7/media/KITTI-0009-SRQ.mp4)
