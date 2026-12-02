@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-from .round7_rig import ROOT, SEEDS, digest, put
+from .round7_rig import ROOT, SEEDS, CLEAN_SEEDS, digest, put
 
 
 def train(package, output):
@@ -21,10 +21,17 @@ def train(package, output):
 
     receipt = json.loads((package / "input.json").read_text())
     budget = receipt["budget"]
-    if budget not in SEEDS or receipt["seed_arrays_sha256"] != SEEDS[budget]:
+    clean = receipt.get("vehicle_policy") == "measured_current_v1"
+    seeds = CLEAN_SEEDS if clean else SEEDS
+    if budget not in seeds or receipt["seed_arrays_sha256"] != seeds[budget]:
         raise ValueError("unknown point initializer")
     tier = {48000: "fixed", 120000: "high"}[budget]
-    frozen = json.loads((ROOT / f"reports/DIY-D/round7/input-{tier}.json").read_text())
+    report = ROOT / "reports/DIY-D/round7"
+    if clean:
+        report = report / "side"
+    frozen = json.loads((report / f"input-{tier}.json").read_text())
+    if receipt.get("loss_exclusions") != frozen.get("loss_exclusions"):
+        raise ValueError("changed reviewed training regions")
     for key in (
         "observed_index_sha256",
         "seed_arrays_sha256",
@@ -96,7 +103,29 @@ def train(package, output):
     try:
         path = str(ROOT / "tools/train_gs.py")
         sys.argv = [path, *args]
-        runpy.run_path(path, run_name="__main__")
+        if clean:
+            from tools import train_gs
+            from .vehicle_track import mask_loss
+            from unittest.mock import patch
+
+            boxes = receipt["loss_exclusions"]
+            original = train_gs.Seg
+
+            class ReviewedSeg(original):
+                def __init__(self):
+                    super().__init__()
+                    self.ids = iter(row["id"] for row in receipt["frames"])
+
+                def __call__(self, image):
+                    return mask_loss(
+                        super().__call__(image), boxes.get(next(self.ids)), (1242, 375)
+                    )
+
+            # Original plain trainer visits one CAM02 image per rig row, once, in order.
+            with patch.object(train_gs, "Seg", ReviewedSeg):
+                train_gs.main()
+        else:
+            runpy.run_path(path, run_name="__main__")
         torch.cuda.synchronize()
     finally:
         put(

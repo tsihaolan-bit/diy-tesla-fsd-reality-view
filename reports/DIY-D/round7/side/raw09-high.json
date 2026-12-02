@@ -1,0 +1,137 @@
+{
+  "scene": "09",
+  "dist_threshold_m": 0.18,
+  "history_min_separation_m": 5,
+  "source_coordinate": "local FLU metres",
+  "snapshots": [
+    {
+      "snapshot": "s00000",
+      "source": "kitti-0009-0000",
+      "rgb_sha256": "ee6ada303712a67d6dc97b9b65dc157316127dbe1bc6527adfdad29d12b9a069",
+      "observation_cutoff_ns": "1317042504969505176",
+      "original_spz_sha256": "73b6f2439e35bd2373cc0e7a7235ef907b2340fdd2ebb7fdb7a110754745bb26",
+      "fixed_static_sha256": "73b6f2439e35bd2373cc0e7a7235ef907b2340fdd2ebb7fdb7a110754745bb26",
+      "current_spz_sha256": "92db3d8675469c7796cec0a851d416840f4031819b6b48c99f4575574cf2d35e",
+      "before_points": 6590,
+      "after_static_points": 6590,
+      "current_layer_points": 0,
+      "current_roi_returns": 0,
+      "current_roi_matches": [
+        0,
+        0,
+        0
+      ],
+      "old_roi_returns": 0,
+      "old_roi_matches": [
+        0,
+        0,
+        0
+      ],
+      "bg_returns": 16818,
+      "bg_matches": [
+        15890,
+        15890
+      ],
+      "current_median_xyz": null,
+      "side_supported_pixels": [
+        2952,
+        2952
+      ],
+      "before_bytes": 54332,
+      "after_static_bytes": 54332,
+      "object_bytes": 30
+    },
+    {
+      "snapshot": "s00020",
+      "source": "kitti-0009-0025",
+      "rgb_sha256": "0a74c970339d501a08b04c7be07327bfd07c91ad8e0d386839004037a18a22c6",
+      "observation_cutoff_ns": "1317042507559577286",
+      "original_spz_sha256": "600574eb5bf92353f5ba3664f2ed27270fc75b8ccb3f11b80a28fefea1ed3f72",
+      "fixed_static_sha256": "600574eb5bf92353f5ba3664f2ed27270fc75b8ccb3f11b80a28fefea1ed3f72",
+      "current_spz_sha256": "92db3d8675469c7796cec0a851d416840f4031819b6b48c99f4575574cf2d35e",
+      "before_points": 108841,
+      "after_static_points": 108841,
+      "current_layer_points": 0,
+      "current_roi_returns": 0,
+      "current_roi_matches": [
+        0,
+        0,
+        0
+      ],
+      "old_roi_returns": 0,
+      "old_roi_matches": [
+        0,
+        0,
+        0
+      ],
+      "bg_returns": 19495,
+      "bg_matches": [
+        18802,
+        18802
+      ],
+      "current_median_xyz": null,
+      "side_supported_pixels": [
+        12959,
+        12959
+      ],
+      "before_bytes": 871382,
+      "after_static_bytes": 871382,
+      "object_bytes": 30
+    },
+    {
+      "snapshot": "s00040",
+      "source": "kitti-0009-0050",
+      "rgb_sha256": "ab699a3aa5d9d03b10af9dc3c4df4737a8488ef04c3ff01a57a4533a9607f75e",
+      "observation_cutoff_ns": "1317042510149705771",
+      "original_spz_sha256": "9f408d6a482e2beb9f006a237462c761739efcdfaea5365d5e11a2c5985454f3",
+      "fixed_static_sha256": "721a584a02d1b08286256b52288257b7b1b4a539b3eb32ab335817898c3b69b4",
+      "current_spz_sha256": "f16d6be47bf1b85fbbd8f2c98932caedaaa5c58edb10da0096c7f9847be3461a",
+      "before_points": 120000,
+      "after_static_points": 120000,
+      "current_layer_points": 62,
+      "current_roi_returns": 155,
+      "current_roi_matches": [
+        67,
+        0,
+        139
+      ],
+      "old_roi_returns": 121,
+      "old_roi_matches": [
+        0,
+        0,
+        0
+      ],
+      "bg_returns": 17581,
+      "bg_matches": [
+        13354,
+        13354
+      ],
+      "current_median_xyz": [
+        81.0288654611462,
+        1.9281249730541092,
+        -0.43281034830592213
+      ],
+      "side_supported_pixels": [
+        7676,
+        7693
+      ],
+      "before_bytes": 966758,
+      "after_static_bytes": 966635,
+      "object_bytes": 683
+    }
+  ],
+  "timing": {
+    "before": {
+      "batches": 41,
+      "fusion_ms": 1241.3242840011662,
+      "decode_backproject_ms": 1279.0227899986348,
+      "snapshot_ms": 539.689436001936
+    },
+    "after": {
+      "batches": 41,
+      "fusion_ms": 1595.198706994779,
+      "decode_backproject_ms": 1210.2834929955861,
+      "snapshot_ms": 583.2335280010739
+    }
+  }
+}

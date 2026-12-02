@@ -18,6 +18,10 @@ SEEDS = {
     48000: "104b9c90b1e26f6777a0ba663c830152975e4cde15ef6b1c36fbe58bc357a45a",
     120000: "ac53fcff8e7bc85b007e2d601793c07c9c01cd7cbf6383e69391e49c93fbd2af",
 }
+CLEAN_SEEDS = {
+    48000: SEEDS[48000],
+    120000: "a1317ddfed5dc7df39c04a711976ed1e5491d36791830070c3ba50d748e23cba",
+}
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -36,7 +40,7 @@ def checked(root, index, name):
     return path
 
 
-def prepare(observed, snapshot, out):
+def prepare(observed, snapshot, out, current_vehicle=False):
     index_path = observed / "SHA256SUMS"
     if digest(index_path) != OBSERVED:
         raise ValueError("expected B round 6 KITTI 0009 observed-only index")
@@ -55,7 +59,7 @@ def prepare(observed, snapshot, out):
     seed_hash = hashlib.sha256(
         b"".join(v.tobytes() for v in arrays.values())
     ).hexdigest()
-    if seed_hash != SEEDS.get(points):
+    if seed_hash != (CLEAN_SEEDS if current_vehicle else SEEDS).get(points):
         raise ValueError("R6 map initializer differs from fixed point budget")
     out.mkdir(parents=True, exist_ok=False)
     rig, bundle = out / "rig", out / "bundle"
@@ -168,6 +172,16 @@ def prepare(observed, snapshot, out):
         max_z_error_m=max_depth,
         frames=source_rows,
     )
+    if current_vehicle:
+        from .vehicle_track import RAW09
+
+        source = json.loads((snapshot / "source.json").read_text())
+        if not source["snapshot_id"].endswith("-current-vehicle@1317042510149705771"):
+            raise ValueError("expected the vehicle-separated final snapshot")
+        receipt["loss_exclusions"] = {
+            f"kitti-0009-{i:04d}": list(box) for i, box in RAW09.items()
+        }
+        receipt["vehicle_policy"] = "measured_current_v1"
     put(out / "input.json", receipt)
 
 
@@ -175,4 +189,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("observed", "snapshot", "out"):
         p.add_argument(key, type=Path)
+    p.add_argument("--current-vehicle", action="store_true")
     prepare(**vars(p.parse_args()))

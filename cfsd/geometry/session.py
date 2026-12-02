@@ -158,6 +158,24 @@ def measurements(packet, src, limits):
         with Image.open(resource(src, f["rgb_path"])) as picture:
             c = np.asarray(picture.convert("RGB"))[v, u]
         m = np.zeros(len(x), dtype=bool)
+        if header.get("vehicle_layers") == "measured_current_v1" and data.get(
+            "vehicle_mask"
+        ):
+            spec = data["vehicle_mask"]
+            check(ns(spec["timestamp_ns"]) == stamp, "vehicle mask exposure mismatch")
+            mp = resource(src, spec["path"])
+            check(
+                mp.suffix.lower() == ".png" and digest(mp) == spec["sha256"],
+                "vehicle mask checksum mismatch",
+            )
+            with Image.open(mp) as im:
+                check(
+                    im.size == (f["image_width"], f["image_height"]) and im.mode == "L",
+                    "vehicle mask must be single-channel and aligned",
+                )
+                labels = np.asarray(im)
+            check(np.isin(labels, [0, 255]).all(), "vehicle mask must be binary")
+            m = labels[v, u] == 255
         parts.append((x, c, m))
         batch.append((f, min(stamp, ds, mask_time), max(stamp, ds, mask_time)))
         rows.append(
@@ -179,6 +197,11 @@ def measurements(packet, src, limits):
                 },
             )
         )
+        if header.get("vehicle_layers") == "measured_current_v1" and data.get(
+            "vehicle_mask"
+        ):
+            rows[-1]["resources"]["vehicle_mask"] = dict(data["vehicle_mask"])
+            rows[-1]["vehicle_points"] = int(m.sum())
         if data.get("valid_path"):
             rows[-1]["resources"]["valid"] = dict(
                 path=data["valid_path"],
@@ -278,6 +301,14 @@ def apply(
                 "conflicting replay",
             )
             for f in packet["frames"]:
+                if packet["header"].get(
+                    "vehicle_layers"
+                ) == "measured_current_v1" and f.get("vehicle_mask"):
+                    spec = f["vehicle_mask"]
+                    check(
+                        digest(resource(path.parent, spec["path"])) == spec["sha256"],
+                        "changed replay vehicle mask",
+                    )
                 for k in ("rgb", "depth", "valid"):
                     if k == "valid" and not f.get("valid_path"):
                         continue
@@ -331,7 +362,10 @@ def apply(
                 previous = tuple(d[k] for k in ("xyz", "rgb", "w"))
         else:
             previous = empty_cloud()
-        static = fused(previous, current[0], current[1], voxel, packed=packed)
+        x, colors, moving = current
+        if moving.any():
+            x, colors = x[~moving], colors[~moving]
+        static = fused(previous, x, colors, voxel, packed=packed)
         excess = max(0, len(static[0]) - points)
         if excess:
             # Deterministically retain the closest occupied voxels to the arriving sensor.

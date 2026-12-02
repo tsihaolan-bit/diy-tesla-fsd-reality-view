@@ -77,7 +77,7 @@ def package(out):
             )
 
 
-def build(raw, out):
+def build(raw, out, split_lead_vehicle=False):
     hashes = acquire(raw)
     out.mkdir(parents=True)
     (out / "bindings").mkdir()
@@ -177,6 +177,16 @@ def build(raw, out):
                 depth_path=dp.name,
                 depth_sha256=digest(dp),
             )
+            if split_lead_vehicle:
+                from .vehicle_track import kitti04_vehicle
+
+                header["vehicle_layers"] = "measured_current_v1"
+                header["snapshot_id"] += "-current-vehicle"
+                mask = tmp / "current-vehicle.png"
+                Image.fromarray(kitti04_vehicle(depth).astype("u1") * 255).save(mask)
+                frame["vehicle_mask"] = dict(
+                    path=mask.name, sha256=digest(mask), timestamp_ns=times[i]
+                )
             packet = dict(
                 format="diy-d-batch/1",
                 sequence=seq,
@@ -245,4 +255,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("raw", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--split-lead-vehicle", action="store_true")
     build(**vars(p.parse_args()))
