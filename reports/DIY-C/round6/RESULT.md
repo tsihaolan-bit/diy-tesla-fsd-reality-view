@@ -72,13 +72,20 @@ StreetNVS 固定 fd002eafa62589bd84d44f87e4fc8461fcec3354。短窗真实留出�
 
 ## 30 秒实时回归与失败
 
-C 在本机从空输出目录独立运行 B 真机回放、D 融合与导出、E 最新 Viewer 和 A 的浏览器检查，未输入交互。D6 0 / 2,000 ms 各 1/1：从复播起点到末图生成 30.335 / 32.361 s，到自动末绘 41.155 / 40.868 s。两档均显示 az3-0246、同一几何截止 1368730093379422240、相同的 8,979 个变化像素及相同的 SPZ 和原片指纹。第五轮 D 在同一 E 上另测两档，环境生成 30.587 / 32.607 s，自动末绘 40.021 / 40.546 s。单次试验中的延迟差包含浏览器排队与软件绘制波动。运行的旧 D 2,000 ms 包装脚本曾被同时写入，shell 报 `delay-ms: command not found`，该次作废；重新使用固定脚本完整跑通。[D6 0 ms](evidence/live-d6-0.json) · [D6 2,000 ms](evidence/live-d6-2000.json) · [R5 0 ms](evidence/live-0.json) · [R5 2,000 ms](evidence/live-2000.json)
+C 在本机从空输出目录独立运行 B 真机回放、D 融合与导出、E 最新 Viewer 和 A 的浏览器检查，未输入交互。D6 的 0 / 2,000 ms 两档各跑三次，均为 3/3。下表从复播起点计时。两档均显示 az3-0246、同一几何截止 1368730093379422240、相同的 8,979 个变化像素及相同的 SPZ 和原片指纹。第五轮 D 在同一 E 上另测两档，环境生成 30.587 / 32.607 s，自动末绘 40.021 / 40.546 s。单次试验中的延迟差包含浏览器排队与软件绘制波动。运行的旧 D 2,000 ms 包装脚本曾被同时写入，shell 报 `delay-ms: command not found`，该次作废；重新使用固定脚本完整跑通。[D6 0 ms](evidence/live-d6-0.json) · [D6 2,000 ms](evidence/live-d6-2000.json) · [R5 0 ms](evidence/live-0.json) · [R5 2,000 ms](evidence/live-2000.json)
+
+|D6 延迟与次数|三次末图生成（秒）|三次自动末绘（秒）|
+|---|---|---|
+|0 ms，3/3|30.335、30.490、30.746|41.155、37.374、37.975|
+|2,000 ms，3/3|32.361、32.345、32.550|40.868、38.632、38.841|
+
+六次的源索引、198 批顺序和字节哈希、末几何 SPZ、末张原片及像素变化数均一致。复跑另外两次使用全新的试验目录，复用相同输入。[0 ms 第二次](evidence/live-d6-0-t2.json) · [第三次](evidence/live-d6-0-t3.json) · [2,000 ms 第二次](evidence/live-d6-2000-t2.json) · [第三次](evidence/live-d6-2000-t3.json)
 
 C 另外重建合成 64×40 双相机整段，600 个建图曝光、300 个隔离目标。在 D6 上以 1× 时钟实际发送 300 批，两档均完整确认；末图生成 30.164 / 32.138 s。已逐批核对数据哈希、曝光和截止，最终 SPZ 两档同为 4c8d2ba9feb68223c56fdc710bb3de36f395b9104a56b9cc3ebdde82d061406a。[D6 合成回归](evidence/synthetic-d6.json)
 
 C 对 B 已发布的逐批发送/接收日志重新关联并计算。0 / 2,000 ms 两档的测量字节哈希、曝光、截止与顺序一致。真实 AZIMUT-3 共 198 批，发送至可读中位数为 0.224 / 2,000.469 ms，末批 az3-0246。30 秒合成回归共 300 批，中位数为 0.254 / 2,000.543 ms，末批 front-0299、left-0299。
 
-B 使用 A/D/E 固定代码执行的真实机器人浏览器默认 0 ms 末帧自动追平 3/3，起播至末绘 56.810、57.101、54.936 s；2,000 ms 档 1/1，76.800 s。较早 E quiet 候选在 0 ms 档 2/3，46.803、超时、42.84 s；2,000 ms 档 1/1，48.24 s。失败命令为 B 的 `B006_QUIET=1 bash reports/DIY-B/round6/repro_latest.sh ROBOT NEW_DIR NODE_MODULES`，浏览器报 `Browser condition exceeded 95s`，未证明最后几何像素。成功试验均绑定同一末块、原片和 8,979 个变化像素。三次 2,000 ms 和 A 主持的新候选三次同机复验仍待交付。[C 逐行复核及完整超时](evidence/transport.json) · [B 原始计时与失败记录](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/tree/38f209164a8915bd48eae9975c00770b5e985218/reports/DIY-B/round6/logs)
+B 使用 A/D/E 固定代码执行的真实机器人浏览器默认 0 ms 末帧自动追平 3/3，起播至末绘 56.810、57.101、54.936 s；2,000 ms 档 1/1，76.800 s。较早 E quiet 候选在 0 ms 档 2/3，46.803、超时、42.84 s；2,000 ms 档 1/1，48.24 s。失败命令为 B 的 `B006_QUIET=1 bash reports/DIY-B/round6/repro_latest.sh ROBOT NEW_DIR NODE_MODULES`，浏览器报 `Browser condition exceeded 95s`，未证明最后几何像素。成功试验均绑定同一末块、原片和 8,979 个变化像素。A 主持的新候选正式同机汇总仍待交付。[C 逐行复核及完整超时](evidence/transport.json) · [B 原始计时与失败记录](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/tree/38f209164a8915bd48eae9975c00770b5e985218/reports/DIY-B/round6/logs)
 
 ## 从 C 成果分支根目录复跑
 
@@ -101,4 +108,4 @@ PYTHONPATH=/tmp/c6-inputs/D5:/tmp/c6-inputs/B OPENBLAS_NUM_THREADS=1 python -B -
 (cd reports/DIY-C/round6 && sha256sum -c SHA256SUMS)
 ```
 
-个人电脑待测项目为 Isaac 实采包的相机、里程计和深度时钟，真侧视遮挡、动态分离，以及相同相机和条件哈希下两种模型的 GPU 输出、显存和时延。C 组原有 24 项单测均通过，冻结底座 251 个文件核验通过。当前两个独立采集中仅 KITTI 为真实道路且共有 5.155 秒，outdoorA 为 14.873 秒室外机器人。nuScenes 未取得数据，第二条道路及 10–30 秒道路目标未通过。
+个人电脑待测项目为 Isaac 实采包的相机、里程计和深度时钟，真侧视遮挡、动态分离，以及相同相机和条件哈希下两种模型的 GPU 输出、显存和时延。从新的私有目录重新生成了两份 B 数据、两组 D/E 地图、CAM03 评测及两种模型的 CPU 条件；两次的逐帧指标、D 快照指纹与模型读取结果一致。负例另验证了曝光重用、时钟错配和索引篡改均会被拒绝。C 组原有 24 项单测均通过，冻结底座 251 个文件核验通过。当前两个独立采集中仅 KITTI 为真实道路且共有 5.155 秒，outdoorA 为 14.873 秒室外机器人。nuScenes 未取得数据，第二条道路及 10–30 秒道路目标未通过。
