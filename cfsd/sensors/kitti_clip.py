@@ -58,16 +58,16 @@ def _T(rotation, translation):
     return pose(result, "KITTI transform")
 
 
-def _calibration(documents):
+def _calibration(documents, camera="02"):
     cams, velo, imu = [_matrix(documents[name]) for name in CALIBRATION]
-    projection = cams["P_rect_02"].reshape(3, 4)
+    projection = cams[f"P_rect_{camera}"].reshape(3, 4)
     k = intrinsics(projection[:, :3], "integer")
     offset = _T(np.eye(3), np.linalg.solve(k, projection[:, 3]))
     rect = _T(cams["R_rect_00"], np.zeros(3))
     camera_from_lidar = offset @ rect @ _T(velo["R"], velo["T"])
     lidar_from_body = _T(imu["R"], imu["T"])
     camera_from_body = camera_from_lidar @ lidar_from_body
-    return k, tuple(map(int, cams["S_rect_02"])), camera_from_lidar, camera_from_body, lidar_from_body
+    return k, tuple(map(int, cams[f"S_rect_{camera}"])), camera_from_lidar, camera_from_body, lidar_from_body
 
 
 def _clock(data):
