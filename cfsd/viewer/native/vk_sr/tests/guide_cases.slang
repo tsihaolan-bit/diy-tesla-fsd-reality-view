@@ -36,7 +36,9 @@ void storeReplayGuides(uint2 p, uint slot, float2 history, float depth, float2 m
   buffers[1]=float4(history,float2(lookup));
 }
 
-#include "../replay_guides.slang"
+#define HYBRID_ENABLED 1
+#define NEED_SURFACE_INFO 1
+#include "replay_guides.slang"
 
 RWStructuredBuffer<float4> output;
 [shader("compute")]

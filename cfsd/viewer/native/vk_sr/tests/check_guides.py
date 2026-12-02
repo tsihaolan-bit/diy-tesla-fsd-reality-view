@@ -29,8 +29,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--slangc", default="slangc")
     p.add_argument("--cxx", default="c++")
+    p.add_argument("--shaders", type=Path, help="capture-patched shader directory (strict ambiguous-surface sentinel)")
     args = p.parse_args()
-    rows = run(args.slangc, args.cxx)
+    rows = run(args.slangc, args.cxx, includes=[args.shaders or Path(__file__).resolve().parents[1]])
     # Previous camera translated +0.625 in view space, focal length 32 pixels.
     # At Z=10 this gives +2px. A vehicle translated -1.25 gives -4px.
     # The quarter turn moves (-0.078125, 1) locally to (1, 0.078125).
@@ -42,7 +43,7 @@ def main():
         ("cut", 0, 0, 1, 0), ("off screen", 320, 0, 1, 0),
         ("sky translation", 0, 0, 0, -1), ("unresolved edge", 0, 0, 1, -2),
         ("same unknown asset", 0, 0, 0, -4), ("different unknown asset", 0, 0, 1, -4),
-        ("new vehicle", -4, 0, 1, 7), ("overlapping boxes", 0, 0, 1, -4),
+        ("new vehicle", -4, 0, 1, 7), ("overlapping boxes", 0, 0, 1, -2 if args.shaders else -4),
         ("isolated static", 0, 0, 1, -1), ("foreground neighbour", 0, 0, 0, 0),
     ]
     for row, (name, vx, vy, bias, owner) in zip(rows, checks):

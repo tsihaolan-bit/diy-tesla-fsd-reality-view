@@ -19,7 +19,7 @@ def sha(path):
 
 
 def benchmark(native, output, exe, count, load_frames=None, view="side", start=1.5,
-              modes=("native", "srq"), reference=None, pipeline=2, prepare_only=False):
+              modes=("native", "srq"), reference=None, pipeline=2, prepare_only=False, expected_map=None, fixed_configs=None):
     output.mkdir(parents=True, exist_ok=False)
     trajectory = json.loads((native/"trajectory.json").read_bytes())
     source_view = "tesla" if view == "follow-rear" else view
@@ -52,6 +52,9 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
     project["splats"] = [source["static"]]
     project["splatSets"] = [s for s in project["splatSets"] if s["id"] == source["static"]["splatSetId"]]
     static = native/project["splatSets"][0]["path"]
+    map_sha=sha(static)
+    if expected_map is not None and expected_map!=map_sha:
+        raise ValueError(f"project binds static map {map_sha}, expected {expected_map}")
     objects = list(dict.fromkeys(r["objects"] for r in rows))
     objects = [a for a in objects if a is not None]
     layer_ids = {sha:i for i,sha in enumerate(objects,1)}
@@ -70,7 +73,7 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
     (output/"exposures.json").write_text(json.dumps(bindings,indent=2),encoding="utf-8")
     scene.write_text(json.dumps(project,separators=(",",":")),encoding="utf-8")
     (output/"frames.json").write_text(json.dumps(rows,indent=2),encoding="utf-8")
-    receipt={"pipeline":pipeline,"map":sha(static),"exe":sha(exe) if exe else None,"project":sha(scene),"trajectory":sha(native/"trajectory.json"),
+    receipt={"pipeline":pipeline,"map":map_sha,"exe":sha(exe) if exe else None,"project":sha(scene),"trajectory":sha(native/"trajectory.json"),
              "sampled_trajectory":sha(output/"frames.json"),"object_layers":len(objects),"modes":{}}
     receipt["motion"]=sha(output/"exposures.json")
     (output/"receipt.json").write_text(json.dumps(receipt,indent=2),encoding="utf-8")
@@ -91,6 +94,10 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
         commands.extend(['SEQUENCE "finish"','--saveImageBuffer 0',f'--saveImage "f{len(rows)-1:03}.png"',
                          '--srStep -1','--sequenceframes 5'])
         config=work/"compare.cfg";config.write_text("\n".join(commands)+"\n",encoding="ascii")
+        if fixed_configs and name in fixed_configs:
+            windows_config = ("\r\n".join(commands)+"\r\n").encode("ascii")
+            if hashlib.sha256(windows_config).hexdigest()!=fixed_configs[name]:
+                raise ValueError(f"{name}: sequence differs from F's fixed capture")
         log=work/"renderer.log"
         extra = {"cold":["--captureCold","1"],"static":["--captureLayers","1"],
                  "current":["--captureLayers","2"]}.get(name,[])
@@ -115,6 +122,15 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
             expected = (1, pipeline, bindings[int(step)]["layer"], expected_sr)
             if tuple(map(int,(ready,pipe,layer,sr))) != expected:
                 raise RuntimeError(f"{name}: unexpected capture binding at step {step}; see {log}")
+        samples={}
+        if expected_sr:
+            for step,sample,x,y in re.findall(r"CFSD_SR_INPUT step=(\d+) sample=(-?\d+) jitter=([^,]+),([^\s]+)",data):
+                value=[int(sample),float(x),float(y)]
+                if step in samples and samples[step]!=value:
+                    raise RuntimeError(f"{name}: repeated step has different renderer inputs: {step}")
+                samples[step]=value
+            if set(map(int,samples))!=set(range(len(rows))):
+                raise RuntimeError(f"{name}: missing SR sample index or projection jitter; see {log}")
         measured=[(int(i),float(ms)) for i,ms in re.findall(r"CFSD_GPU step=(\d+) ms=([0-9.]+)",data)]
         durations=[ms for i,ms in measured if 0 <= i < len(rows)]
         if set(i for i,ms in measured)!=set(range(len(rows))):raise RuntimeError("Missing GPU timestamp")
@@ -123,7 +139,7 @@ def benchmark(native, output, exe, count, load_frames=None, view="side", start=1
                 if im.size!=(1280,720) or (name!="current" and np.asarray(im.convert("RGB")).std()<2):raise RuntimeError(frame)
         receipt["modes"][name]={"config":sha(config),"log":sha(log),"gpu_samples":measured,
                                 "p50_ms":float(np.median(durations)),"p95_ms":float(np.percentile(durations,95)),
-                                "frames":{p.name:sha(p) for p in frames}}
+                                "raySampleAndJitter":samples,"frames":{p.name:sha(p) for p in frames}}
         (output/"receipt.json").write_text(json.dumps(receipt,indent=2),encoding="utf-8")
         print(name,len(frames),receipt["modes"][name]["p50_ms"],flush=True)
 

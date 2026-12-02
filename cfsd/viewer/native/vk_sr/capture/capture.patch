@@ -418,7 +418,7 @@ index 7acb013..0fab5b4 100644
  
    // Apply DLSS denoising for ray tracing (only for Final/Clay — debug visualizations bypass denoising)
 diff --git a/src/gaussian_splatting_ui.cpp b/src/gaussian_splatting_ui.cpp
-index 230a094..a56891f 100644
+index 230a094..b4458ac 100644
 --- a/src/gaussian_splatting_ui.cpp
 +++ b/src/gaussian_splatting_ui.cpp
 @@ -72,6 +72,8 @@ GaussianSplattingUI::GaussianSplattingUI(nvutils::ProfilerManager*   profilerMan
@@ -440,7 +440,7 @@ index 230a094..a56891f 100644
    GaussianSplatting::onPreRender();
  }
  
-@@ -461,8 +464,12 @@ void GaussianSplattingUI::onRender(VkCommandBuffer cmd)
+@@ -461,8 +464,17 @@ void GaussianSplattingUI::onRender(VkCommandBuffer cmd)
      m_showLightProxies = false;
    }
  
@@ -450,6 +450,11 @@ index 230a094..a56891f 100644
 +  if(m_drive.capture && m_surveyStep>=0)
 +    LOGI("CFSD_CAPTURE step=%d ready=%d pipeline=%d layer=%d sr=%d\n",
 +         m_surveyStep,int(m_captureValid),prmSelectedPipeline,m_surveyExposure,int(m_dlss.activeSR()));
++  if(m_drive.capture && m_surveyStep>=0 && m_dlss.activeSR()) {
++    const glm::vec2 jitter=m_dlss.previousJitter();
++    LOGI("CFSD_SR_INPUT step=%d sample=%d jitter=%.9g,%.9g\n",
++         m_surveyStep,prmFrame.frameSampleId,jitter.x,jitter.y);
++  }
    if(srRequested && !m_dlss.isEnabled()) m_requestUpdateShaders = true;
  }
  

@@ -18,6 +18,10 @@ from bind import build as bind_scene, scene_file
 
 STATIC="0960a41601da9fd303cb08f496950ce1b7ba08caf74ff793b558d8a07c534ed5"
 CHECKPOINT="37094d21d3af6391fc5e13bcc5b3e1445606a680a2a510e30163905e932b1b57"
+SIDE_CONFIGS={
+    "native":"be58742dfef88dddefe96df00ad961c45da050fb7f306e5afb97d103bf8bfe38",
+    "srq":"7d680caf55775b37ae47d893ca01085a8fd621d03821a203f1fd867652cb061d",
+}
 FOLLOW_REFERENCE="f4483c1f6e5a1474639eabe349ae39b9262568a46f917ffe5af1408420ebc36c"
 REFERENCE="c31b30d42c4e15794efab92446b3af344a8f1ce823c5b343c8e7af4dd7fa1b26"
 
@@ -83,7 +87,8 @@ def main():
         static=receipt["outputs"]["scene/"+tl["static"]]
     kwargs=dict(view="tesla" if args.follow else "side",count=151 if args.follow else 45,
                 start=0 if args.follow else 1.5,reference=reference,
-                pipeline=3 if args.follow else 2,prepare_only=args.prepare_only)
+                pipeline=3 if args.follow else 2,prepare_only=args.prepare_only,expected_map=static,
+                fixed_configs=SIDE_CONFIGS if not args.coverage and not args.follow else None)
     summary=json.loads((work/"compare51/summary.json").read_bytes())
     first,count=(0,151) if args.follow else (summary["first"],summary["frames"])
     if not args.follow and (first,count)!=(16,29):

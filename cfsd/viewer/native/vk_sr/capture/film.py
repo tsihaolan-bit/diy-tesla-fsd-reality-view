@@ -89,6 +89,10 @@ def diagnose(full, controls, first, count):
     if (full/"exposures.json").read_bytes()!=(controls/"exposures.json").read_bytes():
         raise ValueError("control time, camera, vehicle or transform differs")
     regions=REGIONS if json.loads((full/"frames.json").read_bytes())[first]["view"]=="side" else {"road":[630,495,840,630]}
+    full_log=json.loads((full/"receipt.json").read_bytes())["modes"]["srq"]
+    cold_log=json.loads((controls/"receipt.json").read_bytes())["modes"]["cold"]
+    if full_log["raySampleAndJitter"]!=cold_log["raySampleAndJitter"]:
+        raise ValueError("Warm/cold input sampling differs; see the individual receipts")
     records=[]
     for i in range(first,first+count):
         files={mode:base/mode/f"f{i:03}_main.png"
