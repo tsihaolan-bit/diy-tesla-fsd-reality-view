@@ -1,3 +1,29 @@
+**[播放 KITTI 0009 同机位对照 · 左为原片，右为接入车辆轨迹](open-reality-view/tracked/comparison.mp4)**
+
+原版 Open Reality View Light 的同一段跟车镜头从正后方移到 18° 侧后方。两侧各 960×540，共 51 次真实曝光，全部显示时间戳和最后一帧时长一致，原速 5.279 秒。左侧取自上一轮交付 `010c61e`，右侧由本次在云端 Xeon Platinum 8573C 上重建。改善集中在车辆。第 10 帧，原片远处空白的位置出现了两处车身轮廓，但其下方路面仍有空洞，车辆显得悬空；第 40 帧，道路左侧远车的轮廓也更完整。树冠、墙面和侧后方噪点仍明显。按原生画面对齐统计，RGB 任一通道相差超过 25/255 的像素平均占 0.71%；这衡量变化范围，无法量化拖影减少的幅度。
+
+| 轨迹来源及代价 | 本次实跑 |
+|---|---|
+| 车辆身份 | 在 KITTI 前左彩色相机 CAM02 的原始图上运行 COCO 预训练 YOLO11n-seg 和 ByteTrack。最终有 15 个跟踪 ID，断开后重新观测得到 24 段。编号可能分裂。 |
+| 三维位置 | 在车辆轮廓内取对应的已标定灰度双目与 Velodyne 深度，投到 OXTS 世界坐标。以首次实测表面的中心和尺度初始化；通过连续曝光内的双向光流与相机位姿验证静止投影，可信运动才更新位置。每次有效观测含 7–73 对匹配特征。遮挡、边界或深度不一致时中断。 |
+| 留下的观测 | 117 个，覆盖 48/51 帧；115 个符合静止投影，2 个有位移证据。第 0、42、43 帧保持未知。编号、位置和尺寸均为传感器估计；尺寸只覆盖可见表面。官方 Tracklet 压缩包的云端下载返回 403，已有 D/F 云端结果未提供这 51 帧逐车完整的可用三维轨迹。 |
+| 运行时间 | 云 CPU 车辆分割、关联和三维特征验证约 92 秒。使用缓存轨迹的 Light 建图、渲染和编码共 **675.815 秒**，2 个计算线程，与另一项云端渲染同时运行。旧片的 512.148 秒为另一轮 3 线程测量。 |
+| 原版对象层 | 旧片末帧静态 328,616、动态 0 个 Gaussian；本片末帧静态 327,299、动态 4,925。此为原版汇总的图层计数。 |
+
+两侧使用 KITTI Raw `2011_09_26_drive_0009_sync` 同一固定镜像、B 的 `0316424` 适配器、同一上游 `cc9fc1d` 与 Light 配置。场景输入仍使用两路彩色相机、灰度双目、激光雷达和 OXTS。51 张 CAM03 原图逐张匹配 B 公布的哈希，两路由双目补充的有效深度像素总量也与旧片一致（11,929,848、11,500,848）。重新生成的输入包总索引以 `6e45c2da` 开头，旧片为 `19555731`，两份缓存未做逐字节等价推断。完整运行指标和带原始曝光时间的轨迹可直接下载。[运行指标](open-reality-view/tracked/metrics.json) · [可直接复用的车辆轨迹](open-reality-view/tracked/observations.json) · [固定素材](https://github.com/aziz-hamadi/3D-scene-reconstruction-using-camera-Lidar-with-KITTI-dataset/tree/00bc059cab648642c9862d2070f3069460d6c45e/KITTI_SAMPLE/RAW/2011_09_26)
+
+已有上一轮 CPU 环境时，从本分支根目录运行下列命令即可重建右侧；脚本默认支持原先的无轨迹调用。此云端小内存实例将上游保留可用内存的门限设为 4 GiB。
+
+```bash
+RV_CPU_THREADS=2 RV_MIN_FREE_GB=4 bash cfsd/enhance/open_reality_view/replay.sh \
+  /tmp/orv-0009 /tmp/orv-0009/with-tracks.mp4 \
+  reports/DIY-C/round7/open-reality-view/tracked/observations.json
+```
+
+需从传感器重新估计轨迹时，在私有环境中使用 CPU PyTorch 2.9.1、torchvision 0.24.1、`ultralytics==8.3.249` 和 `lap`，将已准备的 KITTI 缓存与官方 `yolo11n-seg.pt` 传给 `python cfsd/enhance/open_reality_view/measure_tracks.py CACHE WEIGHTS OUT.json`。本次权重 SHA-256 为 `55ed65c56c91713d23e8402371c6c49a6fd84f257f7dce452e8d70e41dcbe152`，遵循 Ultralytics AGPL-3.0 授权。视频与轨迹由 KITTI 数据制作，采用 CC BY-NC-SA 3.0，原作署名及 Open Reality View 许可见下文。[跟踪权重](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n-seg.pt) · [Ultralytics 许可](https://github.com/ultralytics/ultralytics/blob/v8.3.249/LICENSE)
+
+---
+
 # Agent C · KITTI Raw 0009 跟车成片
 
 **[下载 MP4 · 960×540](open-reality-view/kitti0009.mp4)**。私有云 CPU 实际生成 **512.148 秒**，含 Small 深度模型加载、51 组观测建图、渲染和 H.264 编码封装。输入缓存准备、依赖安装和权重下载单独进行。首末次观测相隔 5.175706411 秒，视频含末帧显示共 5.279 秒。从正后方平滑移到 18° 侧后方，单镜头原速。逐帧解码得到 51 张不同画面，最大显示时间戳误差 462 ns。

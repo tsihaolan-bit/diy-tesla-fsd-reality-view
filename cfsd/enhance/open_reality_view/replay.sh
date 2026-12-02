@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run from the C checkout with the CPU environment described in RESULT.md.
 set -euo pipefail
-export RV_DEVICE=cpu RV_CPU_THREADS=3 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3
+export RV_DEVICE=cpu RV_CPU_THREADS=${RV_CPU_THREADS:-3} OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS="$RV_CPU_THREADS"
 code=$(cd "$(dirname "$0")" && pwd)
 repo=$(git -C "$code" rev-parse --show-toplevel)
 work=$(mkdir -p "${1:?supply a private work directory}" && cd "$1" && pwd)
@@ -24,6 +25,8 @@ if [[ ! -f "$capture/capture.json" ]]; then
     if [[ -n "${KITTI_RIGHT:-}" ]]; then reuse+=(--reuse-right "$KITTI_RIGHT"); fi
     (cd "$work/B" && "$py" -B -m cfsd.sensors.kitti_multisensor --output "$capture" "${reuse[@]}")
 fi
+tracks=()
+if [[ -n "${3:-}" ]]; then tracks+=(--tracks "$(realpath "$3")"); fi
 cd "$work"
 "$py" "$code/weights.py" "$work"
-HF_HUB_OFFLINE=1 "$py" "$code/kitti0009.py" "$up" "$capture" "$out"
+HF_HUB_OFFLINE=1 "$py" "$code/kitti0009.py" "$up" "$capture" "$out" "${tracks[@]}"

@@ -1,0 +1,96 @@
+{
+  "log_id": "2011_09_26_drive_0009_sync",
+  "device": "cpu",
+  "geometry": "LiDAR-depth oracle (stand-in for photos-only predictor [B])",
+  "render": [
+    960,
+    540
+  ],
+  "tick_rate_hz": 9.679724487550667,
+  "speed": 1.0,
+  "achieved_rate_hz": 0.07671193239886404,
+  "harness": {
+    "ticks_total": 51,
+    "ticks_delivered": 51,
+    "ticks_dropped": 0,
+    "missing_frames": {
+      "ring_front_center": 0,
+      "ring_front_right": 0
+    },
+    "skew_ms": {
+      "ring_front_center": {
+        "mean": 7.7784194117647045,
+        "max": 11.274562,
+        "min": 6.017024
+      },
+      "ring_front_right": {
+        "mean": 8.323082000000001,
+        "max": 11.88461,
+        "min": 6.611712
+      }
+    }
+  },
+  "latency_ms": {
+    "decode": {
+      "n": 51,
+      "p50": 26.235684999846853,
+      "p95": 42.84473150255508,
+      "max": 52.524908001942094,
+      "mean": 28.521550353616476
+    },
+    "geometry": {
+      "n": 51,
+      "p50": 9174.248551993514,
+      "p95": 9892.594650002138,
+      "max": 10600.341664998268,
+      "mean": 9159.170408274376
+    },
+    "render": {
+      "n": 51,
+      "p50": 3765.6773760027136,
+      "p95": 4524.768992996542,
+      "max": 4920.428659999743,
+      "mean": 3839.811320157263
+    },
+    "tick_total": {
+      "n": 51,
+      "p50": 12904.09920100501,
+      "p95": 14212.23066049788,
+      "max": 15552.40239300474,
+      "mean": 13030.255250961036
+    },
+    "compose": {
+      "n": 51,
+      "p50": 36.0471179956221,
+      "p95": 59.32482099888148,
+      "max": 125.59070299903397,
+      "mean": 39.6531262549437
+    }
+  },
+  "gaussians_final": {
+    "static": 327299,
+    "dynamic": 4925
+  },
+  "tracker_wall_seconds_approx": 92.36,
+  "render_wall_seconds": 675.815,
+  "decoded_comparison": {
+    "frames": 51,
+    "source_frames_per_side": 51,
+    "pts_equal": true,
+    "duration_s": 5.279015,
+    "distinct_decoded_frames": [
+      51,
+      51,
+      51
+    ],
+    "mean_changed_fraction_threshold_25": 0.00708,
+    "changed_fraction_sample": [
+      0.01002,
+      0.00361,
+      0.00921,
+      0.00757
+    ]
+  },
+  "comparison.mp4_sha256": "552f3f3c2f2ed6145011a8ec1310eaf5510add6c75fd12fd3dff62f47bb3c0a7",
+  "observations.json_sha256": "63f4bc8f5d77374858587a4c358b6c839b5b82963c118d387438127693f953df"
+}

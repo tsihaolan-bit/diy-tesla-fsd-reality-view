@@ -18,7 +18,10 @@ from scipy.spatial.transform import Rotation
 
 
 UPSTREAM = "cc9fc1d8308c6a20b905f36d86b42f77a170573f"
-INPUT_INDEX = "19555731159bc1bfe646b410f1bb9a021361cf759c8fd9bdcce5a6c0b5a0b7a0"
+INPUT_INDICES = {
+    "19555731159bc1bfe646b410f1bb9a021361cf759c8fd9bdcce5a6c0b5a0b7a0",
+    "6e45c2da42b861a165d672db9d5e826a0a487eede53c5f8f3f0b4a03f7677666",
+}
 COLOR = {"ring_front_center": "image_02", "ring_front_right": "image_03"}
 
 
@@ -26,18 +29,49 @@ def transform(points, pose):
     return points @ pose[:3, :3].T + pose[:3, 3]
 
 
+def observed_boxes(path, data, poses, ticks):
+    tracks = json.loads(path.read_text())
+    if tracks["dataset"] != data["dataset"] or tracks["coordinates"] != "world_FLU":
+        raise ValueError("Track source sequence or coordinate convention differs from the capture")
+    annotations = []
+    for box in tracks["observations"]:
+        i = box["frame"]
+        if not 0 <= i < len(ticks):
+            raise ValueError("Track frame is outside the capture")
+        ts_camera = int(data["frames"][i]["cameras"]["image_02"]["timestamp_ns"])
+        tick = int(ticks[i])
+        if int(box["timestamp_ns"]) != ts_camera or ts_camera > tick:
+            raise ValueError("Vehicle observation and CAM02 exposure differ")
+        # The upstream oracle expects cuboid centres relative to the body at the release tick.
+        body_from_world = np.linalg.inv(poses.interp(tick, tick))
+        cx, cy, cz = transform(np.array(box["center_m"]), body_from_world)
+        rot = Rotation.from_matrix(body_from_world[:3, :3]) * Rotation.from_euler("z", box["yaw"])
+        qx, qy, qz, qw = rot.as_quat()
+        length, width, height = box["size_m"]
+        annotations.append(dict(timestamp_ns=tick, track_uuid=f"cam02-{box['track_id']}-{box.get('segment', 0)}",
+                                category=box["category"], length_m=length, width_m=width, height_m=height,
+                                tx_m=cx, ty_m=cy, tz_m=cz, qw=qw, qx=qx, qy=qy, qz=qz))
+    if not annotations:
+        return None
+    table = pd.DataFrame.from_records(annotations)
+    if table.duplicated(["timestamp_ns", "track_uuid"]).any():
+        raise ValueError("Duplicate vehicle observation at one release tick")
+    return table
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("upstream", type=Path)
     parser.add_argument("capture", type=Path)
     parser.add_argument("mp4", type=Path)
+    parser.add_argument("--tracks", type=Path, help="Observed world-space CAM02 vehicle boxes")
     args = parser.parse_args()
     upstream = args.upstream.resolve()
     root = args.capture.resolve()
     if subprocess.check_output(["git", "-C", upstream, "rev-parse", "HEAD"], text=True).strip() != UPSTREAM:
         raise ValueError("Unexpected Open Reality View commit")
     subprocess.run(["git", "-C", upstream, "diff", "--quiet", "HEAD", "--"], check=True)
-    if hashlib.sha256((root / "SHA256SUMS").read_bytes()).hexdigest() != INPUT_INDEX:
+    if hashlib.sha256((root / "SHA256SUMS").read_bytes()).hexdigest() not in INPUT_INDICES:
         raise ValueError("Unexpected B cache index")
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=root, check=True)
     data = json.loads((root / "capture.json").read_text())
@@ -75,6 +109,8 @@ def main():
                 self.depth[cam] = np.load(caches / f"{source}.depth.npy", mmap_mode="r")
             self.lidar_ts = ticks
             self.ego_poses = PoseTrack([int(r["oxts_timestamp_ns"]) for r in rows], rotations, poses[:, :3, 3])
+            if args.tracks:
+                self.annotations = observed_boxes(args.tracks, data, self.ego_poses, ticks)
 
         def read_image(self, cam, ts_ns, scale):
             i = self.cam_ts[cam].searchsorted(ts_ns)
