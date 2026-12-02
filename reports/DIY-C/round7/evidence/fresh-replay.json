@@ -1,0 +1,445 @@
+{
+  "command": "C7_GHOST_PORT=18993 bash cfsd/enhance/round7_ghost_replay.sh NEW PRIVATE_NODE_MODULES R5_CACHE B0009_CACHE",
+  "exit_code": 0,
+  "viewer": "bbdc45e3f3aa69bb1c9b721215f4af021bae5dbd",
+  "geometry": "e42156fbdf9e6289bc2487bb76687cdf4531e3c4",
+  "runs": {
+    "04": {
+      "input_bindings": {
+        "canvas": [
+          960,
+          420
+        ],
+        "scene": "kitti-odometry-04",
+        "eye_world_flu": [
+          34,
+          -70,
+          15
+        ],
+        "target_world_flu": [
+          48,
+          0,
+          0.2
+        ],
+        "layers": {
+          "s00000": {
+            "static_sha": "e85aff2043f5c50e40f76567dd913dc363d0319b9cdb894662c025d9f1dddd54",
+            "object_sha": "fdc98c0cdcfcf8ca3099f709de4d7ee667f22c6696bde619aaeea085efc7d3c8",
+            "static_count": 12627,
+            "object_count": 365
+          },
+          "s00020": {
+            "static_sha": "24b731bbc9df0d60bac986677ebf13d0456bc8a2a1ddbd4f1c4b657cdc24ae98",
+            "object_sha": "535f9992122986e012579d617a7e4c90f227ebc4486ec5f2bafdcf92f7e85188",
+            "static_count": 120000,
+            "object_count": 347
+          },
+          "s00040": {
+            "static_sha": "5a8d091f4f8bfe91e74246a211d6b555d72a7bcb00867cc60e6a0194861a4844",
+            "object_sha": "d9e436e9a01f9c0c38c770c2f921c84c81ca1d62d55164e6c7aef5c2b0fc9904",
+            "static_count": 120000,
+            "object_count": 394
+          }
+        }
+      },
+      "readbacks": {
+        "before": 9,
+        "after": 9
+      },
+      "pixels": {
+        "pose": {
+          "eye": [
+            34,
+            -70,
+            15
+          ],
+          "target": [
+            48,
+            0,
+            0.2
+          ],
+          "basis": "world_flu"
+        },
+        "pairs": [
+          {
+            "frame": "kitti04-000000",
+            "cutoff_ns": "0",
+            "changed_pixels": 5706,
+            "vehicle_toggle_over_2": 2157,
+            "over_2": 2115,
+            "crop_xyxy": [
+              227,
+              168,
+              789,
+              351
+            ],
+            "before_png": "1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a",
+            "after_png": "e5a1d3f9ccc1a0f9f3f5f3fd01259f4f1d078e575406ab42db6abead58b73f3b",
+            "comparison_sha": "d7d08f90b024a263554c9eb40315ad9bf169231254fb27ccc2ca5e93a560aabf"
+          },
+          {
+            "frame": "kitti04-000025",
+            "cutoff_ns": "2604383000",
+            "changed_pixels": 3513,
+            "vehicle_toggle_over_2": 73,
+            "over_2": 2899,
+            "crop_xyxy": [
+              258,
+              178,
+              539,
+              271
+            ],
+            "before_png": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685",
+            "after_png": "8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb",
+            "comparison_sha": "30f5a03a880fa5f124cb5d52065c185dd6bb97ce1a5a48701689966dd86c1a19"
+          },
+          {
+            "frame": "kitti04-000050",
+            "cutoff_ns": "5207869000",
+            "changed_pixels": 3945,
+            "vehicle_toggle_over_2": 114,
+            "over_2": 3064,
+            "crop_xyxy": [
+              441,
+              176,
+              726,
+              252
+            ],
+            "before_png": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f",
+            "after_png": "5d7f9bbda1ea12dcda79d407487413770bf85c407572648a74bae2c63cdacc14",
+            "comparison_sha": "2687679e40af06fcea476be5de75d118db145ce96589db6f6c865ac0dc094d05"
+          }
+        ],
+        "within_each_geometry": {
+          "before/single-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a"
+          },
+          "before/single-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685"
+          },
+          "before/single-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f"
+          },
+          "before/switch-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "1d70965ca93ea6df27ca95e268b024de2b52728ad3fba81b10504a0e464dc63a"
+          },
+          "before/switch-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685"
+          },
+          "before/switch-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f"
+          },
+          "before/history-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685"
+          },
+          "before/repeat-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "60887f113fbf036a0fa8c246da4538ce512ce96e2015a64a5a86a8041ab28685"
+          },
+          "before/resume-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8b4e13555f63a8466d8be8bd743f28a748f025be2c58d3b1ad7b1cc74a56a50f"
+          },
+          "after/single-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "e5a1d3f9ccc1a0f9f3f5f3fd01259f4f1d078e575406ab42db6abead58b73f3b"
+          },
+          "after/single-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb"
+          },
+          "after/single-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "5d7f9bbda1ea12dcda79d407487413770bf85c407572648a74bae2c63cdacc14"
+          },
+          "after/switch-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "e5a1d3f9ccc1a0f9f3f5f3fd01259f4f1d078e575406ab42db6abead58b73f3b"
+          },
+          "after/switch-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb"
+          },
+          "after/switch-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "5d7f9bbda1ea12dcda79d407487413770bf85c407572648a74bae2c63cdacc14"
+          },
+          "after/history-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb"
+          },
+          "after/repeat-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "8e59d7fa686c3d2e0019f7a5298e10b213a793ba98bc3b879b81cdc8ccd66acb"
+          },
+          "after/resume-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "5d7f9bbda1ea12dcda79d407487413770bf85c407572648a74bae2c63cdacc14"
+          }
+        }
+      }
+    },
+    "09": {
+      "input_bindings": {
+        "canvas": [
+          960,
+          420
+        ],
+        "scene": "kitti-raw-0009",
+        "eye_world_flu": [
+          34,
+          -70,
+          15
+        ],
+        "target_world_flu": [
+          48,
+          0,
+          0.2
+        ],
+        "layers": {
+          "s00000": {
+            "static_sha": "73b6f2439e35bd2373cc0e7a7235ef907b2340fdd2ebb7fdb7a110754745bb26",
+            "object_sha": "92db3d8675469c7796cec0a851d416840f4031819b6b48c99f4575574cf2d35e",
+            "static_count": 6590,
+            "object_count": 0
+          },
+          "s00020": {
+            "static_sha": "5084f589e896dc61eb18aacaa0bdeb6c4bc3b67ce2b19606473964d83d0fd869",
+            "object_sha": "92db3d8675469c7796cec0a851d416840f4031819b6b48c99f4575574cf2d35e",
+            "static_count": 48000,
+            "object_count": 0
+          },
+          "s00040": {
+            "static_sha": "2360010c5c82a209eb8491a51c1ef109c6930ea07378515ceacf4f23a3b4a3b6",
+            "object_sha": "f16d6be47bf1b85fbbd8f2c98932caedaaa5c58edb10da0096c7f9847be3461a",
+            "static_count": 48000,
+            "object_count": 62
+          }
+        }
+      },
+      "readbacks": {
+        "before": 9,
+        "after": 9
+      },
+      "pixels": {
+        "pose": {
+          "eye": [
+            34,
+            -70,
+            15
+          ],
+          "target": [
+            48,
+            0,
+            0.2
+          ],
+          "basis": "world_flu"
+        },
+        "pairs": [
+          {
+            "frame": "kitti-0009-0000",
+            "cutoff_ns": "1317042504969505176",
+            "changed_pixels": 0,
+            "vehicle_toggle_over_2": null,
+            "over_2": 0,
+            "crop_xyxy": [
+              226,
+              177,
+              665,
+              263
+            ],
+            "before_png": "2a81f509fde0906c4cf376a0dc074a30be7be79ceeac7c200de861894882e93f",
+            "after_png": "2a81f509fde0906c4cf376a0dc074a30be7be79ceeac7c200de861894882e93f",
+            "comparison_sha": "dda765587655c9e18daba5e7359df13b462f3ccd89e7e2acc8c02c409d358274"
+          },
+          {
+            "frame": "kitti-0009-0025",
+            "cutoff_ns": "1317042507559577286",
+            "changed_pixels": 0,
+            "vehicle_toggle_over_2": null,
+            "over_2": 0,
+            "crop_xyxy": [
+              286,
+              190,
+              462,
+              239
+            ],
+            "before_png": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff",
+            "after_png": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff",
+            "comparison_sha": "76b20a79d3562dceafb951412e5716208bfd4324dd704b06bf301e141d1e1e4c"
+          },
+          {
+            "frame": "kitti-0009-0050",
+            "cutoff_ns": "1317042510149705771",
+            "changed_pixels": 1774,
+            "vehicle_toggle_over_2": 1071,
+            "over_2": 1071,
+            "crop_xyxy": [
+              441,
+              190,
+              641,
+              231
+            ],
+            "before_png": "09579c52ee668214334bc590ba71e1706fab9df4001e1d82d071fcc405fac426",
+            "after_png": "a2f0f544e67f05710c9afeceeaf389aba77def21205171731b0bd1ce897220f1",
+            "comparison_sha": "261422d048b36bed406a3a4e0404c4c5e2fbb16eeb831b0518d5ab74e85aee3b"
+          }
+        ],
+        "within_each_geometry": {
+          "before/single-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "2a81f509fde0906c4cf376a0dc074a30be7be79ceeac7c200de861894882e93f"
+          },
+          "before/single-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "before/single-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "09579c52ee668214334bc590ba71e1706fab9df4001e1d82d071fcc405fac426"
+          },
+          "before/switch-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "2a81f509fde0906c4cf376a0dc074a30be7be79ceeac7c200de861894882e93f"
+          },
+          "before/switch-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "before/switch-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "09579c52ee668214334bc590ba71e1706fab9df4001e1d82d071fcc405fac426"
+          },
+          "before/history-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "before/repeat-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "before/resume-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "09579c52ee668214334bc590ba71e1706fab9df4001e1d82d071fcc405fac426"
+          },
+          "after/single-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "2a81f509fde0906c4cf376a0dc074a30be7be79ceeac7c200de861894882e93f"
+          },
+          "after/single-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "after/single-2": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "a2f0f544e67f05710c9afeceeaf389aba77def21205171731b0bd1ce897220f1"
+          },
+          "after/switch-0": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "2a81f509fde0906c4cf376a0dc074a30be7be79ceeac7c200de861894882e93f"
+          },
+          "after/switch-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "after/switch-2": {
+            "pixels_changed": 1707,
+            "over_2": 1002,
+            "max_channel_delta": 113,
+            "png_sha": "3e1986b218b8834da293e14f0df8168591bcab8530c938eb78a85dfd7f95acf4"
+          },
+          "after/history-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "after/repeat-1": {
+            "pixels_changed": 0,
+            "over_2": 0,
+            "max_channel_delta": 0,
+            "png_sha": "6dd1f777b11ebf6df3166c5cf5bf62694eea327e38fd29c17dffe2dba5bb2aff"
+          },
+          "after/resume-2": {
+            "pixels_changed": 1707,
+            "over_2": 1002,
+            "max_channel_delta": 113,
+            "png_sha": "3e1986b218b8834da293e14f0df8168591bcab8530c938eb78a85dfd7f95acf4"
+          }
+        }
+      }
+    }
+  },
+  "geometry_quality_sha256": "8807845969235ee64515beb0cc21baddadc717e82cd2d4c5547507f4761dfd8c"
+}
