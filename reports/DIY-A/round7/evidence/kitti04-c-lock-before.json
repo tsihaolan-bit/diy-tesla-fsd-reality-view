@@ -1,0 +1,3945 @@
+{
+  "status": "passed",
+  "stages": {
+    "e_start": {
+      "start_ns": "12342323058107",
+      "exit_code": 0,
+      "argv": [
+        "/workspace/scratch/diy-a-round4/venv/bin/python",
+        "-B",
+        "-m",
+        "cfsd.viewer.serve",
+        "--offline",
+        "--a-package",
+        "/workspace/scratch/diy-a-round2/demo-fresh",
+        "--library",
+        "/workspace/scratch/diy-a-round7/ghost-04-locked/library.json",
+        "--port",
+        "0"
+      ],
+      "log": "e_server.log",
+      "end_ns": "12342997170384",
+      "elapsed_ms": 674.112
+    }
+  },
+  "errors": [],
+  "request_failures": [],
+  "external_requests": [],
+  "snapshots": [
+    {
+      "name": "s00000",
+      "snapshot_id": "kitti04-first51@0",
+      "bundle": 0,
+      "points": 12910,
+      "cutoff_ns": "0",
+      "spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "reference_spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "frame_id": "kitti04-000000",
+      "exposure_ns": "0",
+      "rgb_sha256": "49762026d09a509b226367b356f754e4812aeb83e3f60fb9dee8582a5a372731",
+      "vehicle_pose": [
+        [
+          1.0,
+          -1.704638e-10,
+          -3.562503e-10,
+          2.220446e-16
+        ],
+        [
+          -1.704638e-10,
+          1.0,
+          1.197625e-11,
+          5.551115e-17
+        ],
+        [
+          -3.562503e-10,
+          1.197625e-11,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_camera_pose": [
+        [
+          1.704638e-10,
+          3.562503e-10,
+          1.0,
+          -0.006203223009890382
+        ],
+        [
+          -1.0,
+          -1.197625e-11,
+          -1.704638e-10,
+          0.061030583972714755
+        ],
+        [
+          -1.197625e-11,
+          -1.0,
+          -3.562503e-10,
+          -0.0014397216974836823
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_resolution": [
+        1226,
+        370
+      ],
+      "canvas": [
+        960,
+        420
+      ]
+    },
+    {
+      "name": "s00020",
+      "snapshot_id": "kitti04-first51@2604383000",
+      "bundle": 1,
+      "points": 120000,
+      "cutoff_ns": "2604383000",
+      "spz_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "reference_spz_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "frame_id": "kitti04-000025",
+      "exposure_ns": "2604383000",
+      "rgb_sha256": "f548c7ab3b93fd8890efd15ecd9b791b03313c599bee69bb4467de05aeb9a90e",
+      "vehicle_pose": [
+        [
+          0.9999875,
+          0.003563096,
+          -0.003506355,
+          33.7178
+        ],
+        [
+          -0.003569832,
+          0.9999918,
+          -0.001916604,
+          -0.008305167
+        ],
+        [
+          0.003499497,
+          0.001929098,
+          0.999992,
+          0.5122367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_camera_pose": [
+        [
+          -0.003563096,
+          0.003506355,
+          0.9999875,
+          33.71181936054529
+        ],
+        [
+          -0.9999918,
+          0.001916604,
+          -0.003569832,
+          0.0527498203612244
+        ],
+        [
+          -0.001929098,
+          -0.999992,
+          0.003499497,
+          0.5108930156345488
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_resolution": [
+        1226,
+        370
+      ],
+      "canvas": [
+        960,
+        420
+      ]
+    },
+    {
+      "name": "s00040",
+      "snapshot_id": "kitti04-first51@5207869000",
+      "bundle": 2,
+      "points": 120000,
+      "cutoff_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+      "reference_spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "rgb_sha256": "efba08adef27e8878655e86ef61ed51e617b4551f270b2af3dd507c7d7ebacc7",
+      "vehicle_pose": [
+        [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593
+        ],
+        [
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644
+        ],
+        [
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_camera_pose": [
+        [
+          0.002066392,
+          -0.003651776,
+          0.9999912,
+          69.10959546093675
+        ],
+        [
+          -0.9999977,
+          0.0006481361,
+          0.002068772,
+          0.08038294368288723
+        ],
+        [
+          -0.0006556852,
+          -0.9999931,
+          -0.003650429,
+          1.0746979495094453
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_resolution": [
+        1226,
+        370
+      ],
+      "canvas": [
+        960,
+        420
+      ]
+    }
+  ],
+  "events": [
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 0,
+        "disposed_meshes": 0,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 12910,
+        "activeSplats": 12910,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000005,
+          69.99999999999999
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@0",
+        "frame_index": 0,
+        "ego_pose": [
+          1,
+          -1.704638e-10,
+          -3.562503e-10,
+          2.220446e-16,
+          -1.704638e-10,
+          1,
+          1.197625e-11,
+          5.551115e-17,
+          -3.562503e-10,
+          1.197625e-11,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 7665.9000000003725,
+          "static_decoded_ms": 7820.800000000745
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        0,
+        0.1961161351381841,
+        0,
+        0.039812712961618514,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377871994,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000005,
+        69.99999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        12910
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        12910
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2.220446e-16,
+        5.551115e-17,
+        -1.0985602782995756,
+        1
+      ],
+      "time_ms": 12796.400000000373,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+          "geometry": "1cd28299aac4f2e990ea140cb9263500d899937509b7404d1d4af15dd2ee27c9",
+          "ego": "17bce2f24b378a53aa8c07f547251356edf125b15b800f7208ac6539e5137216"
+        },
+        "map_support": 10732,
+        "ego_layer_support": 324,
+        "ego_visible": 324,
+        "map_outside_ego": 10732
+      },
+      "label": "single-0",
+      "snapshot": "kitti04-first51@0",
+      "cutoff_ns": "0",
+      "frame_id": "kitti04-000000",
+      "exposure_ns": "0",
+      "spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 0,
+        "disposed_meshes": 0,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000005,
+          69.99999999999999
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@2604383000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999875,
+          0.003563096,
+          -0.003506355,
+          33.7178,
+          -0.003569832,
+          0.9999918,
+          -0.001916604,
+          -0.008305167,
+          0.003499497,
+          0.001929098,
+          0.999992,
+          0.5122367,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 7202.200000001118,
+          "static_decoded_ms": 7626.800000000745
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        0,
+        0.1961161351381841,
+        0,
+        0.039812712961618514,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377871994,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000005,
+        69.99999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999875048322688,
+        -0.0035698318199397076,
+        0.003499497122507824,
+        0,
+        0.0035630961667749684,
+        0.999991791430423,
+        0.001929097581676301,
+        0,
+        -0.003506354950573046,
+        -0.0019166044324956005,
+        0.999992016019333,
+        0,
+        33.7178,
+        -0.008305167,
+        -0.5863235782995756,
+        1
+      ],
+      "time_ms": 30318.300000000745,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+          "geometry": "1d4446a4d8d9f45f5a90a28cea0edbc786309c2a12fba49932d0f036611b922f",
+          "ego": "cdbc30ea98ffecb61021c2e591c23f636548faf4730115b1a873ca810c5443d8"
+        },
+        "map_support": 10273,
+        "ego_layer_support": 224,
+        "ego_visible": 217,
+        "map_outside_ego": 10049
+      },
+      "label": "single-1",
+      "snapshot": "kitti04-first51@2604383000",
+      "cutoff_ns": "2604383000",
+      "frame_id": "kitti04-000025",
+      "exposure_ns": "2604383000",
+      "spz_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 0,
+        "disposed_meshes": 0,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000004,
+          69.99999999999997
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 6031.9000000003725,
+          "static_decoded_ms": 7034
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        3.469446951953614e-18,
+        0.1961161351381841,
+        0,
+        0.03981271296161852,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.19203251377871994,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000004,
+        69.99999999999997,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 42068,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+          "geometry": "b4896ad1e5da88e47a9a1c97cb74cd145f7ef4932739ef006e5dbe84fae85e82",
+          "ego": "2e5e0151cb00db62a0bf9db93d408f6adcff1d325c7fc3ce7fce161967a62446"
+        },
+        "map_support": 6753,
+        "ego_layer_support": 186,
+        "ego_visible": 154,
+        "map_outside_ego": 6567
+      },
+      "label": "single-2",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 1,
+        "disposed_meshes": 0,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 12910,
+        "activeSplats": 12910,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000005,
+          69.99999999999999
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@0",
+        "frame_index": 0,
+        "ego_pose": [
+          1,
+          -1.704638e-10,
+          -3.562503e-10,
+          2.220446e-16,
+          -1.704638e-10,
+          1,
+          1.197625e-11,
+          5.551115e-17,
+          -3.562503e-10,
+          1.197625e-11,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        0,
+        0.1961161351381841,
+        0,
+        0.039812712961618514,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377871994,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000005,
+        69.99999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        12910
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        12910
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2.220446e-16,
+        5.551115e-17,
+        -1.0985602782995756,
+        1
+      ],
+      "time_ms": 14469.699999999255,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+          "geometry": "dd538f82bd6e75ab40efaa63a0da58e2afc337f7d814dc1a4934b0f58c47a498",
+          "ego": "17bce2f24b378a53aa8c07f547251356edf125b15b800f7208ac6539e5137216"
+        },
+        "map_support": 10732,
+        "ego_layer_support": 324,
+        "ego_visible": 324,
+        "map_outside_ego": 10732
+      },
+      "label": "resident-first",
+      "snapshot": "kitti04-first51@0",
+      "cutoff_ns": "0",
+      "frame_id": "kitti04-000000",
+      "exposure_ns": "0",
+      "spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 0,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000005,
+          69.99999999999999
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@2604383000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999875,
+          0.003563096,
+          -0.003506355,
+          33.7178,
+          -0.003569832,
+          0.9999918,
+          -0.001916604,
+          -0.008305167,
+          0.003499497,
+          0.001929098,
+          0.999992,
+          0.5122367,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        0,
+        0.1961161351381841,
+        0,
+        0.039812712961618514,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377871994,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000005,
+        69.99999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999875048322688,
+        -0.0035698318199397076,
+        0.003499497122507824,
+        0,
+        0.0035630961667749684,
+        0.999991791430423,
+        0.001929097581676301,
+        0,
+        -0.003506354950573046,
+        -0.0019166044324956005,
+        0.999992016019333,
+        0,
+        33.7178,
+        -0.008305167,
+        -0.5863235782995756,
+        1
+      ],
+      "time_ms": 31829.900000000373,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+          "geometry": "74f69f33500c7ccf220425b5763b148884413973d76341742245da2e2b475971",
+          "ego": "cdbc30ea98ffecb61021c2e591c23f636548faf4730115b1a873ca810c5443d8"
+        },
+        "map_support": 10274,
+        "ego_layer_support": 224,
+        "ego_visible": 219,
+        "map_outside_ego": 10050
+      },
+      "label": "resident-middle",
+      "snapshot": "kitti04-first51@2604383000",
+      "cutoff_ns": "2604383000",
+      "frame_id": "kitti04-000025",
+      "exposure_ns": "2604383000",
+      "spz_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 1,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000004,
+          69.99999999999997
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        3.469446951953614e-18,
+        0.1961161351381841,
+        0,
+        0.03981271296161852,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.19203251377871994,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000004,
+        69.99999999999997,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 47121.199999999255,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+          "geometry": "7024e53a5a93dd6165b15ed969c51d8f0293d275189a6c1b1c21c7ad358587bd",
+          "ego": "2e5e0151cb00db62a0bf9db93d408f6adcff1d325c7fc3ce7fce161967a62446"
+        },
+        "map_support": 6753,
+        "ego_layer_support": 186,
+        "ego_visible": 153,
+        "map_outside_ego": 6567
+      },
+      "label": "resident-final",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 12910,
+        "activeSplats": 12910,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000005,
+          69.99999999999999
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@0",
+        "frame_index": 0,
+        "ego_pose": [
+          1,
+          -1.704638e-10,
+          -3.562503e-10,
+          2.220446e-16,
+          -1.704638e-10,
+          1,
+          1.197625e-11,
+          5.551115e-17,
+          -3.562503e-10,
+          1.197625e-11,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        0,
+        0.1961161351381841,
+        0,
+        0.039812712961618514,
+        0.9791775350019679,
+        -0.19906356480809248,
+        0,
+        -0.19203251377871994,
+        0.2030058002803611,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000005,
+        69.99999999999999,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        12910
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        12910
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2.220446e-16,
+        5.551115e-17,
+        -1.0985602782995756,
+        1
+      ],
+      "time_ms": 49063.79999999888,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+          "geometry": "dd538f82bd6e75ab40efaa63a0da58e2afc337f7d814dc1a4934b0f58c47a498",
+          "ego": "17bce2f24b378a53aa8c07f547251356edf125b15b800f7208ac6539e5137216"
+        },
+        "map_support": 10732,
+        "ego_layer_support": 324,
+        "ego_visible": 324,
+        "map_outside_ego": 10732
+      },
+      "label": "history-first",
+      "snapshot": "kitti04-first51@0",
+      "cutoff_ns": "0",
+      "frame_id": "kitti04-000000",
+      "exposure_ns": "0",
+      "spz_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000004,
+          69.99999999999997
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        3.469446951953614e-18,
+        0.1961161351381841,
+        0,
+        0.03981271296161852,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.19203251377871994,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000004,
+        69.99999999999997,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 63772.199999999255,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+          "geometry": "c58fe68d9aa1b24edb1b8a6bfba1d20cf2e1d05a0b44bb4e699551f1aa467120",
+          "ego": "2e5e0151cb00db62a0bf9db93d408f6adcff1d325c7fc3ce7fce161967a62446"
+        },
+        "map_support": 6753,
+        "ego_layer_support": 186,
+        "ego_visible": 154,
+        "map_outside_ego": 6567
+      },
+      "label": "return-final",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          25.38200132182346,
+          15.000000000000004,
+          67.70839043865982
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9484791320897958,
+        0,
+        0.31683960609461,
+        0,
+        0.06432027779575068,
+        0.9791775350019679,
+        -0.19254676525911135,
+        0,
+        -0.31024222448671473,
+        0.20300580028036114,
+        0.9287294585604922,
+        0,
+        25.38200132182346,
+        15.000000000000004,
+        67.70839043865982,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 75166.90000000037,
+      "angle": -0.125,
+      "pixels": {
+        "files_sha256": {
+          "combined": "ec0ed46977e5511f3ab6b91ec6754abc816096fb0a33df145f1047febc3f7880"
+        }
+      },
+      "label": "motion-00",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          27.081602520829673,
+          15.000000000000004,
+          68.25262373640618
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9561029128731905,
+        3.469446951953614e-18,
+        0.29303109049280124,
+        0,
+        0.059487011032518036,
+        0.9791775350019679,
+        -0.19409443697820644,
+        0,
+        -0.28692946086767973,
+        0.20300580028036114,
+        0.936194493435372,
+        0,
+        27.081602520829673,
+        15.000000000000004,
+        68.25262373640618,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 83479.79999999888,
+      "angle": -0.1,
+      "pixels": {
+        "files_sha256": {
+          "combined": "901f0e01abdfe77bd3f3ae1a95d7c0b889d4e250df29c8a654e21f39f5e3ca8e"
+        }
+      },
+      "label": "motion-01",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          28.794277037337135,
+          15.000000000000004,
+          68.7542013660361
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9631291604585327,
+        0,
+        0.26903943999800833,
+        0,
+        0.054616566823775886,
+        0.9791775350019679,
+        -0.1955208059922368,
+        0,
+        -0.26343737567555964,
+        0.20300580028036114,
+        0.9430744372263009,
+        0,
+        28.794277037337135,
+        15.000000000000004,
+        68.7542013660361,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 89958.59999999963,
+      "angle": -0.07500000000000001,
+      "pixels": {
+        "files_sha256": {
+          "combined": "4b5cdbd4b7d72e922fbb062fabe7653bf1342466f8d66185461ebee6f48d94f9"
+        }
+      },
+      "label": "motion-02",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          30.51895450552299,
+          15.000000000000004,
+          69.21280985785812
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9695534836697959,
+        0,
+        0.24487964861082837,
+        0,
+        0.049711989038614825,
+        0.9791775350019679,
+        -0.19682498086699893,
+        0,
+        -0.239780650698899,
+        0.2030058002803611,
+        0.9493649901923615,
+        0,
+        30.51895450552299,
+        15.000000000000004,
+        69.21280985785812,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 96454.40000000037,
+      "angle": -0.05,
+      "pixels": {
+        "files_sha256": {
+          "combined": "ce251bd4591ca2aaf638267c560507903ad3c48b945c7a465024e47cfc303155"
+        }
+      },
+      "label": "motion-03",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          32.2545570581103,
+          15.000000000000004,
+          69.62816259649318
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9753718675140938,
+        3.469446951953614e-18,
+        0.22056681541444337,
+        0,
+        0.04477634287849977,
+        0.9791775350019679,
+        -0.19800614653564896,
+        0,
+        -0.21597407062074872,
+        0.20300580028036114,
+        0.9550622209427164,
+        0,
+        32.2545570581103,
+        15.000000000000004,
+        69.62816259649318,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 102584.59999999963,
+      "angle": -0.025,
+      "pixels": {
+        "files_sha256": {
+          "combined": "6e0f0521e2c1f00d9afdb8151931da6ddf44012ffa9279c83567fbbb428457d1"
+        }
+      },
+      "label": "motion-04",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          34,
+          15.000000000000004,
+          69.99999999999997
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9805806756909201,
+        3.469446951953614e-18,
+        0.1961161351381841,
+        0,
+        0.03981271296161852,
+        0.9791775350019679,
+        -0.1990635648080925,
+        0,
+        -0.19203251377871994,
+        0.20300580028036114,
+        0.9601625688935993,
+        0,
+        34,
+        15.000000000000004,
+        69.99999999999997,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 109033.29999999888,
+      "angle": -0.0,
+      "pixels": {
+        "files_sha256": {
+          "combined": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239"
+        }
+      },
+      "label": "motion-05",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          35.75419248617003,
+          15.000000000000004,
+          70.32808968210512
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9851766528647186,
+        -3.469446951953614e-18,
+        0.17154288866131928,
+        0,
+        0.03482420139509601,
+        0.9791775350019679,
+        -0.19999657483232974,
+        0,
+        -0.16797094286650766,
+        0.20300580028036114,
+        0.9646628464935646,
+        0,
+        35.75419248617003,
+        15.000000000000004,
+        70.32808968210512,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 115401.69999999925,
+      "angle": 0.025,
+      "pixels": {
+        "files_sha256": {
+          "combined": "e23b741a0ddfa93cd3cd87419c6e4d2390364dbefa517b3ef17f59e5408bc263"
+        }
+      },
+      "label": "motion-06",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          37.516038203417956,
+          15.000000000000004,
+          70.6122265974371
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.989156926699361,
+        1.734723475976807e-18,
+        0.14686243346300312,
+        0,
+        0.02981392583627824,
+        0.9791775350019679,
+        -0.20080459350746632,
+        0,
+        -0.14380439558269395,
+        0.20300580028036114,
+        0.9685602412156026,
+        0,
+        37.516038203417956,
+        15.000000000000004,
+        70.6122265974371,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 122531.59999999963,
+      "angle": 0.05,
+      "pixels": {
+        "files_sha256": {
+          "combined": "aba300dd679118da23f104149f3695fba181dbd15829917df7590159ac41182e"
+        }
+      },
+      "label": "motion-07",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          39.284436055521056,
+          15.000000000000004,
+          70.85223316967289
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9925190096532641,
+        -1.734723475976807e-18,
+        0.12209019402435124,
+        0,
+        0.024785017544297995,
+        0.9791775350019679,
+        -0.2014871158481324,
+        0,
+        -0.11954797523267625,
+        0.20300580028036114,
+        0.9718523173148776,
+        0,
+        39.284436055521056,
+        15.000000000000004,
+        70.85223316967289,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 136313.90000000037,
+      "angle": 0.07500000000000001,
+      "pixels": {
+        "files_sha256": {
+          "combined": "9993c206c6f1bc47bf9e280e970a28d9086846aaeaa776e7f6c3094dd361213a"
+        }
+      },
+      "label": "motion-08",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          41.058280851385604,
+          15.000000000000004,
+          71.04795940251736
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9952608005340224,
+        -1.734723475976807e-18,
+        0.09724165218864152,
+        0,
+        0.019740619423139698,
+        0.9791775350019679,
+        -0.20204371530008208,
+        0,
+        -0.09521684128959272,
+        0.20300580028036114,
+        0.9745370173509894,
+        0,
+        41.058280851385604,
+        15.000000000000004,
+        71.04795940251736,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 149816.59999999963,
+      "angle": 0.1,
+      "pixels": {
+        "files_sha256": {
+          "combined": "8a2b098d6a42c4ebeb4df7d10d94c083c760ba153670bb939dcb42298985dedd"
+        }
+      },
+      "label": "motion-09",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          42.83646399575533,
+          15.000000000000004,
+          71.1992829734462
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9973805858115846,
+        0,
+        0.07233233748566618,
+        0,
+        0.01468388405742683,
+        0.9791775350019679,
+        -0.20247404400677613,
+        0,
+        -0.07082619992014506,
+        0.2030058002803611,
+        0.9766126634738062,
+        0,
+        42.83646399575533,
+        15.000000000000004,
+        71.1992829734462,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 159399.69999999925,
+      "angle": 0.125,
+      "pixels": {
+        "files_sha256": {
+          "combined": "494f430db649fb29923da0702dd9476998698c0a98b86337181f2ce9250707af"
+        }
+      },
+      "label": "motion-10",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    {
+      "info": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "resident_meshes": 2,
+        "disposed_meshes": 2,
+        "skipped_stages": 0,
+        "waiting_stages": 0,
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "staticSplats": 120000,
+        "activeSplats": 120000,
+        "frames": 0,
+        "object": null,
+        "camera": "side",
+        "eye": [
+          44.61787418204735,
+          15.000000000000004,
+          71.30610931015332
+        ],
+        "t": 0,
+        "snapshot": "kitti04-first51@5207869000",
+        "frame_index": 0,
+        "ego_pose": [
+          0.9999912,
+          -0.002066392,
+          0.003651776,
+          69.11593,
+          0.002068772,
+          0.9999977,
+          -0.0006481361,
+          0.0193644,
+          -0.003650429,
+          0.0006556852,
+          0.9999931,
+          1.076075,
+          0,
+          0,
+          0,
+          1
+        ],
+        "anchor": "vehicle",
+        "startup_stages": {
+          "static_init_started_ms": 9318.699999999255,
+          "static_decoded_ms": 9766.5
+        },
+        "errors": [],
+        "carGlb": false
+      },
+      "matrix": [
+        0.9988770406891541,
+        -8.673617379884035e-19,
+        0.047377817426281645,
+        0,
+        0.009617971742159143,
+        0.9791775350019679,
+        -0.2027778330267806,
+        0,
+        -0.046391294481239735,
+        0.20300580028036114,
+        0.9780779584720662,
+        0,
+        44.61787418204735,
+        15.000000000000004,
+        71.30610931015332,
+        1
+      ],
+      "projection": [
+        0.7577722283113839,
+        0,
+        0,
+        0,
+        0,
+        1.7320508075688774,
+        0,
+        0,
+        0,
+        0,
+        -1.000066668888963,
+        -1,
+        0,
+        0,
+        -0.2000066668888963,
+        0
+      ],
+      "visibleCarChildren": 2,
+      "sceneSparks": 1,
+      "mapping": [
+        120000
+      ],
+      "attachedVisibleMaps": 1,
+      "attachedPoints": [
+        120000
+      ],
+      "canvas": [
+        960,
+        420
+      ],
+      "car_matrix": [
+        0.9999911972379073,
+        0.002068772047192518,
+        -0.003650428593121086,
+        0,
+        -0.0020663918438698376,
+        0.9999976500481147,
+        0.0006556851346743792,
+        0,
+        0.0036517764778679056,
+        -0.0006481361469626764,
+        0.9999931222003933,
+        0,
+        69.11593,
+        0.0193644,
+        -0.022485278299575695,
+        1
+      ],
+      "time_ms": 168681.40000000037,
+      "angle": 0.15000000000000002,
+      "pixels": {
+        "files_sha256": {
+          "combined": "308f60375b218dd290a5fcdf43028ac6b0fea7c9a00ed446904e1632969b9237"
+        }
+      },
+      "label": "motion-11",
+      "snapshot": "kitti04-first51@5207869000",
+      "cutoff_ns": "5207869000",
+      "frame_id": "kitti04-000050",
+      "exposure_ns": "5207869000",
+      "spz_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    }
+  ],
+  "same_pose": [
+    {
+      "reference": "single-0",
+      "comparison": "resident-first",
+      "matching_encoded_png": false,
+      "pixels_over_two_levels": 1133,
+      "canvas_pixels": 403200
+    },
+    {
+      "reference": "single-1",
+      "comparison": "resident-middle",
+      "matching_encoded_png": false,
+      "pixels_over_two_levels": 2464,
+      "canvas_pixels": 403200
+    },
+    {
+      "reference": "single-2",
+      "comparison": "resident-final",
+      "matching_encoded_png": false,
+      "pixels_over_two_levels": 807,
+      "canvas_pixels": 403200
+    },
+    {
+      "reference": "single-0",
+      "comparison": "history-first",
+      "matching_encoded_png": false,
+      "pixels_over_two_levels": 1133,
+      "canvas_pixels": 403200
+    },
+    {
+      "reference": "single-2",
+      "comparison": "return-final",
+      "matching_encoded_png": false,
+      "pixels_over_two_levels": 710,
+      "canvas_pixels": 403200
+    }
+  ],
+  "lock": {
+    "scene": "kitti-odometry-04",
+    "snapshots": {
+      "s00000": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "s00020": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "s00040": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60"
+    },
+    "canvas": [
+      960,
+      420
+    ],
+    "eye_world_flu": [
+      34,
+      -70,
+      15
+    ],
+    "target_world_flu": [
+      48,
+      0,
+      0.2
+    ],
+    "van_seed_xyxy": [
+      590,
+      176,
+      621,
+      198
+    ],
+    "van_extent_xyxy": [
+      566,
+      154,
+      642,
+      220
+    ],
+    "surface_tolerance_m": 1.25,
+    "protect_current_m": 3,
+    "annotation": "White van rear, tracks sampled only from source exposures. Verified vacated sites require current LiDAR rays that see beyond old van surface. Test support at old sites uses independent held-out rays when available. No virtual side-view RGB truth.",
+    "control_rois": {
+      "lane": [
+        285,
+        271,
+        476,
+        342
+      ],
+      "wall_or_fence": [
+        86,
+        156,
+        356,
+        200
+      ],
+      "forecourt_cars_frame0_only": [
+        0,
+        189,
+        85,
+        232
+      ]
+    },
+    "control_note": "Image controls are mixed-content crops. Frame 0 left-side forecourt cars are parked candidates without instance IDs. Do not carry their image box to later exposures.",
+    "heldout_pairs": [
+      [
+        0,
+        4
+      ],
+      [
+        25,
+        29
+      ],
+      [
+        50,
+        49
+      ]
+    ],
+    "last_pair_note": "49 is independently withheld but precedes 50. Retrospective comparison only."
+  },
+  "service_shutdown_code": -15,
+  "movie": {
+    "video_sha256": "f1f86a33d61c7ed5a1f68bd78f3cfbed5c9749f8fc2d028bd778452d04e0c76a",
+    "fps": 12,
+    "frames": [
+      {
+        "index": 0,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 0,
+        "decoded_md5": "e5b62c32ae51532310f3b37ce69d47a0"
+      },
+      {
+        "index": 1,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 1,
+        "decoded_md5": "f3998aaa7524378d50139b44a9fa6299"
+      },
+      {
+        "index": 2,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 2,
+        "decoded_md5": "ee4370c4cbb768091b27179e20644b45"
+      },
+      {
+        "index": 3,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 3,
+        "decoded_md5": "1d7b4a82b3c694d87f1bee093c624c3e"
+      },
+      {
+        "index": 4,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 4,
+        "decoded_md5": "8e5af10a4596405dd6ee174b57d9363e"
+      },
+      {
+        "index": 5,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 5,
+        "decoded_md5": "cee8e3f9a24cd372b3fb21b534b30d7f"
+      },
+      {
+        "index": 6,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 6,
+        "decoded_md5": "2eb47d4688a9cec4d86501c30f7efe49"
+      },
+      {
+        "index": 7,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 7,
+        "decoded_md5": "418060c8bc8e19766a699c09b63d37f6"
+      },
+      {
+        "index": 8,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 8,
+        "decoded_md5": "a397f2c99d61d9dc83a58af76aba9f60"
+      },
+      {
+        "index": 9,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 9,
+        "decoded_md5": "49be93b6e02341f714af20eca3d71cfc"
+      },
+      {
+        "index": 10,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 10,
+        "decoded_md5": "b0e546c9c203938acc40fe7a9e38c183"
+      },
+      {
+        "index": 11,
+        "operation": "single-0",
+        "motion": false,
+        "canvas_png_sha256": "f7d0d3e8ac5430e29c6159801782544c17e0a490511c8d23b658967b51fc7be2",
+        "side_png_sha256": "1fc55f6250826afc2914e9f08bf11c880b470d9d6768c31aa983b8e5d8f98965",
+        "pts": 11,
+        "decoded_md5": "37bb0d9ac297a23a936bd64c0a85fb7e"
+      },
+      {
+        "index": 12,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 12,
+        "decoded_md5": "1df2cc1a56d3f735840e7b495d28befd"
+      },
+      {
+        "index": 13,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 13,
+        "decoded_md5": "0353bf87f2416cc3501a2e42ed07250e"
+      },
+      {
+        "index": 14,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 14,
+        "decoded_md5": "fa7fd71524755b49a7e2b5ee37b01f33"
+      },
+      {
+        "index": 15,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 15,
+        "decoded_md5": "404adb7f58454d1f476d208cfe3b1899"
+      },
+      {
+        "index": 16,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 16,
+        "decoded_md5": "e729d81afa35cc96eb24eaf7f30f0dfd"
+      },
+      {
+        "index": 17,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 17,
+        "decoded_md5": "5a34eb698a0ce7c012f7c8d1c18294e5"
+      },
+      {
+        "index": 18,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 18,
+        "decoded_md5": "cceab5cc2fccd83ce521e9c91d1079e4"
+      },
+      {
+        "index": 19,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 19,
+        "decoded_md5": "9296df0b374b4a3ed99bfc85b3bf6f03"
+      },
+      {
+        "index": 20,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 20,
+        "decoded_md5": "ff48fbb7b3dbfca641c665458c391c9a"
+      },
+      {
+        "index": 21,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 21,
+        "decoded_md5": "1e4da8d608bd1646538edee5a15d6f81"
+      },
+      {
+        "index": 22,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 22,
+        "decoded_md5": "0cdd9305b2a047db7876c0012228f580"
+      },
+      {
+        "index": 23,
+        "operation": "single-1",
+        "motion": false,
+        "canvas_png_sha256": "b6707eaa65e42bdf6419a82215e9d7b5fde544e47bbbbb85c60442b05049ba83",
+        "side_png_sha256": "51026a869358cfa87eb7e48f2eb2e1af99962860629146879a12e083cd3d094b",
+        "pts": 23,
+        "decoded_md5": "2fcbb96cf707c8ad8063d1e04df191c8"
+      },
+      {
+        "index": 24,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 24,
+        "decoded_md5": "74c26b86dde2a069ffd5f00be561b7c2"
+      },
+      {
+        "index": 25,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 25,
+        "decoded_md5": "dd75366532a53fe3b018007cbc2ba344"
+      },
+      {
+        "index": 26,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 26,
+        "decoded_md5": "72f73536ff0a205816346700f93470c4"
+      },
+      {
+        "index": 27,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 27,
+        "decoded_md5": "eb3276a98396a81e182f8c9140502f91"
+      },
+      {
+        "index": 28,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 28,
+        "decoded_md5": "778bda369ab447ea17ee7b14f51603b4"
+      },
+      {
+        "index": 29,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 29,
+        "decoded_md5": "48aaa63803896262987b4a1985ebda14"
+      },
+      {
+        "index": 30,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 30,
+        "decoded_md5": "6388c688537ec667b17a030ab92b0902"
+      },
+      {
+        "index": 31,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 31,
+        "decoded_md5": "3ab381b0fa4a270191f73ffc8347cdfe"
+      },
+      {
+        "index": 32,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 32,
+        "decoded_md5": "c085c3006fd3d11e00804658c74c5bbc"
+      },
+      {
+        "index": 33,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 33,
+        "decoded_md5": "83c55db5e3c34945e07542e858b46708"
+      },
+      {
+        "index": 34,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 34,
+        "decoded_md5": "0a3326cc28fcad2d6f6ec3590143c77f"
+      },
+      {
+        "index": 35,
+        "operation": "single-2",
+        "motion": false,
+        "canvas_png_sha256": "70662143515d7d29aa65071ea1342b63fe98afe246fc2fe5b675133c7e4c7492",
+        "side_png_sha256": "13a66e2df73e7c5288e2cf934003aa4de9b83c1a55d442afaeb0642857abebda",
+        "pts": 35,
+        "decoded_md5": "d624adf7fd95062eec643353d9df3b0d"
+      },
+      {
+        "index": 36,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 36,
+        "decoded_md5": "92bbd9a2f4aed2bfc915cc5b34a071bb"
+      },
+      {
+        "index": 37,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 37,
+        "decoded_md5": "2fb3872085ee3093afcf2cf1684277f8"
+      },
+      {
+        "index": 38,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 38,
+        "decoded_md5": "a3c55e5ee2d5670f521759f2b07d51a5"
+      },
+      {
+        "index": 39,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 39,
+        "decoded_md5": "19d4df61aa5efb2e493de014c892d7fc"
+      },
+      {
+        "index": 40,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 40,
+        "decoded_md5": "f55665f7b983a75dce16209df47e3266"
+      },
+      {
+        "index": 41,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 41,
+        "decoded_md5": "62d87657c36bc4bfd7c6a7c44b664956"
+      },
+      {
+        "index": 42,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 42,
+        "decoded_md5": "62d87657c36bc4bfd7c6a7c44b664956"
+      },
+      {
+        "index": 43,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 43,
+        "decoded_md5": "62d87657c36bc4bfd7c6a7c44b664956"
+      },
+      {
+        "index": 44,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 44,
+        "decoded_md5": "90d3412357cb5bd1ca81dcad44f389ee"
+      },
+      {
+        "index": 45,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 45,
+        "decoded_md5": "02a1832da76c07b40cc84d1f35857ce9"
+      },
+      {
+        "index": 46,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 46,
+        "decoded_md5": "10f6d3031455e208d04f74684d0b1f6c"
+      },
+      {
+        "index": 47,
+        "operation": "resident-first",
+        "motion": false,
+        "canvas_png_sha256": "e59e6bc20533de1316083fc289e7c8937606a18527265c71543be90b7df63c7e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 47,
+        "decoded_md5": "12f6083f72d0cdc827b3b358c77a5c28"
+      },
+      {
+        "index": 48,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 48,
+        "decoded_md5": "ae3637bbb8cbea6bf671eefa877ec0bb"
+      },
+      {
+        "index": 49,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 49,
+        "decoded_md5": "a431f489c3fab7121ed1e9d6d7250cd0"
+      },
+      {
+        "index": 50,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 50,
+        "decoded_md5": "ac7f8cd497b04afc81c3296cea9e1715"
+      },
+      {
+        "index": 51,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 51,
+        "decoded_md5": "3c5ab9c32d89ac1eb6503a232cf9b310"
+      },
+      {
+        "index": 52,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 52,
+        "decoded_md5": "1cc65facca534b5fb16da0576f3d56f0"
+      },
+      {
+        "index": 53,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 53,
+        "decoded_md5": "a22192c7ad90172d8146e7a2b64b9d4b"
+      },
+      {
+        "index": 54,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 54,
+        "decoded_md5": "398537ef6b7d6f9267d6ea3cc61aef10"
+      },
+      {
+        "index": 55,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 55,
+        "decoded_md5": "4926f047f4eb1668f87eb00f9659a65a"
+      },
+      {
+        "index": 56,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 56,
+        "decoded_md5": "c734b517e58c2633983865cd586a120e"
+      },
+      {
+        "index": 57,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 57,
+        "decoded_md5": "20a954e41f9dfa655f450a3fad9ce815"
+      },
+      {
+        "index": 58,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 58,
+        "decoded_md5": "b70e32b61742f0a07689125cdc316e51"
+      },
+      {
+        "index": 59,
+        "operation": "resident-middle",
+        "motion": false,
+        "canvas_png_sha256": "c6b4ebd8a65f07222803cf5a25e9085133d67397750791492913c6a2bb27ffc5",
+        "side_png_sha256": "23bf35889d7c0afd7fbdec4bf89106ef74bece54063d546e9fd24a83ca0db933",
+        "pts": 59,
+        "decoded_md5": "ced3986ab7956f7616e19001601817d6"
+      },
+      {
+        "index": 60,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 60,
+        "decoded_md5": "8e761148acd739b6f472604194ffa136"
+      },
+      {
+        "index": 61,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 61,
+        "decoded_md5": "50fcff3eb88c8db1fb47778c3307385a"
+      },
+      {
+        "index": 62,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 62,
+        "decoded_md5": "bb064241d424a0b643981c58e0e81cbd"
+      },
+      {
+        "index": 63,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 63,
+        "decoded_md5": "c9b27cde8a6020b01acb1102f5bbddc8"
+      },
+      {
+        "index": 64,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 64,
+        "decoded_md5": "fd7badab97860cf92edd04a1118e8a2a"
+      },
+      {
+        "index": 65,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 65,
+        "decoded_md5": "2964fd5726ffa6c6af5ce27bb58affd4"
+      },
+      {
+        "index": 66,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 66,
+        "decoded_md5": "f98f844b9f82b74d60255026d57ed11f"
+      },
+      {
+        "index": 67,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 67,
+        "decoded_md5": "be203dc6676720de8190613f81133948"
+      },
+      {
+        "index": 68,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 68,
+        "decoded_md5": "11531c7d88c40d90ab8378c742fc8da4"
+      },
+      {
+        "index": 69,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 69,
+        "decoded_md5": "ee8218ee064f6dde34b3f1b897b8eb1c"
+      },
+      {
+        "index": 70,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 70,
+        "decoded_md5": "ae3a96153f27309ea4276cae0237f891"
+      },
+      {
+        "index": 71,
+        "operation": "resident-final",
+        "motion": false,
+        "canvas_png_sha256": "975d84245c049de9707bbc060113f677523ac768691068e1f56918adee93406b",
+        "side_png_sha256": "739e839bca8ad5a550f70389fc67c95aecbe78bf76879dd24b4737031f77c990",
+        "pts": 71,
+        "decoded_md5": "c3774c535fbc8b48af6dddd441524889"
+      },
+      {
+        "index": 72,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 72,
+        "decoded_md5": "44cf466248cbd0bfa9e71e6347fb0d13"
+      },
+      {
+        "index": 73,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 73,
+        "decoded_md5": "d6aeae147912103ab10bd9edd6094b95"
+      },
+      {
+        "index": 74,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 74,
+        "decoded_md5": "4aa731396436eb47d847b51eab2e78cf"
+      },
+      {
+        "index": 75,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 75,
+        "decoded_md5": "cede80295fc291e3f6f172f200308211"
+      },
+      {
+        "index": 76,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 76,
+        "decoded_md5": "be2bb78d7cb125147c4913bf8f18c186"
+      },
+      {
+        "index": 77,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 77,
+        "decoded_md5": "8f2cf229e8173e2af7121fb454ef3656"
+      },
+      {
+        "index": 78,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 78,
+        "decoded_md5": "bf013b6fe36d495ab493907195cc1b27"
+      },
+      {
+        "index": 79,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 79,
+        "decoded_md5": "a87f2175746827129fbd0593edb79459"
+      },
+      {
+        "index": 80,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 80,
+        "decoded_md5": "2da6b55c38a81658397a28f6c0a93e77"
+      },
+      {
+        "index": 81,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 81,
+        "decoded_md5": "ef89b057ccd8ae0950acb1a6439eb423"
+      },
+      {
+        "index": 82,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 82,
+        "decoded_md5": "3477c41b4c1b10375bc068a8ebd12e40"
+      },
+      {
+        "index": 83,
+        "operation": "history-first",
+        "motion": false,
+        "canvas_png_sha256": "5e036f6f420c88155040422de7a75bd4e0b15a1f554c3eb824103c7ea7592a9e",
+        "side_png_sha256": "a55486464f9fa22cbc3650d95c061cb440e294b29bb01602ca1bf9bf6987cde7",
+        "pts": 83,
+        "decoded_md5": "e342c3480101e6520d48a00a83aa8356"
+      },
+      {
+        "index": 84,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 84,
+        "decoded_md5": "7adc60936b809bfb60466adff4f56a06"
+      },
+      {
+        "index": 85,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 85,
+        "decoded_md5": "e61d82df791232636b6e98097ab4ca9d"
+      },
+      {
+        "index": 86,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 86,
+        "decoded_md5": "abc0148df5b75d8f35a2e88875bc0b1e"
+      },
+      {
+        "index": 87,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 87,
+        "decoded_md5": "f872869c4cb69be833661b95b5e7ee68"
+      },
+      {
+        "index": 88,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 88,
+        "decoded_md5": "869115a99653614ded6535b8e974b83a"
+      },
+      {
+        "index": 89,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 89,
+        "decoded_md5": "97f17a8590bab2faac2e1cc96e0a4a3a"
+      },
+      {
+        "index": 90,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 90,
+        "decoded_md5": "2b36a99a08497517a194f0e4c2268693"
+      },
+      {
+        "index": 91,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 91,
+        "decoded_md5": "dbc6b1753a51a4be92226141e507c8f9"
+      },
+      {
+        "index": 92,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 92,
+        "decoded_md5": "7d87cbfdcf6eb84b5e2ca9a590e2c4f5"
+      },
+      {
+        "index": 93,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 93,
+        "decoded_md5": "538f036152b1d8c1849275b7be628f3a"
+      },
+      {
+        "index": 94,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 94,
+        "decoded_md5": "fa15cee6412b8392785a8a54a85e233f"
+      },
+      {
+        "index": 95,
+        "operation": "return-final",
+        "motion": false,
+        "canvas_png_sha256": "84b425bf2130e14f6835e34c79defa4e19945612c820287738af3580367064b5",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 95,
+        "decoded_md5": "d3c8fa1bdb034d8f0cc1524d742673e6"
+      },
+      {
+        "index": 96,
+        "operation": "motion-00",
+        "motion": true,
+        "canvas_png_sha256": "406f62124bfa87e680eb7d06c01783d9aaff6fc855affc90fdc78a462ebf35bc",
+        "side_png_sha256": "ec0ed46977e5511f3ab6b91ec6754abc816096fb0a33df145f1047febc3f7880",
+        "pts": 96,
+        "decoded_md5": "6d22f12bae4e6961f65f321073bad0fc"
+      },
+      {
+        "index": 97,
+        "operation": "motion-01",
+        "motion": true,
+        "canvas_png_sha256": "133b9d9d2d52b4001406e30dd7466bb8e19e5354a4d414ddfab09427b14b3ee8",
+        "side_png_sha256": "901f0e01abdfe77bd3f3ae1a95d7c0b889d4e250df29c8a654e21f39f5e3ca8e",
+        "pts": 97,
+        "decoded_md5": "dbc120ee3b8329da92b1e0dedcb1f71b"
+      },
+      {
+        "index": 98,
+        "operation": "motion-02",
+        "motion": true,
+        "canvas_png_sha256": "34229708a3b0cf9da91c9a87e3b4403467cd1d455c9573ca9b90c3c7bba8110c",
+        "side_png_sha256": "4b5cdbd4b7d72e922fbb062fabe7653bf1342466f8d66185461ebee6f48d94f9",
+        "pts": 98,
+        "decoded_md5": "b72fb8c1d43b9da1d7f21ee2470bec03"
+      },
+      {
+        "index": 99,
+        "operation": "motion-03",
+        "motion": true,
+        "canvas_png_sha256": "cb3173181937d8ee87fe0627206d09d6de902af734eef37162fa00c801cc3361",
+        "side_png_sha256": "ce251bd4591ca2aaf638267c560507903ad3c48b945c7a465024e47cfc303155",
+        "pts": 99,
+        "decoded_md5": "50a3f57ab5cc47b73199feeb788a3ab0"
+      },
+      {
+        "index": 100,
+        "operation": "motion-04",
+        "motion": true,
+        "canvas_png_sha256": "5c5c1072f8c82a49f310a335421235ab2927687a4f650dd02d1a8afd9baca3b3",
+        "side_png_sha256": "6e0f0521e2c1f00d9afdb8151931da6ddf44012ffa9279c83567fbbb428457d1",
+        "pts": 100,
+        "decoded_md5": "124720354c20fc2acaf925ec77b36ed7"
+      },
+      {
+        "index": 101,
+        "operation": "motion-05",
+        "motion": true,
+        "canvas_png_sha256": "293107324dc586a493d48c158060e0154768df2ea25e65f016adc53c5990888f",
+        "side_png_sha256": "a8794ddd99c05d4e69c69cfa6b908c050be16c9e4de68ac622719a8d0cdeb239",
+        "pts": 101,
+        "decoded_md5": "afb8c48e42c227d970909a81c790e397"
+      },
+      {
+        "index": 102,
+        "operation": "motion-06",
+        "motion": true,
+        "canvas_png_sha256": "0b7954d76586ac93f020d58f55de08a91e965b5f728808a9cfd9717d2d425cfa",
+        "side_png_sha256": "e23b741a0ddfa93cd3cd87419c6e4d2390364dbefa517b3ef17f59e5408bc263",
+        "pts": 102,
+        "decoded_md5": "ac3f5edbd1b50d8fe355b6337cbcad04"
+      },
+      {
+        "index": 103,
+        "operation": "motion-07",
+        "motion": true,
+        "canvas_png_sha256": "410c44045ac1f7566c6f34a9236ab722cff30eb58dec97b9c4bdee0fae70cf1f",
+        "side_png_sha256": "aba300dd679118da23f104149f3695fba181dbd15829917df7590159ac41182e",
+        "pts": 103,
+        "decoded_md5": "64d97a4431dc0a502c3af4e9a263d9e9"
+      },
+      {
+        "index": 104,
+        "operation": "motion-08",
+        "motion": true,
+        "canvas_png_sha256": "606c4c6ae94e8afe530577e2a47d33bb6d98ac12653ea69ab3a42ee0fa10c8dc",
+        "side_png_sha256": "9993c206c6f1bc47bf9e280e970a28d9086846aaeaa776e7f6c3094dd361213a",
+        "pts": 104,
+        "decoded_md5": "c7ff5688b9461589f54adf904e314d72"
+      },
+      {
+        "index": 105,
+        "operation": "motion-09",
+        "motion": true,
+        "canvas_png_sha256": "1f18f45ef5e36636bcd20edcaf752dae39e2256adb111e0a8cd99820b2eb3f68",
+        "side_png_sha256": "8a2b098d6a42c4ebeb4df7d10d94c083c760ba153670bb939dcb42298985dedd",
+        "pts": 105,
+        "decoded_md5": "43391a9c4117fe9fc2ff6265fd198b1c"
+      },
+      {
+        "index": 106,
+        "operation": "motion-10",
+        "motion": true,
+        "canvas_png_sha256": "68e13fb85af543a3325c399622e4357e86c4a6c07458dfb0ad62554b12d53dfa",
+        "side_png_sha256": "494f430db649fb29923da0702dd9476998698c0a98b86337181f2ce9250707af",
+        "pts": 106,
+        "decoded_md5": "3a1c72b2d133932c8bf978bc9059ac2b"
+      },
+      {
+        "index": 107,
+        "operation": "motion-11",
+        "motion": true,
+        "canvas_png_sha256": "b47b591f5c9455e02b2b42fd1924b2242b7963ebccffc9f55deb3500a7d57ee6",
+        "side_png_sha256": "308f60375b218dd290a5fcdf43028ac6b0fea7c9a00ed446904e1632969b9237",
+        "pts": 107,
+        "decoded_md5": "03bcfcc0c5ae8aca394336b2e0df61f8"
+      }
+    ]
+  }
+}

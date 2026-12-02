@@ -1,0 +1,186 @@
+{
+  "lock_sha256": "7ba7dbd707f2103bebe423cb3861260ccd00b8907b1e06639ee4a75e6c8c95ff",
+  "radius_m": 0.22,
+  "source_exposures": [
+    "kitti04-000000",
+    "kitti04-000006",
+    "kitti04-000012",
+    "kitti04-000018",
+    "kitti04-000025",
+    "kitti04-000031",
+    "kitti04-000037",
+    "kitti04-000043",
+    "kitti04-000050"
+  ],
+  "snapshots": [
+    {
+      "name": "s00000",
+      "exposure": "kitti04-000000",
+      "before_sha256": "69aeddb8a6e673d1b72e02d0cf8b0bab0fb2099af39469f055a26f634bf51405",
+      "after_static_sha256": "e85aff2043f5c50e40f76567dd913dc363d0319b9cdb894662c025d9f1dddd54",
+      "after_current_sha256": "fdc98c0cdcfcf8ca3099f709de4d7ee667f22c6696bde619aaeea085efc7d3c8",
+      "current_rear": {
+        "measured": 287,
+        "before_static": 287,
+        "after_static": 2,
+        "current_layer": 287
+      },
+      "old_rear": [],
+      "background": {
+        "lane": {
+          "measured": 934,
+          "before_static": 934,
+          "after_static": 934
+        },
+        "wall_or_fence": {
+          "measured": 681,
+          "before_static": 681,
+          "after_static": 681
+        },
+        "forecourt_cars_frame0_only": {
+          "measured": 143,
+          "before_static": 143,
+          "after_static": 143
+        }
+      }
+    },
+    {
+      "name": "s00020",
+      "exposure": "kitti04-000025",
+      "before_sha256": "7634d3f187259fdbd5afd118a40c4b92dd1eafa765aecebdef9b5d3ac92361b1",
+      "after_static_sha256": "24b731bbc9df0d60bac986677ebf13d0456bc8a2a1ddbd4f1c4b657cdc24ae98",
+      "after_current_sha256": "535f9992122986e012579d617a7e4c90f227ebc4486ec5f2bafdcf92f7e85188",
+      "current_rear": {
+        "measured": 294,
+        "before_static": 294,
+        "after_static": 6,
+        "current_layer": 294
+      },
+      "old_rear": [
+        {
+          "exposure": "kitti04-000000",
+          "measured": 63,
+          "before_static": 63,
+          "after_static": 2,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000006",
+          "measured": 68,
+          "before_static": 68,
+          "after_static": 3,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000012",
+          "measured": 31,
+          "before_static": 31,
+          "after_static": 3,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000018",
+          "measured": 45,
+          "before_static": 45,
+          "after_static": 4,
+          "current_layer": 0
+        }
+      ],
+      "background": {
+        "lane": {
+          "measured": 934,
+          "before_static": 934,
+          "after_static": 934
+        },
+        "wall_or_fence": {
+          "measured": 905,
+          "before_static": 0,
+          "after_static": 0
+        }
+      }
+    },
+    {
+      "name": "s00040",
+      "exposure": "kitti04-000050",
+      "before_sha256": "578b2ad001316aee04e72b3a7c48a673b44348cfc285da2924c6cf3c18e36a60",
+      "after_static_sha256": "5a8d091f4f8bfe91e74246a211d6b555d72a7bcb00867cc60e6a0194861a4844",
+      "after_current_sha256": "d9e436e9a01f9c0c38c770c2f921c84c81ca1d62d55164e6c7aef5c2b0fc9904",
+      "current_rear": {
+        "measured": 326,
+        "before_static": 326,
+        "after_static": 4,
+        "current_layer": 326
+      },
+      "old_rear": [
+        {
+          "exposure": "kitti04-000000",
+          "measured": 63,
+          "before_static": 0,
+          "after_static": 0,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000006",
+          "measured": 68,
+          "before_static": 0,
+          "after_static": 0,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000012",
+          "measured": 31,
+          "before_static": 0,
+          "after_static": 0,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000018",
+          "measured": 54,
+          "before_static": 54,
+          "after_static": 4,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000025",
+          "measured": 32,
+          "before_static": 32,
+          "after_static": 1,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000031",
+          "measured": 62,
+          "before_static": 62,
+          "after_static": 3,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000037",
+          "measured": 59,
+          "before_static": 59,
+          "after_static": 1,
+          "current_layer": 0
+        },
+        {
+          "exposure": "kitti04-000043",
+          "measured": 37,
+          "before_static": 37,
+          "after_static": 3,
+          "current_layer": 0
+        }
+      ],
+      "background": {
+        "lane": {
+          "measured": 928,
+          "before_static": 928,
+          "after_static": 928
+        },
+        "wall_or_fence": {
+          "measured": 847,
+          "before_static": 103,
+          "after_static": 196
+        }
+      }
+    }
+  ]
+}

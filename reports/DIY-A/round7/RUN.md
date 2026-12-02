@@ -81,3 +81,50 @@ done
 ```
 
 输出 `side.json`、`png/` 和 `side-regression.mp4`。项目派生数据许可见 KITTI 原始登记和第五轮 D 交付。选择真实曝光、画布拼接和文字标注均属派生。 [数据许可](https://registry.opendata.aws/kitti/) · [第五轮道路交接与来源](https://github.com/tsihaolan-bit/diy-tesla-fsd-reality-view/blob/6713726fbb082ab544e92b2d177e1016c53b369d/reports/DIY-D/round5/road/README.md)
+
+## v7.1 修复前后与量测验收
+
+只读取得 D 分层发布、E 的侧视版本和 C 的共同机位。静态地图保留原始截止。分层地图同时提供同一曝光的 `objects/f00000.spz`。候选含动态对象时使用 E 的 bundle 回退路径。每次切换重开当前 bundle，仍核查同一屏幕上只画一份静态地图和当帧物体。无动态层的基线沿用常驻切换。下列命令分别生成远景共同机位的完整回归短片和原生较近侧视的无损对照。
+
+```bash
+ds=e42156fbdf9e6289bc2487bb76687cdf4531e3c4
+es=f0cd987f984ea52f0b6042cdc6881da372c08243
+ec=db5a4eeeae01849ff69207c891539bc8dbe88d66
+cs=e94f0cc5f4fe2718c94c4ae5f7a692888ca40ee7
+git --git-dir="$r/peers.git" fetch --no-tags --depth=1 "$repo" "$ds" "$es" "$ec" "$cs"
+mkdir "$r/D-side" "$r/E-side" "$r/E-controls" "$r/k04-fixed"
+git --git-dir="$r/peers.git" archive "$ds" cfsd/geometry tools rv | tar -x -C "$r/D-side"
+git --git-dir="$r/peers.git" archive "$es" cfsd/viewer viewer | tar -x -C "$r/E-side"
+git --git-dir="$r/peers.git" archive "$ec" cfsd/viewer | tar -x -C "$r/E-controls"
+git --git-dir="$r/peers.git" show "$cs":reports/DIY-C/round7/ghost-lock.json > "$r/c-lock.json"
+git --git-dir="$r/peers.git" show "$ds":reports/DIY-D/round7/side/kitti04-web.zip > "$r/k04-fixed.zip"
+unzip -q "$r/k04-fixed.zip" -d "$r/k04-fixed"
+for mode in lock close; do
+  side=(--lock "$r/c-lock.json")
+  [[ "$mode" != close ]] || side=(--stills)
+  "$R7_PY" -B -m cfsd.repro.road_ghost --checkpoints "$r/k04" --viewer "$r/E-side" \
+    --package "$r/vendor" --out "$r/04-$mode-before" "${side[@]}"
+  "$R7_PY" -B -m cfsd.repro.road_ghost --checkpoints "$r/k04" --viewer "$r/E-side" \
+    --replacement "$r/k04-fixed" --before "$r/04-$mode-before" \
+    --package "$r/vendor" --out "$r/04-$mode-after" "${side[@]}"
+done
+```
+
+用 R5 原版小片段入口复建九个公开观测绑定的参考快照，再计三目标的 22 cm 近邻支持。此项使用装有 SciPy 的 Python。A 的 105 文件清单和首中末交换包均逐字节匹配固定 R5。独立测量需要完整九快照，只有首中末时可以测当前车辆与背景，历史腾空样本不足。
+
+```bash
+(cd "$r/D5" && "$R7_PY" -B -m cfsd.geometry.road_clip "$r/04-raw" "$r/04-reference")
+cmp "$r/04-reference/checkpoints.zip" "$r/k04.zip"
+PYTHONPATH="$r/E-controls:$PWD" python3 -B -m cfsd.repro.road_ghost_support \
+  "$r/04-reference/scene/web" "$r/k04-fixed" "$r/c-lock.json" "$r/04-support.json"
+```
+
+Raw 0009 复用上轮 B 输入的 41 批 `packets/`。可用固定 B 直接产生同一数据流。D 的两个容量档独立重建，以 48k 档执行同样的浏览器验收。
+
+```bash
+(cd "$r/B" && "$R7_PY" -B -m cfsd.sensors.timed_replay --input "$r/kitti/observed" --output "$r/09-feed")
+(cd "$r/D-side" && "$R7_PY" -B -m cfsd.geometry.round71_raw "$r/09-feed" "$r/kitti/observed" "$r/09-split")
+"$R7_PY" -B -m cfsd.repro.road_ghost --checkpoints "$r/k09" --capture "$r/kitti" --viewer "$r/E7queue" \
+  --replacement "$r/09-split/fixed/web" --before "$r/ghost-0009" \
+  --package "$r/vendor" --out "$r/ghost-0009-after"
+```
