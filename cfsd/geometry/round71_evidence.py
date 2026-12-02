@@ -199,7 +199,7 @@ def audit(before, after, out, kind, observed=None):
             for f in sorted((after / "web" / key).rglob("*")):
                 if f.is_file() and (
                     f.name in ("source.json", "static.spz", "timeline.json")
-                    or f.suffix in (".spz", ".jpg", ".png")
+                    or f.suffix in (".spz", ".jpg", ".png", ".npy")
                 ):
                     zip_out.writestr(
                         ZipInfo(key + "/" + str(f.relative_to(after / "web" / key))),

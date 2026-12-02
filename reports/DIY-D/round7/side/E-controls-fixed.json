@@ -1,0 +1,138 @@
+{
+  "lock_sha256": "7ba7dbd707f2103bebe423cb3861260ccd00b8907b1e06639ee4a75e6c8c95ff",
+  "neighbor_radius_m": 0.22,
+  "rows": [
+    {
+      "snapshot": "s00000",
+      "source": "kitti04-000000",
+      "spz_sha256": "e85aff2043f5c50e40f76567dd913dc363d0319b9cdb894662c025d9f1dddd54",
+      "splats": 12627,
+      "van_seed_depth_m": 21.92368507385254,
+      "current_rear": {
+        "measured": 287,
+        "within_22cm": 2
+      },
+      "controls": {
+        "lane": {
+          "measured": 934,
+          "within_22cm": 934
+        },
+        "wall_or_fence": {
+          "measured": 681,
+          "within_22cm": 681
+        },
+        "forecourt_cars_frame0_only": {
+          "measured": 143,
+          "within_22cm": 143
+        }
+      },
+      "cleared_old_rear_by_source": []
+    },
+    {
+      "snapshot": "s00020",
+      "source": "kitti04-000025",
+      "spz_sha256": "24b731bbc9df0d60bac986677ebf13d0456bc8a2a1ddbd4f1c4b657cdc24ae98",
+      "splats": 120000,
+      "van_seed_depth_m": 21.20958709716797,
+      "current_rear": {
+        "measured": 294,
+        "within_22cm": 6
+      },
+      "controls": {
+        "lane": {
+          "measured": 934,
+          "within_22cm": 934
+        },
+        "wall_or_fence": {
+          "measured": 905,
+          "within_22cm": 0
+        }
+      },
+      "cleared_old_rear_by_source": [
+        {
+          "source": "kitti04-000000",
+          "measured": 63,
+          "within_22cm": 2
+        },
+        {
+          "source": "kitti04-000006",
+          "measured": 68,
+          "within_22cm": 3
+        },
+        {
+          "source": "kitti04-000012",
+          "measured": 31,
+          "within_22cm": 3
+        },
+        {
+          "source": "kitti04-000018",
+          "measured": 45,
+          "within_22cm": 4
+        }
+      ]
+    },
+    {
+      "snapshot": "s00040",
+      "source": "kitti04-000050",
+      "spz_sha256": "5a8d091f4f8bfe91e74246a211d6b555d72a7bcb00867cc60e6a0194861a4844",
+      "splats": 120000,
+      "van_seed_depth_m": 19.684228897094727,
+      "current_rear": {
+        "measured": 326,
+        "within_22cm": 4
+      },
+      "controls": {
+        "lane": {
+          "measured": 928,
+          "within_22cm": 928
+        },
+        "wall_or_fence": {
+          "measured": 847,
+          "within_22cm": 196
+        }
+      },
+      "cleared_old_rear_by_source": [
+        {
+          "source": "kitti04-000000",
+          "measured": 63,
+          "within_22cm": 0
+        },
+        {
+          "source": "kitti04-000006",
+          "measured": 68,
+          "within_22cm": 0
+        },
+        {
+          "source": "kitti04-000012",
+          "measured": 31,
+          "within_22cm": 0
+        },
+        {
+          "source": "kitti04-000018",
+          "measured": 54,
+          "within_22cm": 4
+        },
+        {
+          "source": "kitti04-000025",
+          "measured": 32,
+          "within_22cm": 1
+        },
+        {
+          "source": "kitti04-000031",
+          "measured": 62,
+          "within_22cm": 3
+        },
+        {
+          "source": "kitti04-000037",
+          "measured": 59,
+          "within_22cm": 1
+        },
+        {
+          "source": "kitti04-000043",
+          "measured": 37,
+          "within_22cm": 3
+        }
+      ]
+    }
+  ]
+}

@@ -37,6 +37,10 @@ def render(scene, output, packets=None):
             cam = next(iter(source["views"].values()))
         with np.load(folder / "bundle/static.npz") as cloud:
             xyz, rgb = cloud["xyz"], cloud["rgb"]
+        if source.get("dynamic_points"):
+            with np.load(folder / "bundle/objects/current.npz") as objects:
+                xyz = np.vstack((xyz, objects["xyz"]))
+                rgb = np.vstack((rgb, objects["rgb"]))
         width, height = cam["size"]
         scale = min(384 / width, 240 / height)
         w, h = max(1, round(width * scale)), max(1, round(height * scale))

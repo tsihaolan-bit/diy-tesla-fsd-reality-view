@@ -1,0 +1,48 @@
+{
+  "paired": {
+    "single-last": {
+      "source": "kitti04-000050",
+      "cutoff": "5207869000",
+      "changed_pixels": 3945,
+      "rgb_mae": 0.18493882275132276
+    },
+    "switch-first": {
+      "source": "kitti04-000000",
+      "cutoff": "0",
+      "changed_pixels": 122,
+      "rgb_mae": 0.0011491402116402115
+    },
+    "switch-middle": {
+      "source": "kitti04-000025",
+      "cutoff": "2604383000",
+      "changed_pixels": 3513,
+      "rgb_mae": 0.22504794973544973
+    },
+    "switch-last": {
+      "source": "kitti04-000050",
+      "cutoff": "5207869000",
+      "changed_pixels": 6625,
+      "rgb_mae": 0.3547519841269841
+    },
+    "history-middle": {
+      "source": "kitti04-000025",
+      "cutoff": "2604383000",
+      "changed_pixels": 3513,
+      "rgb_mae": 0.22504794973544973
+    },
+    "resumed-last": {
+      "source": "kitti04-000050",
+      "cutoff": "5207869000",
+      "changed_pixels": 3945,
+      "rgb_mae": 0.18493882275132276
+    }
+  },
+  "same_map_different_loading": {
+    "before/switch-last": 0,
+    "before/resumed-last": 0,
+    "before/history-middle": 0,
+    "after/switch-last": 5903,
+    "after/resumed-last": 0,
+    "after/history-middle": 0
+  }
+}

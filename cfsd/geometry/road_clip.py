@@ -72,6 +72,15 @@ def package(out):
                 key + "/static.spz",
                 (out / "scene/web" / key / "static.spz").read_bytes(),
             )
+            if read(base / "source.json")["dynamic_points"]:
+                for name in (
+                    "timeline.json",
+                    "objects/f00000.spz",
+                    "front/current.jpg",
+                ):
+                    include(
+                        key + "/" + name, (out / "scene/web" / key / name).read_bytes()
+                    )
             include(
                 key + "/packet.json", (out / "bindings" / (key + ".json")).read_bytes()
             )
@@ -85,9 +94,9 @@ def build(raw, out, split_lead_vehicle=False):
     calib = {
         k: np.fromstring(v, sep=" ").reshape(3, 4)
         for k, v in (
-            l.split(":", 1)
-            for l in (raw / SEQ / "calib.txt").read_text().splitlines()
-            if l.strip()
+            line.split(":", 1)
+            for line in (raw / SEQ / "calib.txt").read_text().splitlines()
+            if line.strip()
         )
     }
     K = calib["P2"][:, :3]
