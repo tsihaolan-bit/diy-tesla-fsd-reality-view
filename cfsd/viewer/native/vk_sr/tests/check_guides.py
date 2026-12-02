@@ -6,19 +6,19 @@ import subprocess
 import tempfile
 
 
-def run(slangc, compiler):
-    cases = Path(__file__).with_name("guide_cases.slang")
+def run(slangc, compiler, cases=None, includes=(), count=16):
+    cases = cases or Path(__file__).with_name("guide_cases.slang")
     with tempfile.TemporaryDirectory() as work:
         source = Path(work) / "cases.cpp"
         library = Path(work) / "cases.so"
         subprocess.run([slangc, cases, "-target", "cpp", "-entry", "check",
+                        *[arg for path in includes for arg in ("-I", str(path))],
                         "-matrix-layout-row-major", "-o", source], check=True)
         subprocess.run([compiler, "-std=c++17", "-O1", "-fPIC", "-shared", source,
                         "-o", library], check=True)
         check = ct.CDLL(str(library)).check
         class Buffer(ct.Structure):
             _fields_ = [("data", ct.c_void_p), ("count", ct.c_size_t)]
-        count = 16
         rows = (ct.c_float * (count*12))()
         grid = (ct.c_uint32*6)(0, 0, 0, count, 1, 1)
         check(ct.byref(grid), None, ct.byref(Buffer(ct.addressof(rows), count*3)))

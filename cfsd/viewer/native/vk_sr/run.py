@@ -33,7 +33,8 @@ def cached_checkout(cache, revision):
     return None
 
 
-def prepare(cache, playback=False):
+def prepare(cache, playback=False, capture=False):
+    playback = playback or capture
     patches = [PATCH]
     core_patch = HERE / "framebuffer.patch"
     overlay = OVERLAY
@@ -50,6 +51,9 @@ def prepare(cache, playback=False):
     inputs = [*patches, *overlay]
     if playback:
         inputs.extend([core_patch, HERE / "msvc_link_unicode.py"])
+    capture_patch = HERE / "capture/capture.patch"
+    if capture:
+        inputs.append(capture_patch)
     for file in inputs:
         signature.update(file.read_bytes())
     root = cache / signature.hexdigest()[:16]
@@ -76,6 +80,8 @@ def prepare(cache, playback=False):
             run("git", "apply", core_patch, cwd=checkout / "nvpro_core2")
         for src, dest in overlay.items():
             shutil.copyfile(src, checkout / dest)
+        if capture:
+            run("git", "apply", capture_patch, cwd=checkout)
         checkout.rename(source)
     return root
 
@@ -98,8 +104,9 @@ def sdk_options(cache):
     return [f"-D{name}={directory}" for name, directory in roots.items()]
 
 
-def build(cache, playback=False):
-    root = prepare(cache, playback)
+def build(cache, playback=False, capture=False):
+    playback = playback or capture
+    root = prepare(cache, playback, capture)
     source = root / "renderer"
     binary = source / "_bin/Release" / ("vk_gaussian_splatting.exe" if os.name == "nt" else "vk_gaussian_splatting")
     stamp = root / "release.complete"

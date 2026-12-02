@@ -1,0 +1,503 @@
+diff --git a/shaders/replay_guides.slang b/shaders/replay_guides.slang
+index 523a823..027aa15 100644
+--- a/shaders/replay_guides.slang
++++ b/shaders/replay_guides.slang
+@@ -8,48 +8,17 @@ float2 replayRotate(float2 xz, float yaw)
+   return float2(c*xz.x+s*xz.y, -s*xz.x+c*xz.y);
+ }
+ 
+-// Inspect only raster buffers completed before this ray dispatch. Keep every
+-// foreground or unclassified edge and refuse a partially off-screen kernel.
+-bool isolatedStatic(uint2 pixel, float2 size)
++void writeReplaySurface(uint2 pixel, float2 size, float4 world, bool solid,
++                        float depth, int layer, bool usable, bool reject = false)
+ {
+-  if(any(pixel < 2) || any(float2(pixel)+2 >= size)) return false;
+-  uint occupied = 0;
+-  for(int y=-2; y<=2; ++y)
+-    for(int x=-2; x<=2; ++x) {
+-      uint2 p = uint2(int2(pixel)+int2(x,y));
+-      float2 hit = replayDepth(p);
+-      uint id = replayId(p);
+-      if(id < assets.totalGlobalSplatCount) {
+-        ++occupied;
+-        if(replayLayer(id) != 0 || occupied > 2) return false;
+-      } else if(hit.y < 0.999) return false;
+-    }
+-  return true;
+-}
+-
+-void writeReplayGuides(uint2 pixel, float2 size, inout float3 color)
+-{
+-  float2 picked = replayDepth(pixel);
+-  uint id = replayId(pixel);
+-  bool solid = picked.x > 0 && picked.x < 1 && id < assets.totalGlobalSplatCount;
+-  bool drop = solid && frameInfo.replayGuide.x == 2 && isolatedStatic(pixel,size);
+-  if(drop) { solid = false; picked.y = 1.0; }
+-  float2 sample = (float2(pixel)+0.5+pcRay.jitter)/size*2.0-1.0;
+-  float4 view = mul(float4(sample, solid ? picked.x : 0.5, 1.0), frameInfo.projInverse);
+-  view /= view.w;
+-  // For sky, omit all camera translation; an unresolved translucent edge has no usable history.
+-  float4 world = mul(float4(view.xyz, solid ? 1.0 : 0.0), frameInfo.viewInverse);
+-  if(drop) {
+-    color = replayClear(normalize(world.xyz));
+-  }
+   float4 previous = world;
+   float owner = solid ? 0.0 : -1.0;
+-  bool usable = solid || picked.y >= 0.999;
++
+   if(!solid && !usable) owner = -2;
+   if(solid) {
+-    if(replayLayer(id) != 0) {
++    if(layer != 0) {
+       // Unknown foreground can reuse history only within this same exposure asset.
+-      owner = -3.0-float(replayLayer(id));
++      owner = -3.0-float(layer);
+       int match = -1;
+       for(uint i=0; i<frameInfo.replayGuide.y; ++i) {
+         float4 center = frameInfo.replayCenter[i];
+@@ -76,18 +45,76 @@ void writeReplayGuides(uint2 pixel, float2 size, inout float3 color)
+   // IGNORED translations for sky leave clip.w positive for a forward ray.
+   float2 motion=0;
+   float2 prevPixel=0;
+-  bool inFront=prev.w>0.0001 && curr.w>0.0001;
++  bool inFront=all(isfinite(prev)) && all(isfinite(curr)) && prev.w>0.0001 && curr.w>0.0001;
+   if(inFront) {
+     motion=(prev.xy/prev.w-curr.xy/curr.w)*(0.5*size);
+     prevPixel=(prev.xy/prev.w*0.5+0.5)*size-frameInfo.replayPrevJitter;
+   }
+-  bool valid=!drop && usable && inFront && frameInfo.replayGuide.w==0
++  bool valid=!reject && usable && inFront && frameInfo.replayGuide.w==0
++             && (!solid || (prev.z>0 && prev.z<prev.w))
+              && all(prevPixel>=0) && all(prevPixel<size);
+   uint writeSlot=frameInfo.replayGuide.z;
+   if(valid) {
+     float2 old=replayHistory(1-writeSlot,uint2(prevPixel));
+-    valid=old.y==owner && (!solid || abs(old.x-prev.w)<=max(0.10,0.04*prev.w));
++    float tolerance = owner>0 ? max(0.08,0.02*prev.w) : max(0.10,0.04*prev.w);
++    valid=old.y==owner && (!solid || (old.x>0 && abs(old.x-prev.w)<=tolerance));
+   }
+-  storeReplayGuides(pixel,writeSlot,float2(solid ? curr.w : 0.0,owner),
+-                    solid ? picked.x : 1.0,motion,valid);
++  storeReplayGuides(pixel,writeSlot,float2(solid ? curr.w : 0.0,solid && !usable && owner<0 ? -2.0 : owner),
++                    solid ? depth : 1.0,motion,valid);
++}
++#if HYBRID_ENABLED && NEED_SURFACE_INFO
++// Inspect only raster buffers completed before this ray dispatch. Keep every
++// foreground or unclassified edge and refuse a partially off-screen kernel.
++bool isolatedStatic(uint2 pixel, float2 size)
++{
++  if(any(pixel < 2) || any(float2(pixel)+2 >= size)) return false;
++  uint occupied = 0;
++  for(int y=-2; y<=2; ++y)
++    for(int x=-2; x<=2; ++x) {
++      uint2 p = uint2(int2(pixel)+int2(x,y));
++      float2 hit = replayDepth(p);
++      uint id = replayId(p);
++      if(id < assets.totalGlobalSplatCount) {
++        ++occupied;
++        if(replayLayer(id) != 0 || occupied > 2) return false;
++      } else if(hit.y < 0.999) return false;
++    }
++  return true;
++}
++
++void writeReplayGuides(uint2 pixel, float2 size, inout float3 color)
++{
++  float2 picked = replayDepth(pixel);
++  uint id = replayId(pixel);
++  bool solid = picked.x > 0 && picked.x < 1 && id < assets.totalGlobalSplatCount;
++  bool drop = solid && frameInfo.replayGuide.x == 2 && isolatedStatic(pixel,size);
++  if(drop) { solid = false; picked.y = 1.0; }
++  float2 sample = (float2(pixel)+0.5+pcRay.jitter)/size*2.0-1.0;
++  float4 view = mul(float4(sample, solid ? picked.x : 0.5, 1.0), frameInfo.projInverse);
++  view /= view.w;
++  // For sky, omit all camera translation; an unresolved translucent edge has no usable history.
++  float4 world = mul(float4(view.xyz, solid ? 1.0 : 0.0), frameInfo.viewInverse);
++  if(drop) {
++    color = replayClear(normalize(world.xyz));
++  }
++  int layer = solid ? int(replayLayer(id)) : -1;
++  writeReplaySurface(pixel,size,world,solid,picked.x,layer,solid || picked.y>=0.999,drop);
++}
++#endif
++
++// The pure-ray path already has its primary hit in world space.
++void writeReplayRayGuides(uint2 pixelId, float2 resolution, float3 hitPosition, int layer,
++                          bool validHit, bool cleanMiss)
++{
++    float4 world = float4(hitPosition,1);
++    float4 clip = mul(mul(world,frameInfo.viewMatrix),frameInfo.projectionMatrix);
++    bool solid = validHit && clip.w > 0 && clip.z > 0 && clip.z < clip.w;
++    float depth = solid ? clip.z/clip.w : 1.0;
++    if(!solid) {
++      float2 ndc = (float2(pixelId)+0.5+pcRay.jitter)/resolution*2.0-1.0;
++      float4 view = mul(float4(ndc,0.5,1),frameInfo.projInverse);
++      world = mul(float4(view.xyz/view.w,0),frameInfo.viewInverse);
++    }
++    writeReplaySurface(pixelId,resolution,world,solid,depth,layer,
++                       solid || cleanMiss);
+ }
+diff --git a/shaders/replay_io.slang b/shaders/replay_io.slang
+index 8721db3..334c3f3 100644
+--- a/shaders/replay_io.slang
++++ b/shaders/replay_io.slang
+@@ -1,5 +1,6 @@
+ // Raster inputs are immutable for this ray dispatch. The two history slots
+ // alternate only after a successful NGX evaluate.
++#if HYBRID_ENABLED && NEED_SURFACE_INFO
+ float2 replayDepth(uint2 p) { return rasterDepthBuffer[p]; }
+ uint replayId(uint2 p) { return rasterSplatIdBuffer[p]; }
+ uint replayLayer(uint id)
+@@ -7,6 +8,7 @@ uint replayLayer(uint id)
+   uint64_t address = assets.globalIndexTableAddress + uint64_t(id) * sizeof(GlobalSplatIndexEntry);
+   return ((GlobalSplatIndexEntry*)address)->splatSetIndex;
+ }
++#endif
+ float2 replayHistory(uint slot, uint2 p)
+ {
+   return outImages[int(DlssImages::eHistory0)+int(slot)][p].xy;
+diff --git a/shaders/shaderio.h b/shaders/shaderio.h
+index 33d10bd..4b4154d 100644
+--- a/shaders/shaderio.h
++++ b/shaders/shaderio.h
+@@ -596,6 +596,7 @@ struct SplatSetDesc
+   // globalSplatBase: base in the global splat ID space (all instances).
+   uint32_t splatBase;
+   uint32_t globalSplatBase;
++  uint32_t replayInstance;
+ 
+   uint32_t storage;     // STORAGE_BUFFERS or STORAGE_TEXTURES
+   uint32_t format;      // FORMAT_FLOAT32, FORMAT_FLOAT16, FORMAT_UINT8 (for SH)
+diff --git a/shaders/threedgrt_raytrace.rgen.slang b/shaders/threedgrt_raytrace.rgen.slang
+index a04b6cb..3b885a8 100644
+--- a/shaders/threedgrt_raytrace.rgen.slang
++++ b/shaders/threedgrt_raytrace.rgen.slang
+@@ -136,10 +136,8 @@ struct PixelData
+ };
+ 
+ #if DLSS_ENABLED
+-#if HYBRID_ENABLED && NEED_SURFACE_INFO
+ #include "replay_io.slang"
+ #include "replay_guides.slang"
+-#endif
+ struct DlssGuideData
+ {
+   float4 albedo          = float4(0.0, 0.0, 0.0, 1.0);
+@@ -148,6 +146,8 @@ struct DlssGuideData
+   float3 hitPosition     = float3(0.0);
+   float3 prevHitPosition = float3(0.0);  // Previous frame's world position (for object motion vectors)
+   bool   isValid         = false;
++  int    replayLayerId   = -1;
++  bool   cleanMiss       = false;
+ };
+ #endif
+ 
+@@ -356,8 +356,28 @@ void main()
+     if(bounce == 0)
+     {
+ #if DLSS_ENABLED
+-      if(frameInfo.replayGuide.x == 0 || HYBRID_ENABLED == 0)
++      if(frameInfo.replayGuide.x == 0) {
+         populateDlssGuides(pixel, cameraOrigin, dlssGuide);
++      }
++#if !HYBRID_ENABLED
++      else {
++        // Preserve the primary hit before later bounces mutate PixelData.
++        dlssGuide.cleanMiss = pixel.hitCount == 0 && !pixel.closestParticleFound
++                              && pixel.meshHitDist >= PAYLOAD_INF_DISTANCE
++                              && all(pixel.transmittance >= 0.999);
++        dlssGuide.hitPosition = pixel.isoSurfPos;
++        if(pixel.isoSurfDepth > 0 && pixel.isoSurfDepth < pixel.meshHitDist &&
++           pixel.isoSurfSplatSetId >= 0) {
++          SplatSetDesc* descs = assets.splatSetDescriptorsRtx != nullptr ?
++                                assets.splatSetDescriptorsRtx : assets.splatSetDescriptors;
++          uint count = assets.splatSetDescriptorsRtx != nullptr ? assets.splatSetRtxCount : assets.splatSetCount;
++          if(uint(pixel.isoSurfSplatSetId) < count) {
++            dlssGuide.replayLayerId = int(descs[pixel.isoSurfSplatSetId].replayInstance);
++            dlssGuide.isValid = true;
++          }
++        }
++      }
++#endif
+ #endif
+ 
+       // shader feedback (TODO rename attributes for better coherence)
+@@ -568,7 +588,8 @@ void initRtxStateFromRasterPass(inout PixelData pixel,
+   // Final filtering for hybrid mode: if depth or normal is invalid, discard splat contribution
+   if(!validDepth || length(pixel.integratedNormal) < 0.001)
+   {
+-    discardSplatContribution(pixel);
++    if(frameInfo.replayGuide.x == 0 || LIGHTING_MODE != LIGHTING_DISABLED)
++      discardSplatContribution(pixel);
+   }
+ #endif
+ }
+@@ -1249,7 +1270,8 @@ void surfaceFinalFiltering(inout PixelData pixel, in float3 rayDirection)
+   else
+   {
+     // No valid depth found - discard splat contribution
+-    discardSplatContribution(pixel);
++    if(frameInfo.replayGuide.x == 0 || LIGHTING_MODE != LIGHTING_DISABLED)
++      discardSplatContribution(pixel);
+   }
+ }
+ #endif  // RTX_TRACE_STRATEGY_STOCHASTIC_ANYHIT
+@@ -2165,6 +2187,13 @@ void writeToGBuffers<let kVisualizeMode : uint, let kHybridEnabled : uint>(in Fr
+     outImages[int(DlssImages::eDlssInputImage)][pixelId] = float4(pixelColor, 1.0);
+     return;
+   }
++#elif !HYBRID_ENABLED
++  if(frameInfo.replayGuide.x != 0) {
++    writeReplayRayGuides(pixelId,resolution,dlssGuide.hitPosition,dlssGuide.replayLayerId,
++                         dlssGuide.isValid,dlssGuide.cleanMiss);
++    outImages[int(DlssImages::eDlssInputImage)][pixelId]=float4(pixelColor,1);
++    return;
++  }
+ #endif
+   outImages[int(DlssImages::eDlssInputImage)][pixelId] = float4(pixelColor, 1.0);
+   outImages[int(DlssImages::eBiasCurrent)][pixelId] = float4(0);
+diff --git a/src/dlss_denoiser.cpp b/src/dlss_denoiser.cpp
+index 44b5bba..be773b3 100644
+--- a/src/dlss_denoiser.cpp
++++ b/src/dlss_denoiser.cpp
+@@ -201,7 +201,7 @@ void DlssDenoiser::denoise(VkCommandBuffer cmd, glm::vec2 jitter, const glm::mat
+     vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,0,1,&barrier,0,nullptr,0,nullptr);
+     return;
+   }
+-  NVSDK_NGX_Result denoiseResult = m_dlss.cmdDenoise(cmd, m_ngx, {jitter, modelView, projection, reset});
++  NVSDK_NGX_Result denoiseResult = m_dlss.cmdDenoise(cmd, m_ngx, {jitter, modelView, projection, reset || m_coldEvaluation});
+ 
+   // Check for denoise errors and temporarily disable DLSS if it fails
+   m_lastEvalOk = NVSDK_NGX_SUCCEED(denoiseResult);
+diff --git a/src/dlss_denoiser.hpp b/src/dlss_denoiser.hpp
+index acc7f3f..d53c618 100644
+--- a/src/dlss_denoiser.hpp
++++ b/src/dlss_denoiser.hpp
+@@ -82,6 +82,7 @@ public:
+   // Return whether DLSS Ray Reconstruction is actually usable at runtime
+   // (NGX initialized and DLSS-RR available on this device/driver). This is
+   // independent of the user-facing enable toggle returned by isEnabled().
++  void setColdEvaluation(bool enabled) { m_coldEvaluation = enabled; }
+   void resetHistory() { m_forceReset = true; m_lastEvalOk = false; }
+   void beginFrame() { if(!m_lastEvalOk) m_forceReset = true; m_lastEvalOk = false; }
+   uint32_t jitterIndex() const { return 1u + m_replayPhase; }
+@@ -164,6 +165,7 @@ private:
+   VkDevice      m_device{};
+   VkSampler     m_linearSampler{};
+   bool          m_sizeModeChanged = false;  // Track if size mode has changed
++  bool m_coldEvaluation{};
+   uint32_t m_historySlot{};
+   uint32_t m_replayPhase{};
+   glm::vec2 m_previousJitter{};
+diff --git a/src/drive_replay.cpp b/src/drive_replay.cpp
+index 2d8f1f3..8773b0b 100644
+--- a/src/drive_replay.cpp
++++ b/src/drive_replay.cpp
+@@ -22,18 +22,7 @@ void GaussianSplattingUI::advanceDrive()
+   m_driveClock = now;
+   size_t exposure{};
+   const auto pose = m_drive.sample(&exposure);
+-  const auto& boxes = m_drive.boxes[exposure];
+-  const auto& previous = m_drive.boxes[m_drive.cut ? exposure : m_drivePrevExposure];
+-  prmFrame.replayGuide.x = m_driveCoverage ? 2u : 1u;
+-  prmFrame.replayGuide.y = uint32_t(std::min<size_t>(boxes.size(), REPLAY_MAX_BOXES));
+-  for(uint32_t i=0; i<prmFrame.replayGuide.y; ++i) {
+-    const auto& box=boxes[i];
+-    auto old=std::find_if(previous.begin(),previous.end(),[&](const auto& b){return b.id==box.id;});
+-    const bool match=old!=previous.end();
+-    prmFrame.replayCenter[i]=box.centerYaw;
+-    prmFrame.replayPrevious[i]=match ? old->centerYaw : box.centerYaw;
+-    prmFrame.replayHalfId[i]=glm::vec4(box.half,float(match ? box.id : -box.id));
+-  }
++  bindDriveMotion(exposure,m_drive.cut ? exposure : m_drivePrevExposure);
+   m_drivePrevExposure=exposure;
+   if(m_driveLayer != int(pose.layer)) {
+     for(size_t i = 0; i < instances.size(); ++i)
+@@ -54,6 +43,60 @@ void GaussianSplattingUI::advanceDrive()
+   }
+ }
+ 
++void GaussianSplattingUI::bindDriveMotion(size_t exposure, size_t previousExposure)
++{
++  const auto& boxes = m_drive.boxes[exposure];
++  const auto& previous = m_drive.boxes[previousExposure];
++  prmFrame.replayGuide.x = m_driveCoverage ? 2u : 1u;
++  prmFrame.replayGuide.y = uint32_t(std::min<size_t>(boxes.size(), REPLAY_MAX_BOXES));
++  for(uint32_t i=0; i<prmFrame.replayGuide.y; ++i) {
++    const auto& box=boxes[i];
++    auto old=std::find_if(previous.begin(),previous.end(),[&](const auto& b){return b.id==box.id;});
++    const bool match=old!=previous.end();
++    prmFrame.replayCenter[i]=box.centerYaw;
++    prmFrame.replayPrevious[i]=match ? old->centerYaw : box.centerYaw;
++    prmFrame.replayHalfId[i]=glm::vec4(box.half,float(match ? box.id : -box.id));
++  }
++}
++
++void GaussianSplattingUI::advanceCapture()
++{
++  m_captureValid = false;
++  if(m_surveyStep < 0 || size_t(m_surveyStep) >= m_drive.keys.size()) {
++    m_capturePrev = -1;
++    prmFrame.replayGuide.x = 0;
++    return;
++  }
++  const int step = m_surveyStep;
++  const auto& key = m_drive.keys[step];
++  const auto& instances = m_assets.splatSets.getInstances();
++  const auto camera = m_assets.cameras.getCamera();
++  if(instances.size() != m_drive.layerCount || !m_shaders.valid || !prmScene.sceneLoadQueue.empty()
++     || m_plyLoader.getStatus() != PlyLoaderAsync::State::E_READY || int(key.layer) != m_surveyExposure
++     || glm::distance(camera.eye,key.eye)>0.002f || glm::distance(camera.ctr,key.ctr)>0.002f) {
++    prmFrame.replayGuide.x=0;
++    m_capturePrev=-1;
++    m_dlss.resetHistory();
++    return;
++  }
++  bool changed=false;
++  for(size_t i=0; i<instances.size(); ++i) {
++    bool visible = (i==0 && m_captureLayerMode!=2) ||
++                   (i!=0 && i==key.layer && m_captureLayerMode!=1);
++    if(instances[i]->show!=visible) { instances[i]->show=visible; changed=true; }
++  }
++  if(changed) m_assets.splatSets.setVisibilityDirty();
++  const bool contiguous = m_capturePrev >= 0 &&
++      (step == m_capturePrev || (step == m_capturePrev+1 &&
++       key.t-m_drive.keys[m_capturePrev].t <= 0.05 &&
++       m_drive.sensorExposure[step]>=m_drive.sensorExposure[m_capturePrev] &&
++       m_drive.sensorExposure[step]-m_drive.sensorExposure[m_capturePrev]<=1));
++  bindDriveMotion(step,contiguous ? m_capturePrev : step);
++  if(!contiguous) m_dlss.resetHistory();
++  m_capturePrev=step;
++  m_captureValid=true;
++}
++
+ void GaussianSplattingUI::drawDrive()
+ {
+   const auto* viewport = ImGui::GetMainViewport();
+diff --git a/src/drive_replay.hpp b/src/drive_replay.hpp
+index 6fd3635..a86d187 100644
+--- a/src/drive_replay.hpp
++++ b/src/drive_replay.hpp
+@@ -21,11 +21,13 @@ struct DriveReplay {
+   std::vector<std::vector<VehicleBox>> boxes;
+   size_t layerCount{};
+   double time{};
+-  bool paused{}, cut{true};
++  bool paused{}, cut{true}, capture{};
++  std::vector<int> sensorExposure;
+ 
+   void load(const nlohmann::json& data) {
+     DriveReplay fresh;
+     if(data.contains("diyReplay")) {
++      fresh.capture = data.value("diyCapture",false);
+       fresh.layerCount = data.at("splats").size();
+       auto vec = [](const nlohmann::json& a) {
+         glm::vec3 v{a.at(0).get<float>(), a.at(1).get<float>(), a.at(2).get<float>()};
+@@ -47,6 +49,7 @@ struct DriveReplay {
+           }
+         }
+         fresh.boxes.push_back(std::move(current));
++        fresh.sensorExposure.push_back(row.value("exposure",-1));
+         fresh.keys.push_back(k);
+       }
+       if(fresh.keys.empty()) throw std::runtime_error("empty DIY replay");
+diff --git a/src/gaussian_splatting.cpp b/src/gaussian_splatting.cpp
+index 7acb013..0fab5b4 100644
+--- a/src/gaussian_splatting.cpp
++++ b/src/gaussian_splatting.cpp
+@@ -635,8 +635,9 @@ void GaussianSplatting::renderPureRaytracingPipeline(VkCommandBuffer cmd, uint32
+ #endif
+   collectReadBackValuesIfNeeded();
+ 
++  if(!m_rtPipeline || !m_shaders.valid)
++    return;
+   updateAndUploadFrameInfoUBO(cmd, splatCount);
+-
+   raytrace(cmd);
+ 
+   // Apply DLSS denoising for ray tracing (only for Final/Clay — debug visualizations bypass denoising)
+diff --git a/src/gaussian_splatting_ui.cpp b/src/gaussian_splatting_ui.cpp
+index 230a094..a56891f 100644
+--- a/src/gaussian_splatting_ui.cpp
++++ b/src/gaussian_splatting_ui.cpp
+@@ -72,6 +72,8 @@ GaussianSplattingUI::GaussianSplattingUI(nvutils::ProfilerManager*   profilerMan
+ 
+ void GaussianSplattingUI::registerParameters(nvutils::ParameterRegistry* parameterRegistry)
+ {
++  parameterRegistry->add({"captureCold","Reset NGX history every captured frame"},&m_captureCold);
++  parameterRegistry->add({"captureLayers","Capture all (0), static (1) or current (2) layers"},&m_captureLayerMode,0,2);
+   parameterRegistry->add({"replayCoverage", "Suppress isolated static specks in replay SR"}, &m_driveCoverage);
+   parameterRegistry->add({"replaySR", "Initial replay display: native (0) or Quality (1)"}, &m_driveStartSR, -1, 1);
+   parameterRegistry->add({"srStep", "Camera trajectory frame label for GPU timing"}, &m_surveyStep);
+@@ -447,7 +449,8 @@ void GaussianSplattingUI::onResize(VkCommandBuffer cmd, const VkExtent2D& size)
+ 
+ void GaussianSplattingUI::onPreRender()
+ {
+-  if(m_app->fullWindowViewport()) advanceDrive();
++  if(m_drive.capture) advanceCapture();
++  else if(m_app->fullWindowViewport()) advanceDrive();
+   GaussianSplatting::onPreRender();
+ }
+ 
+@@ -461,8 +464,12 @@ void GaussianSplattingUI::onRender(VkCommandBuffer cmd)
+     m_showLightProxies = false;
+   }
+ 
++  m_dlss.setColdEvaluation(m_drive.capture && m_surveyStep>=0 && m_captureCold);
+   const bool srRequested = m_dlss.isEnabled();
+   GaussianSplatting::onRender(cmd);
++  if(m_drive.capture && m_surveyStep>=0)
++    LOGI("CFSD_CAPTURE step=%d ready=%d pipeline=%d layer=%d sr=%d\n",
++         m_surveyStep,int(m_captureValid),prmSelectedPipeline,m_surveyExposure,int(m_dlss.activeSR()));
+   if(srRequested && !m_dlss.isEnabled()) m_requestUpdateShaders = true;
+ }
+ 
+diff --git a/src/gaussian_splatting_ui.h b/src/gaussian_splatting_ui.h
+index 18f933b..6ba9fd8 100644
+--- a/src/gaussian_splatting_ui.h
++++ b/src/gaussian_splatting_ui.h
+@@ -154,6 +154,11 @@ private:
+   int m_driveLayer{-1};
+   bool m_driveCoverage{};
+   int m_driveStartSR{-1};
++  int m_capturePrev{-1};
++  bool m_captureCold{}, m_captureValid{};
++  int m_captureLayerMode{};
++  void bindDriveMotion(size_t current, size_t previous);
++  void advanceCapture();
+   void advanceDrive();
+   void drawDrive();
+   // Selection helper methods
+diff --git a/src/splat_set_manager_vk.cpp b/src/splat_set_manager_vk.cpp
+index 6e12c30..e4382e5 100644
+--- a/src/splat_set_manager_vk.cpp
++++ b/src/splat_set_manager_vk.cpp
+@@ -3371,6 +3371,7 @@ void SplatSetManagerVk::updateGpuDescriptorArray()
+     auto& descriptor = m_gpuDescriptorArray[idx];
+ 
+     instance->rebuildDescriptor(splatSet.get(), descriptor);
++    descriptor.replayInstance = static_cast<uint32_t>(idx);
+ 
+     // Global splat base for RTX any-hit: global index table base per instance.
+     if(idx < m_splatSetGlobalIndexTable.size())
+@@ -3650,6 +3651,7 @@ void SplatSetManagerVk::rebuildRtxDescriptorArrayFromChunks()
+ 
+       // Per-chunk identity: local base within splat set and global base across all instances.
+       // This replaces the TLAS instance mapping tables for RTX hit shaders.
++      desc.replayInstance  = baseDescriptorIdx;
+       desc.splatBase       = chunk.splatBase;
+       desc.globalSplatBase = baseOffset + chunk.splatBase;
+       desc.splatCount      = chunk.splatCount;
+diff --git a/src/vkgs_project_reader.cpp b/src/vkgs_project_reader.cpp
+index aaadffb..f1128b7 100644
+--- a/src/vkgs_project_reader.cpp
++++ b/src/vkgs_project_reader.cpp
+@@ -148,6 +148,7 @@ bool VkgsProjectReader::loadProject(const json& data, const std::string& path, G
+     ui->m_drive.load(data);
+     prmFrame.replayGuide.x = 0;
+     ui->m_driveClock = {};
++    ui->m_capturePrev = -1;
+     ui->m_driveLayer = -1;
+     // Load all sections using helper functions
+     loadAssetNamingCounters(data, ui);
