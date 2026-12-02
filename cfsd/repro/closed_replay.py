@@ -47,15 +47,22 @@ def seek(page, target, index):
 
 
 def select_archived_side(page, target, before):
-    probe = """p => {
+    probe = """async p => {
         const replay = window.diySyncReplay;
         const state = replay.inspect().current;
         if (state?.geometry_id !== p.target || state.view !== 'side' || !state.original_decoded) return null;
         const bridge = document.querySelector('#geometry iframe.active')?.contentWindow.diyObserverBridge;
         if (bridge?.info().snapshot !== p.target) return null;
-        const pixels = bridge.probeGeometry();
+        const current = () => {
+            const selection = replay.inspect().current;
+            return selection?.geometry_id === p.target && selection.view === 'side' &&
+                document.querySelector('#geometry iframe.active')?.contentWindow.diyObserverBridge === bridge;
+        };
+        const shown = replay.events().findLast(event => event.type === 'view_drawn' && event.view === 'side' &&
+            event.rendered_snapshot_id === p.target && event.changed_pixels > 0);
+        const pixels = shown ?? await bridge.probeGeometry(current, performance.now() + 2500);
         if (!pixels || pixels.changed_pixels <= 0 || pixels.camera !== 'side' ||
-            Math.hypot(...pixels.eye.map((x, i) => x - p.before[i])) <= .01) return null;
+            !current() || Math.hypot(...pixels.eye.map((x, i) => x - p.before[i])) <= .01) return null;
         return {...state, ...pixels, rendered_snapshot_id: p.target, method: 'spark_framebuffer_difference'};
     }"""
     start = time.monotonic_ns()
