@@ -37,11 +37,13 @@ def verify_sync_original(page, case, current, catalog, b_frames, rig):
         raise ValueError("E selected point did not expose both original and rendered geometry")
     b = b_frames[current["frame_id"]]
     found = next(row for row in catalog["snapshots"] if row["snapshot_id"] == current["geometry_id"])
+    published = found.get("cutoff", found["observed"])
     if (b["camera_id"] != current["sensor_id"] or b["timestamp_ns"] != current["captured_at_ns"]
             or int(current["captured_at_ns"]) > int(current["cutoff_ns"])
-            or found["observed"]["ns"] != current["geometry_cutoff_ns"]
+            or published["ns"] != current["geometry_cutoff_ns"]
+            or published["clock_domain"] != current["clock_domain"]
             or found["observed"]["clock_domain"] != current["clock_domain"]
-            or int(current["geometry_cutoff_ns"]) > int(current["cutoff_ns"])):
+            or not int(found["observed"]["ns"]) <= int(published["ns"]) <= int(current["cutoff_ns"])):
         raise ValueError("B source exposure or D/E cutoff identity differs")
     if (current["frame_id"] != page.locator("#frame-id").text_content()
             or current["captured_at_ns"] not in page.locator("#captured").text_content()
