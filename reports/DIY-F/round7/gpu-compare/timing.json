@@ -1,0 +1,73 @@
+{
+  "input_sha256": "edc38b6344077ef18a380a1291c022a8baa9a667b8bd5b7e7ac06b35aa1866ae",
+  "camera_sha256": "b4d8c2843fccd55e6f4def20dcc4920ba7a7f6099f65c14b3b37c53325339963",
+  "light": {
+    "sha256": "faaed1931a1ca66022d8c6613d927abd7d94d3585e132901a0731fd7a2b1e1b0",
+    "bytes": 2753384,
+    "frames": 51,
+    "first_last_seconds": [
+      0,
+      5.175706
+    ],
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "renderer": "raster_torch on CUDA",
+    "depth_device": "cuda:0",
+    "first_scene_s": 11.57107459998224,
+    "milestones": {
+      "first_scene_s": {
+        "wall_s": 132.057857399981,
+        "thermal_wait_s": 120.48678279999876,
+        "net_s": 11.57107459998224
+      },
+      "map_complete_s": {
+        "wall_s": 1752.3001883000252,
+        "thermal_wait_s": 1726.9352817001054,
+        "net_s": 25.364906599919777
+      },
+      "video_written_s": {
+        "wall_s": 1752.8695077000302,
+        "thermal_wait_s": 1726.9352817001054,
+        "net_s": 25.93422599992482
+      }
+    },
+    "map_complete_s": 25.364906599919777,
+    "video_written_s": 25.93422599992482
+  },
+  "diy": {
+    "sha256": "e7d6d0d9c83741c530ea5c619ff3655cee104a0b0eb2e4dd2a1289615ca4e35d",
+    "bytes": 1128813,
+    "frames": 51,
+    "first_last_seconds": [
+      0,
+      5.175706
+    ],
+    "map_complete_s": 42.15523590001976,
+    "milestones": {
+      "map_complete_s": {
+        "wall_s": 42.15523590001976,
+        "thermal_wait_s": 0.0,
+        "net_s": 42.15523590001976
+      },
+      "first_scene_s": {
+        "wall_s": 95.29291710001417,
+        "thermal_wait_s": 0.0,
+        "net_s": 95.29291710001417
+      },
+      "video_written_s": {
+        "wall_s": 102.12579459999688,
+        "thermal_wait_s": 0.0,
+        "net_s": 102.12579459999688
+      }
+    },
+    "first_scene_s": 95.29291710001417,
+    "video_written_s": 102.12579459999688,
+    "sr_input": "640x360",
+    "sr_output": "960x540",
+    "static_sha256": "26f6c969fe79e35d14136206ed321ea146d8651b5c56470f88991a6982771d8f"
+  },
+  "common_cpu_rebuild": {
+    "seconds": 23.670756899984553,
+    "verified_cache": true,
+    "frames": 51
+  }
+}
