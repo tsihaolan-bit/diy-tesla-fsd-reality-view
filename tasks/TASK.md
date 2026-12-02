@@ -1,10 +1,10 @@
 # DIY-P0-E-007 · KITTI 自建地图及 DLSS 实测
 
-正式 v7.5，唯一执行者 Agent E。任务分支 taskE，成果分支 exec/diy-e-viewer。开发与审核基线 `77ef8577551aafff98ece7505a8d54e1e36a2731`。仅可写 cfsd/viewer/ 和 reports/DIY-E/round7/，本轮交付入口 reports/DIY-E/round7/RESULT.md。
+正式 v7.6，唯一执行者 Agent E。任务分支 taskE，成果分支 exec/diy-e-viewer。开发与审核基线 `77ef8577551aafff98ece7505a8d54e1e36a2731`。仅可写 cfsd/viewer/ 和 reports/DIY-E/round7/，本轮交付入口 reports/DIY-E/round7/RESULT.md。
 
 ## 本组执行
 
-提供固定地图、相机轨迹及分辨率的验收约定；与 F 对齐原版 WebGL 和原生渲染的相机、splat 尺度/透明度、时间、动态对象和截图。确认原生关闭 DLSS 时画面与原版相符，再比较同一原生后端开关。
+承担 DLSS 显示接入的云端准备。先查本机已有方案与可复用的 D3D12/Vulkan 渲染器（本机信息由 F 提供），并行核实能读同一 SPZ、当前车辆层、相机轨迹，以及能向官方 SDK 提供场景颜色、有效深度、运动矢量、相机抖动和历史重置。列明现成接口、缺口和最小接入步骤；可在本组独立目录准备资产绑定与回放夹具。复用既有成果，不另开 WebGL 优化。最终同机路线由 F 实测，向 F 交固定轨迹与命令。
 
 ## 共同目标与保护
 
