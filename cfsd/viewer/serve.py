@@ -85,7 +85,9 @@ def extended_viewer(upstream, local_dependencies):
     photo_line = next(line for line in text.splitlines() if line.startswith("    if (fr.front) { frontImg.src"))
     text = replace_once(text, photo_line, "")
     text = replace_once(text, "renderer.setAnimationLoop(frame);", "renderer.setAnimationLoop(observerFrame);")
-    text = replace_once(text, "dbg.ready = true; dbg.nStatic", "dbg.ready = true; requestDraw(); dbg.nStatic")
+    text = replace_once(text, "  const stat = new SplatMesh({", "  measureStaticStart();\n  const stat = new SplatMesh({")
+    text = replace_once(text, "dbg.ready = true; dbg.nStatic",
+                        "measureStaticReady(); dbg.ready = true; requestDraw(); dbg.nStatic")
     text = replace_once(text, "p.z = grdA[i] + (grdA[j] - grdA[i]) * a;",
                         'if (qs.get("anchor") !== "camera") p.z = grdA[i] + (grdA[j] - grdA[i]) * a;')
     text = replace_once(text, "  car.add(carShadow(tl.car || {}));", """

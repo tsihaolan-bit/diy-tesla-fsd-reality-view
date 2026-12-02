@@ -1,0 +1,504 @@
+{
+  "scenario": "ready",
+  "first": {
+    "type": "geometry_first_paint",
+    "elapsed_ms": 7676,
+    "index": 0,
+    "clock_domain": "kitti_single_frame_index",
+    "cutoff_ns": "0",
+    "geometry_id": "kitti-cam2-000008@0",
+    "geometry_cutoff_ns": "0",
+    "geometry_age_ns": "0",
+    "sensor_id": "cam2",
+    "frame_id": "cam2-000008",
+    "captured_at_ns": "0",
+    "view": "follow",
+    "selected_elapsed_ms": 340,
+    "stages": {
+      "request_started_ms": 234.90000000002328,
+      "http_headers_ms": 335.10000000009313,
+      "http_parsed_ms": 336.80000000004657,
+      "cold_renderer": true,
+      "original_decoded_ms": 973.8000000000466,
+      "frame_prepared_ms": 5530.5,
+      "static_init_started_ms": 992.0000488280784,
+      "static_decoded_ms": 5394.800048828125,
+      "renderer_started_ms": 346.70000000006985,
+      "renderer_ready_ms": 5401.20000000007
+    },
+    "changed_pixels": 5098,
+    "width": 177,
+    "height": 109,
+    "static_splats": 9770,
+    "eye": [
+      -0.6499999999999999,
+      0.3499999999999998,
+      1.2552629691260368e-16
+    ],
+    "camera": "tesla",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "method": "spark_framebuffer_difference",
+    "rendered_snapshot_id": "kitti-cam2-000008@0",
+    "local_pose": {
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "target": [
+        1.4,
+        0,
+        0
+      ]
+    },
+    "anchor": "camera",
+    "received_elapsed_ms": 337.20000000006985
+  },
+  "trace": {
+    "ready": true,
+    "originals_decoded": 1,
+    "geometries_drawn": 1,
+    "failures": []
+  },
+  "pageErrors": [],
+  "external": [],
+  "events": [
+    {
+      "type": "snapshot_received",
+      "elapsed_ms": 337.30000000004657,
+      "geometry_id": "kitti-cam2-000008@0",
+      "cutoff_ns": "0",
+      "received_elapsed_ms": 337.20000000006985,
+      "sequence": 0,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657
+      }
+    },
+    {
+      "type": "catalog_loaded",
+      "elapsed_ms": 338.9000000000233,
+      "ticks": 1,
+      "originals": 1,
+      "geometries": 1,
+      "input_sha256": null
+    },
+    {
+      "type": "transport_disconnected",
+      "elapsed_ms": 5272.5,
+      "error": "signal timed out"
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 5554.20000000007,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 340,
+      "original_decoded": true,
+      "geometry_active": true
+    },
+    {
+      "type": "transport_reconnected",
+      "elapsed_ms": 5823.900000000023
+    },
+    {
+      "type": "geometry_first_paint",
+      "elapsed_ms": 7676,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 340,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": true,
+        "original_decoded_ms": 973.8000000000466,
+        "frame_prepared_ms": 5530.5,
+        "static_init_started_ms": 992.0000488280784,
+        "static_decoded_ms": 5394.800048828125,
+        "renderer_started_ms": 346.70000000006985,
+        "renderer_ready_ms": 5401.20000000007
+      },
+      "changed_pixels": 5098,
+      "width": 177,
+      "height": 109,
+      "static_splats": 9770,
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "camera": "tesla",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-cam2-000008@0",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999999,
+          0.3499999999999998,
+          1.2552629691260368e-16
+        ],
+        "target": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 337.20000000006985
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 7676,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 340,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": true,
+        "original_decoded_ms": 973.8000000000466,
+        "frame_prepared_ms": 5530.5,
+        "static_init_started_ms": 992.0000488280784,
+        "static_decoded_ms": 5394.800048828125,
+        "renderer_started_ms": 346.70000000006985,
+        "renderer_ready_ms": 5401.20000000007
+      },
+      "changed_pixels": 5098,
+      "width": 177,
+      "height": 109,
+      "static_splats": 9770,
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "camera": "tesla",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-cam2-000008@0",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999999,
+          0.3499999999999998,
+          1.2552629691260368e-16
+        ],
+        "target": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 337.20000000006985
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 8180.800000000047,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 7724.5,
+      "original_decoded": true,
+      "geometry_active": true
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 8728.5,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 7724.5,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": false,
+        "frame_prepared_ms": 8169.400000000023,
+        "original_decoded_ms": 8180.300000000047
+      },
+      "changed_pixels": 5098,
+      "width": 177,
+      "height": 109,
+      "static_splats": 9770,
+      "eye": [
+        -0.6499999999999999,
+        0.3499999999999998,
+        1.2552629691260368e-16
+      ],
+      "camera": "tesla",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-cam2-000008@0",
+      "local_pose": {
+        "eye": [
+          -0.6499999999999999,
+          0.3499999999999998,
+          1.2552629691260368e-16
+        ],
+        "target": [
+          1.4,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 337.20000000006985
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 8737.900000000023,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "side",
+      "selected_elapsed_ms": 8728.600000000093,
+      "original_decoded": true,
+      "geometry_active": true
+    },
+    {
+      "type": "view_drawn",
+      "elapsed_ms": 11099,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "side",
+      "selected_elapsed_ms": 8728.600000000093,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": false,
+        "frame_prepared_ms": 8731.600000000093,
+        "original_decoded_ms": 8735
+      },
+      "changed_pixels": 4002,
+      "width": 177,
+      "height": 109,
+      "static_splats": 9770,
+      "eye": [
+        -0.5499999999999998,
+        0.40000000000000013,
+        1.15
+      ],
+      "camera": "side",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-cam2-000008@0",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999998,
+          0.40000000000000013,
+          1.15
+        ],
+        "target": [
+          1.2,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 337.20000000006985
+    },
+    {
+      "type": "view_switch_drawn",
+      "elapsed_ms": 11099.300000000047,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "side",
+      "selected_elapsed_ms": 8728.600000000093,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": false,
+        "frame_prepared_ms": 8731.600000000093,
+        "original_decoded_ms": 8735
+      },
+      "changed_pixels": 4002,
+      "width": 177,
+      "height": 109,
+      "static_splats": 9770,
+      "eye": [
+        -0.5499999999999998,
+        0.40000000000000013,
+        1.15
+      ],
+      "camera": "side",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-cam2-000008@0",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999998,
+          0.40000000000000013,
+          1.15
+        ],
+        "target": [
+          1.2,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 337.20000000006985
+    },
+    {
+      "type": "final_snapshot_interaction_ready",
+      "elapsed_ms": 11099.300000000047,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "side",
+      "selected_elapsed_ms": 8728.600000000093,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": false,
+        "frame_prepared_ms": 8731.600000000093,
+        "original_decoded_ms": 8735
+      },
+      "changed_pixels": 4002,
+      "width": 177,
+      "height": 109,
+      "static_splats": 9770,
+      "eye": [
+        -0.5499999999999998,
+        0.40000000000000013,
+        1.15
+      ],
+      "camera": "side",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "method": "spark_framebuffer_difference",
+      "rendered_snapshot_id": "kitti-cam2-000008@0",
+      "local_pose": {
+        "eye": [
+          -0.5499999999999998,
+          0.40000000000000013,
+          1.15
+        ],
+        "target": [
+          1.2,
+          0,
+          0
+        ]
+      },
+      "anchor": "camera",
+      "received_elapsed_ms": 337.20000000006985
+    },
+    {
+      "type": "sequence_interaction_ready",
+      "elapsed_ms": 11099.300000000047,
+      "originals_decoded": 1,
+      "geometries_drawn": 1,
+      "switched_geometry_id": "kitti-cam2-000008@0",
+      "input_sha256": null
+    },
+    {
+      "type": "selection_committed",
+      "elapsed_ms": 11105.600000000093,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 11099.400000000023,
+      "original_decoded": true,
+      "geometry_active": true
+    },
+    {
+      "type": "geometry_unproven",
+      "elapsed_ms": 23172.70000000007,
+      "index": 0,
+      "clock_domain": "kitti_single_frame_index",
+      "cutoff_ns": "0",
+      "geometry_id": "kitti-cam2-000008@0",
+      "geometry_cutoff_ns": "0",
+      "geometry_age_ns": "0",
+      "sensor_id": "cam2",
+      "frame_id": "cam2-000008",
+      "captured_at_ns": "0",
+      "view": "follow",
+      "selected_elapsed_ms": 11099.400000000023,
+      "stages": {
+        "request_started_ms": 234.90000000002328,
+        "http_headers_ms": 335.10000000009313,
+        "http_parsed_ms": 336.80000000004657,
+        "cold_renderer": false,
+        "frame_prepared_ms": 11100.300000000047,
+        "original_decoded_ms": 11105.300000000047
+      }
+    }
+  ]
+}

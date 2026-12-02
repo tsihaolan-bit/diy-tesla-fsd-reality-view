@@ -3,6 +3,16 @@ const preparingObjects = new Map();
 const bridgeCacheLimit = 12;
 let drawBudget = 0;
 let lastDraw = -Infinity;
+const startupStages = {};
+const parentTime = () => performance.timeOrigin - parent.performance.timeOrigin + performance.now();
+
+function measureStaticStart() {
+  startupStages.static_init_started_ms = parentTime();
+}
+
+function measureStaticReady() {
+  startupStages.static_decoded_ms = parentTime();
+}
 
 function requestDraw() {
   drawBudget = 5;
@@ -151,6 +161,7 @@ window.diyObserverBridge = {
     staticSplats: dbg.nStatic, activeSplats: spark.activeSplats, frames: dbg.frames,
     object: objShown, camera: dbg.observerCamera, eye: camera.position.toArray(), t,
     snapshot: tl?.title ?? null, frame_index: fi, anchor: qs.get("anchor") ?? "vehicle",
+    startup_stages: { ...startupStages },
     errors: [...dbg.errors], carGlb: Boolean(dbg.carGlb),
   }),
 };

@@ -10,6 +10,7 @@ const presets = { follow: "tesla", side: "side", bev: "top" };
 const labels = { follow: "跟随", side: "侧视", bev: "俯视" };
 const live = new URLSearchParams(location.search).get("live") === "1";
 const received = new Map();
+const httpStages = new Map();
 const MAX_EVENTS = 2048;
 const reviewNames = { geometry: "基础几何", reference: "独立评测相机", support: "观测支持",
   unknown: "未知", revealed: "再次显露", ghost: "动态残影候选", ai: "CPU mock",
@@ -63,14 +64,17 @@ async function prepareGeometry(geometry, isCurrent) {
     if (replay.source.legacy_source === "public_dataset") args.set("anchor", "camera");
     frame.src = `/render/viewer3d.html?${args}`;
     $("geometry").append(frame);
-    slot = { frame, bridge: null, geometry: null, view: null };
+    slot = { frame, bridge: null, geometry: null, view: null, renderer_started_ms: performance.now() };
     slots.set(geometry.bundle, slot);
   }
   const deadline = performance.now() + 25000;
   while (!slot.bridge && isCurrent() && performance.now() < deadline) {
     const bridge = slot.frame.contentWindow?.diyObserverBridge;
     if (bridge?.error()) throw new Error(bridge.error());
-    if (bridge?.ready()) slot.bridge = bridge;
+    if (bridge?.ready()) {
+      slot.bridge = bridge;
+      slot.renderer_ready_ms = performance.now();
+    }
     else await wait(35);
   }
   if (!isCurrent()) return null;
@@ -211,6 +215,7 @@ async function select(next, { forceProbe = false } = {}) {
   const photo = replay.originals[tick.originals[camera]];
   const geometry = geometryById.get(tick.geometry_id);
   const geometryAge = geometry ? BigInt(tick.cutoff_ns) - BigInt(geometry.cutoff.ns) : null;
+  const cold = geometry && !slots.get(geometry.bundle)?.bridge;
   const selection = {
     index, clock_domain: replay.clock_domain, cutoff_ns: tick.cutoff_ns,
     geometry_id: geometry?.snapshot_id ?? null, geometry_cutoff_ns: geometry?.cutoff.ns ?? null,
@@ -222,9 +227,22 @@ async function select(next, { forceProbe = false } = {}) {
   $("timeline").value = index;
   $("status").textContent = "正在准备所选时刻";
   let imageError, geometryError;
+  const stages = { ...httpStages.get(selection.geometry_id), cold_renderer: Boolean(cold) };
   const [image, slot] = await Promise.all([
-    photo ? loadOriginal(photo).catch((error) => { imageError = error; }) : null,
-    prepareGeometry(geometry, isCurrent).catch((error) => { geometryError = error; }),
+    photo ? loadOriginal(photo).then((image) => {
+      stages.original_decoded_ms = performance.now();
+      return image;
+    }).catch((error) => { imageError = error; }) : null,
+    prepareGeometry(geometry, isCurrent).then((slot) => {
+      if (!slot) return slot;
+      stages.frame_prepared_ms = performance.now();
+      if (cold) {
+        Object.assign(stages, slot.bridge.info().startup_stages);
+        stages.renderer_started_ms = slot.renderer_started_ms;
+        stages.renderer_ready_ms = slot.renderer_ready_ms;
+      }
+      return slot;
+    }).catch((error) => { geometryError = error; }),
   ]);
   if (!isCurrent()) return false;
   const previous = current;
@@ -250,7 +268,7 @@ async function select(next, { forceProbe = false } = {}) {
   if (error) emit("asset_error", { ...current, error: error.message });
   else emit("selection_committed", current);
   if (slot && (changed || forceProbe || !drawn.get(selection.geometry_id)?.[orientation])) {
-    await recordGeometry(slot, selection, previous, isCurrent);
+    await recordGeometry(slot, { ...selection, stages }, previous, isCurrent);
   }
   updateReadiness();
   return isCurrent() && !error;
@@ -350,7 +368,7 @@ window.diySyncReplay = {
     sequence: liveState?.sequence ?? null, latest_cutoff_ns: liveState?.cutoff_ns ?? null }),
 };
 
-function setReplay(scene) {
+function setReplay(scene, timing) {
   const initial = !replay;
   replay = scene.sensor_replay;
   const at = performance.now();
@@ -359,8 +377,9 @@ function setReplay(scene) {
     if (geometryById.has(geometry.snapshot_id)) continue;
     geometryById.set(geometry.snapshot_id, geometry);
     received.set(geometry.snapshot_id, at);
+    if (timing) httpStages.set(geometry.snapshot_id, timing);
     if (live) emit("snapshot_received", { geometry_id: geometry.snapshot_id,
-      cutoff_ns: geometry.cutoff.ns, received_elapsed_ms: at, sequence: liveState.sequence });
+      cutoff_ns: geometry.cutoff.ns, received_elapsed_ms: at, sequence: liveState.sequence, stages: timing });
   }
   $("review").hidden = !reviewsEnabled;
   $("timeline").max = replay.ticks.length - 1;
@@ -431,9 +450,12 @@ function updateTransport() {
 async function poll() {
   if (connected) {
     try {
+      const requested = performance.now();
       const response = await fetch("/live.json", { cache: "no-store", signal: AbortSignal.timeout(3500) });
       if (!response.ok) throw new Error(`本地发布接口 HTTP ${response.status}`);
+      const headers = performance.now();
       const state = await response.json();
+      const parsed = performance.now();
       if (transportLost) emit("transport_reconnected");
       transportLost = false;
       if (state.discarded > (liveState?.discarded ?? 0)) {
@@ -444,7 +466,7 @@ async function poll() {
       liveState = state;
       if (changed && state.scene) {
         const chosen = current?.cutoff_ns;
-        setReplay(state.scene);
+        setReplay(state.scene, { request_started_ms: requested, http_headers_ms: headers, http_parsed_ms: parsed });
         if (!realtime && chosen) {
           const historical = replay.ticks.findIndex((tick) => tick.cutoff_ns === chosen);
           if (historical >= 0) $("timeline").value = index = historical;
