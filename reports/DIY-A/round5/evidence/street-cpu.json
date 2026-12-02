@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "upstream_commit": "fd002eafa62589bd84d44f87e4fc8461fcec3354",
+  "method": "StreetNVS",
+  "torch": "2.9.1+cpu",
+  "ran_inference": false,
+  "used_weights": false,
+  "entry": "streetnvs.data:load_sample",
+  "frames": 49,
+  "dimensions_hw": [
+    40,
+    64
+  ],
+  "reference_ids": [
+    "ref0",
+    "ref1"
+  ],
+  "camera_w2c_shape": [
+    49,
+    4,
+    4
+  ],
+  "projection_mask_pixels_checked": 125440,
+  "misaligned_mask_pixels": 0,
+  "metadata_sha256": "7eedc052bc07444ae8a58ae64e8561ea38c66428ea8b834289e0b6130fe9c6ff",
+  "metric_sha256": "a63f1ec54824e1db15e946710be828da3706967014c1b2c0d26bbba9d887d5ef",
+  "has_target_rgb": false
+}

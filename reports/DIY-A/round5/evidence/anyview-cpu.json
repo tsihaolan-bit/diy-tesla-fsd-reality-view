@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "upstream_commit": "11b7189e81087017265a72777a409896ea9f4098",
+  "method": "AnyView-DVS",
+  "torch": "2.9.1+cpu",
+  "ran_inference": false,
+  "used_weights": false,
+  "entry": "scripts/infer.py:load_episode; anyview.cameras:plucker_video",
+  "frames_rgb_shape": [
+    41,
+    480,
+    640,
+    3
+  ],
+  "target_native_hw": [
+    480,
+    640
+  ],
+  "grid_hw": [
+    48,
+    64
+  ],
+  "ray_shapes": [
+    [
+      6,
+      41,
+      48,
+      64
+    ],
+    [
+      6,
+      41,
+      48,
+      64
+    ]
+  ],
+  "max_ray_unit_error": 0.0027350783348083496,
+  "scale_factor": 0.125,
+  "episode_metadata_sha256": "9fec8713e8a7744248185f78824aa2229957fc698678fd0f81423cb8d6edada9",
+  "has_holdout_rgb": false
+}
