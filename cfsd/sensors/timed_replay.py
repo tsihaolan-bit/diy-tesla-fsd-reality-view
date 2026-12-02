@@ -123,6 +123,8 @@ def _d_packet(header, local_from_source, cameras, frames, hashes, sequence, keyf
         for key in ("rgb", "depth"):
             path = frame[f"{key}_path"]
             row.update({f"{key}_path": path, f"{key}_sha256": hashes[path]})
+        if (support := frame.get("support_path")) is not None:
+            row.update(valid_path=support, valid_sha256=hashes[support])
         bound.append(row)
     return {"format": "diy-d-batch/1", "sequence": sequence, "header": header,
             "keyframe": keyframe, "frames": bound}
@@ -186,7 +188,7 @@ def _transport(schedule, root, output, sends, receipts, start, rate, delay_ns, m
     peak_in_flight = 0
     while sending is not None or queue:
         send_due = start + math.ceil(sending[1][0] / rate) if sending is not None else None
-        if queue and (send_due is None or queue[0][0] <= send_due):
+        if queue and (send_due is None or queue[0][0] <= max(send_due, time.monotonic_ns())):
             arrival, _, path, chunk, event = heapq.heappop(queue)
             _wait_until(arrival)
             name = f"chunk-{received_count:06d}"
