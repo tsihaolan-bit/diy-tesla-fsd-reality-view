@@ -29,4 +29,4 @@ tracks=()
 if [[ -n "${3:-}" ]]; then tracks+=(--tracks "$(realpath "$3")"); fi
 cd "$work"
 "$py" "$code/weights.py" "$work"
-HF_HUB_OFFLINE=1 "$py" "$code/kitti0009.py" "$up" "$capture" "$out" "${tracks[@]}"
+HF_HUB_OFFLINE=1 "$py" "$code/kitti0009.py" "$up" "$capture" "$out" "${tracks[@]}" "${@:4}"

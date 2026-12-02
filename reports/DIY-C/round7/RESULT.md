@@ -1,3 +1,19 @@
+**[播放修复后 KITTI 0009 原速成片](open-reality-view/road/kitti0009.mp4) · [同一镜头并排，左为上轮、右为本轮](open-reality-view/road/comparison.mp4)**
+
+1.05 秒附近，双目和激光实测支撑的路面已经从车道中央接近两辆远车，右车的悬空感减轻，左车外侧及两车后方仍有空洞。两版保留相同车辆轨迹、相机和 51 个曝光时刻；在上游分层输出的左右车底邻域，实测拼接分别补上约 64/177、199/266 个原空洞采样，车身位置未移动。
+
+本次使用上游 `GroundMosaic`。逐帧从本次 Velodyne 扫描拟合行驶车道的坡度，将两路相机的真实颜色与已配准的实测双目/雷达深度投进 12.5 cm 网格，只在原渲染透明度低且周边两格内有路面支持时采样。每个网格可以沿用当前曝光之前的实测样本。KITTI 缓存与上轮相同，原版 Light 的其它设置沿用；车辆仍为可见表面估计，近路面的路缘与车底可能进入高度容差。云 CPU 3 线程建图、渲染及编码共 **629.059 秒**，视频时长 **5.279 秒**。[运行及局部支持记录](open-reality-view/road/metrics.json)
+
+从成果分支根目录复跑使用上轮的私有环境与轨迹。视频遵循下文 KITTI 署名及 CC BY-NC-SA 3.0 许可。
+
+```bash
+RV_CPU_THREADS=3 RV_MIN_FREE_GB=4 bash cfsd/enhance/open_reality_view/replay.sh \
+  /tmp/orv-0009 /tmp/orv-0009/measured-road.mp4 \
+  reports/DIY-C/round7/open-reality-view/tracked/observations.json --measured-road
+```
+
+---
+
 **[播放 KITTI 0009 同机位对照 · 左为原片，右为接入车辆轨迹](open-reality-view/tracked/comparison.mp4)**
 
 原版 Open Reality View Light 的同一段跟车镜头从正后方移到 18° 侧后方。两侧各 960×540，共 51 次真实曝光，全部显示时间戳和最后一帧时长一致，原速 5.279 秒。左侧取自上一轮交付 `010c61e`，右侧由本次在云端 Xeon Platinum 8573C 上重建。改善集中在车辆。第 10 帧，原片远处空白的位置出现了两处车身轮廓，但其下方路面仍有空洞，车辆显得悬空；第 40 帧，道路左侧远车的轮廓也更完整。树冠、墙面和侧后方噪点仍明显。按原生画面对齐统计，RGB 任一通道相差超过 25/255 的像素平均占 0.71%；这衡量变化范围，无法量化拖影减少的幅度。

@@ -65,6 +65,7 @@ def main():
     parser.add_argument("capture", type=Path)
     parser.add_argument("mp4", type=Path)
     parser.add_argument("--tracks", type=Path, help="Observed world-space CAM02 vehicle boxes")
+    parser.add_argument("--measured-road", action="store_true", help="Mosaic road holes from registered KITTI depth and RGB")
     args = parser.parse_args()
     upstream = args.upstream.resolve()
     root = args.capture.resolve()
@@ -145,6 +146,11 @@ def main():
             super().__init__(*args, **kwargs)
             self._ticks = ticks
             self.tick_rate_hz = 1e9 / np.median(np.diff(ticks))
+
+    if args.measured_road:
+        from measured_road import enable_measured_road
+        body_poses = PoseTrack([int(r["oxts_timestamp_ns"]) for r in rows], rotations, poses[:, :3, 3])
+        enable_measured_road(root, data, body_poses, body_from_imu, ticks)
 
     harness.AV2Log = KittiLog
     harness.ReplayHarness = KittiReplay

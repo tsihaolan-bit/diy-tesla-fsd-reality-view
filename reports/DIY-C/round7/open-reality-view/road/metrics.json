@@ -1,0 +1,133 @@
+{
+  "log_id": "2011_09_26_drive_0009_sync",
+  "device": "cpu",
+  "geometry": "LiDAR-depth oracle (stand-in for photos-only predictor [B])",
+  "render": [
+    960,
+    540
+  ],
+  "tick_rate_hz": 9.679724487550667,
+  "speed": 1.0,
+  "achieved_rate_hz": 0.0828685781025461,
+  "harness": {
+    "ticks_total": 51,
+    "ticks_delivered": 51,
+    "ticks_dropped": 0,
+    "missing_frames": {
+      "ring_front_center": 0,
+      "ring_front_right": 0
+    },
+    "skew_ms": {
+      "ring_front_center": {
+        "mean": 7.7784194117647045,
+        "max": 11.274562,
+        "min": 6.017024
+      },
+      "ring_front_right": {
+        "mean": 8.323082000000001,
+        "max": 11.88461,
+        "min": 6.611712
+      }
+    }
+  },
+  "latency_ms": {
+    "decode": {
+      "n": 51,
+      "p50": 26.738888998806942,
+      "p95": 57.04431099729845,
+      "max": 62.58073200297076,
+      "mean": 31.578739627958367
+    },
+    "geometry": {
+      "n": 51,
+      "p50": 7262.7738260052865,
+      "p95": 12576.419908498792,
+      "max": 14982.051483006217,
+      "mean": 8467.9718303927
+    },
+    "render": {
+      "n": 51,
+      "p50": 3374.231581001368,
+      "p95": 5171.283668001706,
+      "max": 6324.7239729971625,
+      "mean": 3688.1790998632628
+    },
+    "tick_total": {
+      "n": 51,
+      "p50": 10618.603204995452,
+      "p95": 17450.95582650174,
+      "max": 19056.341382995015,
+      "mean": 12190.896684236253
+    },
+    "compose": {
+      "n": 51,
+      "p50": 33.47785599908093,
+      "p95": 111.95131650310941,
+      "max": 194.47546200535726,
+      "mean": 48.02302099971498
+    }
+  },
+  "gaussians_final": {
+    "static": 327299,
+    "dynamic": 4925
+  },
+  "wall_seconds": 629.059,
+  "prior_commit": "76dbcb9bbbbb7535c027d46816ebd940d0f7a44e",
+  "track_input_sha256": "63f4bc8f5d77374858587a4c358b6c839b5b82963c118d387438127693f953df",
+  "comparison": {
+    "frames": 51,
+    "source_frames_per_side": 51,
+    "pts_equal": true,
+    "duration_s": 5.279015,
+    "distinct_decoded_frames": [
+      51,
+      51,
+      51
+    ],
+    "mean_changed_fraction_threshold_25": 0.06990705882352942,
+    "changed_fraction_sample": [
+      0.10359,
+      0.06024,
+      0.05555,
+      0.0653
+    ]
+  },
+  "diagnostic": "Upstream RV_DBG_LAYERS flags downsampled to 720x405 and saved as JPEG; diagnostic sample counts are approximate at coverage boundaries.",
+  "target_frame": 10,
+  "ground_windows": [
+    {
+      "track": 5,
+      "debug_resolution": [
+        720,
+        405
+      ],
+      "window_xyxy": [
+        318,
+        152,
+        348,
+        161
+      ],
+      "hole_samples": 177,
+      "mosaic_samples": 64,
+      "samples": 270
+    },
+    {
+      "track": 18,
+      "debug_resolution": [
+        720,
+        405
+      ],
+      "window_xyxy": [
+        409,
+        147,
+        439,
+        156
+      ],
+      "hole_samples": 266,
+      "mosaic_samples": 199,
+      "samples": 270
+    }
+  ],
+  "kitti0009.mp4_sha256": "42a662da0de770827e76075a60c56a424098e5dc5038bf45c3c59120a3285845",
+  "comparison.mp4_sha256": "8ed3ac78bf5d16b4bdc78c1c6c267426f4706417f99c9a0edfccc54ea448ac57"
+}
