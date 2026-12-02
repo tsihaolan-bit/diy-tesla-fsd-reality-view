@@ -35,3 +35,5 @@ python -B -m cfsd.sensors.robot_capture --output "$w/az3"
 python -B -m cfsd.sensors.capture_prefix --observed "$w/az3/observed" \
   --evaluation "$w/az3/evaluation" --output "$w/az3-prefix"
 ```
+
+KITTI 的首个 Velodyne 时刻比 CAM02 早 10.615950 ms。实时 D 会话以首批最早测量为原点，B 仍按首个 RGB 的原始时序播放，并等每批 OXTS 和深度齐备。可复用修正后的批次包作为 D 输入，源清单和媒体哈希与首发一致。

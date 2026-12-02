@@ -236,7 +236,12 @@ def replay(source, output, case, rate=1.0, one_way_delay_ms=0):
     keyframes = {49, 124, 136, 179, 182}
     if available:
         keyframes.update((available[0], available[-1]))
-    header, local_from_source = _d_header(capture, calibration, first, primary, slots[0].frames[0])
+    # D's measurement origin includes a registered depth captured just before
+    # the first RGB (for example a synchronizing LiDAR sweep). B still paces
+    # the feed relative to the first RGB and waits for all attached sensors.
+    d_origin = min(int(f[key]) for slot in slots for f in slot.frames
+                   for key in ("timestamp_ns", "depth_timestamp_ns") if f.get(key) is not None)
+    header, local_from_source = _d_header(capture, calibration, d_origin, primary, slots[0].frames[0])
 
     def make_chunk(path, slot, frames):
         return _stage(source, path, asset_index, slot, frames, capture, calibration, header, local_from_source,
