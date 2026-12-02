@@ -1,0 +1,140 @@
+{
+  "source": "Argoverse 2 Sensor, real road, Pittsburgh",
+  "log_id": "7fab2350-7eaf-3b7e-a39d-6937a4c1bede",
+  "api_commit": "b7321d1f71f6ce0ecdd151f4f2b648338c191edd",
+  "camera_grid": "ring_front_center",
+  "mapping_ns": "315966265259836000",
+  "heldout_ns": "315966265360032000",
+  "registered_lidar_points": [
+    99229,
+    99466
+  ],
+  "pose_translation_m": 0.06633418257924813,
+  "pose_source": "exact city_SE3_egovehicle at each motion-compensated sweep epoch",
+  "RGB_available": false,
+  "raw_hashes": {
+    "city_SE3_egovehicle.feather": "6ed56a370cb8966f4ae916c2f0fc69423b9424e017098b04844ce645afdcf9e2",
+    "egovehicle_SE3_sensor.feather": "5121084ec3f09622cf85a9e5dde546ea197632a7c6cee248924a268c0cc06d9f",
+    "intrinsics.feather": "09136d5c0772f6700dd49bba328b7c5e49a35c0f87443de624d7e5c7c5e8ce9a",
+    "315966265259836000.feather": "c8158b62404ad05f3ba284b25065346e50f11e26454d9b82bea79fa5c8cab3da",
+    "315966265360032000.feather": "8af1e3de412366d489af12ec1bf2fef1fc3f951348302eca8f6997488d740033"
+  },
+  "integer_center_K": [
+    [
+      1776.0414843455,
+      0.0,
+      777.9905731522801
+    ],
+    [
+      0.0,
+      1776.0414843455,
+      1013.5243245107571
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_city_camera": [
+    [
+      -0.5307142648798261,
+      0.042660176165923915,
+      0.8464765078976252,
+      5225.198679286481
+    ],
+    [
+      -0.8475430465798471,
+      -0.022438788388286203,
+      -0.5302520956769684,
+      2384.5075680833625
+    ],
+    [
+      -0.0036267405775597034,
+      -0.9988376295200129,
+      0.04806492075958319,
+      70.54457272587113
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "pixels": 3174400,
+  "counts": {
+    "support": 11361,
+    "unknown": 3163039,
+    "valid_reference": 11419,
+    "intersection": 72,
+    "agreement": 13,
+    "occluded": 29,
+    "foreground_conflict": 30,
+    "edge": 204
+  },
+  "fractions": {
+    "support": 0.003578944052419355,
+    "unknown": 0.9964210559475807,
+    "valid_reference": 0.0035972152217741936,
+    "intersection": 2.2681451612903227e-05,
+    "agreement": 4.095262096774193e-06,
+    "occluded": 9.135584677419355e-06,
+    "foreground_conflict": 9.450604838709678e-06,
+    "edge": 6.426411290322581e-05
+  },
+  "intersection_over_valid_ref": 0.0063052806725632715,
+  "axial_tolerance_m": 0.05,
+  "groups": {
+    "intersection": {
+      "pixels": 72,
+      "median_m": 0.9836673736572266,
+      "p95_m": 39.39495496749882,
+      "witness": {
+        "x": 704,
+        "y": 1039,
+        "predicted_m": 28.840614318847656,
+        "observed_m": 77.4910659790039
+      }
+    },
+    "surface_agreement": {
+      "pixels": 13,
+      "median_m": 0.0066680908203125,
+      "p95_m": 0.03846969604492187,
+      "witness": {
+        "x": 1225,
+        "y": 991,
+        "predicted_m": 34.24535369873047,
+        "observed_m": 34.2043571472168
+      }
+    },
+    "edge": {
+      "pixels": 0,
+      "median_m": null,
+      "p95_m": null
+    },
+    "occluded": {
+      "pixels": 29,
+      "median_m": 1.406982421875,
+      "p95_m": 14.15059814453122,
+      "witness": {
+        "x": 519,
+        "y": 971,
+        "predicted_m": 64.93370819091797,
+        "observed_m": 36.368385314941406
+      }
+    },
+    "foreground_conflict": {
+      "pixels": 30,
+      "median_m": 2.308084487915039,
+      "p95_m": 48.34262781143188,
+      "witness": {
+        "x": 704,
+        "y": 1039,
+        "predicted_m": 28.840614318847656,
+        "observed_m": 77.4910659790039
+      }
+    }
+  },
+  "preview_sha256": "3022b0cf149ad9e69fc8704aa4d32688b848a7440c0d512e50376326e408ac37"
+}
