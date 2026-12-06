@@ -1,0 +1,62 @@
+{
+  "captures": {
+    "follow-native": {
+      "seconds": 228.0304675999796,
+      "frames": 350,
+      "mean_ms": 8.034490428571429,
+      "p95_ms": 10.185576,
+      "min_clearance_m": 0.8850920141587676,
+      "camera_sha256": "63194df674ab822e9943aaf88c4b9f891c44573fdb1fe4b54611a7171a3ffba1",
+      "map_sha256": "99a6586817d02eff5dc570379a2b4c4b35eec9f6396f0d75321e6ebc5d223dc7",
+      "mode": "native"
+    },
+    "follow-srq": {
+      "seconds": 228.92663700005505,
+      "frames": 350,
+      "mean_ms": 7.506893028571428,
+      "p95_ms": 9.936129000000001,
+      "min_clearance_m": 0.8850920141587676,
+      "camera_sha256": "63194df674ab822e9943aaf88c4b9f891c44573fdb1fe4b54611a7171a3ffba1",
+      "map_sha256": "99a6586817d02eff5dc570379a2b4c4b35eec9f6396f0d75321e6ebc5d223dc7",
+      "mode": "srq"
+    },
+    "follow-snap-control": {
+      "seconds": 131.64673110004514,
+      "frames": 110,
+      "mean_ms": 9.600326363636366,
+      "p95_ms": 10.574498,
+      "min_clearance_m": 1.4841650754011324,
+      "camera_sha256": "6eacef5f2c9d715e12fc540afbdb089e23fd9a0a98ee2e55163f8df0cd1e53b2",
+      "map_sha256": "99a6586817d02eff5dc570379a2b4c4b35eec9f6396f0d75321e6ebc5d223dc7",
+      "mode": "native"
+    }
+  },
+  "roof": {
+    "follow-snap-control": {
+      "visible_frames": 110,
+      "start_seconds": 0.4,
+      "end_exclusive_seconds": 4.4,
+      "p95_second_difference_px": 29.943510935255272,
+      "median_second_difference_px": 4.313780683693315
+    },
+    "follow-native": {
+      "visible_frames": 350,
+      "start_seconds": 0.4,
+      "end_exclusive_seconds": 4.4,
+      "p95_second_difference_px": 0.22710305103307085,
+      "median_second_difference_px": 0.07444332681020369
+    },
+    "follow-srq": {
+      "visible_frames": 350,
+      "start_seconds": 0.4,
+      "end_exclusive_seconds": 4.4,
+      "p95_second_difference_px": 0.24892111640850895,
+      "median_second_difference_px": 0.07196032515105844
+    }
+  },
+  "hashes": {
+    "factory-follow-jitter.mp4": "291747a38d892150cdac6dac196ae04953192341c98b4a8235796eaca12d7780",
+    "factory-follow-native.mp4": "f1db41cd40ed306a1ed8b44c00da3feec2437d60e01fd31048022550abeb0b4b",
+    "factory-follow-srq.mp4": "124cf72b941e67af6a314bccbd93762520c36ad99b11a23a5d3b5bd427012a7a"
+  }
+}

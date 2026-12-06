@@ -1,6 +1,20 @@
-[最佳版 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@ee11782aa859f3fae0892d5d60d7e8b1b2db6a23/reports/DIY-F/round7/factory/factory-best.mp4) · [同机位原生基线与最佳版 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@ee11782aa859f3fae0892d5d60d7e8b1b2db6a23/reports/DIY-F/round7/factory/factory-comparison.mp4) · [完整训练前原生片](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@e79bcc779060de61717dbb58f2806936136b5ab3/reports/DIY-F/round7/factory/factory-native-baseline.mp4)
+[新版原生 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@698b3fb111fc93823e653dbc74ea800c84a728af/reports/DIY-F/round7/factory/factory-follow-native.mp4) · [新版 DLSS Quality MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@0fe3f7476570ee13b5ced6eae004cec556ac3903/reports/DIY-F/round7/factory/factory-follow-srq.mp4) · [同镜头防抖前后 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@0fe3f7476570ee13b5ced6eae004cec556ac3903/reports/DIY-F/round7/factory/factory-follow-jitter.mp4)
+
+[首版最佳 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@ee11782aa859f3fae0892d5d60d7e8b1b2db6a23/reports/DIY-F/round7/factory/factory-best.mp4) · [同机位原生基线与最佳版 MP4](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@ee11782aa859f3fae0892d5d60d7e8b1b2db6a23/reports/DIY-F/round7/factory/factory-comparison.mp4) · [完整训练前原生片](https://cdn.jsdelivr.net/gh/tsihaolan-bit/diy-tesla-fsd-reality-view@e79bcc779060de61717dbb58f2806936136b5ab3/reports/DIY-F/round7/factory/factory-native-baseline.mp4)
 
 # 工厂环视重建 · Windows RTX 5070 Ti Laptop
+
+## 追加交付 · 小车防抖和旧片机位
+
+原主片使用原生 1080p。此前同地图验证过 DLSS Quality，木纹在原生版较清楚。本次另出相同新镜头的原生和 DLSS 两条完整视频，可直接比较。两片沿用同一份 750,305 点的静态工厂地图和同一段 14 秒的模拟轨迹。
+
+旧片按 25 fps 移动相机，小车却停在离它最近的 10 Hz 原始曝光上；同一车姿会连续显示两三帧。新版逐帧按相邻模拟位姿计算模型的位置和朝向，也向 DLSS 提供同一时刻的运动数据。右侧参考图仍按真实的模拟传感器频率 10 Hz 更新。车身模型是位姿示意。俯视时，钢轨边上仍能看到重建模糊区。
+
+复用 KITTI 跟车和侧视的相机偏移比例，根据厂房净空缩为原来五分之一。开头从正后方缓转到 18° 侧后，第 7–9 秒保持侧视，最后转到高位俯视。两个输出各 350 帧，均通过逐帧可读性检查。原生内部 1920×1080，GPU 平均 / P95 为 8.03 / 10.19 ms。DLSS Quality 由 NGX 将 1280×720 输出为 1920×1080，平均 / P95 为 7.51 / 9.94 ms。两条片的相机 SHA-256 都是 `63194df674ab822e9943aaf88c4b9f891c44573fdb1fe4b54611a7171a3ffba1`。没有使用帧生成。[三张机位截图](factory-follow-views.jpg)
+
+单独在相同镜头、地图和原生渲染设置下重录了旧的小车更新方式。两侧取相同像素区域、同一播放时刻。第 0.4 至 4.4 秒，逐帧识别橙色车顶中心，计算相邻两次屏幕位移之差的长度。这个量的 P95 从 29.94 像素降到 0.23 像素。同镜头下，修复后的 DLSS 版为 0.25 像素。该指标衡量画面中的小车顿挫，将平滑的跟随运动保留在视频中。[实测数据与三条视频的 SHA-256](follow-measurements.json) · [复跑命令](REPRODUCE.md)
+
+## 首版工厂重建与训练记录
 
 F 从模拟差速小车的相机和激光重建了沿途厂房。14 秒主片含 350 个真实渲染机位，沿车侧后方跟随，展示轨道、木卷筒和对侧窗墙。右侧独立小窗显示同一曝光的原始左前图，主画面保留 1920×1080，带参考栏封装为 2240×1080、25 fps。6 秒对照取自全片 4.00–9.96 秒，左右各显示同一机位的完整视野。橙色小车为位姿示意模型。
 
