@@ -103,7 +103,7 @@ def metrics(im,gt,valid):
     return dict(psnr=float(-10*np.log10(mse)),ssim=float(m[interior].mean()))
 
 
-def run(private,out):
+def run(private,out,strict45=False):
     out.mkdir(parents=True,exist_ok=False)
     raw=private/'welding/raw'; manifest=json.loads((raw/'manifest.json').read_bytes())
     diy=private/'kitti-v75/diy';sys.path[:0]=[str(diy),str(diy/'tools')]
@@ -187,6 +187,29 @@ def run(private,out):
             Image.fromarray(im).save(out/f'{d}s.png')
             Image.fromarray(base).save(out/f'{d}s-no-opt.png')
         print('On time:',winners,flush=True)
+        if strict45:
+            # Keep ingest closed after 15 s, as in the earlier refinement reference.
+            # Record a completed publication before the strict 45 s deadline.
+            latest = None
+            next_release = 43.
+            while clock() < 45:
+                if clock() >= next_release:
+                    rendered, entry = capture(f'late-{len(pubs):03}',clock,False)
+                    pubs.append(entry)
+                    if entry["ready_s"] <= 45:
+                        latest = rendered, entry
+                    next_release = clock()+.18
+                else:
+                    model.update(views,rng,ssim_map,k)
+                    torch.cuda.synchronize()
+            if latest is None:
+                raise RuntimeError("No completed release in the final two seconds")
+            rendered,entry=latest
+            Image.fromarray(rendered).save(out/"45s.png")
+            (out/"deadlines.json").write_text(json.dumps(dict(results={**winners,45:entry},
+                ingested=arrivals,cam_to_world=poses[held][PASS].tolist(),K=K.tolist(),
+                inputs_revision=manifest["revision"]),indent=2))
+            return
         # No late observations in the longer reference; continue fitting the same local map.
         frozen_hash=hashlib.sha256(model.fixed.cpu().numpy().tobytes()+model.fixed_rgb.cpu().numpy().tobytes()).hexdigest()
         refclock=time.perf_counter()
@@ -230,6 +253,7 @@ def make_sheet(out,samples,reference,gt,results):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('private',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--film-density',action='store_true',help='Use the 4.5 cm seed grid of the earlier factory film')
+    p.add_argument('--strict45',action='store_true',help='Publish a strict 45 s cutoff and stop')
     args=p.parse_args()
     if args.film_density:VOXEL,SIGMA=.045,.037
-    run(args.private.resolve(),args.out.resolve())
+    run(args.private.resolve(),args.out.resolve(),args.strict45)

@@ -79,13 +79,13 @@ def lidar_samples(xyz, extr, dep, rgb=None):
     return out, errors
 
 
-def fuse_frames(rig,optical,track,mem,archives,times,indices,alignment=None,before=None):
+def fuse_frames(rig,optical,track,mem,archives,times,indices,alignment=None,before=None,cameras=CAM):
     from rv.memory import transform,unproject
     lidar_points=0
     for j,i in enumerate(indices):
         if before is not None: before(i)
         points=[];colors=[];depths={};rgbs={};extr={}
-        for c in CAM:
+        for c in cameras:
             d=pixels(frame(archives,"depth",c,i)).view("<f4").reshape(640,640).copy()
             d[(~np.isfinite(d))|(d>32)|(d<.15)]=0
             data=(rig/c/f"{i:06}.png").read_bytes() if rig else frame(archives,"image",c,i)

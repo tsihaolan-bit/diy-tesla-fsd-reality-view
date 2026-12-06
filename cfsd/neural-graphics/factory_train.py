@@ -10,11 +10,11 @@ import sys
 import time
 
 
-def train(private,steps,initial,cap,scale):
+def train(private,steps,initial,cap,scale,work=None):
     import cv2
     import numpy as np
     import torch
-    root=private/"factory"; old=private/"kitti-v75"; diy=old/"diy"
+    root=work if work is not None else private/"factory"; old=private/"kitti-v75"; diy=old/"diy"
     os.environ.update(HF_HOME=str(old/"hf"),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",TOKENIZERS_PARALLELISM="false")
     def imread(path,flags=cv2.IMREAD_COLOR):
         return cv2.imdecode(np.fromfile(path,np.uint8),flags)
