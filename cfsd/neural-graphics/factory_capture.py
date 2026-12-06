@@ -42,9 +42,18 @@ def setup(private,stage):
     w=private/"factory";dest=w/stage;dest.mkdir(exist_ok=True)
     sys.path.insert(0,str(private/"kitti-v75/diy/tools"))
     from export_web3d import encode_spz
-    st=np.load(w/("bundle" if stage=="baseline" else stage)/"static.npz")
-    opt=dict(scales=st["scales"],quats=st["quats"],alphas=st["opacity"]) if "scales" in st else {}
-    (dest/"map.spz").write_bytes(encode_spz(st["xyz"],st["rgb"],float(st["sigma"]),**opt))
+    seed=w/("bundle" if stage=="baseline" else stage)/"static.npz"
+    map_path=dest/"map.spz"
+    fingerprint=dest/"map-source.sha256"
+    with seed.open("rb") as f:
+        source_sha=hashlib.file_digest(f,"sha256").hexdigest()
+    if not (map_path.is_file() and fingerprint.is_file() and fingerprint.read_text()==source_sha):
+        with np.load(seed) as st:
+            opt=dict(scales=st["scales"],quats=st["quats"],alphas=st["opacity"]) if "scales" in st else {}
+            tmp=map_path.with_suffix(".partial")
+            tmp.write_bytes(encode_spz(st["xyz"],st["rgb"],float(st["sigma"]),**opt))
+        tmp.replace(map_path)
+        fingerprint.write_text(source_sha)
     world=load_poses(w/"raw")["lcam_front"]@np.linalg.inv(OPT)@NED
     world[:,:3,3]-=world[WINDOW[0],:3,3].copy()
     drive=world[START:END+1]

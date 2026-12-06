@@ -49,6 +49,18 @@ def ply(archive,i):
     return np.frombuffer(points,"<f4").reshape(-1,3)
 
 
+def save_imu(work):
+    with zipfile.ZipFile(work/"raw/imu.zip") as z:
+        def array(name):
+            return np.load(io.BytesIO(z.read("imu/"+name+".npy")))
+        times=array("cam_time");clock=array("imu_time")
+        selected=(clock>=times[WINDOW[0]])&(clock<=times[WINDOW[-1]])
+        np.savez(work/"imu-window.npz",time=clock[selected],gyro=array("gyro")[selected],
+                 acc=array("acc")[selected],ori_global=array("ori_global")[selected],
+                 camera_time=times[WINDOW],source_indices=WINDOW)
+        return times,clock
+
+
 def lidar_samples(xyz, extr, dep, rgb=None):
     """Use a simulated return only if it hits the visible measured RGB-D surface."""
     out=[]; errors=[]
@@ -75,9 +87,7 @@ def build(private):
     for p in (rig,bundle,bundle/"objects",bundle/"front"):p.mkdir(exist_ok=True)
     start=time.monotonic()
     poses=load_poses(raw)
-    with zipfile.ZipFile(raw/"imu.zip") as z:
-        times=np.load(io.BytesIO(z.read("imu/cam_time.npy")))
-        imu=np.load(io.BytesIO(z.read("imu/imu_time.npy")))
+    times,imu=save_imu(work)
     ego=poses["lcam_front"]@np.linalg.inv(OPT)@NED
     cams={};frames={}
     archives={p.stem:zipfile.ZipFile(p) for p in raw.glob("*.zip")}
