@@ -1,0 +1,151 @@
+{
+  "dataset": "TartanGround AbandonedFactory2 P1000",
+  "train_window": [
+    320,
+    505
+  ],
+  "new_indices": [
+    730,
+    735,
+    740,
+    745,
+    750,
+    755,
+    760,
+    765,
+    770,
+    775,
+    780,
+    785,
+    790,
+    795,
+    800,
+    805,
+    810,
+    815,
+    820,
+    825
+  ],
+  "evaluation_frame": 826,
+  "min_distance_from_old_path_m": 16.015718349994156,
+  "max_distance_from_old_path_m": 23.025426960206783,
+  "clock": "1x local disk replay, publication after atomic SPZ rename; excludes initialization, network, viewer",
+  "versions": [
+    {
+      "last_source_index": 730,
+      "elapsed_s": 0.7487293999874964,
+      "observation_s": 0.0,
+      "lag_s": 0.7487293999874964,
+      "splats": 207641,
+      "bytes": 1357510,
+      "sha256": "169c5cb4ad84a397b9cde9f0c3223d4210e2e8da226eed9d897da42c7bd4f947"
+    },
+    {
+      "last_source_index": 750,
+      "elapsed_s": 2.491596599924378,
+      "observation_s": 2.0,
+      "lag_s": 0.4915965999243781,
+      "splats": 444406,
+      "bytes": 2984374,
+      "sha256": "a5f043380f59bb877da04f981fa80162db73662037dc61c591a939827912bb6e"
+    },
+    {
+      "last_source_index": 770,
+      "elapsed_s": 4.555509399971925,
+      "observation_s": 4.0,
+      "lag_s": 0.5555093999719247,
+      "splats": 555571,
+      "bytes": 3711185,
+      "sha256": "93bac9b7f63374ecbe82039c0d22520d994b8d6bd2b0468832c82f94158afd4b"
+    },
+    {
+      "last_source_index": 790,
+      "elapsed_s": 6.619179599918425,
+      "observation_s": 6.0,
+      "lag_s": 0.6191795999184251,
+      "splats": 663181,
+      "bytes": 4407685,
+      "sha256": "b646f13cf28fcb2509c58bdb595764bf3f45f6a2b88c818c85f08d57c416d3bb"
+    },
+    {
+      "last_source_index": 810,
+      "elapsed_s": 8.712004799977876,
+      "observation_s": 8.0,
+      "lag_s": 0.7120047999778762,
+      "splats": 811377,
+      "bytes": 5427564,
+      "sha256": "603d9b8f66bcb67df759f9021910328b76837b156fb515aff078d583c342b6a7"
+    },
+    {
+      "last_source_index": 825,
+      "elapsed_s": 10.28311809990555,
+      "observation_s": 9.5,
+      "lag_s": 0.7831180999055505,
+      "splats": 928224,
+      "bytes": 6238671,
+      "sha256": "fdf6610a3f0e5ae40bfbaea90e77d3f9efe692df0628217a304905631ca17d31"
+    }
+  ],
+  "heldout": {
+    "lcam_front": {
+      "old": {
+        "psnr": 15.743696751662828,
+        "coverage": 0.7298207575170665
+      },
+      "new": {
+        "psnr": 19.458628005165608,
+        "coverage": 0.9996931296250647
+      }
+    },
+    "lcam_right": {
+      "old": {
+        "psnr": 16.38210005950327,
+        "coverage": 0.90962890625
+      },
+      "new": {
+        "psnr": 21.203842170956662,
+        "coverage": 1.0
+      }
+    },
+    "lcam_back": {
+      "old": {
+        "psnr": 16.026937766564764,
+        "coverage": 0.9228977169659748
+      },
+      "new": {
+        "psnr": 19.219901946432586,
+        "coverage": 1.0
+      }
+    },
+    "lcam_left": {
+      "old": {
+        "psnr": 15.48746025991484,
+        "coverage": 0.9963983399455181
+      },
+      "new": {
+        "psnr": 18.743183144502506,
+        "coverage": 0.9999425405937646
+      }
+    },
+    "lcam_top": {
+      "old": {
+        "psnr": 18.005134308584225,
+        "coverage": 0.9898674575743063
+      },
+      "new": {
+        "psnr": 23.87874595228672,
+        "coverage": 1.0
+      }
+    },
+    "lcam_bottom": {
+      "old": {
+        "psnr": 11.772300080048252,
+        "coverage": 0.89428466796875
+      },
+      "new": {
+        "psnr": 17.508048035234335,
+        "coverage": 1.0
+      }
+    }
+  }
+}

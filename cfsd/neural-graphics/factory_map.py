@@ -79,38 +79,18 @@ def lidar_samples(xyz, extr, dep, rgb=None):
     return out, errors
 
 
-def build(private):
-    sys.path.insert(0,str(private/"kitti-v75/diy"))
-    from rv.sources import load_rig
-    from rv.memory import PointMemory,transform,unproject
-    work=private/"factory"; raw=work/"raw"; rig=work/"rig"; bundle=work/"bundle"
-    for p in (rig,bundle,bundle/"objects",bundle/"front"):p.mkdir(exist_ok=True)
-    start=time.monotonic()
-    poses=load_poses(raw)
-    times,imu=save_imu(work)
-    ego=poses["lcam_front"]@np.linalg.inv(OPT)@NED
-    cams={};frames={}
-    archives={p.stem:zipfile.ZipFile(p) for p in raw.glob("*.zip")}
-    for c in CAM:
-        ext=np.linalg.inv(ego[0])@poses[c][0]
-        cams[c]=dict(T_ego_cam=ext.tolist(),K=K.tolist(),size=[640,640])
-        frames[c]=[]
-        (rig/c).mkdir(exist_ok=True)
-        for i in WINDOW:
-            path=f"{c}/{i:06}.png"
-            (rig/path).write_bytes(frame(archives,"image",c,i))
-            frames[c].append([float(times[i]),path,(poses[c][i]@np.linalg.inv(ext)).tolist()])
-    (rig/"rig.json").write_text(json.dumps(dict(name="Factory2_P1000",cams=cams,frames=frames)))
-    sc=load_rig(str(rig)); track=sc.ego_track()
-    mem=PointMemory(voxel=.045,radius=100,device="cuda")
-    lidar_points=0; timeline=[]; alignment=None
-    for j,i in enumerate(WINDOW):
+def fuse_frames(rig,optical,track,mem,archives,times,indices,alignment=None,before=None):
+    from rv.memory import transform,unproject
+    lidar_points=0
+    for j,i in enumerate(indices):
+        if before is not None: before(i)
         points=[];colors=[];depths={};rgbs={};extr={}
         for c in CAM:
             d=pixels(frame(archives,"depth",c,i)).view("<f4").reshape(640,640).copy()
             d[(~np.isfinite(d))|(d>32)|(d<.15)]=0
-            rgb=pixels((rig/c/f"{i:06}.png").read_bytes())[:,:,::-1].copy()
-            cf=sc.frames[c][j]; T=cf.T_world_ego@cf.T_ego_cam
+            data=(rig/c/f"{i:06}.png").read_bytes() if rig else frame(archives,"image",c,i)
+            rgb=pixels(data)[:,:,::-1].copy()
+            T=optical[c][j]
             pc,idx=unproject(torch.as_tensor(d,device="cuda"),torch.as_tensor(K,dtype=torch.float32,device="cuda"),stride=3,min_depth=.15)
             points.append(transform(torch.as_tensor(T,dtype=torch.float32,device="cuda"),pc))
             colors.append(torch.as_tensor(rgb,device="cuda").reshape(-1,3)[idx])
@@ -134,6 +114,36 @@ def build(private):
             colors.append(torch.as_tensor(rgb,device="cuda"))
             lidar_points+=len(xyz)
         mem.fuse_insert(torch.cat(points),torch.cat(colors),float(times[i]))
+        yield j,i,alignment,lidar_points
+
+
+def build(private):
+    sys.path.insert(0,str(private/"kitti-v75/diy"))
+    from rv.sources import load_rig
+    from rv.memory import PointMemory
+    work=private/"factory"; raw=work/"raw"; rig=work/"rig"; bundle=work/"bundle"
+    for p in (rig,bundle,bundle/"objects",bundle/"front"):p.mkdir(exist_ok=True)
+    start=time.monotonic()
+    poses=load_poses(raw)
+    times,imu=save_imu(work)
+    ego=poses["lcam_front"]@np.linalg.inv(OPT)@NED
+    cams={};frames={}
+    archives={p.stem:zipfile.ZipFile(p) for p in raw.glob("*.zip")}
+    for c in CAM:
+        ext=np.linalg.inv(ego[0])@poses[c][0]
+        cams[c]=dict(T_ego_cam=ext.tolist(),K=K.tolist(),size=[640,640])
+        frames[c]=[]
+        (rig/c).mkdir(exist_ok=True)
+        for i in WINDOW:
+            path=f"{c}/{i:06}.png"
+            (rig/path).write_bytes(frame(archives,"image",c,i))
+            frames[c].append([float(times[i]),path,(poses[c][i]@np.linalg.inv(ext)).tolist()])
+    (rig/"rig.json").write_text(json.dumps(dict(name="Factory2_P1000",cams=cams,frames=frames)))
+    sc=load_rig(str(rig)); track=sc.ego_track()
+    mem=PointMemory(voxel=.045,radius=100,device="cuda")
+    lidar_points=0; timeline=[]; alignment=None
+    optical={c:[f.T_world_ego@f.T_ego_cam for f in sc.frames[c]] for c in CAM}
+    for j,i,alignment,lidar_points in fuse_frames(rig,optical,track,mem,archives,times,WINDOW):
         timeline.append(dict(t=float(times[i]-times[WINDOW[0]]),T_we=track[j].tolist(),ground=float(track[j][2,3]-.60),objects=None))
         if j%10==0:print("fused",i,len(mem),flush=True)
     np.savez(bundle/"static.npz",xyz=mem.xyz.cpu().numpy(),rgb=mem.rgb.cpu().numpy(),w=mem.w.cpu().numpy(),sigma=np.float32(.037),voxel=np.float32(.045))
