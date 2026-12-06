@@ -10,11 +10,13 @@ from PIL import Image,ImageDraw,ImageFont
 from factory_capture import START,FPS
 
 
-def movie(private,stage,mode,dest,compare=False):
+def movie(private,stage,mode,dest,compare=False,folder=None):
     root=private/"factory"
-    report=json.loads((root/stage/mode/"receipt.json").read_bytes())
-    baseline=json.loads((root/"baseline/native/receipt.json").read_bytes())
-    assert report["camera_sha256"]==baseline["camera_sha256"]
+    capture_dir=root/stage/(folder or mode)
+    report=json.loads((capture_dir/"receipt.json").read_bytes())
+    if compare or folder is None:
+        baseline=json.loads((root/"baseline/native/receipt.json").read_bytes())
+        assert report["camera_sha256"]==baseline["camera_sha256"]
     ffmpeg=private/"kitti-v77/encoding/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe"
     size=(1920,768) if compare else (2240,1080)
     frames=range(4*FPS,10*FPS) if compare else range(report["frames"])
@@ -31,7 +33,7 @@ def movie(private,stage,mode,dest,compare=False):
             with Image.open(io.BytesIO(z.read(f"image_lcam_front/{photo:06}_lcam_front.png"))) as src:
                 ref=src.convert("RGB")
             canvas=Image.new("RGB",size,(23,30,36));draw=ImageDraw.Draw(canvas)
-            with Image.open(root/stage/mode/f"f{i:03}_main.png") as im:
+            with Image.open(capture_dir/f"f{i:03}_main.png") as im:
                 canvas.paste(im.convert("RGB").resize((960,540)) if compare else im.convert("RGB"),(960,0) if compare else (0,0))
             if compare:
                 with Image.open(root/"baseline/native"/f"f{i:03}_main.png") as im:
@@ -47,6 +49,9 @@ def movie(private,stage,mode,dest,compare=False):
                 x=1938
                 draw.text((x,50),"室内工厂 / 环视重建",font=font)
                 draw.text((x,103),label,font=small)
+                if folder and folder.startswith("follow-"):
+                    angle = "后方跟随 → 侧后" if i < 4.5*FPS else ("侧向观察" if i < 9*FPS else "高位俯视")
+                    draw.text((x,150),angle,font=small)
                 canvas.paste(ref.resize((284,284)),(x,250))
                 draw.text((x,549),"仿真左前相机原图",font=font)
                 draw.text((x,600),f"源帧 {photo} · {photo/10:.1f} s",font=small)
@@ -63,4 +68,5 @@ def movie(private,stage,mode,dest,compare=False):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("private",type=Path);p.add_argument("stage");p.add_argument("mode");p.add_argument("dest",type=Path);p.add_argument("--compare",action="store_true")
-    a=p.parse_args();movie(a.private.resolve(),a.stage,a.mode,a.dest.resolve(),a.compare)
+    p.add_argument("--folder",help="Capture folder for a different camera trajectory")
+    a=p.parse_args();movie(a.private.resolve(),a.stage,a.mode,a.dest.resolve(),a.compare,a.folder)

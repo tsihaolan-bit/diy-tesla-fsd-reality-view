@@ -90,11 +90,11 @@ def setup(private,stage):
                 splatSets=layers,splats=instances,diyCapture=True,diyReplay=keys,diyMotion=dict(version=1,source="illustrative-robot")),clearance
 
 
-def capture(private,stage,mode):
+def capture(private,stage,mode,*,project_data=None,folder=None):
     import PIL.Image
     w=private/"factory"; start=time.monotonic()
-    project,clearance=setup(private,stage)
-    work=w/stage/mode;work.mkdir(exist_ok=True)
+    project,clearance=setup(private,stage) if project_data is None else project_data
+    work=w/stage/(folder or mode);work.mkdir(exist_ok=True)
     sr=int(mode=="srq");project["renderer"]["dlssEnabled"]=bool(sr)
     (work/"film.vkgs").write_text(json.dumps(project,separators=(",",":")))
     keys=project["diyReplay"]

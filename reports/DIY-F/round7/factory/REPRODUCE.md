@@ -1,5 +1,19 @@
 # 在 F 笔记本复跑工厂环视
 
+从工作区根目录复跑新版机位，复用已经训练和导出的 `f-private/factory/train30000/map.spz`。下面三次采集依次在本机显卡执行。最后一条从实际渲染图跟踪车顶，并生成同机位局部对照。
+
+```powershell
+$p=(Resolve-Path f-private/kitti-v75/env/Scripts/python.exe).Path
+$s=(Resolve-Path agent-f/cfsd/neural-graphics).Path
+$r=(Resolve-Path agent-f/reports/DIY-F/round7/factory).Path
+foreach ($mode in @('native','srq')) {
+    & $p -Bu "$s/factory_follow.py" f-private $mode
+    & $p -Bu "$s/factory_movie.py" f-private train30000 $mode "$r/factory-follow-$mode.mp4" --folder "follow-$mode"
+}
+& $p -Bu "$s/factory_follow.py" f-private snap-control
+& $p -Bu "$s/factory_roof_track.py" f-private/factory/train30000 follow-snap-control follow-native follow-srq --comparison "$r/factory-follow-jitter.mp4"
+```
+
 从工作区根目录运行以下 PowerShell 命令。Python、CUDA 扩展、FFmpeg 和 Vulkan 可执行文件均沿用 KITTI 阶段的 F 私有环境。首个可播放的原生基线在 `e79bcc779060de61717dbb58f2806936136b5ab3`。输入校验值、逐包大小、融合和原生采集记录见 [inputs.json](inputs.json)。
 
 ```powershell
