@@ -94,7 +94,7 @@ def compare(private, out):
         im = np.array(Image.open(old/name))
         rows[key] = dict(ready_s=item["ready_s"],steps=item["steps"],**scores(im))
         assert abs(rows[key]["sensor"]["psnr"]-item["trained"]["psnr"])<1e-8
-    repeat = private/"welding/replay45"
+    repeat = private/"welding/replay45-complete"
     strict = json.loads((repeat/"deadlines.json").read_bytes())
     assert strict["ingested"]==prev["ingested"] and np.allclose(strict["cam_to_world"],target)
     assert strict["inputs_revision"]==prev["revision"] and np.array_equal(strict["K"],K)
@@ -110,6 +110,8 @@ def compare(private, out):
     for s in (1000,4000,12000):
         path=work/f"train{s}"
         im = renderer(path/"static.npz")(target)
+        if s in (4000,12000):
+            Image.fromarray(im).save(out/f"step-{s}.png")
         stages[s] = dict(**json.loads((path/"milestone.json").read_bytes()),**scores(im))
     final_score = metrics(final,gt,valid)
     threshold = dict(max_psnr_gap_db=1.,max_ssim_gap=.02)
@@ -154,7 +156,8 @@ def compare(private, out):
             stream.write(image.tobytes())
     result = dict(scene=prev["scene"],dataset_revision=prev["revision"],holdout=cam,frame=idx,
                   valid_pixels=int(valid.sum()),cam_to_world=target.tolist(),K=K.tolist(),
-                  online=rows,strict_replay=replay,batch_milestones=stages,final_sensor=final_score,threshold=threshold,
+                  online=rows,strict_replay=replay,backlog_at_15=strict["backlog_at_15"],
+                  batch_milestones=stages,final_sensor=final_score,threshold=threshold,
                   grating_xyxy=[32,445,352,629],final_grating_sensor=metrics(final[crop],gt[crop],valid[crop]),
                   resources=json.loads((full/"resources.json").read_bytes()),
                   trainer=json.loads((full/"train_gs.json").read_bytes()),

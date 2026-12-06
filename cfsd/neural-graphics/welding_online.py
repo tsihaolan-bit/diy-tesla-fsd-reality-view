@@ -188,7 +188,13 @@ def run(private,out,strict45=False):
             Image.fromarray(base).save(out/f'{d}s-no-opt.png')
         print('On time:',winners,flush=True)
         if strict45:
-            # Keep ingest closed after 15 s, as in the earlier refinement reference.
+            # Stop admitting fresh exposures at 15 s. Finish processing any already
+            # arrived exposures before spending the remaining wall time on refinement.
+            expected = [i for i in INDICES if i != PASS and (i-PASS)/10 < 15]
+            assert arrivals == expected[:len(arrivals)]
+            backlog = expected[len(arrivals):]
+            for i in backlog:
+                ingest(i)
             # Record a completed publication before the strict 45 s deadline.
             latest = None
             next_release = 43.
@@ -208,7 +214,7 @@ def run(private,out,strict45=False):
             Image.fromarray(rendered).save(out/"45s.png")
             (out/"deadlines.json").write_text(json.dumps(dict(results={**winners,45:entry},
                 ingested=arrivals,cam_to_world=poses[held][PASS].tolist(),K=K.tolist(),
-                inputs_revision=manifest["revision"]),indent=2))
+                inputs_revision=manifest["revision"],backlog_at_15=backlog),indent=2))
             return
         # No late observations in the longer reference; continue fitting the same local map.
         frozen_hash=hashlib.sha256(model.fixed.cpu().numpy().tobytes()+model.fixed_rgb.cpu().numpy().tobytes()).hexdigest()
