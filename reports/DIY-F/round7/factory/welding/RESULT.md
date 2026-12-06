@@ -1,5 +1,7 @@
 # 陌生焊装厂 · 小车经过后多久能回看
 
+[减少跟车重影和黑边：STTN、MVSplat 深度校正与六向 RGB-D 实测](temporal/RESULT.md)
+
 [预训练 MVSplat 跟车实测、与 30,000 步版的同机位视频和静态地图启动器](live/RESULT.md)
 
 同一焊装厂后续已获准进行 30,000 步完整训练。[同机位最终版、分时比较与完整训练记录](full/RESULT.md) · [低延迟回看方案与仓库选型](full/APPROACHES.md)

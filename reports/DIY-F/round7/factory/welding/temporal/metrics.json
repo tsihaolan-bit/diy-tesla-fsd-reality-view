@@ -1,0 +1,107 @@
+{
+  "original": {
+    "views": 81,
+    "updates": 23,
+    "p50_ms": 303.5889999009669,
+    "p95_ms": 323.13347002491355,
+    "fps": 6.936220808103294,
+    "peak_torch_bytes": 1320436736
+  },
+  "fill": {
+    "views": 65,
+    "updates": 23,
+    "p50_ms": 385.47510001808405,
+    "p95_ms": 483.769880014006,
+    "fps": 5.536451338145315,
+    "peak_torch_bytes": 1410560000,
+    "mean_generated_region": 0.2455342548076923,
+    "matched": 65,
+    "video_frames": 116,
+    "matched_camera_sha256": "d5e133f1932f567c83fe7c46557f0394e9a450434f95f227f0023b53c0baedb3",
+    "original_nearblack": 0.07901220703125,
+    "new_nearblack": 0.014769719050480771,
+    "video_sha256": "4349668c6f06d3185abea14319e0edaa41c606cc662111a0cd9b1813ee7d189d"
+  },
+  "surface": {
+    "views": 107,
+    "updates": 23,
+    "p50_ms": 186.92130001727492,
+    "p95_ms": 222.31582994572818,
+    "fps": 9.251935860611663,
+    "peak_torch_bytes": 411199488,
+    "mean_generated_region": 0.03660115179614486,
+    "matched": 81,
+    "video_frames": 116,
+    "matched_camera_sha256": "1f8af928f5abd6dc9f89d8ce874e4c8020dd588d1de12ac1e0256256c6c332bb",
+    "original_nearblack": 0.07698953510802468,
+    "new_nearblack": 0.02486195505401234,
+    "video_sha256": "351b288086f26ab7cdf7a72e0e723d9cc225f7adfa98ee95f407c6a35583932e"
+  },
+  "anchored": {
+    "views": 48,
+    "updates": 21,
+    "p50_ms": 429.44509990047663,
+    "p95_ms": 1208.4580999799073,
+    "fps": 3.93304231442233,
+    "peak_torch_bytes": 1422931456,
+    "mean_generated_region": 0.2024225362141927,
+    "matched": 46,
+    "video_frames": 116,
+    "matched_camera_sha256": "e74c6c95ac72d9b93a47bd10e645ca5708b6cb27e2bb9a5a4322a156ad0bc6f3",
+    "original_nearblack": 0.09252128269361412,
+    "new_nearblack": 0.016363684612771736,
+    "video_sha256": "00aa29ba466d13c445bb9019feb9999fe30b344973ec7367e81c75e8ae1b1c09"
+  },
+  "side-original": {
+    "views": 116,
+    "updates": 23,
+    "p50_ms": 159.83620006591082,
+    "p95_ms": 173.1877100537531,
+    "fps": 9.984858092970688,
+    "peak_torch_bytes": 1226327040,
+    "holdout120": {
+      "psnr": 10.175500958504395,
+      "ssim": 0.3867488597015866,
+      "spurious_edge_fraction": 0.3123568120887156,
+      "missed_edge_fraction": 0.6166250820748522
+    }
+  },
+  "side-surface": {
+    "views": 106,
+    "updates": 23,
+    "p50_ms": 197.03429995570332,
+    "p95_ms": 233.7257400038652,
+    "fps": 9.119245547625727,
+    "peak_torch_bytes": 408648704,
+    "mean_generated_region": 0.026392085237323115,
+    "holdout120": {
+      "psnr": 21.08099776888273,
+      "ssim": 0.6258013930050861,
+      "spurious_edge_fraction": 0.19261644129641553,
+      "missed_edge_fraction": 0.4267629678266579
+    },
+    "before_STTN": {
+      "psnr": 20.197254260302326,
+      "ssim": 0.6160683349901073
+    }
+  },
+  "side-anchored": {
+    "views": 82,
+    "updates": 23,
+    "p50_ms": 227.25939995143563,
+    "p95_ms": 535.0650300737469,
+    "fps": 6.960162812129421,
+    "peak_torch_bytes": 1315811328,
+    "mean_generated_region": 0.15249112757240854,
+    "holdout120": {
+      "psnr": 18.538261513799892,
+      "ssim": 0.657446041403829,
+      "spurious_edge_fraction": 0.10414088529271776,
+      "missed_edge_fraction": 0.6989100459619173
+    },
+    "before_STTN": {
+      "psnr": 12.229397857353604,
+      "ssim": 0.5566681964481975
+    }
+  }
+}
