@@ -1,5 +1,13 @@
 # 旧厂房跟车和高时延地图回看
 
+[组会短片《小车走过的地方》 · 17 秒](briefing/factory-briefing.mp4) · [投影封面](briefing/factory-cover.jpg)
+
+短片的开场与结尾使用本厂房的 30,000 步静态地图，以新绘制的连续虚拟相机轨迹沿钢轨观察木卷筒。中间两段分别取自已验证的跟车送显帧和延迟实验桌面录屏的地图视口。路线标记来自同段仿真位姿，色点对应最新收到的位置与选中的历史位置。两段在线实验均按原测节奏节选。地图回看和实时跟车分别标明，数据来源为 CMU AirLab TartanGround（CC BY 4.0）。全片 1600×900、H.264、25 FPS，已完整解码 425 帧。复导出命令如下。
+
+```powershell
+f-private/kitti-v75/env/Scripts/python.exe -Bu agent-f/cfsd/neural-graphics/factory_meeting_film.py f-private agent-f/reports/DIY-F/round7/factory/meeting f-private/factory/meeting-short
+```
+
 旧厂房是有钢轨、木卷筒和高窗的 AbandonedFactory2。Windows RTX 5070 Ti Laptop 重新运行了它的六向 RGB-D + STTN 跟车。实机桌面确认了 109 张画面，29 次新观测首显中位 278 ms、P95 308 ms，每秒显示 7.73 次更新。视频左上是实时运行结果，逐帧数字为“最近一次收到的观测距本帧显示多久”，同一观测可以供多个车姿更新使用。该段本机延迟不含车端通信。
 
 [单画面跟车，14 秒，逐帧标注延迟](factory-live-follow.mp4) · [同路线实时、22 分 03 秒优化、47 分 46 秒优化，42 秒](factory-live-then-refined.mp4) · [画面截图](factory-follow-preview.jpg) · [送显记录](follow-trace.json) · [导出与编码核验](metrics.json)
