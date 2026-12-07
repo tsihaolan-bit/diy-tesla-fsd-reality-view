@@ -158,7 +158,8 @@ def reopen(private,folder,check):
     reader.refresh()
     if not reader.entries:raise ValueError("No saved observations yet")
     first,last=reader.entries[0]["frame"],reader.entries[-1]["frame"]
-    win=Window(first,max(last,first+1),offline=True)
+    name=json.loads((folder/"index.json").read_bytes())["scene"]
+    win=Window(first,max(last,first+1),offline=True,title="旧厂房" if name.startswith("AbandonedFactory2/") else "焊装厂")
     win.limit=win.selected=last
     pose=np.array(reader.entries[-1]["pose"])
     thumb=reader.draw(-1,follow(pose),224)

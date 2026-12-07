@@ -22,14 +22,14 @@ def publish(path,write):
 
 
 class Archive:
-    def __init__(self,path,private):
+    def __init__(self,path,private,scene="CarWelding/Data_diff/P1000"):
         path.mkdir(parents=True,exist_ok=False)
         sys.path.insert(0,str(private/"kitti-v75/diy"))
         from rv.memory import PointMemory
         self.grid=PointMemory(voxel=.035,device="cuda")
         self.path=path
         self.keys=torch.empty(0,dtype=torch.int64,device="cuda")
-        self.manifest=dict(version=1,scene="CarWelding/Data_diff/P1000",voxel_m=.035,entries=[])
+        self.manifest=dict(version=1,scene=scene,voxel_m=.035,entries=[])
         self.index()
 
     def index(self):

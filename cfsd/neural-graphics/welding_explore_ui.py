@@ -24,12 +24,13 @@ def camera(front,yaw,pitch,radius,pan):
 
 
 class Window:
-    def __init__(self,first,last,offline=False):
+    def __init__(self,first,last,offline=False,title="焊装厂"):
         user=self.user=ctypes.windll.user32
         user.SetProcessDPIAware()
         user.GetAncestor.argtypes=[wintypes.HWND,ctypes.c_uint];user.GetAncestor.restype=wintypes.HWND
         user.WindowFromPoint.argtypes=[wintypes.POINT];user.WindowFromPoint.restype=wintypes.HWND
-        self.root=tk.Tk();self.root.title("焊装厂 | 现场与历史地图")
+        self.title=title
+        self.root=tk.Tk();self.root.title(title+" | 现场与历史地图")
         self.root.geometry(f"{W}x{H}+24+36");self.root.resizable(False,False)
         self.root.attributes("-topmost",True)
         self.c=tk.Canvas(self.root,width=W,height=H,bg="#111920",highlightthickness=0)
@@ -113,12 +114,12 @@ class Window:
         self.c.create_image(x,y,image=photo,anchor="nw")
         return np.asarray(im)
 
-    def draw(self,main,live,preview,source,rev,points,seq,history_frame=None,verify=True):
+    def draw(self,main,live,preview,source,rev,points,seq,history_frame=None,verify=True,age_label=None):
         self.c.delete("all");self.imgs=[]
-        self.text(14,10,"焊装厂  /  "+("实时跟车" if self.mode=="live" else "历史自由视角"),18,bold=True)
-        self.text(548,19,"探索记录     "+f"{(source-self.first)/10:.1f} s",12,"#68d9c6")
+        self.text(14,10,self.title+"  /  "+("实时跟车" if self.mode=="live" else "历史自由视角"),18,bold=True)
+        self.text(548,19,age_label or ("探索记录     "+f"{(source-self.first)/10:.1f} s"),12,"#68d9c6")
         main_ref=self.picture(main,LEFT,TOP,SIDE)
-        self.text(551,56,"小车当前画面" if not self.offline else "归档末帧视角",12,bold=True)
+        self.text(551,56,("最近收到的车端前视" if age_label else "小车当前画面") if not self.offline else "归档末帧视角",12,bold=True)
         self.picture(live,551,84,SMALL)
         self.text(PRE_X,302,"从磁盘读回的最新地图",12,bold=True)
         ref=self.picture(preview,PRE_X,PRE_Y,SMALL)

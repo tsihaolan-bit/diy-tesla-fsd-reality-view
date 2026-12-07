@@ -15,7 +15,7 @@ from PIL import Image
 from scipy.spatial.transform import Rotation
 import torch
 import torch.nn.functional as F
-from factory_map import CAM,K,frame,pixels
+from factory_map import CAM,K,WINDOW,frame,pixels,load_poses
 from welding_mvsplat import (RoverMarker,Screen,follow,gather,image_tensor,infer,inputs,
                              load_model,rasterizer,sha,tensor)
 
@@ -158,25 +158,50 @@ def setup(private,kind,view):
     return cams,poses,packets,Scene(private,kind,cams,poses)
 
 
-def run(private,out,kind,view):
+def factory_poses(private):
+    poses=load_poses(private/"factory/raw")
+    origin=poses[CAM[0]][WINDOW[0],:3,3].copy()
+    for track in poses.values():
+        track[:,:3,3]-=origin
+    return poses
+
+
+def factory_inputs(private):
+    cams=CAM[:6]
+    poses=factory_poses(private)
+    packets={i:{} for i in range(335,481,5)}
+    for c in cams:
+        for channel in ("image","depth"):
+            key=channel+"_"+c
+            with zipfile.ZipFile(private/"factory/raw"/(key+".zip")) as archive:
+                for i,payload in packets.items():
+                    payload[c if channel=="image" else key]=frame({key:archive},channel,c,i)
+    return cams,poses,packets,Scene(private,"depth",cams,poses)
+
+
+def run(private,out,kind,view,factory=False):
     out.mkdir(parents=True,exist_ok=False)
-    cams,poses,packets,scene=setup(private,kind,view)
+    if factory and (kind,view)!=("depth","follow"):
+        raise ValueError("Factory replay uses six RGB-D directions and the follow camera")
+    cams,poses,packets,scene=factory_inputs(private) if factory else setup(private,kind,view)
+    first,last=min(packets),max(packets)
     marker=RoverMarker()
     screen=Screen()
-    screen.root.title("CarWelding  |  "+kind+" + STTN")
+    scene_name="AbandonedFactory2" if factory else "CarWelding"
+    screen.root.title(scene_name+"  |  "+kind+" + STTN")
     # Prewarm on fake packet content, then erase all transient geometry and temporal features.
     grey=cv2.imencode(".png",np.full((640,640,3),127,np.uint8))[1].tobytes()
     depth=cv2.imencode(".png",np.full((640,640),4,np.float32).view("uint8").reshape(640,640,4))[1].tobytes()
-    fake={k:(depth if k.startswith("depth_") else grey) for k in packets[90]}
-    scene.update([(90,0,fake),(95,0,fake)])
-    _,warm,_=scene.draw(follow(poses["lcam_front"][95]))
+    fake={k:(depth if k.startswith("depth_") else grey) for k in packets[first]}
+    scene.update([(first,0,fake),(first+5,0,fake)])
+    _,warm,_=scene.draw(follow(poses["lcam_front"][first+5]))
     screen.show(warm,0)
     scene.clouds.clear();scene.fill.history.clear()
     events=queue.Queue()
     origin=time.perf_counter()+.1
     def produce():
-        for i in range(90,211):
-            time.sleep(max(0,origin+(i-90)/10-time.perf_counter()))
+        for i in range(first,last+1):
+            time.sleep(max(0,origin+(i-first)/10-time.perf_counter()))
             events.put((i,time.perf_counter(),packets.get(i)))
         events.put(None)
     source=threading.Thread(target=produce)
@@ -222,7 +247,7 @@ def run(private,out,kind,view):
         Image.fromarray(displayed).save(out/f"{j:03}.png",compress_level=1)
         Image.fromarray(raw).save(out/f"{j:03}-raw.png",compress_level=1)
         Image.fromarray(holes).save(out/f"{j:03}-mask.png")
-    (out/"trace.json").write_text(json.dumps(dict(kind=kind,view=view,cameras=cams,rows=rows,
+    (out/"trace.json").write_text(json.dumps(dict(scene=scene_name,kind=kind,view=view,cameras=cams,rows=rows,
           packet_ids=sorted(packets),peak_allocated=torch.cuda.max_memory_allocated()),indent=2))
     print(kind,view,len(rows),"verified",sum(r["verified"] for r in rows),flush=True)
 
@@ -232,6 +257,7 @@ if __name__=="__main__":
     p.add_argument("private",type=Path);p.add_argument("out",type=Path)
     p.add_argument("--kind",choices=("depth","splat","anchored"),required=True)
     p.add_argument("--view",choices=("follow","side"),default="follow")
+    p.add_argument("--factory",action="store_true",help="Use the earlier AbandonedFactory2 drive")
     a=p.parse_args()
     with torch.inference_mode():
-        run(a.private.resolve(),a.out.resolve(),a.kind,a.view)
+        run(a.private.resolve(),a.out.resolve(),a.kind,a.view,a.factory)
